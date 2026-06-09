@@ -1,0 +1,1481 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MRDProjectManagement</title>
+<link rel="icon" type="image/png" href="~/img/logo_mrd.png" />
+<link rel="stylesheet" href="~/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/all.min.css" />
+<link rel="stylesheet" href="~/css/bootstrap-select.min.css" />
+<link rel="stylesheet" href="~/css/fullcalendar.css?v=1.0.2" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+<body>
+    <div class="container-fluid p-0 m-0" style="height: auto">
+        <div class="header-bar">
+            <h2 class="text-center mt-2 mb-0 w-100">Lịch công việc</h2>
+            <button id="themeToggleBtn" class="theme-toggle-btn" title="Chuyển đổi giao diện sáng/tối">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+        <div class="d-flex justify-content-start align-items-center mb-2 pr-4 flex-wrap pl-3">
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchTask" placeholder="Tìm kiếm công việc..." />
+                </div>
+            </div>
+
+
+
+            <button class="ml-3 btn btn-info d-inline-flex align-items-center mr-4" id="btnProgress">
+                <i class="fas fa-calendar-check mr-1"></i> Tiến độ
+            </button>
+            <button class="btn btn-secondary d-inline-flex align-items-center mr-2" id="btnFiles">
+                <i class="fas fa-file-alt mr-1"></i> Files
+            </button>
+        </div>
+
+        <div class="row m-0">
+            <div class="col-9 p-0">
+
+                <div id="calendarWrapper" style="height: calc(100vh - 100px); overflow-y: hidden">
+                    <div id="calendar" style="min-height: 600px"></div>
+                </div>
+            </div>
+            <div class="col-3 p-0 border-start task-list-col" style="
+          min-height: 600px;
+          max-height: calc(100vh - 100px);
+          overflow-y: auto;
+        ">
+                <div class="p-3">
+                    <div class="d-flex align-items-center mb-3 justify-content-between  ">
+                        <h5 class="task-list-title mb-0">Danh sách công việc</h5>
+                        <button class="btn btn-outline-primary" id="addTaskBtn">
+                            <i class="fas fa-plus"></i> Thêm
+                        </button>
+                    </div>
+                    <div id="taskList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="monthPickerDropdown" class="month-picker-dropdown">
+        <div class="month-picker-header">
+            <button type="button" class="year-nav-btn" id="prevYearBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="monthPickerYear">2024</span>
+            <button type="button" class="year-nav-btn" id="nextYearBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="month-picker-grid">
+            <div class="month-picker-item" data-month="0">Tháng 1</div>
+            <div class="month-picker-item" data-month="1">Tháng 2</div>
+            <div class="month-picker-item" data-month="2">Tháng 3</div>
+            <div class="month-picker-item" data-month="3">Tháng 4</div>
+            <div class="month-picker-item" data-month="4">Tháng 5</div>
+            <div class="month-picker-item" data-month="5">Tháng 6</div>
+            <div class="month-picker-item" data-month="6">Tháng 7</div>
+            <div class="month-picker-item" data-month="7">Tháng 8</div>
+            <div class="month-picker-item" data-month="8">Tháng 9</div>
+            <div class="month-picker-item" data-month="9">Tháng 10</div>
+            <div class="month-picker-item" data-month="10">Tháng 11</div>
+            <div class="month-picker-item" data-month="11">Tháng 12</div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 right-0 p-3" style="z-index: 9999">
+        <div id="toastMsg" class="toast-custom align-items-center border-0" style="display:none; opacity:0;">
+            <div class="d-flex">
+                <div class="toast-body" id="toastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="hideToast()"
+                    aria-label="Đóng"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalLabel">
+        <div class="modal-dialog modal-lg">
+            <form id="taskForm" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="taskModalLabel">
+                        Nội dung công việc
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label for="taskTitle" class="form-label">Nội dung:</label>
+                        <input type="text" class="form-control" id="taskTitle"
+                            placeholder="Nhập tên công việc cần thực hiện." required autofocus />
+                    </div>
+                    <div class="mb-2">
+                        <label for="taskAssignee" class="form-label">Thực hiện:</label>
+                        <select class="custom-select" id="taskAssignee">
+                            <option value="5931 - admin">
+                                5931 - admin
+                            </option>
+                            <option value="5932 - Người khác">5932 - Người khác</option>
+                        </select>
+                    </div>
+                    <div class="mb-2 row">
+                        <div class="col">
+                            <label for="taskStart" class="form-label">Ngày bắt đầu:</label>
+                            <input type="date" class="form-control" id="taskStart" required />
+                        </div>
+                        <div class="col">
+                            <label for="taskEnd" class="form-label">Ngày kết thúc:</label>
+                            <input type="date" class="form-control" id="taskEnd" />
+                        </div>
+                    </div>
+                    <div class="mb-2 row">
+                        <div class="col">
+                            <label for="taskHour" class="form-label">Thời gian kế hoạch (giờ / phút):</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="taskHour" min="0" max="23"
+                                    placeholder="Giờ" value="8" />
+                                <span class="input-group-text">:</span>
+                                <input type="number" class="form-control" id="taskMinute" min="0" max="59"
+                                    placeholder="Phút" value="0" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Daily Progress Section -->
+                    <div class="daily-progress-card" id="dailyProgressSection" style="display: none;">
+                        <div class="daily-progress-header">
+                            <h6 class="daily-progress-title" id="currentDateDisplay">
+                                <i class="fas fa-calendar-day mr-2"></i>
+                            </h6>
+                            <button type="button" class="btn btn-outline-info btn-sm" id="btnTaskDetails">
+                                <i class="fas fa-list-alt mr-1"></i> Chi tiết
+                            </button>
+                        </div>
+                        <div class="daily-progress-body">
+                            <div class="daily-progress-item">
+                                <label for="taskTimeUsed" class="daily-progress-label">Thời gian đã sử dụng (hh:mm)
+                                </label>
+                                <div class="input-group daily-progress-input-group">
+                                    <input type="number" class="form-control" id="taskTimeUsedHour" min="0" max="23"
+                                        placeholder="Giờ" value="0" />
+                                    <span class="input-group-text">:</span>
+                                    <input type="number" class="form-control" id="taskTimeUsedMinute" min="0" max="59"
+                                        placeholder="Phút" value="0" />
+                                </div>
+                            </div>
+
+                            <div class="daily-progress-item">
+                                <label for="taskProgress" class="daily-progress-label">% Tiến độ</label>
+                                <input type="number" class="form-control daily-progress-input" id="taskProgress" min="0"
+                                    max="100" value="0" required />
+                                <small class="text-muted" id="maxProgressInfo">Có thể nhập tối đa: 100%</small>
+                            </div>
+
+                            <div class="daily-progress-item">
+                                <label for="taskDescription" class="daily-progress-label">Mô tả</label>
+                                <textarea class="form-control daily-progress-textarea" id="taskDescription" rows="1"
+                                    placeholder="Nhập mô tả chi tiết về công việc..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="deleteTaskBtn" style="display: none">
+                        <i class="fas fa-trash"></i> Xóa
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmDeleteLabel">Xác nhận xóa công việc</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <span class="delete-icon"><i class="fas fa-trash"></i></span>
+                    Bạn có chắc chắn muốn xóa công việc này không?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Xóa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chi tiết công việc -->
+    <div class="modal fade" id="taskDetailsModal" tabindex="-1" aria-labelledby="taskDetailsModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="taskDetailsModalLabel">
+                        Chi tiết công việc
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Filter Section -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Ngày:</label>
+
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Mô tả:</label>
+
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Thời gian đã sử dụng (hh:mm):</label>
+
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">% Tiến độ:</label>
+
+                        </div>
+                    </div>
+                    <!-- Details Table -->
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="taskDetailsTable">
+
+                            <tbody id="taskDetailsBody">
+                                <tr>
+                                    <td>01/10/2024</td>
+                                    <td>Chỉnh sửa view, file language</td>
+                                    <td>00:50</td>
+                                    <td><span class="badge badge-success">100%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>02/10/2024</td>
+                                    <td>Kiểm tra và test các tính năng</td>
+                                    <td>01:30</td>
+                                    <td><span class="badge badge-primary">75%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>03/10/2024</td>
+                                    <td>Hoàn thiện tài liệu hướng dẫn</td>
+                                    <td>00:45</td>
+                                    <td><span class="badge badge-success">100%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Info -->
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <small class="text-muted">Showing 1 to 1 of 1 entries</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/bootstrap-select.min.js"></script>
+<script src="~/fullcalendar-6.1.18/dist/index.global.js"></script>
+<script src="~/fullcalendar-6.1.18/packages/core/locales/vi.global.min.js"></script>
+
+<script>
+    let calendar;
+    let editingEvent = null;
+    let pendingDeleteEvent = null;
+    let dailyProgressData = [];
+    window.tasks = window.tasks || [];
+    function convertTasksToEvents(tasks) {
+        return tasks.map((task) => {
+            let event = {
+                title: task.title,
+                start: task.start,
+                extendedProps: {
+                    assignee: task.assignee,
+                    hour: task.hour,
+                    minute: task.minute,
+                    progress: task.progress,
+                    timeUsedHour: task.timeUsedHour,
+                    timeUsedMinute: task.timeUsedMinute,
+                    description: task.description,
+                },
+            };
+            if (task.end) {
+                let endObj = new Date(task.end);
+                endObj.setDate(endObj.getDate() + 1);
+                event.end = endObj.toISOString().slice(0, 10);
+            }
+            return event;
+        });
+    }
+    function showToast(msg, type = "info") {
+        let icon = "";
+        if (type === "success") icon = '<i class="fas fa-check-circle mr-2"></i>';
+        if (type === "danger") icon = '<i class="fas fa-times-circle mr-2"></i>';
+        if (type === "warning") icon = '<i class="fas fa-exclamation-triangle mr-2"></i>';
+        if (type === "info") icon = '<i class="fas fa-info-circle mr-2"></i>';
+        const toastMsg = document.getElementById("toastMsg");
+        toastMsg.className = `toast-custom align-items-center toast-${type} border-0 show`;
+        document.getElementById("toastBody").innerHTML = icon + msg;
+        toastMsg.style.display = "block";
+        toastMsg.style.opacity = "1";
+        clearTimeout(window._toastTimeout);
+        window._toastTimeout = setTimeout(hideToast, 2000);
+    }
+    function hideToast() {
+        const toastMsg = document.getElementById("toastMsg");
+        toastMsg.classList.remove("show");
+        toastMsg.style.opacity = "0";
+        setTimeout(() => { toastMsg.style.display = "none"; }, 300);
+    }
+
+    function filterEventsByStatus(status, assignee, search, dueDate) {
+        calendar.getEvents().forEach((ev) => {
+            let progress = ev.extendedProps.progress || 0;
+            let taskData = {
+                title: ev.title,
+                progress: progress,
+                start: ev.startStr,
+                end: ev.endStr
+            };
+            let taskStatus = getTaskStatus(taskData);
+
+            let matchStatus = true;
+            if (status && status !== "") {
+                if (status === 'Tất cả') {
+                    matchStatus = true;
+                } else {
+                    matchStatus = (status === taskStatus.status);
+                }
+            }
+
+            let matchAssignee =
+                !assignee || assignee === "" || ev.extendedProps.assignee === assignee;
+            let matchSearch =
+                !search ||
+                search === "" ||
+                (ev.title && ev.title.toLowerCase().includes(search.toLowerCase()));
+
+            let matchDueDate = true;
+            if (dueDate && dueDate !== "") {
+                const dueDateArray = dueDate.split(',');
+                // Tính toán ngày kết thúc chính xác
+                let taskEndDate;
+                if (ev.endStr) {
+                    // Nếu có end date, trừ đi 1 ngày vì FullCalendar tính end date là ngày tiếp theo
+                    taskEndDate = new Date(ev.endStr);
+                    taskEndDate.setDate(taskEndDate.getDate() - 1);
+                } else {
+                    // Nếu không có end date, sử dụng start date
+                    taskEndDate = new Date(ev.startStr);
+                }
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+
+                const thisWeekStart = new Date(today);
+                thisWeekStart.setDate(today.getDate() - today.getDay());
+                const thisWeekEnd = new Date(thisWeekStart);
+                thisWeekEnd.setDate(thisWeekStart.getDate() + 6);
+
+                const nextWeekStart = new Date(thisWeekStart);
+                nextWeekStart.setDate(thisWeekStart.getDate() + 7);
+                const nextWeekEnd = new Date(nextWeekStart);
+                nextWeekEnd.setDate(nextWeekStart.getDate() + 6);
+
+                matchDueDate = dueDateArray.some(dueType => {
+                    switch (dueType) {
+                        case 'Hôm nay':
+                            return taskEndDate.toDateString() === today.toDateString();
+                        case 'Ngày mai':
+                            return taskEndDate.toDateString() === tomorrow.toDateString();
+                        case 'Tuần này':
+                            return taskEndDate >= thisWeekStart && taskEndDate <= thisWeekEnd;
+                        case 'Tuần tới':
+                            return taskEndDate >= nextWeekStart && taskEndDate <= nextWeekEnd;
+                        default:
+                            return true;
+                    }
+                });
+            }
+
+            if (matchStatus && matchAssignee && matchSearch && matchDueDate) {
+                ev.setProp("display", "auto");
+            } else {
+                ev.setProp("display", "none");
+            }
+        });
+
+        forceCalendarRerender();
+    }
+    function saveTasksToLocal() {
+        localStorage.setItem("tasks", JSON.stringify(window.tasks));
+    }
+    function loadTasksFromLocal() {
+        try {
+            const data = localStorage.getItem("tasks");
+            if (data) {
+                window.tasks = JSON.parse(data);
+            } else {
+                window.tasks = [];
+            }
+        } catch (e) {
+            window.tasks = [];
+        }
+    }
+    function syncCalendarWithTasks() {
+        if (!calendar) return;
+        calendar.getEvents().forEach((ev) => ev.remove());
+        convertTasksToEvents(window.tasks).forEach((evData) => {
+            calendar.addEvent(evData);
+        });
+    }
+
+    //  cập nhật màu sắc event
+    function updateEventColor(event) {
+        let progress = event.extendedProps.progress || 0;
+        let textColor = "#fff";
+
+        let taskData = {
+            title: event.title,
+            progress: progress,
+            start: event.startStr,
+            end: event.endStr
+        };
+        let taskStatus = getTaskStatus(taskData);
+        let backgroundColor = taskStatus.color;
+
+        if (event.el) {
+            event.el.style.backgroundColor = backgroundColor;
+            event.el.style.color = textColor;
+            event.el.querySelectorAll('*').forEach(seg => {
+                seg.style.backgroundColor = backgroundColor;
+                seg.style.color = textColor;
+            });
+        }
+    }
+
+    function refreshAllEventColors() {
+        setTimeout(() => {
+            calendar.getEvents().forEach(event => {
+                updateEventColor(event);
+            });
+        }, 50);
+    }
+
+    //  force refresh events ngay lập tức
+    function refreshAllEventColorsImmediate() {
+        calendar.getEvents().forEach(event => {
+            updateEventColor(event);
+        });
+    }
+
+    //  force re-render calendar
+    function forceCalendarRerender() {
+        syncCalendarWithTasks();
+        setTimeout(() => {
+            calendar.getEvents().forEach(event => {
+                updateEventColor(event);
+            });
+        }, 100);
+    }
+
+    // tính toán trạng thái task
+    function getTaskStatus(task) {
+        let progress = parseInt(task.progress) || 0;
+
+        if (progress >= 100) {
+            let now = new Date();
+            let endDate = task.end ? new Date(task.end) : null;
+
+            // Xử lý endDate
+            if (endDate && task.start && endDate.getTime() !== new Date(task.start).getTime()) {
+                endDate.setDate(endDate.getDate() - 1);
+            }
+
+            now.setHours(0, 0, 0, 0);
+            if (endDate) endDate.setHours(0, 0, 0, 0);
+
+            // Kiểm tra nếu hoàn thành trễ
+            if (endDate && now > endDate) {
+                return {
+                    status: "Hoàn thành trễ",
+                    class: "badge-warning",
+                    color: "#ffc107"
+                };
+            } else {
+                return {
+                    status: "Hoàn thành",
+                    class: "badge-success",
+                    color: "#28a745"
+                };
+            }
+        }
+
+        let now = new Date();
+        let startDate = task.start ? new Date(task.start) : null;
+        let endDate = task.end ? new Date(task.end) : null;
+
+        // Xử lý endDate
+        if (endDate && startDate && endDate.getTime() !== startDate.getTime()) {
+            endDate.setDate(endDate.getDate() - 1);
+        }
+
+        now.setHours(0, 0, 0, 0);
+        if (endDate) endDate.setHours(0, 0, 0, 0);
+        if (startDate) startDate.setHours(0, 0, 0, 0);
+
+        // Kiểm tra nếu chưa bắt đầu
+        if (startDate && now < startDate) {
+            return {
+                status: "Chưa bắt đầu",
+                class: "badge-secondary",
+                color: "#6c757d"
+            };
+        }
+
+        // Kiểm tra nếu trễ
+        if (endDate && now > endDate && progress < 100) {
+            return {
+                status: "Trễ",
+                class: "badge-danger",
+                color: "#dc3545"
+            };
+        } else {
+            return {
+                status: "Đang tiến hành",
+                class: "badge-primary",
+                color: "#007bff"
+            };
+        }
+    }
+
+    function renderTaskList(filterStatus = "", filterAssignee = "", search = "", dueDate = "") {
+        const taskList = document.getElementById("taskList");
+        if (!taskList) return;
+        let html = "";
+        let filteredTasks = window.tasks.filter((task) => {
+            let taskData = {
+                title: task.title,
+                progress: task.progress,
+                start: task.start,
+                end: task.end
+            };
+            let taskStatus = getTaskStatus(taskData);
+
+            let matchStatus = true;
+            if (filterStatus && filterStatus !== "") {
+                const statusArray = filterStatus.split(',');
+                if (statusArray.includes('Tất cả')) {
+                    matchStatus = true;
+                } else {
+                    matchStatus = statusArray.includes(taskStatus.status);
+                }
+            }
+
+            let matchAssignee =
+                !filterAssignee ||
+                filterAssignee === "" ||
+                task.assignee === filterAssignee;
+            let matchSearch =
+                !search ||
+                search === "" ||
+                (task.title && task.title.toLowerCase().includes(search.toLowerCase()));
+
+            let matchDueDate = true;
+            if (dueDate && dueDate !== "") {
+                const dueDateArray = dueDate.split(',');
+                const taskEndDate = task.end ? new Date(task.end) : new Date(task.start);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+
+                const thisWeekStart = new Date(today);
+                thisWeekStart.setDate(today.getDate() - today.getDay());
+                const thisWeekEnd = new Date(thisWeekStart);
+                thisWeekEnd.setDate(thisWeekStart.getDate() + 6);
+
+                const nextWeekStart = new Date(thisWeekStart);
+                nextWeekStart.setDate(thisWeekStart.getDate() + 7);
+                const nextWeekEnd = new Date(nextWeekStart);
+                nextWeekEnd.setDate(nextWeekStart.getDate() + 6);
+
+                matchDueDate = dueDateArray.some(dueType => {
+                    switch (dueType) {
+                        case 'Hôm nay':
+                            return taskEndDate.toDateString() === today.toDateString();
+                        case 'Ngày mai':
+                            return taskEndDate.toDateString() === tomorrow.toDateString();
+                        case 'Tuần này':
+                            return taskEndDate >= thisWeekStart && taskEndDate <= thisWeekEnd;
+                        case 'Tuần tới':
+                            return taskEndDate >= nextWeekStart && taskEndDate <= nextWeekEnd;
+                        default:
+                            return true;
+                    }
+                });
+            }
+
+            return matchStatus && matchAssignee && matchSearch && matchDueDate;
+        });
+        if (filteredTasks.length === 0) {
+            html = '<div class="text-secondary">No tasks</div>';
+        } else {
+            filteredTasks.forEach((task, idx) => {
+                const globalIdx = window.tasks.findIndex(
+                    (t) => t.title === task.title && t.start === task.start
+                );
+                // Xử lý endDate
+                let processedEnd = task.end;
+                if (processedEnd && task.start && processedEnd !== task.start) {
+                    let endObj = new Date(processedEnd);
+                    endObj.setDate(endObj.getDate() + 1);
+                    processedEnd = endObj.toISOString().slice(0, 10);
+                }
+
+                let taskData = {
+                    title: task.title,
+                    progress: task.progress,
+                    start: task.start,
+                    end: processedEnd
+                };
+                let taskStatus = getTaskStatus(taskData);
+                let statusText = taskStatus.status;
+                let statusClass = taskStatus.class;
+                let progress = parseInt(task.progress) || 0;
+
+                html += `<div class="card mb-2 task-item" draggable="true" data-index="${globalIdx}">
+                  <div class="card-body p-3">
+                      <div class="d-flex align-items-start">
+                          <span class="material-icons drag-handle ">drag_indicator</span>
+                          <div class="flex-grow-1 d-flex align-items-start justify-content-between">
+                              <span class="font-weight-bold" style="max-width: 65%;">${task.title}</span>
+                              <div class="d-flex align-items-center gap-2">
+                                  <span class="badge badge-success">${progress}%</span>
+                                  <span class="badge ${statusClass}">${statusText}</span>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-between" >
+                          <span class="mr-1"><i class="fas fa-user"></i> ${task.assignee}</span>
+                          <span style="font-weight: 600;">
+                         <span> 02:30 </span>  /
+                          ${String(task.hour || "08").padStart(2, "0")}:${String(task.minute || "00").padStart(2, "0")}
+                          </span>
+                      </div>
+                      <div class="task-date ">
+                          <i class="fas fa-calendar-alt"></i> ${task.start} - ${task.end || ""}
+                      </div>
+                  </div>
+              </div>`;
+            });
+        }
+        taskList.innerHTML = html;
+        setupTaskDragDrop();
+        document.querySelectorAll(".task-item .card-body").forEach((el) => {
+            el.onclick = function (e) {
+                if (e.target.classList.contains("drag-handle")) return;
+                const idx = +this.parentElement.getAttribute("data-index");
+                const task = window.tasks[idx];
+                let event = null;
+                calendar.getEvents().forEach((ev) => {
+                    if (
+                        ev.title === task.title &&
+                        ev.startStr.slice(0, 10) === task.start
+                    )
+                        event = ev;
+                });
+                editingEvent = event;
+                showTaskModal(task);
+            };
+        });
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    }
+    //  drag and drop
+    function setupTaskDragDrop() {
+        const items = document.querySelectorAll(".task-item");
+        let dragSrcIdx = null;
+        items.forEach((item) => {
+            item.addEventListener("dragstart", function (e) {
+                dragSrcIdx = +this.getAttribute("data-index");
+                e.dataTransfer.effectAllowed = "move";
+                this.classList.add("dragging");
+            });
+            item.addEventListener("dragend", function (e) {
+                this.classList.remove("dragging");
+            });
+            item.addEventListener("dragover", function (e) {
+                e.preventDefault();
+                this.classList.add("drag-over");
+            });
+            item.addEventListener("dragleave", function (e) {
+                this.classList.remove("drag-over");
+            });
+            item.addEventListener("drop", function (e) {
+                e.preventDefault();
+                this.classList.remove("drag-over");
+                const dropIdx = +this.getAttribute("data-index");
+                if (dragSrcIdx !== null && dragSrcIdx !== dropIdx) {
+                    const moved = window.tasks.splice(dragSrcIdx, 1)[0];
+                    window.tasks.splice(dropIdx, 0, moved);
+                    saveTasksToLocal();
+                    renderTaskList();
+                }
+            });
+        });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        loadTasksFromLocal();
+        loadDailyProgressData();
+
+        // ===== PHẦN MỚI THÊM: Khởi tạo month picker =====
+        initializeMonthPicker();
+
+
+
+        // ===== PHẦN MỚI THÊM: Xử lý search input =====
+        document.getElementById("searchTask").addEventListener("input", function () {
+            currentFilters.search = this.value;
+            applyFilters();
+        });
+
+        document.addEventListener('dragstart', function (e) {
+            document.body.classList.add('dragging');
+        });
+
+        document.addEventListener('dragend', function (e) {
+            document.body.classList.remove('dragging');
+        });
+
+
+        const tooltipStyle = document.createElement('style');
+        tooltipStyle.textContent = `
+            body.dragging .tooltip,
+            body.dragging [data-toggle="tooltip"] {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+        `;
+        document.head.appendChild(tooltipStyle);
+
+        var calendarEl = document.getElementById("calendar");
+        var events = convertTasksToEvents(window.tasks);
+        calendar = new FullCalendar.Calendar(calendarEl, {
+            locale: "vi",
+            initialView: "multiMonthYear",
+            height: '90vh',
+            multiMonthMaxColumns: 2,
+            headerToolbar: {
+                left: "prev,next today",
+                center: "title",
+                right: "multiMonthYear,dayGridMonth",
+            },
+            editable: true,
+            selectable: true,
+            selectMirror: true,
+            events: [],
+            eventDidMount: function (info) {
+                info.el.addEventListener('dragstart', function (e) {
+                    $('.tooltip').remove();
+                    $('[data-toggle="tooltip"]').tooltip('hide');
+                });
+                let progress = info.event.extendedProps.progress || 0;
+                let textColor = "#fff";
+
+                let taskData = {
+                    title: info.event.title,
+                    progress: progress,
+                    start: info.event.startStr,
+                    end: info.event.endStr
+                };
+                let taskStatus = getTaskStatus(taskData);
+                let backgroundColor = taskStatus.color;
+
+
+
+                info.el.style.backgroundColor = backgroundColor;
+                info.el.style.color = textColor;
+                info.el.querySelectorAll('*').forEach(seg => {
+                    seg.style.backgroundColor = backgroundColor;
+                    seg.style.color = textColor;
+                });
+                let assignee = info.event.extendedProps.assignee || "";
+                let tooltipContent =
+                    "<b>" +
+                    info.event.title +
+                    "</b>" +
+                    (assignee ? "<br/>Người thực hiện: " + assignee : "") +
+                    (progress ? "<br/>Tiến độ: " + progress + "%" : "");
+                info.el.setAttribute("data-toggle", "tooltip");
+                info.el.setAttribute("data-html", "true");
+                info.el.setAttribute("title", tooltipContent);
+                $(info.el).tooltip();
+
+                info.el.addEventListener('click', function (e) {
+                    $('.tooltip').remove();
+                });
+
+                info.el.addEventListener('mouseleave', function (e) {
+                    setTimeout(function () {
+                        $('.tooltip').remove();
+                    }, 100);
+                });
+            },
+
+            dateClick: function (info) {
+                editingEvent = null;
+                showTaskModal({
+                    start: info.dateStr,
+                    end: info.dateStr,
+                    progress: 0,
+                });
+            },
+            // bắt sự kiện modal chỉnh sửa công việc
+            eventClick: function (info) {
+                editingEvent = info.event;
+                let start = info.event.startStr ? info.event.startStr.slice(0, 10) : "";
+                let end = info.event.endStr ? info.event.endStr.slice(0, 10) : start;
+                if (
+                    info.event.end &&
+                    info.event.start &&
+                    info.event.end > info.event.start
+                ) {
+                    let endObj = new Date(end);
+                    endObj.setDate(endObj.getDate() - 1);
+                    end = endObj.toISOString().slice(0, 10);
+                } else {
+                    end = start;
+                }
+                showTaskModal({
+                    title: info.event.title,
+                    assignee: info.event.extendedProps.assignee,
+                    start: start,
+                    end: end,
+                    hour: info.event.extendedProps.hour || 8,
+                    minute: info.event.extendedProps.minute || 0,
+                    progress: info.event.extendedProps.progress || 0,
+                });
+            },
+            // bắt sự kiện thay đổi kích thước công việc
+            eventResize: function (info) {
+                let start = info.event.startStr.slice(0, 10);
+                let end = info.event.endStr ? info.event.endStr.slice(0, 10) : start;
+                if (end && start !== end) {
+                    let endObj = new Date(end);
+                    endObj.setDate(endObj.getDate() - 1);
+                    end = endObj.toISOString().slice(0, 10);
+                }
+                let idx = window.tasks.findIndex(
+                    (t) =>
+                        t.title === info.event.title &&
+                        t.start ===
+                        (info.oldEvent ? info.oldEvent.startStr.slice(0, 10) : start) &&
+                        t.end ===
+                        (info.oldEvent && info.oldEvent.endStr
+                            ? (() => {
+                                let d = new Date(info.oldEvent.endStr.slice(0, 10));
+                                d.setDate(d.getDate() - 1);
+                                return d.toISOString().slice(0, 10);
+                            })()
+                            : start) &&
+                        t.assignee === info.event.extendedProps.assignee
+                );
+                if (idx !== -1) {
+                    window.tasks[idx].start = start;
+                    window.tasks[idx].end = end;
+                }
+                saveTasksToLocal();
+                renderTaskList();
+                forceCalendarRerender();
+                showToast("Cập nhật công việc thành công!", "success");
+            },
+            // sự kiện kéo thả calendar
+            eventDrop: function (info) {
+                let start = info.event.startStr.slice(0, 10);
+                let end = info.event.endStr ? info.event.endStr.slice(0, 10) : start;
+                if (end && start !== end) {
+                    let endObj = new Date(end);
+                    endObj.setDate(endObj.getDate() - 1);
+                    end = endObj.toISOString().slice(0, 10);
+                }
+                let idx = window.tasks.findIndex(
+                    (t) =>
+                        t.title === info.event.title &&
+                        t.start ===
+                        (info.oldEvent ? info.oldEvent.startStr.slice(0, 10) : start) &&
+                        t.end ===
+                        (info.oldEvent && info.oldEvent.endStr
+                            ? (() => {
+                                let d = new Date(info.oldEvent.endStr.slice(0, 10));
+                                d.setDate(d.getDate() - 1);
+                                return d.toISOString().slice(0, 10);
+                            })()
+                            : start) &&
+                        t.assignee === info.event.extendedProps.assignee
+                );
+                if (idx !== -1) {
+                    window.tasks[idx].start = start;
+                    window.tasks[idx].end = end;
+                }
+                saveTasksToLocal();
+                renderTaskList();
+                forceCalendarRerender();
+                showToast("Cập nhật công việc thành công!", "success");
+            },
+            datesSet: function (info) {
+                forceCalendarRerender();
+                adjustMinHeightBasedOnEvents();
+                updateMonthPickerSelection(); // ===== PHẦN MỚI THÊM =====
+            },
+        });
+        calendar.render();
+        adjustMinHeightBasedOnEvents();
+        forceCalendarRerender();
+
+        function adjustMinHeightBasedOnEvents() {
+            const dayCells = document.querySelectorAll('.fc-daygrid-day');
+            let maxEventCount = 0;
+
+            dayCells.forEach(cell => {
+                const events = cell.querySelectorAll('.fc-daygrid-event');
+                if (events.length > maxEventCount) {
+                    maxEventCount = events.length;
+                }
+            });
+
+            const baseHeightPerEvent = 25;
+            const buffer = 20;
+            const calculatedMinHeight = maxEventCount * baseHeightPerEvent + buffer;
+
+            document.querySelectorAll('.fc-daygrid-day-frame').forEach(frame => {
+                frame.style.minHeight = calculatedMinHeight + 'px';
+            });
+        }
+        // lưu công việc
+        document.getElementById("taskForm").onsubmit = function (e) {
+            e.preventDefault();
+            let start = document.getElementById("taskStart").value;
+            let end = document.getElementById("taskEnd").value;
+            if (!end) end = start;
+            if (start && end && end < start) {
+                showToast("Ngày kết thúc phải sau hoặc bằng ngày bắt đầu!", "danger");
+                document.getElementById("taskEnd").focus();
+                return;
+            }
+
+
+            if (editingEvent) {
+                const dailyProgressSaved = saveDailyProgress();
+                if (!dailyProgressSaved) {
+                    return;
+                }
+            }
+
+            let progress = parseInt(document.getElementById("taskProgress").value) || 0;
+            const data = {
+                title: document.getElementById("taskTitle").value.trim(),
+                assignee: document.getElementById("taskAssignee").value,
+                start: start,
+                end: end,
+                hour: document.getElementById("taskHour").value,
+                minute: document.getElementById("taskMinute").value,
+                progress: progress,
+            };
+            let normalizedTitle = data.title.toLowerCase().replace(/\s+/g, " ").trim();
+            let isDuplicate = window.tasks.some((t, idx) => {
+                if (editingEvent) {
+                    let oldTitle = editingEvent.title.toLowerCase().replace(/\s+/g, " ").trim();
+                    return idx !== window.tasks.findIndex(x => x.title === editingEvent.title && x.start === editingEvent.startStr.slice(0, 10)) && t.title.toLowerCase().replace(/\s+/g, " ").trim() === normalizedTitle;
+                } else {
+                    return t.title.toLowerCase().replace(/\s+/g, " ").trim() === normalizedTitle;
+                }
+            });
+            if (!data.title) {
+                showToast("Tên công việc không được để trống!", "danger");
+                return;
+            }
+            if (isDuplicate) {
+                showToast("Tên công việc đã tồn tại, vui lòng nhập tên khác!", "danger");
+                return;
+            }
+            console.log("Dữ liệu gửi đi:", data);
+            let toastMsg = "";
+            let toastType = "success";
+            if (editingEvent) {
+                let idx = window.tasks.findIndex(
+                    (t) =>
+                        t.title === editingEvent.title &&
+                        t.start === editingEvent.startStr.slice(0, 10)
+                );
+                if (idx !== -1) {
+                    window.tasks[idx] = data;
+                }
+                editingEvent.setProp("title", data.title);
+                editingEvent.setStart(data.start);
+                if (data.end) {
+                    let endObj = new Date(data.end);
+                    endObj.setDate(endObj.getDate() + 1);
+                    editingEvent.setEnd(endObj.toISOString().slice(0, 10));
+                } else {
+                    editingEvent.setEnd(null);
+                }
+                editingEvent.setExtendedProp("assignee", data.assignee);
+                editingEvent.setExtendedProp("hour", data.hour);
+                editingEvent.setExtendedProp("minute", data.minute);
+                editingEvent.setExtendedProp("progress", data.progress);
+
+                // Force re-render toàn bộ calendar
+                forceCalendarRerender();
+                renderTaskList();
+                toastMsg = "Cập nhật công việc thành công!";
+            } else {
+                window.tasks.unshift(data);
+
+                let eventObj = {
+                    title: data.title,
+                    start: data.start,
+                    extendedProps: {
+                        assignee: data.assignee,
+                        hour: data.hour,
+                        minute: data.minute,
+                        progress: data.progress,
+                    },
+                };
+                if (data.end) {
+                    let endObj = new Date(data.end);
+                    endObj.setDate(endObj.getDate() + 1);
+                    eventObj.end = endObj.toISOString().slice(0, 10);
+                }
+                let newEvent = calendar.addEvent(eventObj);
+                forceCalendarRerender();
+                renderTaskList();
+                toastMsg = "Tạo công việc thành công!";
+            }
+            saveTasksToLocal();
+            syncCalendarWithTasks();
+            var btn = document.getElementById("addTaskBtn");
+            if (btn) btn.focus();
+            else document.body.focus();
+            $('#taskModal').modal('hide');
+            $('#confirmDeleteModal').modal('hide');
+            setTimeout(function () { showToast(toastMsg, toastType); }, 200);
+        };
+        // sự kiện xóa công việc
+        document.getElementById("deleteTaskBtn").onclick = function (e) {
+            e.preventDefault();
+            if (editingEvent) {
+                pendingDeleteEvent = editingEvent;
+                $('#confirmDeleteModal').modal('show');
+            }
+        };
+        // sự kiện xác nhận xóa công việc
+        document.getElementById("confirmDeleteBtn").onclick = function () {
+            if (pendingDeleteEvent) {
+                window.tasks = window.tasks.filter(
+                    (t) =>
+                        !(
+                            t.title === pendingDeleteEvent.title &&
+                            t.start === pendingDeleteEvent.startStr.slice(0, 10)
+                        )
+                );
+                pendingDeleteEvent.remove();
+                saveTasksToLocal();
+                forceCalendarRerender();
+                renderTaskList();
+                var btn = document.getElementById("addTaskBtn");
+                if (btn) btn.focus();
+                else document.body.focus();
+                $('#taskModal').modal('hide');
+                $('#confirmDeleteModal').modal('hide');
+                setTimeout(function () { showToast("Đã xóa công việc!", "success"); }, 200);
+                pendingDeleteEvent = null;
+            }
+        };
+        $('#confirmDeleteModal').on('hidden.bs.modal', function () {
+            pendingDeleteEvent = null;
+        });
+        renderTaskList(
+
+        );
+        // sự kiện tạo mới công việc
+        document.getElementById("addTaskBtn").onclick = function () {
+            editingEvent = null;
+            showTaskModal({});
+        };
+    });
+
+    function showTaskModal(data) {
+        var row = document.querySelector('.row');
+        if (row) {
+            row.scrollLeft = 0;
+            row.style.overflowX = 'hidden';
+        }
+        document.documentElement.scrollLeft = 0;
+        $('#taskModal').modal('hide');
+        setTimeout(function () {
+            document.getElementById("taskTitle").value = data.title || "";
+            document.getElementById("taskAssignee").value =
+                data.assignee || "5931 - admin";
+            document.getElementById("taskStart").value = data.start || "";
+            let endDate = data.end;
+            if (endDate && data.start && endDate !== data.start) {
+                let endObj = new Date(endDate);
+                endObj.setDate(endObj.getDate());
+                endDate = endObj.toISOString().slice(0, 10);
+            }
+            document.getElementById("taskEnd").value = endDate || data.start || "";
+            document.getElementById("taskHour").value = data.hour || 8;
+            document.getElementById("taskMinute").value = data.minute || 0;
+            document.getElementById("taskProgress").value = data.progress || 0;
+            document.getElementById("deleteTaskBtn").style.display = editingEvent
+                ? ""
+                : "none";
+
+            const dailyProgressSection = document.getElementById("dailyProgressSection");
+            if (editingEvent) {
+                dailyProgressSection.style.display = "block";
+                updateCurrentDateDisplay();
+
+                const taskTitle = document.getElementById("taskTitle").value;
+                if (taskTitle) {
+                    loadCurrentTaskProgress(taskTitle);
+                } else {
+                    resetDailyInputs();
+                }
+            } else {
+                dailyProgressSection.style.display = "none";
+            }
+
+            setTimeout(() => {
+                document.getElementById("taskTitle").focus();
+            }, 300);
+            $('#taskModal').modal('show');
+        }, 100);
+    }
+
+    $('#taskModal').on('hidden.bs.modal', function () {
+        var row = document.querySelector('.row');
+        if (row) row.style.overflowX = 'auto';
+    });
+
+    window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            let modal = $('#taskModal').modal('hide');
+        }
+    });
+
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    function setTheme(mode) {
+        if (mode === "dark") {
+            document.documentElement.classList.add("dark-mode");
+            themeIcon.className = "fas fa-sun";
+        } else {
+            document.documentElement.classList.remove("dark-mode");
+            themeIcon.className = "fas fa-moon";
+        }
+        localStorage.setItem("theme", mode);
+    }
+    themeBtn.onclick = function () {
+        const isDark = document.documentElement.classList.contains("dark-mode");
+        setTheme(isDark ? "light" : "dark");
+    };
+    (function () {
+        let saved = localStorage.getItem("theme");
+        if (saved) setTheme(saved);
+        else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+        )
+            setTheme("dark");
+    })();
+
+    let currentDate = new Date().toDateString();
+
+    function updateCurrentDateDisplay() {
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('vi-VN');
+        const element = document.getElementById("currentDateDisplay");
+        if (element) {
+            element.innerHTML = `<i class="fas fa-calendar-day mr-2"></i>${dateStr}`;
+        }
+    }
+
+    function resetDailyInputs() {
+        document.getElementById("taskTimeUsedHour").value = "0";
+        document.getElementById("taskTimeUsedMinute").value = "0";
+        document.getElementById("taskProgress").value = "0";
+        document.getElementById("taskDescription").value = "";
+    }
+
+    function loadDailyProgressData() {
+        try {
+            const data = localStorage.getItem("dailyProgressData");
+            if (data) {
+                dailyProgressData = JSON.parse(data);
+            } else {
+                dailyProgressData = [];
+            }
+        } catch (e) {
+            dailyProgressData = [];
+        }
+    }
+    function saveDailyProgress() {
+        const timeUsedHour = document.getElementById("taskTimeUsedHour").value || "0";
+        const timeUsedMinute = document.getElementById("taskTimeUsedMinute").value || "0";
+        const progress = document.getElementById("taskProgress").value || "0";
+        const description = document.getElementById("taskDescription").value || "";
+        const taskTitle = document.getElementById("taskTitle").value || "";
+
+        if (taskTitle.trim() === "") {
+            showToast("Vui lòng nhập tên công việc trước khi lưu!", "warning");
+            return false;
+        }
+
+        const today = new Date().toLocaleDateString('vi-VN');
+        const timeUsed = `${timeUsedHour.padStart(2, '0')}:${timeUsedMinute.padStart(2, '0')}`;
+        const existingIndex = dailyProgressData.findIndex(entry =>
+            entry.date === today && entry.taskTitle === taskTitle
+        );
+        const progressEntry = {
+            date: today,
+            taskTitle: taskTitle,
+            timeUsed: timeUsed,
+            progress: progress,
+            description: description
+        };
+
+        if (existingIndex !== -1) {
+            dailyProgressData[existingIndex] = progressEntry;
+        } else {
+
+            dailyProgressData.push(progressEntry);
+        }
+        localStorage.setItem("dailyProgressData", JSON.stringify(dailyProgressData));
+        const taskKey = `taskProgress_${taskTitle.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        const currentTaskProgress = {
+            taskTitle: taskTitle,
+            timeUsedHour: timeUsedHour,
+            timeUsedMinute: timeUsedMinute,
+            progress: progress,
+            description: description,
+            lastUpdated: today
+        };
+        localStorage.setItem(taskKey, JSON.stringify(currentTaskProgress));
+
+        renderTaskList();
+        forceCalendarRerender();
+        showToast("Đã lưu tiến độ hôm nay!", "success");
+        return true;
+    }
+    function loadCurrentTaskProgress(taskTitle) {
+        try {
+            const taskKey = `taskProgress_${taskTitle.replace(/[^a-zA-Z0-9]/g, '_')}`;
+            const currentProgress = localStorage.getItem(taskKey);
+            if (currentProgress) {
+                const progress = JSON.parse(currentProgress);
+                const today = new Date().toLocaleDateString('vi-VN');
+                if (progress.lastUpdated === today) {
+                    document.getElementById("taskTimeUsedHour").value = progress.timeUsedHour || "0";
+                    document.getElementById("taskTimeUsedMinute").value = progress.timeUsedMinute || "0";
+                    document.getElementById("taskProgress").value = progress.progress || "0";
+                    document.getElementById("taskDescription").value = progress.description || "";
+                    return true;
+                } else {
+                    localStorage.removeItem(taskKey);
+                    resetDailyInputs();
+                }
+            } else {
+                resetDailyInputs();
+            }
+        } catch (e) {
+            resetDailyInputs();
+        }
+        return false;
+    }
+
+    function initializeYearDropdown() {
+        const yearSelect = document.getElementById("yearSelect");
+        const currentYear = new Date().getFullYear();
+
+        for (let year = 2020; year <= 2030; year++) {
+            const option = document.createElement("option");
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        }
+
+        yearSelect.value = currentYear;
+    }
+
+    function navigateToMonth(year, month) {
+        if (calendar) {
+            const targetDate = new Date(year, month, 1);
+            calendar.gotoDate(targetDate);
+
+            updateMonthPickerSelection();
+        }
+    }
+
+    function initializeMonthPicker() {
+        const monthPickerDropdown = document.getElementById("monthPickerDropdown");
+        const monthPickerYear = document.getElementById("monthPickerYear");
+        const prevYearBtn = document.getElementById("prevYearBtn");
+        const nextYearBtn = document.getElementById("nextYearBtn");
+
+        let currentYear = new Date().getFullYear();
+        monthPickerYear.textContent = currentYear;
+
+        document.addEventListener('click', function (e) {
+            const titleElement = e.target.closest('.fc-toolbar-title');
+            if (titleElement) {
+                toggleMonthPicker();
+            }
+        });
+
+        prevYearBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            currentYear--;
+            monthPickerYear.textContent = currentYear;
+        });
+
+        nextYearBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            currentYear++;
+            monthPickerYear.textContent = currentYear;
+        });
+
+        document.querySelectorAll('.month-picker-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const selectedMonth = parseInt(this.getAttribute('data-month'));
+                navigateToMonth(currentYear, selectedMonth);
+                hideMonthPicker();
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.month-picker-dropdown') &&
+                !e.target.closest('.fc-toolbar-title')) {
+                hideMonthPicker();
+            }
+        });
+    }
+
+    function toggleMonthPicker() {
+        const dropdown = document.getElementById("monthPickerDropdown");
+        const titleElement = document.querySelector('.fc-toolbar-title');
+
+        if (dropdown.style.display === 'block') {
+            hideMonthPicker();
+        } else {
+            showMonthPicker();
+        }
+    }
+
+    function showMonthPicker() {
+        const dropdown = document.getElementById("monthPickerDropdown");
+        const titleElement = document.querySelector('.fc-toolbar-title');
+
+        if (titleElement && dropdown) {
+            const rect = titleElement.getBoundingClientRect();
+            dropdown.style.position = 'fixed';
+            dropdown.style.top = (rect.bottom + 5) + 'px';
+            dropdown.style.left = (rect.left + rect.width / 2 - dropdown.offsetWidth / 2) + 'px';
+            dropdown.style.display = 'block';
+
+            updateMonthPickerSelection();
+        }
+    }
+
+    function hideMonthPicker() {
+        const dropdown = document.getElementById("monthPickerDropdown");
+        if (dropdown) {
+            dropdown.style.display = 'none';
+        }
+    }
+
+    function updateMonthPickerSelection() {
+        if (calendar) {
+            const currentDate = calendar.getDate();
+            const currentMonth = currentDate.getMonth();
+            const currentYear = currentDate.getFullYear();
+
+            document.getElementById("monthPickerYear").textContent = currentYear;
+
+            document.querySelectorAll('.month-picker-item').forEach(item => {
+                item.classList.remove('selected');
+                if (parseInt(item.getAttribute('data-month')) === currentMonth) {
+                    item.classList.add('selected');
+                }
+            });
+        }
+    }
+
+
+
+
+
+    function renderTaskDetailsInModal(taskTitle) {
+        const taskDetailsBody = document.getElementById("taskDetailsBody");
+        if (!taskDetailsBody) return;
+        let html = "";
+        const taskData = dailyProgressData.filter(entry => entry.taskTitle === taskTitle);
+        if (taskData.length === 0) {
+            html = '<tr><td colspan="4" class="text-center text-muted">Chưa có dữ liệu tiến độ cho task này</td></tr>';
+        } else {
+            taskData.forEach(entry => {
+                const progressClass = entry.progress >= 100 ? "badge-success" :
+                    entry.progress >= 50 ? "badge-primary" : "badge-warning";
+
+                html += `<tr>
+                    <td>${entry.date}</td>
+                    <td>${entry.description || ''}</td>
+                    <td>${entry.timeUsed}</td>
+                    <td><span class="badge ${progressClass}">${entry.progress}%</span></td>
+                </tr>`;
+            });
+        }
+        taskDetailsBody.innerHTML = html;
+    }
+
+    document.getElementById("btnTaskDetails").onclick = function () {
+        $('#taskModal').modal('hide');
+        setTimeout(() => {
+            const currentTaskTitle = document.getElementById("taskTitle").value;
+            loadDailyProgressData();
+            renderTaskDetailsInModal(currentTaskTitle);
+            $('#taskDetailsModal').modal('show');
+        }, 300);
+    };
+
+</script>

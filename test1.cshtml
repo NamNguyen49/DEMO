@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Quản lý hệ thống - MRD Request VTT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("@Url.Content("~/img/backback.jpg")");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 0px 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            height: 55px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+        }
+
+        .divLogo {
+            padding: 0 20px;
+            background-color: #fff;
+        }
+
+        .navbar .logo {
+            height: 57px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li {
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a:hover {
+            color: #1C274C;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a {
+            color: #1C274C;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 17px;
+            padding: 8px 12px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .navbar .nav-links ul li.active a {
+            background-color: #FFFFFF;
+            color: #1C274C;
+            border-radius: 8px;
+            padding: 4px 12px;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(63, 81, 181, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .welcome-title {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .system-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .system-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin: 0;
+            background: linear-gradient(135deg, #3F51B5, #5C6BC0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .system-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .departments-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .department-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border: 2px solid #d8dee1;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .department-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .department-item:hover {
+            transform: translateY(-2px);
+            border-color: #3F51B5;
+            box-shadow: 0 8px 25px rgba(63, 81, 181, 0.15);
+        }
+
+        .department-item:hover::before {
+            opacity: 1;
+        }
+
+        .department-name {
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .department-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px !important;
+            border: 2px solid #e0e0e0 !important;
+            font-size: 14px;
+            transition: all 0.3s ease !important;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3F51B5 !important;
+            box-shadow: 0 0 0 0.2rem rgba(63, 81, 181, 0.2) !important;
+            transform: translateY(-1px);
+        }
+
+        /* WOW Button Styles */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px !important;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-primary {
+            background-color: #3F51B5 !important;
+            border-color: #3F51B5 !important;
+            box-shadow: 0 2px 4px rgba(63, 81, 181, 0.25) !important;
+        }
+
+        .btn-primary:hover {
+            background-color: #303F9F !important;
+            border-color: #303F9F !important;
+            box-shadow: 0 4px 8px rgba(63, 81, 181, 0.35) !important;
+        }
+
+        .btn-success {
+            background-color: #4CAF50 !important;
+            border-color: #4CAF50 !important;
+            box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3) !important;
+        }
+
+        .btn-success:hover {
+            background-color: #388E3C !important;
+            border-color: #388E3C !important;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4) !important;
+        }
+
+        .btn-warning {
+            background-color: #FF9800 !important;
+            border-color: #FF9800 !important;
+            box-shadow: 0 2px 4px rgba(255, 152, 0, 0.3) !important;
+        }
+
+        .btn-warning:hover {
+            background-color: #F57C00 !important;
+            border-color: #F57C00 !important;
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.4) !important;
+        }
+
+        .btn-danger {
+            background-color: #F44336 !important;
+            border-color: #F44336 !important;
+            box-shadow: 0 2px 4px rgba(244, 67, 54, 0.3) !important;
+        }
+
+        .btn-danger:hover {
+            background-color: #D32F2F !important;
+            border-color: #D32F2F !important;
+            box-shadow: 0 4px 8px rgba(244, 67, 54, 0.4) !important;
+        }
+
+        .btn-secondary {
+            background-color: #757575 !important;
+            border-color: #757575 !important;
+            box-shadow: 0 2px 4px rgba(117, 117, 117, 0.3) !important;
+        }
+
+        .btn-secondary:hover {
+            background-color: #616161 !important;
+            border-color: #616161 !important;
+            box-shadow: 0 4px 8px rgba(117, 117, 117, 0.4) !important;
+        }
+
+        /* WOW Modal Styles */
+        .modal-content {
+            border-radius: 20px !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%) !important;
+            border-bottom: 2px solid #e8e8e8 !important;
+            padding: 20px 25px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%) !important;
+            border-top: 2px solid #e8e8e8 !important;
+            padding: 20px 25px;
+        }
+
+        /* WOW Container Styles */
+        .systems-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow:
+                0 15px 50px rgba(0, 0, 0, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .systems-container::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(63, 81, 181, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* WOW System Card Styles */
+        .system-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border: none;
+            border-radius: 20px;
+            box-shadow:
+                0 4px 20px rgba(63, 81, 181, 0.1),
+                0 8px 32px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 25px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .system-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3F51B5 0%, #5C6BC0 50%, #7986CB 100%);
+            transition: all 0.3s ease;
+        }
+
+        .system-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(63, 81, 181, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .system-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 12px 40px rgba(63, 81, 181, 0.2),
+                0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .system-card:hover::before {
+            width: 6px;
+            background: linear-gradient(180deg, #5C6BC0 0%, #7986CB 50%, #9FA8DA 100%);
+        }
+
+        .system-card:hover::after {
+            opacity: 1;
+            transform: scale(1.5);
+        }
+
+        .system-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .system-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .system-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .system-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        /* WOW Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="divLogo">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="~/MRDRequestVTT/"><span class="material-icons">home</span> Trang chủ</a></li>
+                <li><a href="#"><span class="material-icons">analytics</span> Thống kê </a></li>
+                <li><a href="#"><span class="material-icons">description</span> Báo cáo</a></li>
+                <li class="active"><a href="#"><span class="material-icons">admin_panel_settings</span> Quản lý hệ
+                        thống</a></li>
+                <li><a href="#"><span class="material-icons">help</span> Hướng dẫn</a></li>
+                <li><a href="#"><span class="material-icons">logout</span> Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="welcome-section">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="welcome-title">Quản lý hệ thống</h1>
+                <button type="button" class="btn btn-primary d-flex align-items-center" data-toggle="modal"
+                    data-target="#addSystemModal">
+                    <span class="material-icons mr-1">add</span> Thêm hệ thống
+                </button>
+            </div>
+        </div>
+
+        <div class="systems-container">
+            <div id="systemsList">
+                <!-- Danh sách hệ thống sẽ được render ở đây -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thêm/sửa bộ phận -->
+    <div class="modal fade" id="departmentModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="departmentModalTitle">Thêm bộ phận</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="departmentForm">
+                        <input type="hidden" id="currentSystemId">
+                        <input type="hidden" id="editingDepartmentId">
+                        <div class="form-group">
+                            <label class="form-label">Tên bộ phận</label>
+                            <input type="text" class="form-control" id="departmentName" placeholder="Nhập tên bộ phận"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-control" id="departmentDescription" rows="3"
+                                placeholder="Nhập mô tả bộ phận"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" id="saveDepartment">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thêm hệ thống -->
+    <div class="modal fade" id="addSystemModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm hệ thống mới</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSystemForm">
+                        <div class="form-group">
+                            <label class="form-label">Tên hệ thống</label>
+                            <input type="text" class="form-control" id="systemName" placeholder="Nhập tên hệ thống"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-control" id="systemDescription" rows="3"
+                                placeholder="Nhập mô tả hệ thống"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" id="saveAddSystem">Thêm hệ thống</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal sửa hệ thống -->
+    <div class="modal fade" id="editSystemModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sửa hệ thống</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editSystemForm">
+                        <input type="hidden" id="editingSystemId">
+                        <div class="form-group">
+                            <label class="form-label">Tên hệ thống</label>
+                            <input type="text" class="form-control" id="editSystemName" placeholder="Nhập tên hệ thống"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-control" id="editSystemDescription" rows="3"
+                                placeholder="Nhập mô tả hệ thống"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success" id="saveSystem">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script>
+        // Dữ liệu mẫu
+        let systemsData = [
+            {
+                id: 1,
+                name: 'AK',
+                description: 'Hệ thống AK',
+                departments: [
+                    { id: 1, name: 'May_AK', description: 'Bộ phận May AK' },
+                    { id: 2, name: 'Cat_AK', description: 'Bộ phận Cat AK' },
+                    { id: 3, name: 'Kho_AK', description: 'Bộ phận Kho AK' },
+                    { id: 4, name: 'QC_AK', description: 'Bộ phận QC AK' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'SAS',
+                description: 'Hệ thống SAS',
+                departments: [
+                    { id: 5, name: 'May_SAS', description: 'Bộ phận May SAS' },
+                    { id: 6, name: 'Cat_SAS', description: 'Bộ phận Cat SAS' },
+                    { id: 7, name: 'Kho_SAS', description: 'Bộ phận Kho SAS' },
+                    { id: 8, name: 'QC_SAS', description: 'Bộ phận QC SAS' }
+                ]
+            }
+        ];
+
+        let nextSystemId = 3;
+        let nextDepartmentId = 9;
+
+        // Render danh sách hệ thống
+        function renderSystems() {
+            const systemsList = document.getElementById('systemsList');
+            const html = systemsData.map(system => `
+                <div class="system-card">
+                    <div class="system-header">
+                        <h3 class="system-title">${system.name}</h3>
+                        <div class="system-actions">
+                            <button class="btn btn-warning btn-sm d-flex align-items-center" onclick="editSystem(${system.id})">
+                                <span class="material-icons mr-1">edit</span> Sửa
+                            </button>
+                            <button class="btn btn-danger btn-sm d-flex align-items-center" onclick="deleteSystem(${system.id})">
+                                <span class="material-icons mr-1">delete</span> Xóa
+                            </button>
+                            <button class="btn btn-success btn-sm d-flex align-items-center" onclick="addDepartment(${system.id})">
+                                <span class="material-icons mr-1">add</span> Thêm bộ phận
+                            </button>
+                        </div>
+                    </div>
+                    <p style="color: #666; margin-bottom: 15px;">${system.description}</p>
+                    <div class="departments-list">
+                        ${system.departments.map(dept => `
+                            <div class="department-item">
+                                <span class="department-name">${dept.name}</span>
+                                <div class="department-actions">
+                                    <button class="btn btn-warning btn-sm d-flex align-items-center" onclick="editDepartment(${system.id}, ${dept.id})">
+                                        <span class="material-icons" style="font-size: 14px;">edit</span>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm d-flex align-items-center" onclick="deleteDepartment(${system.id}, ${dept.id})">
+                                        <span class="material-icons" style="font-size: 12px;">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            systemsList.innerHTML = html;
+        }
+
+        // Thêm hệ thống mới
+        document.getElementById('saveAddSystem').addEventListener('click', function () {
+            const name = document.getElementById('systemName').value;
+            const description = document.getElementById('systemDescription').value;
+
+            if (name.trim()) {
+                const newSystem = {
+                    id: nextSystemId++,
+                    name: name,
+                    description: description,
+                    departments: []
+                };
+
+                systemsData.push(newSystem);
+                renderSystems();
+
+                // Reset form và đóng modal
+                document.getElementById('addSystemForm').reset();
+                $('#addSystemModal').modal('hide');
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Hệ thống đã được thêm.',
+                    confirmButtonColor: '#007bff'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: 'Vui lòng nhập tên hệ thống.',
+                    confirmButtonColor: '#dc3545'
+                });
+            }
+        });
+
+        // Sửa hệ thống
+        function editSystem(systemId) {
+            const system = systemsData.find(s => s.id === systemId);
+            if (system) {
+                document.getElementById('editingSystemId').value = systemId;
+                document.getElementById('editSystemName').value = system.name;
+                document.getElementById('editSystemDescription').value = system.description;
+                $('#editSystemModal').modal('show');
+            }
+        }
+
+        // Lưu sửa hệ thống
+        document.getElementById('saveSystem').addEventListener('click', function () {
+            const systemId = parseInt(document.getElementById('editingSystemId').value);
+            const name = document.getElementById('editSystemName').value;
+            const description = document.getElementById('editSystemDescription').value;
+
+            if (name.trim()) {
+                const system = systemsData.find(s => s.id === systemId);
+                if (system) {
+                    system.name = name;
+                    system.description = description;
+                    renderSystems();
+
+                    $('#editSystemModal').modal('hide');
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Hệ thống đã được cập nhật.',
+                        confirmButtonColor: '#007bff'
+                    });
+                }
+            }
+        });
+
+        // Xóa hệ thống
+        function deleteSystem(systemId) {
+            Swal.fire({
+                title: 'Xác nhận xóa',
+                text: 'Bạn có chắc chắn muốn xóa hệ thống này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    systemsData = systemsData.filter(s => s.id !== systemId);
+                    renderSystems();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Hệ thống đã được xóa.',
+                        confirmButtonColor: '#007bff'
+                    });
+                }
+            });
+        }
+
+        // Thêm bộ phận
+        function addDepartment(systemId) {
+            document.getElementById('currentSystemId').value = systemId;
+            document.getElementById('editingDepartmentId').value = '';
+            document.getElementById('departmentModalTitle').textContent = 'Thêm bộ phận';
+            document.getElementById('departmentForm').reset();
+            $('#departmentModal').modal('show');
+        }
+
+        // Sửa bộ phận
+        function editDepartment(systemId, departmentId) {
+            const system = systemsData.find(s => s.id === systemId);
+            const department = system.departments.find(d => d.id === departmentId);
+
+            if (department) {
+                document.getElementById('currentSystemId').value = systemId;
+                document.getElementById('editingDepartmentId').value = departmentId;
+                document.getElementById('departmentModalTitle').textContent = 'Sửa bộ phận';
+                document.getElementById('departmentName').value = department.name;
+                document.getElementById('departmentDescription').value = department.description;
+                $('#departmentModal').modal('show');
+            }
+        }
+
+        // Lưu bộ phận
+        document.getElementById('saveDepartment').addEventListener('click', function () {
+            const systemId = parseInt(document.getElementById('currentSystemId').value);
+            const editingDepartmentId = document.getElementById('editingDepartmentId').value;
+            const name = document.getElementById('departmentName').value;
+            const description = document.getElementById('departmentDescription').value;
+
+            if (name.trim()) {
+                const system = systemsData.find(s => s.id === systemId);
+                if (system) {
+                    if (editingDepartmentId) {
+                        // Sửa bộ phận
+                        const department = system.departments.find(d => d.id === parseInt(editingDepartmentId));
+                        if (department) {
+                            department.name = name;
+                            department.description = description;
+                        }
+                    } else {
+                        // Thêm bộ phận mới
+                        const newDepartment = {
+                            id: nextDepartmentId++,
+                            name: name,
+                            description: description
+                        };
+                        system.departments.push(newDepartment);
+                    }
+
+                    renderSystems();
+                    $('#departmentModal').modal('hide');
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: editingDepartmentId ? 'Bộ phận đã được cập nhật.' : 'Bộ phận đã được thêm.',
+                        confirmButtonColor: '#007bff'
+                    });
+                }
+            }
+        });
+
+        // Xóa bộ phận
+        function deleteDepartment(systemId, departmentId) {
+            Swal.fire({
+                title: 'Xác nhận xóa',
+                text: 'Bạn có chắc chắn muốn xóa bộ phận này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const system = systemsData.find(s => s.id === systemId);
+                    if (system) {
+                        system.departments = system.departments.filter(d => d.id !== departmentId);
+                        renderSystems();
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thành công!',
+                            text: 'Bộ phận đã được xóa.',
+                            confirmButtonColor: '#007bff'
+                        });
+                    }
+                }
+            });
+        }
+
+        // Khởi tạo trang
+        document.addEventListener('DOMContentLoaded', function () {
+            renderSystems();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<aside class="mrd-sidebar" id="appSidebar">
+    <div class="mrd-sidebar-content">
+        <!-- Sidebar Header -->
+        <div class="mrd-sidebar-header">
+            <div class="mrd-sidebar-brand">
+                <div class="avatar">
+                    <img src="~/img/ava.png" alt="User Avatar">
+                </div>
+                <h4>Admin</h4>
+            </div>
+            <!-- Nút đóng menu cho mobile -->
+            <button class="mrd-sidebar-close-btn" id="sidebarCloseBtn" style="display: none;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="mrd-sidebar-nav">
+            <div class="mrd-sidebar-section">
+                <h6 class="mrd-sidebar-section-title">Đánh giá</h6>
+                <ul class="mrd-sidebar-menu">
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Index", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tổng quát</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Create", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Tạo đánh giá mới</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Evaluate", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Thực hiện đánh giá</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mrd-sidebar-section">
+                <h6 class="mrd-sidebar-section-title">Quản lý</h6>
+                <ul class="mrd-sidebar-menu">
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Ranks", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-star"></i>
+                            <span>Cấp bậc</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Content", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-list-alt"></i>
+                            <span>Nội dung đánh giá</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Flow", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Luồng đánh giá</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Users", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-users"></i>
+                            <span>Người dùng</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mrd-sidebar-section">
+                <h6 class="mrd-sidebar-section-title">Báo cáo</h6>
+                <ul class="mrd-sidebar-menu">
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Reports", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Báo cáo tổng hợp</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Statistics", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Thống kê</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Export", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-download"></i>
+                            <span>Xuất dữ liệu</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mrd-sidebar-section">
+                <h6 class="mrd-sidebar-section-title">Hệ thống</h6>
+                <ul class="mrd-sidebar-menu">
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Settings", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Cài đặt</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Profile", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-user"></i>
+                            <span>Hồ sơ cá nhân</span>
+                        </a>
+                    </li>
+                    <li class="mrd-sidebar-item">
+                        <a href="@Url.Action("Help", "MRDEvaluation")" class="mrd-sidebar-link">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Trợ giúp</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <!-- Removed user info block for a clean navigation-only sidebar -->
+    </div>
+</aside>

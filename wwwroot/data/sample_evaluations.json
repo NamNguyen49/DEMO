@@ -1,0 +1,617 @@
+[
+    {
+        "UserName": "Hoàng Minh Trung",
+        "CreatedDate": "2025-03-15T00:00:00",
+        "Department": "IT Department",
+        "Rank": "G1 - Nhân viên",
+        "Status": "Đang xử lý",
+        "Questions": [
+            {
+                "Id": 1,
+                "Title": "Mục tiêu hàng năm",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 2,
+                "Title": "Quá trình",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 3,
+                "Title": "Sự đóng góp trong nội bộ",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 4,
+                "Title": "Chuyên cần · An toàn",
+                "CategoryId": 1,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 5,
+                "Title": "Giao tiếp HORENSO",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 6,
+                "Title": "Khả năng phát hiện vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 7,
+                "Title": "Năng lực hình thành nhiệm vụ",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 8,
+                "Title": "Năng lực giải quyết vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 9,
+                "Title": "Mức độ hiểu biết về khách hàng",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 10,
+                "Title": "Mức độ hiểu biết về công ty",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 11,
+                "Title": "Sự trưởng thành của bản thân",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 12,
+                "Title": "Phát triển nguồn nhân lực",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 13,
+                "Title": "Khả năng quản lý kế hoạch",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 14,
+                "Title": "Kỹ năng đàm phán",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 15,
+                "Title": "Kỹ thuật chuyên môn (Năng lực)",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 16,
+                "Title": "Tinh thần trách nhiệm",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 17,
+                "Title": "Tính tích cực",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 18,
+                "Title": "Tính thần hợp tác",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 19,
+                "Title": "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+                "CategoryId": 3,
+                "ExistingRating": 2
+            }
+        ]
+    },
+    {
+        "UserName": "Nguyễn Văn A",
+        "CreatedDate": "2025-04-10T00:00:00",
+        "Department": "Sales Department",
+        "Rank": "G2 - Quản lý",
+        "Status": "Đang xử lý",
+        "Questions": [
+            {
+                "Id": 1,
+                "Title": "Mục tiêu hàng năm",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 2,
+                "Title": "Quá trình",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 3,
+                "Title": "Sự đóng góp trong nội bộ",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 4,
+                "Title": "Chuyên cần · An toàn",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 5,
+                "Title": "Giao tiếp HORENSO",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 6,
+                "Title": "Khả năng phát hiện vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 7,
+                "Title": "Năng lực hình thành nhiệm vụ",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 8,
+                "Title": "Năng lực giải quyết vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 9,
+                "Title": "Mức độ hiểu biết về khách hàng",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 10,
+                "Title": "Mức độ hiểu biết về công ty",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 11,
+                "Title": "Sự trưởng thành của bản thân",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 12,
+                "Title": "Phát triển nguồn nhân lực",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 13,
+                "Title": "Khả năng quản lý kế hoạch",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 14,
+                "Title": "Kỹ năng đàm phán",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 15,
+                "Title": "Kỹ thuật chuyên môn (Năng lực)",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 16,
+                "Title": "Tinh thần trách nhiệm",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 17,
+                "Title": "Tính tích cực",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 18,
+                "Title": "Tính thần hợp tác",
+                "CategoryId": 3,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 19,
+                "Title": "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            }
+        ]
+    },
+    {
+        "UserName": "Nguyễn Văn B",
+        "CreatedDate": "2025-04-12T00:00:00",
+        "Department": "Marketing Department",
+        "Rank": "G2 - Quản lý",
+        "Status": "Đang xử lý",
+        "Questions": [
+            {
+                "Id": 1,
+                "Title": "Mục tiêu hàng năm",
+                "CategoryId": 1,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 2,
+                "Title": "Quá trình",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 3,
+                "Title": "Sự đóng góp trong nội bộ",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 4,
+                "Title": "Chuyên cần · An toàn",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 5,
+                "Title": "Giao tiếp HORENSO",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 6,
+                "Title": "Khả năng phát hiện vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 7,
+                "Title": "Năng lực hình thành nhiệm vụ",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 8,
+                "Title": "Năng lực giải quyết vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 9,
+                "Title": "Mức độ hiểu biết về khách hàng",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 10,
+                "Title": "Mức độ hiểu biết về công ty",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 11,
+                "Title": "Sự trưởng thành của bản thân",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 12,
+                "Title": "Phát triển nguồn nhân lực",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 13,
+                "Title": "Khả năng quản lý kế hoạch",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 14,
+                "Title": "Kỹ năng đàm phán",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 15,
+                "Title": "Kỹ thuật chuyên môn (Năng lực)",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 16,
+                "Title": "Tinh thần trách nhiệm",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 17,
+                "Title": "Tính tích cực",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 18,
+                "Title": "Tính thần hợp tác",
+                "CategoryId": 3,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 19,
+                "Title": "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            }
+        ]
+    },
+    {
+        "UserName": "Trần Thị C",
+        "CreatedDate": "2025-05-01T00:00:00",
+        "Department": "HR Department",
+        "Rank": "G1 - Nhân viên",
+        "Status": "Đã hoàn thành",
+        "Questions": [
+            {
+                "Id": 1,
+                "Title": "Mục tiêu hàng năm",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 2,
+                "Title": "Quá trình",
+                "CategoryId": 1,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 3,
+                "Title": "Sự đóng góp trong nội bộ",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 4,
+                "Title": "Chuyên cần · An toàn",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 5,
+                "Title": "Giao tiếp HORENSO",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 6,
+                "Title": "Khả năng phát hiện vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 7,
+                "Title": "Năng lực hình thành nhiệm vụ",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 8,
+                "Title": "Năng lực giải quyết vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 9,
+                "Title": "Mức độ hiểu biết về khách hàng",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 10,
+                "Title": "Mức độ hiểu biết về công ty",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 11,
+                "Title": "Sự trưởng thành của bản thân",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 12,
+                "Title": "Phát triển nguồn nhân lực",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 13,
+                "Title": "Khả năng quản lý kế hoạch",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 14,
+                "Title": "Kỹ năng đàm phán",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 15,
+                "Title": "Kỹ thuật chuyên môn (Năng lực)",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 16,
+                "Title": "Tinh thần trách nhiệm",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 17,
+                "Title": "Tính tích cực",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 18,
+                "Title": "Tính thần hợp tác",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 19,
+                "Title": "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            }
+        ]
+    },
+    {
+        "UserName": "Phạm Văn D",
+        "CreatedDate": "2025-05-10T00:00:00",
+        "Department": "Finance Department",
+        "Rank": "G3 - Trưởng phòng",
+        "Status": "Đang xử lý",
+        "Questions": [
+            {
+                "Id": 1,
+                "Title": "Mục tiêu hàng năm",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 2,
+                "Title": "Quá trình",
+                "CategoryId": 1,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 3,
+                "Title": "Sự đóng góp trong nội bộ",
+                "CategoryId": 1,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 4,
+                "Title": "Chuyên cần · An toàn",
+                "CategoryId": 1,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 5,
+                "Title": "Giao tiếp HORENSO",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 6,
+                "Title": "Khả năng phát hiện vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 7,
+                "Title": "Năng lực hình thành nhiệm vụ",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 8,
+                "Title": "Năng lực giải quyết vấn đề",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 9,
+                "Title": "Mức độ hiểu biết về khách hàng",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 10,
+                "Title": "Mức độ hiểu biết về công ty",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 11,
+                "Title": "Sự trưởng thành của bản thân",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 12,
+                "Title": "Phát triển nguồn nhân lực",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 13,
+                "Title": "Khả năng quản lý kế hoạch",
+                "CategoryId": 2,
+                "ExistingRating": 2
+            },
+            {
+                "Id": 14,
+                "Title": "Kỹ năng đàm phán",
+                "CategoryId": 2,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 15,
+                "Title": "Kỹ thuật chuyên môn (Năng lực)",
+                "CategoryId": 2,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 16,
+                "Title": "Tinh thần trách nhiệm",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 17,
+                "Title": "Tính tích cực",
+                "CategoryId": 3,
+                "ExistingRating": 3
+            },
+            {
+                "Id": 18,
+                "Title": "Tính thần hợp tác",
+                "CategoryId": 3,
+                "ExistingRating": 4
+            },
+            {
+                "Id": 19,
+                "Title": "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+                "CategoryId": 3,
+                "ExistingRating": 2
+            }
+        ]
+    }
+]

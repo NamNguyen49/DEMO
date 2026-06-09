@@ -1,0 +1,170 @@
+{
+  "Thành quả": {
+    "Tăng lương": 20,
+    "Thưởng": 30,
+    "Hạng mục": [
+      {
+        "name": "Mục tiêu hàng năm",
+        "content": "Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.",
+        "bonus": 7,
+        "salary": 5,
+        "comment": "đặt mục tiêu rõ ràng hơn. phat huy nhieu hon .",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Quá trình",
+        "content": "Để hoàn thành mục tiêu nhiệm vụ, mục tiêu công việc thì tự bản thân thực hiện theo lịch trình các công việc nên làm.",
+        "bonus": 6,
+        "salary": 7,
+        "comment": "Goodluck!.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Sự đóng góp trong nội bộ",
+        "content": "Khả năng tổ chức các hoạt động tuyên truyền, phổ biến thông tin như phương pháp Know-How nhằm nâng cao năng suất của toàn thể bộ phận. Khi trả lời ý kiến của bản thân mang tính tích cực.",
+        "bonus": 8,
+        "salary": 4,
+        "comment": "good",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Chuyên cần・An toàn",
+        "content": "Khi nghỉ phép theo kế hoạch thì dù vắng mặt cũng không gây phiền phức cho những người xung quanh. Quan tâm đến sự an toàn.",
+        "bonus": 9,
+        "salary": 4,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      }
+    ]
+  },
+  "Năng lực": {
+    "Tăng lương": 40,
+    "Thưởng": 30,
+    "Hạng mục": [
+      {
+        "name": "Giao tiếp HORENSO",
+        "content": "Có thể hiểu ý nhau tương tác hai chiều hay không? Có thể làm việc theo nguyên tắc HORENSO kịp thời hay không?",
+        "bonus": 10,
+        "salary": 10,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Khả năng phát hiện vấn đề",
+        "content": "Không chỉ phát hiện các vấn đề phát sinh thực tế, mà còn có các vấn đề tiềm ẩn.",
+        "bonus": 12,
+        "salary": 5,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Năng lực hình thành nhiệm vụ",
+        "content": "Từ các vấn đề thiết lập được nhiệm vụ một cách chính xác.",
+        "bonus": 9,
+        "salary": 5,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Năng lực giải quyết vấn đề",
+        "content": "Có năng lực thực hiện.",
+        "bonus": 9,
+        "salary": 10,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      }
+
+    ]
+  },
+  "Cảm xúc": {
+    "Tăng lương": 40,
+    "Thưởng": 40,
+    "Hạng mục": [
+      {
+        "name": "Kỹ năng công nghệ",
+        "content": "Có thể sử dụng máy tính, máy in, máy fax, máy photocopy, máy chiếu, máy quét, máy chụp hình, máy ghi âm, máy quay phim, máy nghe nhạc, máy ghi hình, máy lọc nước",
+        "bonus": 15,
+        "salary": 15,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Kỹ năng tiếng Anh",
+        "content": "Có thể đọc, viết, nghe, nói tiếng Anh.",
+        "bonus": 10,
+        "salary": 10,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      },
+      {
+        "name": "Kỹ năng thuyết trình",
+        "content": "Có thể thuyết trình trước một nhóm người.",
+        "bonus": 15,
+        "salary": 15,
+        "comment": "đặt mục tiêu rõ ràng hơn.",
+        "people_comment": "hoainam",
+        "star_rating": "3",
+        "result_rating": "3",
+        "result_bonus": 7,
+        "result_salary": 5
+      }
+
+    ]
+  },
+  "user": {
+    "name": "Hoang Minh Trung",
+    "time": "15-03-2025",
+    "status": "Đang xử lý",
+    "department": "MIC",
+    "rank": "Nhân viên"
+
+  }
+
+
+
+
+
+
+}
+
+

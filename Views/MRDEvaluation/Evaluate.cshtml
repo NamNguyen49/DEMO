@@ -1,0 +1,911 @@
+
+
+@model MRDUIUX.Models.EvaluationModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.IsNewEvaluation ? "Tạo đánh giá mới" : $"Đánh giá: {Model.UserName}";
+    // Dùng lại cấu trúc từ Content.cshtml
+    var criteriaGroups = new[] {
+        new { Id = 1, Name = "Thành quả", Description = "Đánh giá kết quả công việc và đóng góp", Icon = "fas fa-trophy", Salary = 20, Bonus = 30, Criteria = new[] {
+            new { Id = 1, Name = "Mục tiêu hàng năm", Description = "Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.", Weight = 3 },
+            new { Id = 2, Name = "Quá trình", Description = "Để hoàn thành mục tiêu nhiệm vụ, mục tiêu công việc thì tự bản thân thực hiện theo lịch trình các công việc nên làm.", Weight = 3 },
+            new { Id = 3, Name = "Sự đóng góp trong nội bộ", Description = "Khả năng tổ chức các hoạt động tuyên truyền, phổ biến thông tin như phương pháp Know-How nhằm nâng cao năng suất của toàn thể bộ phận. Khi trả lời ý kiến của bản thân mang tính tích cực.", Weight = 2 },
+            new { Id = 4, Name = "Chuyên cần · An toàn", Description = "Khi nghỉ phép theo kế hoạch thì dù vắng mặt cũng không gây phiền phức cho những người xung quanh. Quan tâm đến sự an toàn.", Weight = 2 }
+        }},
+        new { Id = 2, Name = "Năng lực", Description = "Đánh giá năng lực chuyên môn, giải quyết vấn đề, phát triển bản thân", Icon = "fas fa-brain", Salary = 40, Bonus = 40, Criteria = new[] {
+            new { Id = 5, Name = "Giao tiếp HORENSO", Description = "Có thể hiểu ý nhau tương tác hai chiều hay không? Có thể làm việc theo nguyên tắc HORENSO kịp thời hay không?", Weight = 4 },
+            new { Id = 6, Name = "Khả năng phát hiện vấn đề", Description = "Không chỉ phát hiện các vấn đề phát sinh thực tế, mà còn có các vấn đề tiềm ẩn", Weight = 4 },
+            new { Id = 7, Name = "Năng lực hình thành nhiệm vụ", Description = "Từ các vấn đề thiết lập được nhiệm vụ một cách chính xác", Weight = 4 },
+            new { Id = 8, Name = "Năng lực giải quyết vấn đề", Description = "Có năng lực thực hiện", Weight = 4 },
+            new { Id = 9, Name = "Mức độ hiểu biết về khách hàng", Description = "Hiểu được công việc * thực lực * cương vị của đồng nghiệp để có thể nắm bắt được cơ cấu vấn đề.", Weight = 4 },
+            new { Id = 10, Name = "Mức độ hiểu biết về công ty", Description = "Khi đã biết thực lực của bản thân thì có thể nhận thức được việc nào nên làm", Weight = 4 },
+            new { Id = 11, Name = "Sự trưởng thành của bản thân", Description = "Nhận diện điểm thiếu sót của bản thân, rèn luyện học hỏi những điểm cần thiết. Phát triển hơn nữa điểm mạnh của bản thân.", Weight = 4 },
+            new { Id = 12, Name = "Phát triển nguồn nhân lực", Description = "Nhận diện điểm thiếu sót của tổ chức, tiến hành lớp đào tạo cần thiết", Weight = 4 },
+            new { Id = 13, Name = "Khả năng quản lý kế hoạch", Description = "Chu trình PDCA hoạt động liên tục", Weight = 4 },
+            new { Id = 14, Name = "Kỹ năng đàm phán", Description = "Giao tiếp linh hoạt, thuyết phục với người phù hợp để hoàn thành mục đích của bộ phận mình", Weight = 4 },
+            new { Id = 15, Name = "Kỹ thuật chuyên môn (Năng lực)", Description = "Có kỹ thuật chuyên môn cần thiết cho bộ phận mình", Weight = 4 }
+        }},
+        new { Id = 3, Name = "Cảm xúc", Description = "Đánh giá cảm xúc, tinh thần, thái độ tuân thủ quy định", Icon = "fas fa-heart", Salary = 40, Bonus = 30, Criteria = new[] {
+            new { Id = 16, Name = "Tinh thần trách nhiệm", Description = "Đã làm những việc nên làm để duy trì chuẩn mực SMQCD (SMQCD là công cụ đo lường và quản trị chất lượng sản phẩm dịch vụ của doanh nghiệp: SAFELY (an toàn) – MORALE (động lực tinh thần) – QUALITY (chất lượng) – COST (chi phí) – DELIVERY (giao hàng))", Weight = 2 },
+            new { Id = 17, Name = "Tính tích cực", Description = "Tự mình nỗ lực tìm ra những việc nên làm thay vì chỉ đợi chỉ thị của cấp trên", Weight = 3 },
+            new { Id = 18, Name = "Tính thần hợp tác", Description = "Xem xét quan điểm của đối phương, đưa ra hành động phù hợp nhất, đối với ai cũng có thể chào hỏi với tâm trạng thoải mái để chịu như bình thường", Weight = 3 },
+            new { Id = 19, Name = "Tuân thủ pháp luật (Sự tuân thủ quy định)", Description = "Có hành động chuẩn mực. Khi xung quanh có những sai phạm có thể khắc phục chính xác lại", Weight = 2 }
+        }}
+    };
+    var ratingOptions = new[] {
+        new { Value = 0, Label = "0" },
+        new { Value = 1, Label = "1" },
+        new { Value = 2, Label = "2" },
+        new { Value = 3, Label = "3" },
+        new { Value = 4, Label = "4" }
+    };
+}
+
+<!-- Thông tin chi tiết -->
+<div class="evaluation-details" style="background: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #2563eb;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+        <div style="flex: 1;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <h3 style="color: #2563eb; margin: 0; font-size: 1.25rem;">@((Model.IsNewEvaluation) ? "Thông tin người tạo đánh giá" : "Thông tin người được đánh giá")</h3>
+
+            </div>
+            @if (Model.IsNewEvaluation)
+            {
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong style="color: #5f6368;">Người tạo:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.UserName</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Thời gian tạo:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.CreatedDate.ToString("dd/M/yyyy")</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Trạng thái:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Status</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Bộ phận:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Department</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Cấp bậc:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Rank</p>
+                    </div>
+                </div>
+                <div id="creatorPointsRow" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <div style="display: flex; gap: 2rem; align-items: center;">
+                        <div>
+                            <strong style="color: #5f6368;">Điểm tăng lương:</strong>
+                            <p style="margin: 0.25rem 0; color: #dc2626; font-weight: 600;" id="creatorSalaryValue">0.00</p>
+                        </div>
+                        <div>
+                            <strong style="color: #5f6368;">Điểm thưởng:</strong>
+                            <p style="margin: 0.25rem 0; color: #dc2626; font-weight: 600;" id="creatorBonusValue">0.00</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong style="color: #5f6368;">Người dùng:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.UserName</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Thời gian:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.CreatedDate.ToString("dd/M/yyyy")</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Trạng thái:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Status</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Bộ phận:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Department</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Cấp bậc:</strong>
+                        <p style="margin: 0.25rem 0; color: #202124;">@Model.Rank</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Điểm tăng lương:</strong>
+                        <p style="margin: 0.25rem 0; color: #dc2626; font-weight: 600;" id="totalSalaryValue">0.00</p>
+                    </div>
+                    <div>
+                        <strong style="color: #5f6368;">Điểm thưởng:</strong>
+                        <p style="margin: 0.25rem 0; color: #dc2626; font-weight: 600;" id="totalBonusValue">0.00</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-left: 1rem;">
+
+            <button id="openCriteriaModal" type="button" class="btn" style="min-width: 150px; padding: 0.5rem 1rem; background: #fff; border: 2px solid #2563eb; color: #2563eb; border-radius: 8px; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-list"></i> Tiêu chí đánh giá
+            </button>
+            <button id="openSummaryModal" type="button" class="btn" style="min-width: 150px; padding: 0.5rem 1rem; background: #fff; border: 2px solid #2563eb; color: #2563eb; border-radius: 8px; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-chart-bar"></i> Tổng hợp đánh giá
+            </button>
+        </div>
+        <a href="@Url.Action("Index", "MRDEvaluation")" class="btn btn-outline-secondary" style="text-decoration: none; min-width: 120px; margin-left: 1rem;">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+    </div>
+</div>
+
+<style>
+    .eval-group-wrapper {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 2px 12px #0001;
+        border: 1.5px solid #d1e3fa;
+        padding: 2px 32px 32px 32px;
+        margin-bottom: 2.5rem;
+    }
+    .eval-group-title {
+        color: #2563eb !important;
+        font-size: 2rem !important;
+        font-weight: 800 !important;
+        text-align: center;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    .eval-group-badges {
+        justify-content: center;
+        display: flex !important;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .eval-group-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .eval-group-icon {
+        margin-bottom: 0.5rem;
+        font-size: 2rem !important;
+        width: 56px !important;
+        height: 56px !important;
+    }
+    .eval-group-desc {
+        text-align: center;
+        font-size: 1.08rem;
+        color: #5f6368;
+        margin-bottom: 0.5rem;
+    }
+    .eval-criteria-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #0001;
+        border: 1.5px solid #e3eafc;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .eval-badge {
+        background: green;
+        color: #fff;
+        border-radius: 8px;
+        padding: 2px 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .eval-rating-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .eval-rating-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+    }
+    .eval-rating-custom {
+        width: 48px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        color: #fbbf24;
+        background: #fff;
+        font-size: 16px;
+        transition: all 0.2s;
+        margin-bottom: 2px;
+    }
+    .eval-rating-label.active .eval-rating-custom {
+        background: #2563eb;
+        border-color: #2563eb;
+    }
+    .eval-rating-label .eval-rating-custom .star-number {
+        color: #fbbf24;
+        font-weight: 600;
+        margin-right: 2px;
+    }
+    .eval-rating-label.active .eval-rating-custom .star-number {
+        color: #fff;
+    }
+    .eval-rating-label .star-outline {
+        display: inline;
+        color: #fbbf24;
+        font-size: 1.2em;
+    }
+    .eval-rating-label .star-filled {
+        display: none;
+        color: #fbbf24;
+        font-size: 1.2em;
+    }
+    .eval-rating-label.active .star-outline {
+        display: none;
+    }
+    .eval-rating-label.active .star-filled {
+        display: inline;
+    }
+    /* Khi chưa chọn, tất cả đều viền xanh, số vàng, nền trắng */
+    /* Khi chọn, các label từ 0 đến chọn đều .active */
+
+    /* CSS cho hiển thị rating đã có */
+    .eval-rating-display {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+    }
+
+    .eval-rating-display .rating-value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2563eb;
+    }
+
+    .eval-rating-display .rating-stars {
+        display: flex;
+        gap: 2px;
+    }
+
+    .eval-rating-display .rating-stars i {
+        font-size: 1.2rem;
+        color: #fbbf24;
+    }
+
+    .eval-rating-display .rating-stars i.filled {
+        color: #fbbf24;
+    }
+
+    .eval-rating-display .rating-stars i.empty {
+        color: #e5e7eb;
+    }
+
+    .eval-submit-btn {
+        margin-top: 2rem;
+        float: right;
+    }
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .eval-criteria-card {
+        flex: 0 0 48%;
+        max-width: 48%;
+        min-width: 320px;
+        margin-bottom: 2rem;
+        box-sizing: border-box;
+    }
+    .eval-criteria-card button.btn {
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 0.25rem 1rem;
+        margin-right: 0.5rem;
+        box-shadow: none;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        transition: background 0.2s;
+    }
+
+    .eval-blue-points { display: none; }
+    .tab-btn {
+        width: 100%;
+        padding: 0.6rem 0;
+        font-size: 1.08rem;
+        font-weight: 600;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        background: #fff;
+        color: #2563eb;
+        transition: background 0.2s, color 0.2s;
+        margin-bottom: 0.5rem;
+    }
+    .tab-btn.active {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+    }
+    .toggle-btn {
+        min-width: 180px;
+        padding: 0.8rem 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        border: 2px solid #2563eb;
+        border-radius: 10px;
+        background: #fff;
+        color: #2563eb;
+        transition: background 0.2s, color 0.2s;
+        box-shadow: 0 2px 8px #0001;
+    }
+    .toggle-btn.active {
+        background: #2563eb;
+        color: #fff;
+    }
+    .info-btn {
+        min-width: 180px;
+        padding: 0.7rem 0;
+        font-size: 1.08rem;
+        font-weight: 600;
+        border: 2px solid #2563eb;
+        border-radius: 10px;
+        background: #fff;
+        color: #2563eb;
+        transition: background 0.2s, color 0.2s;
+        box-shadow: 0 2px 8px #0001;
+        cursor: pointer;
+    }
+    .info-btn:hover {
+        background: #2563eb;
+        color: #fff;
+    }
+    .custom-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.25);
+    }
+    .custom-modal-content {
+        background-color: #fff;
+        margin: 5% auto;
+        padding: 2rem 2.5rem;
+        border: 1.5px solid #d1e3fa;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 4px 24px #0002;
+        position: relative;
+    }
+    .custom-modal-close {
+        color: #aaa;
+        position: absolute;
+        top: 18px;
+        right: 24px;
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    .custom-modal-close:hover {
+        color: #2563eb;
+    }
+    .btn-confirm {
+        background: #0d46ef;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 8px;
+        padding: 0.7rem 2.5rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        box-shadow: none;
+        outline: none;
+        display: inline-block;
+
+    }
+    .btn-confirm:hover,
+    .btn-confirm:focus {
+        background: #1677cc;
+    }
+
+@@media (max-width: 1200px) and (min-width: 900px) {
+  .container, .evaluation-details, .eval-group-wrapper, .custom-modal-content {
+    max-width: 100vw;
+    margin: 1rem auto !important;
+    border-radius: 20px !important;
+    box-shadow: 0 2px 12px #0001 !important;
+    padding: 1rem !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .row, .eval-group-block, .eval-criteria-card {
+    flex-direction: column !important;
+    max-width: 100vw;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .eval-criteria-card {
+    min-width: 0 !important;
+    max-width: 100vw !important;
+    margin-bottom: 1rem !important;
+    border-radius: 16px !important;
+  }
+  .evaluation-details {
+    padding: 1rem !important;
+    border-radius: 18px !important;
+  }
+  .evaluation-details > div {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+  .evaluation-details .btn {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-top: 0.5rem !important;
+    min-width: 0 !important;
+    display: none !important;
+  }
+  .evaluation-details > div > div:last-child {
+    order: 2;
+  }
+
+}
+@@media (max-width: 600px) {
+  .container, .evaluation-details, .eval-group-wrapper, .custom-modal-content {
+    max-width: 99vw;
+    margin: 0.2rem auto !important;
+    border-radius: 24px !important;
+    box-shadow: 0 4px 24px #0002 !important;
+    padding: 0.7rem !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .eval-group-title {
+    font-size: 1.2rem !important;
+  }
+  .eval-criteria-card {
+    min-width: 0 !important;
+    max-width: 99vw !important;
+    border-radius: 18px !important;
+    padding: 0.7rem !important;
+  }
+  .row, .eval-group-block {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .eval-rating-row {
+    flex-wrap: wrap !important;
+    gap: 0.2rem !important;
+  }
+  .custom-modal-content {
+    padding: 0.7rem !important;
+    border-radius: 18px !important;
+  }
+   .evaluation-details > div {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.3rem !important;
+  }
+ .evaluation-details .btn {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-top: 0.3rem !important;
+    min-width: 0 !important;
+    display: block ;
+    font-size: 1rem !important;
+    padding: 0.7rem 0.5rem !important;
+  }
+   .btn-outline-secondary{
+    display: none !important;
+  }
+}
+/* Ngăn mọi thành phần kéo ngang */
+html, body, .container, .evaluation-details, .eval-group-wrapper, .eval-criteria-card, .custom-modal-content {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+
+
+</style>
+
+<div class="container" style="max-width: 1200px; margin: 0 auto;">
+    <div id="criteriaSection">
+        @* <h2 style="margin: 2rem 0 1rem 0; font-weight: 700;">Thực hiện đánh giá</h2> *@
+        <form id="evalForm">
+            @foreach (var group in criteriaGroups)
+            {
+                int n = group.Criteria.Length;
+                // Chia đều, phần dư chia ngẫu nhiên, đảm bảo từng cặp badge lệch nhau tối đa 1
+                var rnd = new Random(group.Id * 100 + group.Salary + group.Bonus);
+                int baseSalary = group.Salary / n;
+                int baseBonus = group.Bonus / n;
+                int remainSalary = group.Salary - baseSalary * n;
+                int remainBonus = group.Bonus - baseBonus * n;
+                int[] salaryParts = Enumerable.Repeat(baseSalary, n).ToArray();
+                int[] bonusParts = Enumerable.Repeat(baseBonus, n).ToArray();
+                // Phần dư chia ngẫu nhiên
+                var idxList = Enumerable.Range(0, n).OrderBy(x => rnd.Next()).ToList();
+                for (int i = 0; i < remainSalary; i++) salaryParts[idxList[i]]++;
+                idxList = Enumerable.Range(0, n).OrderBy(x => rnd.Next()).ToList();
+                for (int i = 0; i < remainBonus; i++) bonusParts[idxList[i]]++;
+                // Đảm bảo từng cặp badge lệch nhau tối đa 1
+                for (int i = 0; i < n; i++)
+                {
+                    if (Math.Abs(salaryParts[i] - bonusParts[i]) > 1)
+                    {
+                        // Điều chỉnh cho gần nhau
+                        if (salaryParts[i] > bonusParts[i])
+                        {
+                            int move = (salaryParts[i] - bonusParts[i]) / 2;
+                            int j = (i + 1) % n;
+                            salaryParts[i] -= move;
+                            salaryParts[j] += move;
+                        }
+                        else
+                        {
+                            int move = (bonusParts[i] - salaryParts[i]) / 2;
+                            int j = (i + 1) % n;
+                            bonusParts[i] -= move;
+                            bonusParts[j] += move;
+                        }
+                    }
+                }
+                int idx = 0;
+                <div class="eval-group-wrapper">
+                    <div class="eval-group-block">
+                        <div class="eval-group-header">
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 1rem; justify-content: center;">
+                                <span class="eval-group-title">@group.Name</span>
+                                <span class="eval-group-badges">
+                                    <span class="eval-badge">Tăng lương: @group.Salary</span>
+                                    <span class="eval-badge">Thưởng: @group.Bonus</span>
+                                </span>
+                                </div>
+
+                                <div class="eval-group-desc">@group.Description</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            @foreach (var c in group.Criteria)
+                            {
+                                var salary = salaryParts[idx];
+                                var bonus = bonusParts[idx];
+                                idx++;
+                                <div class="eval-criteria-card">
+                                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                        <span style="font-size: 1.1rem; font-weight: 700; color: #202124;">@c.Name</span>
+                                        <span class="eval-badge eval-badge-salary">Tăng lương: @salary</span>
+                                        <span class="eval-badge eval-badge-bonus">Thưởng: @bonus</span>
+                                    </div>
+                                    <div style="color: #5f6368; font-size: 0.97rem; margin-bottom: 0.5rem;">@c.Description</div>
+                                    <div class="eval-rating-row">
+                                        @for (int i = 0; i <= 4; i++)
+                                        {
+                                            var checkedAttr = "";
+                                            if (!Model.IsNewEvaluation)
+                                            {
+                                                var question = Model.Questions.FirstOrDefault(q => q.Id == c.Id);
+                                                if (question != null && question.ExistingRating == i)
+                                                {
+                                                    checkedAttr = "checked";
+                                                }
+                                            }
+                                            <label class="eval-rating-label">
+                                                <input type="radio" class="eval-rating-radio" name="criteria-@c.Id" value="@i" style="display:none;" @checkedAttr>
+                                                <span class="eval-rating-custom star-icon">
+                                                    <span class="star-number">@i</span>
+                                                    <i class="far fa-star star-outline"></i>
+                                                    <i class="fas fa-star star-filled"></i>
+                                                </span>
+                                            </label>
+                                        }
+                                    </div>
+                                    <div class="eval-blue-points" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                        <button type="button" class="btn btn-sm btn-primary eval-blue-salary">Tăng Lương:</button>
+                                        <button type="button" class="btn btn-sm btn-primary eval-blue-bonus">Thưởng:</button>
+                                    </div>
+                                    <textarea class="form-control eval-note" name="note-@c.Id" placeholder="Ghi chú..." style="margin-top: 0.5rem; min-height: 40px;"></textarea>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.IsNewEvaluation)
+            {
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn-confirm" id="submitEvalBtn">Xác nhận</button>
+                </div>
+            }
+            else
+            {
+                <div style="text-align: center; margin-top: 2rem;">
+                    <div class="alert alert-info" style="background: #e3f2fd; border: 1px solid #2196f3; color: #1976d2; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-info-circle"></i>
+                        Đây là chế độ xem đánh giá. Bạn không thể chỉnh sửa đánh giá này.
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
+    <div id="summarySection" style="display:none;">
+        <table class="table table-bordered" style="background: #fff; border-radius: 12px; overflow: hidden;">
+            <thead>
+                <tr><th>Điểm</th><th>Mô tả</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>4</td><td>Luôn đáp ứng được yêu cầu của cấp trên, đôi khi hơn cả sự kỳ vọng</td></tr>
+                <tr><td>3</td><td>Luôn đáp ứng được yêu cầu của cấp trên</td></tr>
+                <tr><td>2</td><td>Đáp ứng được yêu cầu của cấp trên nhưng thỉnh thoảng vẫn cần sự hỗ trợ của người khác</td></tr>
+                <tr><td>1</td><td>Cần có sự hỗ trợ và hướng dẫn chi tiết để có thể đáp ứng yêu cầu của cấp trên</td></tr>
+                <tr><td>0</td><td>Thường xuyên không đáp ứng được yêu cầu của cấp trên</td></tr>
+            </tbody>
+        </table>
+        <table class="table table-bordered" style="background: #fff; border-radius: 12px; overflow: hidden; margin-top: 1.5rem;">
+            <thead>
+                <tr><th>Điểm</th><th>Mô tả</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>100</td><td>Hạng xuất sắc, chức vụ hiện tại thấp hơn so với xếp hạng này</td></tr>
+                <tr><td>90</td><td>Hạng khá-giỏi, thực tế đang tồn tại sức ảnh hưởng tới những người xung quanh</td></tr>
+                <tr><td>80</td><td>Hạng trung bình</td></tr>
+                <tr><td>50</td><td>Hạng yếu, cần nỗ lực, cần phải cải thiện nhận thức và hành động</td></tr>
+                <tr><td>20</td><td>Hạng kém, tương đối có vấn đề, chức vụ hiện tại cao hơn so với xếp hạng này</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Tiêu chí đánh giá -->
+<div id="criteriaModal" class="custom-modal">
+    <div class="custom-modal-content">
+        <span class="custom-modal-close" id="closeCriteriaModal">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Tiêu chí đánh giá</h3>
+        <table class="table table-bordered" style="background: #fff; border-radius: 12px; overflow: hidden;">
+            <thead>
+                <tr><th>Điểm</th><th>Mô tả</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>4</td><td>Luôn đáp ứng được yêu cầu của cấp trên, đôi khi hơn cả sự kỳ vọng</td></tr>
+                <tr><td>3</td><td>Luôn đáp ứng được yêu cầu của cấp trên</td></tr>
+                <tr><td>2</td><td>Đáp ứng được yêu cầu của cấp trên nhưng thỉnh thoảng vẫn cần sự hỗ trợ của người khác</td></tr>
+                <tr><td>1</td><td>Cần có sự hỗ trợ và hướng dẫn chi tiết để có thể đáp ứng yêu cầu của cấp trên</td></tr>
+                <tr><td>0</td><td>Thường xuyên không đáp ứng được yêu cầu của cấp trên</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- Modal Tổng hợp đánh giá -->
+<div id="summaryModal" class="custom-modal">
+    <div class="custom-modal-content">
+        <span class="custom-modal-close" id="closeSummaryModal">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Tổng hợp đánh giá</h3>
+        <table class="table table-bordered" style="background: #fff; border-radius: 12px; overflow: hidden;">
+            <thead>
+                <tr><th>Điểm</th><th>Mô tả</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>100</td><td>Hạng xuất sắc, chức vụ hiện tại thấp hơn so với xếp hạng này</td></tr>
+                <tr><td>90</td><td>Hạng khá-giỏi, thực tế đang tồn tại sức ảnh hưởng tới những người xung quanh</td></tr>
+                <tr><td>80</td><td>Hạng trung bình</td></tr>
+                <tr><td>50</td><td>Hạng yếu, cần nỗ lực, cần phải cải thiện nhận thức và hành động</td></tr>
+                <tr><td>20</td><td>Hạng kém, tương đối có vấn đề, chức vụ hiện tại cao hơn so với xếp hạng này</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const groupData = [
+            {
+                Id: 1, Name: "Thành quả", Salary: 20, Bonus: 30, Criteria: [
+                    { Id: 1, Name: "Mục tiêu hàng năm", Weight: 3 },
+                    { Id: 2, Name: "Quá trình", Weight: 3 },
+                    { Id: 3, Name: "Sự đóng góp trong nội bộ", Weight: 2 },
+                    { Id: 4, Name: "Chuyên cần · An toàn", Weight: 2 }
+                ]
+            },
+            {
+                Id: 2, Name: "Năng lực", Salary: 40, Bonus: 40, Criteria: [
+                    { Id: 5, Name: "Giao tiếp HORENSO", Weight: 4 },
+                    { Id: 6, Name: "Khả năng phát hiện vấn đề", Weight: 4 },
+                    { Id: 7, Name: "Năng lực hình thành nhiệm vụ", Weight: 4 },
+                    { Id: 8, Name: "Năng lực giải quyết vấn đề", Weight: 4 },
+                    { Id: 9, Name: "Mức độ hiểu biết về khách hàng", Weight: 4 },
+                    { Id: 10, Name: "Mức độ hiểu biết về công ty", Weight: 4 },
+                    { Id: 11, Name: "Sự trưởng thành của bản thân", Weight: 4 },
+                    { Id: 12, Name: "Phát triển nguồn nhân lực", Weight: 4 },
+                    { Id: 13, Name: "Khả năng quản lý kế hoạch", Weight: 4 },
+                    { Id: 14, Name: "Kỹ năng đàm phán", Weight: 4 },
+                    { Id: 15, Name: "Kỹ thuật chuyên môn (Năng lực)", Weight: 4 }
+                ]
+            },
+            {
+                Id: 3, Name: "Cảm xúc", Salary: 40, Bonus: 30, Criteria: [
+                    { Id: 16, Name: "Tinh thần trách nhiệm", Weight: 2 },
+                    { Id: 17, Name: "Tính tích cực", Weight: 3 },
+                    { Id: 18, Name: "Tính thần hợp tác", Weight: 3 },
+                    { Id: 19, Name: "Tuân thủ pháp luật (Sự tuân thủ quy định)", Weight: 2 }
+                ]
+            }
+        ];
+        // Map tiêu chí id sang { groupIndex, groupSalary, groupBonus, weight }
+        const criteriaMap = {};
+        groupData.forEach((g, gi) => {
+            g.Criteria.forEach(c => {
+                criteriaMap[c.Id] = {
+                    groupIndex: gi,
+                    groupSalary: g.Salary,
+                    groupBonus: g.Bonus,
+                    weight: c.Weight
+                };
+            });
+        });
+
+        // Hiệu ứng chọn sao: tô từ 0 đến sao được chọn
+        function updateRatingActive() {
+            let totalSalary = 0;
+            let totalBonus = 0;
+            let hasAnyRating = false;
+
+            document.querySelectorAll('.eval-rating-row').forEach(function(row) {
+                const labels = row.querySelectorAll('.eval-rating-label');
+                let checkedIdx = -1;
+                labels.forEach(function(label, idx) {
+                    if (label.querySelector('input').checked) checkedIdx = idx;
+                });
+                labels.forEach(function(label, idx) {
+                    if (checkedIdx >= 0 && idx <= checkedIdx) {
+                        label.classList.add('active');
+                    } else {
+                        label.classList.remove('active');
+                    }
+                });
+                // Tính điểm động và show ra box xanh dương
+                const card = row.closest('.eval-criteria-card');
+                if (card) {
+                    const salaryBadge = card.querySelector('.eval-badge-salary');
+                    const bonusBadge = card.querySelector('.eval-badge-bonus');
+                    const blueSalary = card.querySelector('.eval-blue-salary');
+                    const blueBonus = card.querySelector('.eval-blue-bonus');
+                    if (salaryBadge && bonusBadge && blueSalary && blueBonus) {
+                        if (checkedIdx >= 0) {
+                            hasAnyRating = true;
+                            const salary = parseFloat(salaryBadge.textContent.replace(/[^\d.]/g, '')) || 0;
+                            const bonus = parseFloat(bonusBadge.textContent.replace(/[^\d.]/g, '')) || 0;
+                            const calculatedSalary = (salary * checkedIdx / 4);
+                            const calculatedBonus = (bonus * checkedIdx / 4);
+                            blueSalary.textContent = `Tăng Lương: ${calculatedSalary.toFixed(2)}`;
+                            blueBonus.textContent = `Thưởng: ${calculatedBonus.toFixed(2)}`;
+                            totalSalary += calculatedSalary;
+                            totalBonus += calculatedBonus;
+                        } else {
+                            blueSalary.textContent = 'Tăng Lương:';
+                            blueBonus.textContent = 'Thưởng:';
+                        }
+                    }
+                }
+            });
+
+                        // Cập nhật điểm tổng cho người tạo đánh giá (chỉ khi tạo mới)
+            @if (Model.IsNewEvaluation)
+            {
+                <text>
+                const creatorPointsRow = document.getElementById('creatorPointsRow');
+                const creatorSalaryValue = document.getElementById('creatorSalaryValue');
+                const creatorBonusValue = document.getElementById('creatorBonusValue');
+
+                if (hasAnyRating) {
+                    creatorPointsRow.style.display = 'block';
+                    creatorSalaryValue.textContent = totalSalary.toFixed(2);
+                    creatorBonusValue.textContent = totalBonus.toFixed(2);
+                } else {
+                    creatorPointsRow.style.display = 'none';
+                }
+                </text>
+            }
+        }
+        document.querySelectorAll('.eval-rating-row').forEach(function(row) {
+            const labels = row.querySelectorAll('.eval-rating-label');
+            labels.forEach(function(label, idx) {
+                label.querySelector('input').addEventListener('change', function() {
+                    updateRatingActive();
+                });
+            });
+        });
+        // Gọi khi load trang để giữ trạng thái
+        updateRatingActive();
+
+        // Xử lý hiển thị rating đã có cho mode xem đánh giá
+        @* Đã bỏ đoạn thay thế radio bằng số điểm *@
+        // Submit
+        document.getElementById('evalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'success',
+                title: 'Đánh giá thành công!',
+                text: 'Kết quả đánh giá đã được lưu.',
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                window.location.href = '@Url.Action("Index", "MRDEvaluation")';
+            });
+        });
+
+        // Modal logic
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        document.getElementById('openCriteriaModal').onclick = function() { openModal('criteriaModal'); };
+        document.getElementById('closeCriteriaModal').onclick = function() { closeModal('criteriaModal'); };
+        document.getElementById('openSummaryModal').onclick = function() { openModal('summaryModal'); };
+        document.getElementById('closeSummaryModal').onclick = function() { closeModal('summaryModal'); };
+        // Đóng modal khi click ra ngoài
+        window.onclick = function(event) {
+            if (event.target.classList.contains('custom-modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function updateTotalPoints() {
+            let totalSalary = 0;
+            let totalBonus = 0;
+            document.querySelectorAll('.eval-criteria-card').forEach(function(card) {
+                const salaryBadge = card.querySelector('.eval-badge-salary');
+                const bonusBadge = card.querySelector('.eval-badge-bonus');
+                const checked = card.querySelector('input[type="radio"]:checked');
+                if (salaryBadge && bonusBadge && checked) {
+                    const salary = parseFloat(salaryBadge.textContent.replace(/[^\d.]/g, '')) || 0;
+                    const bonus = parseFloat(bonusBadge.textContent.replace(/[^\d.]/g, '')) || 0;
+                    const value = parseInt(checked.value);
+                    totalSalary += (salary * value / 4);
+                    totalBonus += (bonus * value / 4);
+                }
+            });
+            const totalSalaryValue = document.getElementById('totalSalaryValue');
+            const totalBonusValue = document.getElementById('totalBonusValue');
+            if (totalSalaryValue && totalBonusValue) {
+                totalSalaryValue.textContent = totalSalary.toFixed(2);
+                totalBonusValue.textContent = totalBonus.toFixed(2);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotalPoints();
+        });
+        // Gọi lại updateTotalPoints khi thay đổi radio
+        document.querySelectorAll('.eval-rating-row').forEach(function(row) {
+            const labels = row.querySelectorAll('.eval-rating-label');
+            labels.forEach(function(label, idx) {
+                label.querySelector('input').addEventListener('change', function() {
+                    updateRatingActive();
+                    updateTotalPoints();
+                });
+            });
+        });
+
+    </script>
+}
+

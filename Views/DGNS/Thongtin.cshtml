@@ -1,0 +1,762 @@
+﻿
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Thông tin</title>
+
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="../js/auth.js"></script>
+    <style>
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: #F9F9F9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            background-color: white;
+            padding: 10px 80px;
+            margin: 0;
+            margin-bottom: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+            .menu .container {
+                display: flex;
+                align-items: center;
+            }
+
+        d.flex {
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+        menu .navbar-brand img {
+            height: 50px;
+        }
+
+        /* Thanh điều hướng */
+        ul.nav {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            padding-left: 250px;
+        }
+
+            ul.nav li {
+                margin: 0 15px;
+                position: relative;
+            }
+
+                ul.nav li a {
+                    color: black;
+                    text-decoration: none;
+                    font-size: 16px;
+                    padding: 8px 12px;
+                    border-radius: 5px;
+                    transition: background 0.3s;
+                }
+
+                    ul.nav li a:hover {
+                        background-color: rgba(255, 255, 255, 0.2);
+                    }
+
+
+            ul.nav.d-md-flex {
+                display: none;
+            }
+
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            position: absolute;
+            right: 20px;
+        }
+
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+
+
+        /* Dropdown */
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none;
+        }
+
+
+        ul.nav li.dropdown:hover > a {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ul.nav li.dropdown ul {
+            display: none;
+            position: absolute;
+            background-color: white;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul.nav li.dropdown:hover ul {
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li {
+            display: block;
+            padding: 10px;
+        }
+
+            ul.nav li.dropdown ul li a {
+                color: black;
+                padding: 5px 10px;
+                display: block;
+            }
+
+                ul.nav li.dropdown ul li a:hover {
+                    background-color: #f1f1f1;
+                }
+
+        .dropdown-menu .dropdown-item i {
+            margin-right: 8px;
+            font-size: 18px;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar-collapse {
+            position: absolute;
+            top: 120px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+
+        .navbar-nav {
+            display: block;
+            width: 100%;
+            padding: 0;
+            margin-top: 0;
+        }
+
+            .navbar-nav li {
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+                text-align: center;
+            }
+
+                .navbar-nav li:last-child {
+                    border-bottom: none;
+                }
+
+                .navbar-nav li a {
+                    color: black;
+                    padding: 10px 0;
+                    font-size: 16px;
+                    display: block;
+                }
+
+                    .navbar-nav li a:hover {
+                        background-color: rgba(0, 0, 0, 0.1);
+                    }
+
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+            .nav-item:hover {
+                background-color: #18171780;
+                border-radius: 4px;
+            }
+        
+            
+            
+            .breadcrumb {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+            .breadcrumb a {
+                text-decoration: none;
+                color: gray;
+                display: flex;
+                align-items: center;
+            }
+
+            .breadcrumb .separator {
+                margin: 0 8px;
+                color: #666;
+            }
+
+            .breadcrumb .icon {
+                font-size: 14px;
+                margin-right: 4px;
+                color: gray;
+            }
+
+            .breadcrumb .current {
+                color: black;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+            }
+
+                .breadcrumb .current .icon {
+                    color: black;
+                    font-weight: bold;
+                }
+
+        .form-control {
+            color: #007BFF;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+            label .required {
+                color: red;
+            }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+
+        
+
+
+        .email-container {
+            max-width: 400px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .email-label {
+            font-weight: bold;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .email-box {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 5px;
+        }
+
+        .email-icon {
+            width: 40px;
+            height: 40px;
+            background-color: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .email-info {
+            flex-grow: 1;
+        }
+
+        .email-address {
+            font-weight: bold;
+        }
+
+        .email-time {
+            font-size: 12px;
+            color: gray;
+        }
+
+        .add-email {
+            color: #007bff;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+            .add-email:hover {
+                text-decoration: underline;
+            }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+        }
+
+        .date-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+
+        .date-text {
+            font-size: 15px;
+            color: #ADA7A7;
+            font-weight: 600;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+        /* Hiệu ứng cho tiêu đề */
+.header {
+    text-align: center;
+    animation: fadeInDown 0.8s ease-in-out;
+}
+
+/* Hiệu ứng mờ dần và trượt xuống */
+@@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form container */
+.form-row {
+   
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Hiệu ứng xuất hiện */
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Hiệu ứng khi hover vào input */
+.form-control {
+    transition: all 0.3s ease-in-out;
+}
+
+.form-control:hover {
+    border-color: #007bff;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Email box */
+.email-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.email-box:hover {
+    transform: scale(1.05);
+    background-color: rgba(0, 123, 255, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Hiệu ứng mờ dần và trượt lên */
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Nút lưu */
+        .button-container button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #007bff, #00bfff);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+        }
+
+.button-container button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+        .button-container {
+            text-align: center;
+        }
+
+       
+
+    </style>
+</head>
+<body style="        background: url('@Url.Content("~/img/background5.jpg")') no-repeat center center;
+        background-size: 90%;
+        backdrop-filter: blur(5px);
+        opacity: 0.95;
+        background-size: cover;
+        background-attachment: fixed;
+        font-family: Arial, sans-serif;
+ ">
+    <nav class="menu">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a href="../DGNS/Index"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px;"></a>
+
+            <!-- Thanh điều hướng -->
+            <ul class="nav d-none d-md-flex ">
+                <li class="nav-item">
+                    <a class="nav-link" href="../DGNS/Index">
+                        <i class="fas fa-file-signature"></i> Tổng quan
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cog"></i> Cài đặt
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown1">
+                        <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                        <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                        <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span id="user-info"></span>
+
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown3">
+                        <a class="dropdown-item" href="../DGNS/Thongtin">
+                            <i class="fas fa-address-card"></i>Thông tin người dùng
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                        <a class="dropdown-item" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+                        <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN -Tiếng Việt </a>
+                        <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                        <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- menu mobile -->
+
+            <button class="navbar-toggler d-md-none " type="button" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars ml-2"></i>
+            </button>
+
+
+
+            <!-- Menu mobile -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-md-none">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../DGNS/Index">
+                            <i class="fas fa-file-signature"></i> Tổng quan
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-cog"></i> Cài đặt
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobile">
+                            <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                            <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                            <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2Mobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="user-info-mobile"></span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdown3Mobile">
+                            <a class="dropdown-item" href="../DGNS/Thongtin">
+                                <i class="fas fa-address-card"></i>Thông tin người dùng
+                            </a>
+                            <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                            <a class="dropdown-item" href="#"> <i class="fas fa-sign-out-alt"></i>Đăng xuất </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobileLang" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobileLang">
+                            <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"> VN -Tiếng Việt </a>
+                            <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                            <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="#"><span class="icon">★</span> Trang chủ</a>
+            <span class="separator">/</span>
+            <a href="#"><span class="icon">★</span>  <span id="user-info"></span></a>
+            <span class="separator">/</span>
+            <span class="current"><span class="icon">★</span> Thông tin người dùng</span>
+        </nav>
+
+        <div class="header">
+            <h2>Thông tin người dùng</h2>
+            <div class="date-container">
+                <p id="currentDate" class="date-text"></p>
+            </div>
+        </div>
+        <form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="name">Tên nhân viên <span class="required">(*)</span></label>
+                    <input type="text" class="form-control" id="name" value="" readonly>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="employee-id">Mã nhân viên <span class="required">(*)</span></label>
+                    <input type="text" class="form-control" id="id" value="" readonly>
+                </div>
+            </div>
+        </form>
+        <form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="role">Phân quyền <span class="required">(*)</span></label>
+                    <input type="text" class="form-control" id="role" value="" readonly>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="department">Bộ phận <span class="required">(*)</span></label>
+                    <select id="department" class="form-control" onmousedown="return false;">
+                        <option selected></option>
+                    </select>
+                </div>
+            </div>
+        </form>
+        <form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="level">Cấp bậc <span class="required">(*)</span></label>
+                    <input type="text" class="form-control" id="level" value="" readonly>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="text" class="form-control" id="phone" value="">
+                </div>
+            </div>
+        </form>
+
+
+        <div class="email-container">
+            <label class="email-label">Địa chỉ email <span class="required">(*)</span></label>
+            <div class="email-box">
+                <div class="email-icon"><i class="fas fa-envelope" style="color: #4182F9"></i></div>
+                <div class="email-info">
+                    <div class="email-address" id="email-address"></div>
+
+                    <div class="email-time">1 tháng trước</div>
+                </div>
+            </div>
+            <div class="add-email">+Thêm địa chỉ email</div>
+        </div>
+
+
+
+
+
+
+        <div class="button-container">
+            <button>Lưu</button>
+        </div>
+
+
+        <div class="footer">
+            © Copyright MATSUYA R&D Corporation.
+        </div>
+    </div>
+
+
+</body>
+
+</html>
+
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn !== "true") {
+            console.warn("Người dùng chưa đăng nhập! Chuyển về trang login...");
+            window.location.href = "../DGNS/login";
+        } else {
+            var userData = JSON.parse(localStorage.getItem("userData")); 
+
+            if (userData) {
+                console.log("Dữ liệu user:", userData); 
+
+                var userInfoElements = document.querySelectorAll("#user-info, #user-info-mobile");
+
+                if (userInfoElements.length > 0) {
+                    userInfoElements.forEach(function (element) {
+                        element.innerText = userData.name;
+                    });
+                } else {
+                    console.warn("Không tìm thấy phần tử #user-info hoặc #user-info-mobile trên trang.");
+                }
+            } else {
+                console.warn("Dữ liệu user không tồn tại trong localStorage. Đăng xuất...");
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("userData");
+                window.location.href = "../DGNS/login";
+            }
+        }
+
+
+
+        var userData = JSON.parse(localStorage.getItem("userData"));
+
+        if (!userData) {
+            console.warn("Không tìm thấy dữ liệu người dùng, chuyển hướng về trang login...");
+            window.location.href = "../DGNS/login";
+            return;
+        }
+
+        console.log("Dữ liệu người dùng:", userData); 
+
+      
+        document.getElementById("name").value = userData.name || "";
+        document.getElementById("id").value = userData.id || "";
+        document.getElementById("role").value = userData.role || "";
+        document.getElementById("level").value = userData.level || "";
+        document.getElementById("phone").value = userData.phone || "";
+
+      
+        document.getElementById("email-address").innerText = userData.email || "Chưa có email";
+
+        
+        var departmentSelect = document.getElementById("department");
+        if (userData.department) {
+            departmentSelect.innerHTML = `<option selected>${userData.department}</option>`;
+        }
+    });
+
+    $(document).ready(function () {
+        $(document).click(function (event) {
+            if (!$(event.target).closest('.dropdown').length) {
+                $('.dropdown-menu').removeClass('show');
+            }
+        });
+
+        $('.dropdown-toggle').click(function (event) {
+            event.stopPropagation();
+
+            $('.dropdown-menu').not($(this).next()).removeClass('show');
+
+            $(this).next('.dropdown-menu').toggleClass('show');
+        });
+    });
+    document.getElementById('menuToggle').addEventListener('click', function () {
+        var menu = document.getElementById('navbarNav');
+        if (menu.classList.contains('collapse')) {
+            menu.classList.remove('collapse');
+            menu.classList.add('show');
+        } else {
+            menu.classList.remove('show');
+            menu.classList.add('collapse');
+        }
+    });
+
+
+    $('.d-flex').click(function () {
+        $(this).next('.table').toggleClass('show');
+    });
+
+
+
+
+    function updateDate() {
+        const today = new Date();
+
+       
+        const options = { weekday: "long", day: "2-digit", month: "long", year: "numeric" };
+
+      
+        document.getElementById("currentDate").textContent = today.toLocaleDateString("vi-VN", options);
+    }
+
+    updateDate(); 
+
+
+</script>

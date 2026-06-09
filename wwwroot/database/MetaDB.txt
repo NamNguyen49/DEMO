@@ -1,0 +1,24 @@
+{
+  "Meta": [
+    {
+      "Page": "home",
+      "Title": "Matsuya R&D | HOME PAGE",
+      "Desc": "MATSUYA R&D is a leading company providing high-tech R&D and manufacturing solutions. Discover our advanced products and services.",
+      "Image": "login.png",
+      "Canonical": "#",
+      "Index": "index",
+      "Redirect": "",
+      "RedirectUrl": ""
+    },
+	{
+      "Page": "edithome",
+      "Title": "Matsuya R&D | HOME PAGE EDIT",
+      "Desc": "MATSUYA R&D is a leading company providing high-tech R&D and manufacturing solutions. Discover our advanced products and services.",
+      "Image": "login.png",
+      "Canonical": "#",
+      "Index": "noindex",
+      "Redirect": "",
+      "RedirectUrl": ""
+    }
+  ]
+}

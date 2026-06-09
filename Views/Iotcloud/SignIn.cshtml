@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - IOT-CLOUD</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        :root {
+            --primary-color: #006ACD;
+            --text-color: #333;
+            --light-text-color: #666;
+            --border-color: #ccc;
+            --input-bg-color: #f8f8f8;
+            --surface-color: #fff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            color: var(--text-color);
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--surface-color);
+            animation: slideInFromLeft 0.8s ease-out forwards;
+
+        }
+
+        .left-panel {
+            flex: 1;
+            background-image: url('@Url.Content("~/img/left.png")');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 50px;
+            color: white;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 50%);
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            filter: blur(10px);
+            animation: floatCloud 20s infinite ease-in-out;
+        }
+
+        .cloud.top-left {
+            width: 100px;
+            height: 60px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .cloud.top-right {
+            width: 120px;
+            height: 70px;
+            top: 15%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        @@keyframes floatCloud {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-10px) translateX(10px);
+            }
+        }
+
+        .right-panel {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            max-width: 650px;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .logo-section img {
+            max-width: 220px;
+            margin-bottom: 10px;
+        }
+
+        .logo-section p {
+            font-size: 0.85em;
+            color: var(--light-text-color);
+            margin: 0;
+        }
+
+        h1.welcome-title {
+            font-size: 1.5em;
+            color: black;
+            margin-bottom: 35px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.3s;
+            margin-top: -40px
+        }
+
+        h2.sign-in-title {
+            font-size: 2.2em;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        .form-group {
+            position: relative;
+            width: 100%;
+            min-width: 350px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1em;
+            background-color: var(--input-bg-color);
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 25px;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            font-size: 1em;
+            color: var(--light-text-color);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            background-color: var(--input-bg-color);
+            padding: 0 5px;
+        }
+
+        .form-group input:focus+label,
+        .form-group input:not(:placeholder-shown)+label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.75em;
+            color: var(--primary-color);
+            padding: 0 5px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 4px;
+            top: 34%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-text-color);
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-color);
+        }
+
+        .forgot-password {
+            width: 100%;
+            max-width: 500px;
+            text-align: right;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.7s;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: text-decoration 0.2s ease;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .sign-in-button {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+            margin-left: 5px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards, shimmerButton 2s infinite linear 1s;
+            animation-delay: 0.8s;
+            background-image: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    transparent 100%);
+            background-size: 200% 100%;
+
+            background-position: -100% 0;
+        }
+
+        .sign-in-button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+
+        }
+
+        @@keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes shimmerButton {
+            0% {
+                background-position: -100% 0;
+            }
+
+            100% {
+                background-position: 100% 0;
+            }
+        }
+
+        .signup-link {
+            font-size: 0.9em;
+            color: var(--light-text-color);
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.9s;
+        }
+
+        .signup-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .title2 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        @@keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-area-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin: auto;
+            transition: height 0.6s ease-in-out;
+        }
+
+        .form-section1 {
+            position: absolute;
+            top: -90px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+        }
+
+        .form-section2 {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+        }
+
+        .form-section1.hidden-section {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .form-section1.visible-section {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .form-section2.hidden-section {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .form-section2.visible-section {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .new-signin-link-text {
+            font-size: 0.9em;
+            color: var(--light-text-color);
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+            animation-delay: 0.9s;
+        }
+
+        .new-signin-link-text a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .new-signin-link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 12px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1em;
+            background-color: var(--input-bg-color);
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 12px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1em;
+            background-color: var(--input-bg-color);
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="cloud top-left"></div>
+            <div class="cloud top-right"></div>
+        </div>
+        <div class="right-panel">
+            <div class="logo-section">
+                <img src="~/img/login.png" alt="Matsuya R&D Logo">
+
+            </div>
+            <h1 class="welcome-title">Welcome to <span class="title2"> IOT-CLOUD </span></h1>
+            <h2 class="sign-in-title" id="mainFormTitle">Sign in</h2>
+            <div class="form-area-wrapper" id="formAreaWrapper">
+                <div id="signInSection" class="form-section1 visible-section">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" id="username" placeholder="User name" required>
+                            <label for="username">User name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="password" id="password" placeholder=" Password" required>
+                            <label for="password"> Password</label>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <span class="material-symbols-outlined">visibility_off</span>
+                            </button>
+                        </div>
+
+                        <div class="forgot-password">
+                            <a href="/iotcloud/forgetpassword">Forget your password</a>
+                        </div>
+
+                        <button type="submit" class="sign-in-button">Sign in</button>
+                    </form>
+
+                    <p class="signup-link">Don't have an account? <a href="#" id="originalSignUpLink">Sign up</a></p>
+
+
+                </div>
+                <div id="signUpSection" class="form-section2 hidden-section">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="email" id="username" placeholder="Email" required>
+                            <label for="username">Enter your email address</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="signupUsername" placeholder=" " required>
+                            <label for="signupUsername">User name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="password" id="password2" placeholder="Your password" required>
+                            <label for="password2">Enter your Password</label>
+                            <button type="button" class="password-toggle" id="passwordToggle2" data-target="password2">
+                                <span class="material-symbols-outlined">visibility_off</span>
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="password" id="password3" placeholder="Your password" required>
+                            <label for="password3"> Enter your password again</label>
+                            <button type="button" class="password-toggle" id="passwordToggle3" data-target="password3">
+                                <span class="material-symbols-outlined">visibility_off</span>
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="signupFullName" placeholder=" " required>
+                            <label for="signupFullName">Full Name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="number" id="username" placeholder="" required>
+                            <label for="username">Phone</label>
+                        </div>
+
+                        <button type="submit" class="sign-in-button">Sign up</button>
+                    </form>
+
+                    <p class="new-signin-link-text">Have an account? <a href="#" id="newSignInLink">Sign in</a></p>
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <script>
+            // ẩn hiện password
+            function setupPasswordToggle(toggleId, inputId) {
+                const passwordToggle = document.getElementById(toggleId);
+                const passwordField = document.getElementById(inputId);
+
+                if (passwordToggle && passwordField) {
+                    passwordToggle.addEventListener('click', () => {
+                        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordField.setAttribute('type', type);
+
+                        const icon = passwordToggle.querySelector('.material-symbols-outlined');
+                        if (icon) {
+                            icon.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+                        }
+                    });
+                }
+            }
+            setupPasswordToggle('passwordToggle', 'password');
+            setupPasswordToggle('passwordToggle2', 'password2');
+            setupPasswordToggle('passwordToggle3', 'password3');
+
+
+            // chuyển form
+            const mainFormTitle = document.getElementById('mainFormTitle');
+            const originalSignUpLink = document.getElementById('originalSignUpLink');
+            const newSignInLink = document.getElementById('newSignInLink');
+            const signInSection = document.getElementById('signInSection');
+            const signUpSection = document.getElementById('signUpSection');
+            const formAreaWrapper = document.getElementById('formAreaWrapper');
+            function setFormAreaWrapperHeight() {
+                if (signInSection.classList.contains('visible-section')) {
+                    formAreaWrapper.style.height = signInSection.offsetHeight + 'px';
+                } else if (signUpSection.classList.contains('visible-section')) {
+                    formAreaWrapper.style.height = signUpSection.offsetHeight + 'px';
+                }
+            }
+            function animateIncomingFormElements(formElement) {
+                const elementsToAnimate = formElement.querySelectorAll('.form-group,  .forgot-password, .sign-in-button, .new-sign-up-button, .signup-link, .new-signin-link-text');
+                elementsToAnimate.forEach((el, index) => {
+                    el.style.opacity = '';
+                    el.style.transform = '';
+                    el.style.animation = 'none';
+                    void el.offsetWidth;
+                    el.style.animation = `fadeInSlideUp 0.6s ease-out forwards ${0.1 * index}s`;
+                });
+            }
+            if (originalSignUpLink) {
+                originalSignUpLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    signInSection.classList.remove('visible-section');
+                    signInSection.classList.add('hidden-section');
+
+                    signUpSection.classList.remove('hidden-section');
+                    signUpSection.classList.add('visible-section');
+
+                    mainFormTitle.textContent = "Sign up";
+                    setFormAreaWrapperHeight();
+                    animateIncomingFormElements(signUpSection);
+                });
+            }
+
+            if (newSignInLink) {
+                newSignInLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    signUpSection.classList.remove('visible-section');
+                    signUpSection.classList.add('hidden-section');
+
+                    signInSection.classList.remove('hidden-section');
+                    signInSection.classList.add('visible-section');
+
+                    mainFormTitle.textContent = "Sign in";
+                    setFormAreaWrapperHeight();
+                    animateIncomingFormElements(signInSection);
+                });
+            }
+
+
+            document.addEventListener('DOMContentLoaded', () => {
+                signInSection.classList.add('visible-section');
+                signUpSection.classList.add('hidden-section');
+                mainFormTitle.textContent = "Sign in";
+                setFormAreaWrapperHeight();
+                animateIncomingFormElements(signInSection);
+            });
+
+
+            window.addEventListener('resize', setFormAreaWrapperHeight);
+
+
+        </script>
+</body>
+
+</html>

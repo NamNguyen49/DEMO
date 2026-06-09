@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Team Members</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .invite-member-open-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .invite-member-modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .invite-member-modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .invite-member-modal-content h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .invite-member-modal-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .invite-member-close-button {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .invite-member-close-button:hover,
+        .invite-member-close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .invite-member-search-bar {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .invite-member-search-bar::before {
+            content: '\1F50D';
+            font-size: 18px;
+            color: #999;
+            margin-right: 10px;
+        }
+
+        .invite-member-search-input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+            padding: 5px 0;
+        }
+
+        .invite-member-list {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 5px;
+        }
+
+        .invite-member-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .invite-member-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .invite-member-item.selected {
+            background-color: #e6f2ff;
+            border: 1px solid #cce0ff;
+        }
+
+        .invite-member-item.invited {
+            background-color: #f0f8ff;
+            cursor: default;
+        }
+
+        .invite-member-item.accepted {
+            background-color: #e0ffe0;
+            cursor: default;
+        }
+
+        .invite-member-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .invite-member-info-section {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .invite-member-name-and-email {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .invite-member-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .invite-member-email-text {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .invite-member-status-text {
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .invite-member-status-text.invited-status {
+            color: #007bff;
+        }
+
+        .invite-member-status-text.accepted-status {
+            color: #28a745;
+        }
+
+        .invite-member-action-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .invite-member-action-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .invite-member-action-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="openInviteMemberModalBtn" class="invite-member-open-btn">Open Invite Members Modal</button>
+
+    <div id="inviteMemberModal" class="invite-member-modal-overlay">
+        <div class="invite-member-modal-content"> <span class="invite-member-close-button">&times;</span>
+            <h2>Select the team members you would like to invite.</h2>
+            <p>An email invite will be sent on your behalf to the selected team members</p>
+
+            <div class="invite-member-search-bar"> <input type="text" placeholder="Search"
+                    class="invite-member-search-input" id="inviteMemberSearchInput"> </div>
+
+            <div class="invite-member-list" id="inviteMemberList"> </div>
+
+            <button class="invite-member-action-btn" id="inviteTeamMembersActionBtn">Invite Members</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inviteModal = document.getElementById('inviteMemberModal');
+            const openModalBtn = document.getElementById('openInviteMemberModalBtn');
+            const closeModalBtn = inviteModal.querySelector('.invite-member-close-button');
+            const memberListDiv = document.getElementById('inviteMemberList');
+            const inviteButton = document.getElementById('inviteTeamMembersActionBtn');
+            const searchInput = document.getElementById('inviteMemberSearchInput');
+
+            const members = [
+                { id: 1, name: 'Chance Septimus', email: 'chance.septimus@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'none' },
+                { id: 2, name: 'Charlie Mango', email: 'charlie.mango1990@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'none' },
+                { id: 3, name: 'Emery Philips', email: 'emery.philips89@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'invited' }, // Example: already invited
+                { id: 4, name: 'Charlie Press', email: 'charliepress_photo@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'none' },
+                { id: 5, name: 'Erin Korsgaard', email: 'erin.korsgaard@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'accepted' }, // Example: already accepted
+                { id: 6, name: 'Maria Ekstrom Bothman', email: 'maria.bothman@gmail.com', avatar: 'https://img.freepik.com/premium-vector/person-with-blue-shirt-that-says-name-person_1029948-7040.jpg?semt=ais_hybrid&w=740', invitationStatus: 'none' }
+            ];
+
+            let selectedMembers = new Set();
+
+            function renderMemberList(filterText = '') {
+                memberListDiv.innerHTML = '';
+
+                const filteredMembers = members.filter(member =>
+                    member.name.toLowerCase().includes(filterText.toLowerCase()) ||
+                    member.email.toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                filteredMembers.forEach(member => {
+                    const memberItem = document.createElement('div');
+                    memberItem.classList.add('invite-member-item');
+                    memberItem.dataset.memberId = member.id;
+
+                    let statusHtml = '';
+                    if (member.invitationStatus === 'invited') {
+                        memberItem.classList.add('invited');
+                        statusHtml = `<span class="invite-member-status-text invited-status">Đã gửi lời mời</span>`;
+                    } else if (member.invitationStatus === 'accepted') {
+                        memberItem.classList.add('accepted');
+                        statusHtml = `<span class="invite-member-status-text accepted-status">Đã chấp nhận</span>`;
+                    } else {
+                        memberItem.addEventListener('click', function () {
+                            if (!memberItem.classList.contains('invited') && !memberItem.classList.contains('accepted')) {
+                                memberItem.classList.toggle('selected');
+                                if (memberItem.classList.contains('selected')) {
+                                    selectedMembers.add(member.id);
+                                } else {
+                                    selectedMembers.delete(member.id);
+                                }
+                                updateInviteButton();
+                            }
+                        });
+                        if (selectedMembers.has(member.id)) {
+                            memberItem.classList.add('selected');
+                        }
+                    }
+
+                    memberItem.innerHTML = `
+                        <img src="${member.avatar}" alt="${member.name}" class="invite-member-avatar"> <div class="invite-member-info-section"> <div class="invite-member-name-and-email"> <div class="invite-member-name">${member.name}</div> <div class="invite-member-email-text">${member.email}</div> </div>
+                            ${statusHtml}
+                        </div>
+                    `;
+                    memberListDiv.appendChild(memberItem);
+                });
+                updateInviteButton();
+            }
+
+            function updateInviteButton() {
+                const count = selectedMembers.size;
+                inviteButton.textContent = `Invite ${count} Team Members`;
+                inviteButton.disabled = count === 0;
+            }
+
+            openModalBtn.addEventListener('click', function () {
+                selectedMembers.clear();
+                renderMemberList();
+                inviteModal.style.display = 'flex';
+            });
+
+            closeModalBtn.addEventListener('click', function () {
+                inviteModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function (event) {
+                if (event.target === inviteModal) {
+                    inviteModal.style.display = 'none';
+                }
+            });
+
+            inviteModal.querySelector('.invite-member-modal-content').addEventListener('click', function (event) {
+                event.stopPropagation();
+            });
+
+            searchInput.addEventListener('input', function () {
+                renderMemberList(searchInput.value);
+            });
+
+            inviteButton.addEventListener('click', function () {
+                if (selectedMembers.size === 0) {
+                    alert('Please select at least one member to invite.');
+                    return;
+                }
+
+                const selectedNames = [];
+                selectedMembers.forEach(memberId => {
+                    const member = members.find(m => m.id === memberId);
+                    if (member) {
+                        selectedNames.push(member.name);
+                        member.invitationStatus = 'invited';
+                    }
+                });
+
+                alert(`Inviting ${selectedMembers.size} members: ${selectedNames.join(', ')}`);
+
+                selectedMembers.clear();
+                renderMemberList();
+                inviteModal.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>

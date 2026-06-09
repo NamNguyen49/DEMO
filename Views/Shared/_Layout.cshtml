@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MRD Evaluation System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="~/css/mrd-evaluation.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Mobile (hiện trên mobile/tablet) -->
+        <div class="header-mobile">
+            <div class="header-mobile__logo">
+                <img src="~/img/logo_mrd1.png" alt="MRD Logo" class="mrd-sidebar-logo">
+            </div>
+            <button class="header-mobile__menu-btn" id="mobileMenuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- Sidebar Overlay cho mobile/tablet -->
+        <div class="sidebar-overlay" id="sidebarOverlay">
+            <div class="mobile-sidebar">
+                @await Html.PartialAsync("_Sidebar")
+            </div>
+        </div>
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="app-sidebar">
+                @await Html.PartialAsync("_Sidebar")
+            </div>
+            <!-- Main Content Area -->
+            <div class="content-wrapper">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        @await Html.PartialAsync("_Footer")
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="~/js/mrd-evaluation.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

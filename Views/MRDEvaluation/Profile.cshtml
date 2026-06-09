@@ -1,0 +1,420 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    // Sample user data - in real application this would come from controller
+    var userProfile = new {
+        Id = 1,
+        Name = "Hoàng Minh Trung",
+        Email = "trung.hoang@mrd.com",
+        Phone = "0123456789",
+        Department = "Công nghệ thông tin",
+        Position = "Nhân viên phát triển",
+        Level = "G1 - Nhân viên",
+        JoinDate = "01/01/2023",
+        Avatar = "~/img/ava.png",
+        Bio = "Nhân viên phát triển phần mềm với 3 năm kinh nghiệm trong lĩnh vực web development."
+    };
+
+    var userStats = new {
+        TotalEvaluations = 45,
+        CompletedEvaluations = 42,
+        AverageScore = 4.2,
+        OutstandingCount = 8
+    };
+
+    var userSessions = new[] {
+        new { Id = 1, Device = "Chrome - Windows", Location = "Hà Nội, Việt Nam", Time = "Hiện tại", Active = true },
+        new { Id = 2, Device = "Safari - iPhone", Location = "Hà Nội, Việt Nam", Time = "2 giờ trước", Active = false },
+        new { Id = 3, Device = "Firefox - MacOS", Location = "TP.HCM, Việt Nam", Time = "1 ngày trước", Active = false }
+    };
+
+    var userActivities = new[] {
+        new { Type = "evaluation", Title = "Hoàn thành đánh giá", Description = "Đánh giá nhân viên Nguyễn Văn A", Time = "2 giờ trước" },
+        new { Type = "login", Title = "Đăng nhập hệ thống", Description = "Từ thiết bị Chrome - Windows", Time = "3 giờ trước" },
+        new { Type = "report", Title = "Tạo báo cáo", Description = "Báo cáo đánh giá Q1 2025", Time = "1 ngày trước" },
+        new { Type = "profile", Title = "Cập nhật thông tin", Description = "Thay đổi số điện thoại", Time = "2 ngày trước" }
+    };
+}
+
+<style>
+    .main-container {
+        padding: 32px 24px;
+        /* Bỏ max-width và margin để nội dung sát sidebar */
+    }
+    .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+    .profile-nav {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+    .tab-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        color: #5f6368;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+    .tab-item.active, .tab-item:hover {
+        background: #e8eaed;
+        color: #1a73e8;
+    }
+    .profile-panels {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        padding: 32px;
+    }
+    .panel-header h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    .panel-header p {
+        color: #5f6368;
+        margin-bottom: 24px;
+    }
+    .form-group {
+        margin-bottom: 24px;
+    }
+    .form-group label {
+        font-weight: 500;
+        color: #202124;
+        margin-bottom: 8px;
+        display: block;
+    }
+    .form-control, textarea.form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #e8eaed;
+        border-radius: 8px;
+        font-size: 16px;
+        background: white;
+    }
+    .form-row {
+        display: flex;
+        gap: 16px;
+    }
+    .profile-actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 24px;
+    }
+    .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn-primary {
+        background: #1a73e8;
+        color: white;
+    }
+    .btn-outline {
+        background: transparent;
+        color: #1a73e8;
+        border: 1px solid #1a73e8;
+    }
+    .btn-outline:hover {
+        background: #1a73e8;
+        color: white;
+    }
+    .session-list, .activity-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .session-item, .activity-item {
+        display: flex;
+        align-items: center;
+        gap:10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #1a73e8;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin-right: 16px;
+    }
+    .profile-panel {
+        display: none;
+    }
+    .profile-panel.active {
+        display: block;
+    }
+
+    @@media (max-width: 900px) {
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        .main-container {
+            max-width: 98vw !important;
+            margin: 8px auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 16px !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+        .profile-content {
+            gap: 16px !important;
+        }
+        .profile-panels {
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 16px !important;
+            max-width: 98vw !important;
+            margin: 0 auto !important;
+        }
+        .profile-nav {
+            flex-direction: row !important;
+            gap: 8px !important;
+            margin-bottom: 16px !important;
+            max-width: 98vw !important;
+            overflow-x: auto !important;
+        }
+        .tab-item {
+            border-radius: 16px !important;
+            font-size: 16px !important;
+            padding: 12px 20px !important;
+        }
+        .form-row {
+            flex-direction: column !important;
+            gap: 8px !important;
+        }
+        .form-group {
+            margin-bottom: 16px !important;
+        }
+        .session-item, .activity-item {
+            border-radius: 16px !important;
+            padding: 12px !important;
+            margin-bottom: 12px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+        }
+        .btn, .btn-primary, .btn-outline {
+            border-radius: 16px !important;
+            font-size: 16px !important;
+            padding: 12px 20px !important;
+        }
+    }
+    @@media (max-width: 600px) {
+        .main-container {
+            padding: 8px 2px !important;
+            border-radius: 24px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+        .profile-panels {
+            border-radius: 24px !important;
+            padding: 8px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+        .profile-content {
+            gap: 8px !important;
+        }
+        .profile-nav {
+            gap: 4px !important;
+            margin-bottom: 8px !important;
+            margin-left: 6px;
+        }
+        .tab-item {
+            font-size: 15px !important;
+            padding: 3px 10px !important;
+            border-radius: 18px !important;
+        }
+        .form-row {
+            gap: 4px !important;
+        }
+        .form-group {
+            margin-bottom: 8px !important;
+        }
+        .session-item, .activity-item {
+            border-radius: 22px !important;
+            padding: 8px !important;
+            margin-bottom: 8px !important;
+        }
+        .btn, .btn-primary, .btn-outline {
+            font-size: 15px !important;
+            padding: 8px 12px !important;
+            border-radius: 18px !important;
+        }
+    }
+</style>
+
+<main class="main-container">
+    <div class="profile-content">
+        <div class="profile-nav">
+            <div class="tab-item active" data-target="account-panel">
+                <i class="fas fa-user"></i>
+                <span>Tài khoản</span>
+            </div>
+            <div class="tab-item" data-target="security-panel">
+                <i class="fas fa-shield-alt"></i>
+                <span>Bảo mật</span>
+            </div>
+            <div class="tab-item" data-target="activity-panel">
+                <i class="fas fa-history"></i>
+                <span>Hoạt động</span>
+            </div>
+        </div>
+        <div class="profile-panels">
+            <!-- Account Panel -->
+            <div class="profile-panel active" id="account-panel">
+                <div class="panel-header">
+                    <h3>Thông tin tài khoản</h3>
+                    <p>Quản lý thông tin cá nhân và tài khoản</p>
+                </div>
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" class="form-control" value="@userProfile.Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" value="@userProfile.Email">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" class="form-control" value="@userProfile.Phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bộ phận</label>
+                        <input type="text" class="form-control" value="@userProfile.Department" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Chức vụ</label>
+                        <input type="text" class="form-control" value="@userProfile.Position" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Giới thiệu</label>
+                    <textarea class="form-control" rows="3">@userProfile.Bio</textarea>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-outline" onclick="resetProfile()">Đặt lại</button>
+                    <button class="btn btn-primary" onclick="saveProfile()">Lưu thay đổi</button>
+                </div>
+            </div>
+            <!-- Security Panel -->
+            <div class="profile-panel" id="security-panel">
+                <div class="panel-header">
+                    <h3>Bảo mật tài khoản</h3>
+                    <p>Quản lý mật khẩu và phiên đăng nhập</p>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu hiện tại</label>
+                    <input type="password" class="form-control" placeholder="Nhập mật khẩu hiện tại">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mật khẩu mới</label>
+                        <input type="password" class="form-control" placeholder="Nhập mật khẩu mới">
+                    </div>
+                    <div class="form-group">
+                        <label>Xác nhận mật khẩu</label>
+                        <input type="password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary" onclick="changePassword()">Đổi mật khẩu</button>
+                </div>
+                <h5 style="margin-top: 2rem; margin-bottom: 1rem; color: #202124; font-weight: 600;">Phiên đăng nhập</h5>
+                <div class="session-list">
+                    @foreach (var session in userSessions)
+                    {
+                        <div class="session-item">
+                            <div>
+                                <div class="session-device">
+                                    <i class="fas fa-@(session.Active ? "desktop" : "mobile-alt")"></i>
+                                    @session.Device
+                                </div>
+                                <div class="session-location">@session.Location</div>
+                                <div class="session-time">@session.Time</div>
+                            </div>
+                            <div>
+                                @if (session.Active)
+                                {
+                                    <span class="session-active">Hiện tại</span>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-outline" onclick="terminateSession(@session.Id)" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                                        <i class="fas fa-times"></i>
+                                        Đăng xuất
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <!-- Activity Panel -->
+            <div class="profile-panel" id="activity-panel">
+                <div class="panel-header">
+                    <h3>Hoạt động gần đây</h3>
+                    <p>Lịch sử hoạt động trong hệ thống</p>
+                </div>
+                <div class="activity-list">
+                    @foreach (var activity in userActivities)
+                    {
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-@(activity.Type == "evaluation" ? "star" : activity.Type == "login" ? "sign-in-alt" : activity.Type == "report" ? "chart-bar" : "user-edit")"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">@activity.Title</div>
+                                <div class="activity-desc">@activity.Description</div>
+                                <div class="activity-time">@activity.Time</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script>
+    // Profile navigation
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabItems = document.querySelectorAll('.tab-item');
+        const panels = document.querySelectorAll('.profile-panel');
+        tabItems.forEach(item => {
+            item.addEventListener('click', function() {
+                tabItems.forEach(i => i.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                item.classList.add('active');
+                const target = item.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    });
+</script>

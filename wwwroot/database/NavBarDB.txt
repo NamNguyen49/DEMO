@@ -1,0 +1,97 @@
+{
+  "Footer": {
+    "about": {
+      "text": "A pioneer in research, design, and manufacturing of automated machinery, aiming toward smart and sustainable production.",
+      "socials": [
+        {
+          "url": "#"
+        },
+        {
+          "url": "#"
+        },
+        {
+          "url": "#"
+        },
+        {
+          "url": "#"
+        },
+        {
+          "url": "#"
+        }
+      ]
+    },
+    "contactInfo": [
+      {
+        "value": "0251 3306 861"
+      },
+      {
+        "value": "matsuya@vnmatsuya.com"
+      },
+      {
+        "value": "Lot E1, Street No.6, Ho Nai Industrial Park - Phase 2, Dong Nai"
+      },
+      {
+        "value": "www.matsuyard.vn"
+      }
+    ],
+    "quickLinks": [
+      {
+        "text": "Home",
+        "url": "#"
+      },
+      {
+        "text": "About Us",
+        "url": "#"
+      },
+      {
+        "text": "Services",
+        "url": "#"
+      },
+      {
+        "text": "Products",
+        "url": "#"
+      },
+      {
+        "text": "News",
+        "url": "#"
+      },
+      {
+        "text": "Contact",
+        "url": "#"
+      }
+    ],
+    "question": {
+      "text": "Have a question? <a href=\"#\" class=\"text-primary\">Click here</a>"
+    },
+    "bottom": {
+      "copyright": "© Copyright MATSUYA R&D Co., Ltd. All Rights Reserved.",
+      "utilityLinks": [
+        {
+          "text": "Sitemap",
+          "url": "#"
+        },
+        {
+          "text": "Terms of Service",
+          "url": "#"
+        },
+        {
+          "text": "Privacy Policy",
+          "url": "#"
+        }
+      ]
+    }
+  },
+  "Header": {
+    "contacts": [
+      {
+        "value": "0251 3936 861"
+      },
+      {
+        "value": "Matsuya@vnmatsuya.com"
+      },
+      {
+        "value": "Lot E1, Street No.6, Ho Nai Industrial Park - Dong Nai"
+      }
+    ]
+  }
+}

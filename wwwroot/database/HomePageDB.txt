@@ -1,0 +1,251 @@
+{
+  "HeroSection": {
+    "heroSlidesData": [
+      {
+        "title": "Oem Manufacturing Powered By Technology & Precision Control",
+        "description": "We provide OEM production solutions for car seat covers, blood pressure cuffs, and airbag cushions through advanced automation technologies that optimize labor, improve efficiency, and maintain precise control at every stage of production.",
+        "image": "Slide_1.jpg",
+        "learnMoreLink": "#"
+      },
+      {
+        "title": "Customized Design & Manufacturing Of Automated Machines And Production Lines",
+        "description": "We design and build automated machines and production lines tailored to customer requirements, integrating advanced technologies and AI to optimize production efficiency, reduce labor, and ensure consistent precision in every process.",
+        "image": "Slide_2.jpg",
+        "learnMoreLink": "#"
+      },
+      {
+        "title": "Optimized Production Management Software and Custom Development",
+        "description": "We provide production management software optimized for enterprise efficiency and offer customized development services tailored to specific needs, enabling smarter control and enhanced operational performance.",
+        "image": "Slide_3.png",
+        "learnMoreLink": "#"
+      }
+    ],
+    "infoPanelData": {
+      "title": "Unique Business Model",
+      "description": "We develop and design automatic machines combined with contract manufacturing, creating a unique business model with exceptional advantages to flexibly meet diverse customer needs.",
+      "link": "#"
+    },
+    "recruitmentData": {
+      "textTemplate": "Expanding innovation in <a href=\"[LINK1]\"><u>Medical</u></a>, <a href=\"[LINK2]\"><u>Mobility</u></a> and <a href=\"[LINK3]\"><u>Environmental</u></a> fields to build sustainable growth for the future.",
+      "link1": "#",
+      "link2": "#",
+      "link3": "#"
+    }
+  },
+  "WeSection": {
+    "title": "Over 40 Years of Innovation and Growth in Global Industry",
+    "subtitle": "Building on over four decades of expertise in automation, Matsuya R&D creates bespoke technologies through continuous research and creativity.",
+    "mainContent": "Guided by a spirit of continuous improvement, we pursue a sustainable manufacturing future where technology forms the foundation of intelligent production.",
+    "linkText": "READ MORE ABOUT US",
+    "linkUrl": "#",
+    "stats": [
+      {
+        "iconClass": "fas fa-globe globe-icon",
+        "value": "35%",
+        "title": "Global Market Share",
+        "description": "Matsuya R&D Vietnam produces 35% of the world’s total blood pressure cuff output, demonstrating strong OEM capabilities and reliable global supply capacity."
+      },
+      {
+        "iconClass": "fas fa-industry globe-icon",
+        "value": "41,000 m²",
+        "title": "",
+        "description": "Our 41,000 m² factory is equipped with advanced automation, smart production systems, and optimized workflows to support large-scale, high-precision OEM manufacturing."
+      }
+    ]
+  },
+  "ServiceSection": {
+    "sectionTitle": "Services We Provide",
+    "sectionSubtitle": "Matsuya R&D Vietnam provides comprehensive solutions ranging from OEM production to machinery design and production management software, helping businesses improve efficiency and optimize their operations.",
+    "buttonText": "OUR SERVICES",
+    "buttonLink": "#",
+    "services": [
+      {
+        "image": "Dịch_Vụ_1.jpg",
+        "title": "Comprehensive OEM Manufacturing",
+        "sub_title": "Matsuya R&D Vietnam combine R&D and advanced automation to produce OEM textile products including car seat covers, blood pressure cuffs, and airbags meeting global standards.",
+        "icon": "fas fa-industry",
+        "readMoreLink": "#"
+      },
+      {
+        "image": "Dịch_Vụ_2.jpg",
+        "title": "Machinery Design & Manufacturing",
+        "sub_title": "With over 40 years of expertise, Matsuya R&D Vietnam develops and manufactures automation machinery for diverse production processes, helping businesses optimize cost and efficiency.",
+        "icon": "fas fa-cogs",
+        "readMoreLink": "#"
+      },
+      {
+        "image": "Dịch_Vụ_3.png",
+        "title": "Integrated Management Software Solutions",
+        "sub_title": "Matsuya R&D Vietnam develops customized management software using AI and IoT to connect production, operations, and data for smarter and more efficient management.",
+        "icon": "fas fa-chart-line",
+        "readMoreLink": "#"
+      }
+    ]
+  },
+  "ProductSection": {
+    "sectionTitle": "Our Latest Products",
+    "sectionSubtitle": "Automated sewing machines, laser cutting systems, and high-tech equipment developed in-house by Matsuya R&D, applying advanced technologies to serve the Medical and Automotive industries.",
+    "buttonText": "VIEW ALL PRODUCTS",
+    "buttonLink": "#",
+    "products": [
+      {
+        "image": "SP1-MRD-6060θ-2L.png",
+        "name": "XYB perfect stitch electronic sewing machine",
+        "specs": "Sewing / MRD-6060G-ZL"
+      },
+      {
+        "image": "SP5-MRD-SR3008P.png",
+        "name": "Large XYB-series perfect stitch electronic sewing machine",
+        "specs": "Sewing / MRD-1800G-ZL"
+      },
+      {
+        "image": "SP3-MRD-BWT.png",
+        "name": "Fully automatic bobbin winder",
+        "specs": "Sewing / MRD-BWT"
+      },
+      {
+        "image": "SP4-MRD-L2430-3000WLS3000WLT.png",
+        "name": "Large laser cutting machine (single or twin head)",
+        "specs": "Laser / MRD-L2430-3000MLS"
+      },
+      {
+        "image": "SP1-MRD-6060θ-2L.png",
+        "name": "XYB perfect stitch electronic sewing machine",
+        "specs": "Sewing / MRD-6060G-ZL"
+      }
+    ]
+  },
+  "WhyChooseSection": {
+    "header": {
+      "subTitle": "Why Choose Matsuya R&D Vietnam",
+      "title": "When R&D and Manufacturing Work Together to Create Competitive Advantage"
+    },
+    "images": {
+      "mainImage": "HìnhVuông.jpg",
+      "secondaryImage": "Hìnhchữnhật.jpg"
+    },
+    "stats": [
+      {
+        "number": "40+",
+        "text": "Years of History & Growth"
+      },
+      {
+        "number": "30+",
+        "text": "Years of Experience in Automotive Components"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "why-mic-content",
+        "title": "Innovation Center (MIC)",
+        "mobileId": "mobile-mic",
+        "description": "Matsuya R&D Vietnam focuses on research and development with the Matsuya Innovation Center (MIC) located inside the factory. MIC is where technological concepts are developed, tested, and applied into production, creating a strong foundation for continuous innovation across all operations. <br></br> By unifying R&D and manufacturing in one location, we shorten testing cycles, reduce costs, and apply advanced technologies more efficiently. This approach helps Matsuya R&D Vietnam improve productivity, accelerate innovation, and maintain leadership in smart automation.",
+        "button_text": "LEARN MORE ABOUT MIC",
+        "link": "#"
+      },
+      {
+        "id": "why-rd-content",
+        "title": "R&D and Manufacturing",
+        "mobileId": "mobile-rd",
+        "description": "Matsuya R&D Vietnam integrates research, development, and manufacturing into a unified, closed-loop process, creating a highly flexible and efficient operating model. We design, build, and run our own automated machinery, giving us full control over quality, lead time, and cost for every product. <br></br> With an experienced R&D engineering team and a modern production system, we can rapidly turn technological ideas into reality while providing customers with optimized solutions, high precision, and long-term value across diverse manufacturing sectors.",
+        "button_text": "ABOUT US",
+        "link": "#"
+      },
+      {
+        "id": "why-sustainability-content",
+        "title": "Sustainability",
+        "mobileId": "mobile-sus",
+        "description": "Matsuya R&D Vietnam is committed to building a green manufacturing foundation, applying advanced automated machinery and environmentally friendly technologies. Our factory operates under strict environmental standards, focusing on energy efficiency, reduced emissions, and responsible resource usage across all production stages. <br></br> With a closed-loop production model and continuous technological innovation, Matsuya R&D Vietnam aims to create sustainable value by aligning economic growth with the responsibility of protecting the planet for future generations.",
+        "button_text": "ENVIRONMENTAL INITIATIVES",
+        "link": "#"
+      }
+    ]
+  },
+  "StrategicSection": {
+    "header": {
+      "title": "Strategic Fields",
+      "description1": "Matsuya R&D Vietnam focuses on expanding its presence in key sectors such as Medical, Mobility, Energy, and Environment.",
+      "description2": "Powered by advanced technology and strong R&D capabilities, we aim for sustainable growth by increasing production capacity, enhancing operational efficiency, and creating long-term value for society."
+    },
+    "images": {
+      "mainImage": "IMG_5428.png",
+      "bgLogo": "matsuya.png"
+    },
+    "buttons": [
+      {
+        "text": "Mobility",
+        "link": "#"
+      },
+      {
+        "text": "Medical",
+        "link": "#"
+      }
+    ]
+  },
+  "CertificateSection": {
+    "header": {
+      "title": "Certificate",
+      "subtitle": "With over four decades of experience and a wide global network, we continuously raises manufacturing standards, earning international certifications and the trust of leading global brands."
+    },
+    "certificates": [
+      {
+        "id": "1",
+        "imgUrl": "全自动模切机_img_.png.webp"
+      },
+      {
+        "id": "2",
+        "imgUrl": "分切机(2)_img_.png.webp"
+      },
+      {
+        "id": "3",
+        "imgUrl": "2(4).webp"
+      },
+      {
+        "id": "4",
+        "imgUrl": "4(4).webp"
+      },
+      {
+        "id": "5",
+        "imgUrl": "6(4).webp"
+      }
+    ]
+  },
+  "NewsSection": {
+    "header": {
+      "title": "Latest News",
+      "subtitle": "Stay updated with our latest activities, projects, and technological innovations."
+    },
+    "articles": [
+      {
+        "id": "1",
+        "image": "blog1.jpg",
+        "day": "10",
+        "month": "Dec 20",
+        "category": "News",
+        "title": "Matsuya R&D Vietnam Inaugurates Its 6th Factory in Dong Nai",
+        "excerpt": "On September 8, Matsuya R&D Vietnam inaugurated its sixth factory at Ho Nai Industrial Park, Dong Nai, attended by provincial leaders Huynh Thanh Binh and Vo Van Phi.",
+        "link": "#"
+      },
+      {
+        "id": "2",
+        "image": "Blog2.jpg",
+        "day": "08",
+        "month": "Dec 20",
+        "category": "News",
+        "title": "Visiting the Blood Pressure Cuff Production Line at Matsuya R&D Vietnam",
+        "excerpt": "Experience the modern, precise, and internationally certified production process that showcases Matsuya R&D Vietnam's advanced technological capability.",
+        "link": "#"
+      },
+      {
+        "id": "3",
+        "image": "Blog3.jpg",
+        "day": "06",
+        "month": "Dec 20",
+        "category": "News",
+        "title": "41,000 m² Factory at Matsuya R&D Vietnam",
+        "excerpt": "With an impressive scale and advanced automation system, the 41,000 m² factory represents a major milestone in Matsuya R&D Vietnam's expansion of manufacturing capabilities.",
+        "link": "#"
+      }
+    ]
+  }
+}

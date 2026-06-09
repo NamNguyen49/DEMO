@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRDVTT</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* LƯU Ý: @Url.Content("~/img/backvtt.jpg")
+            chỉ hoạt động trong môi trường ASP.NET MVC/Razor. */
+            /* Nếu bạn chạy HTML thuần, cần thay bằng đường dẫn tương đối hoặc tuyệt đối: */
+            /* background-image: url("./img/backvtt.jpg"); */
+            /* hoặc background-image: url("/img/backvtt.jpg"); */
+            background-image: url("@Url.Content("~/img/backvtt.jpg")");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 0px 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            height: 55px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+
+        }
+
+        .navbar .logo {
+            height: 57px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar .nav-links ul li {
+            margin-left: 15px;
+        }
+
+        .navbar .nav-links ul li a:hover {
+            color: #1C274C;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .navbar .nav-links ul li a {
+            color: #1C274C;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 17px;
+            padding: 8px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+        }
+
+        .navbar .nav-links ul li.active a {
+            padding: 8px;
+            background-color: #FFFFFF;
+            color: #1C274C;
+            border-radius: 8px;
+        }
+
+        .dashboard-container {
+            padding: 20px;
+            max-width: 80%;
+            margin: 25px auto;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3px;
+
+
+        }
+
+        .dashboard-header .total-time {
+            font-size: 28px;
+            font-weight: 600;
+            color: black;
+            display: flex;
+            align-items: center;
+        }
+
+        .dashboard-header .total-time span {
+            color: #007bff;
+            margin-left: 5px;
+        }
+
+        .dashboard-header .total-time .material-icons {
+            margin-right: 12px;
+            color: #666;
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+
+        .dashboard-header .action-buttons .btn {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #495057;
+            font-weight: 500;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .dashboard-header .action-buttons .btn:hover {
+            background-color: #dee2e6;
+        }
+
+        .dashboard-header .action-buttons .btn.primary {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .dashboard-header .action-buttons .btn.primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .dashboard-header .action-buttons .btn.secondary {
+            background-color: #17A2B8;
+            color: white;
+            border-color: #17A2B8;
+        }
+
+        .dashboard-header .action-buttons .btn.secondary:hover {
+            background-color: #0f8c9f;
+            border-color: #0f8c9f;
+        }
+
+        .dashboard-header .action-buttons .btn.file {
+            background-color: #5a6268;
+
+            color: white;
+            border-color: #5a6268;
+        }
+
+        .dashboard-header .action-buttons .btn.file:hover {
+            background-color: #444b50;
+            border-color: #444b50;
+        }
+
+        .dashboard-header .action-buttons .btn .material-icons {
+            font-size: 20px;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+
+        .project-list-controls {
+            margin-bottom: 15px;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .project-list-controls .list-type-nav {
+            display: flex;
+            background-color: #EEEEEE;
+            border-radius: 8px;
+            padding: 4px;
+            gap: 15px;
+            width: 11%;
+            overflow: hidden;
+        }
+
+        .project-list-controls .list-type-nav span {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-right: 0;
+            font-size: 16px;
+            font-weight: 500;
+
+            background-color: transparent;
+            color: #495057;
+            border: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .project-list-controls .list-type-nav span:hover:not(.active) {
+            background-color: #E0E0E0;
+            color: #212529;
+        }
+
+        .project-list-controls .list-type-nav span.active {
+            background-color: #343A40;
+            color: white;
+        }
+
+        .project-list-controls .list-type-nav span.active:hover {
+            background-color: #23272B;
+            color: white;
+        }
+
+        .project-table-header {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.5fr 2fr 0.7fr 1.5fr;
+            gap: 10px;
+            padding: 12px 10px;
+            font-weight: bold;
+            color: #002D58;
+            vertical-align: middle;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .project-table-header>div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .project-table-header .col-name,
+        .project-table-header .col-executor,
+        .project-table-header .col-plan,
+        .project-table-header .col-completion,
+        .project-table-header .col-deadline {
+            cursor: pointer;
+        }
+
+        .project-table-header .sort-icon {
+            font-size: 1.1em;
+            color: #999;
+            transition: color 0.2s ease;
+        }
+
+        .project-table-header .col-name:hover .sort-icon,
+        .project-table-header .col-executor:hover .sort-icon,
+        .project-table-header .col-plan:hover .sort-icon,
+        .project-table-header .col-completion:hover .sort-icon,
+        .project-table-header .col-deadline:hover .sort-icon {
+            color: #333;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.5fr 2fr 0.8fr 1.5fr;
+            gap: 30px;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            font-size: 16px;
+            background-color: #f0f8ff;
+            transition: background-color 0.2s;
+
+        }
+
+        .project-row:hover {
+            background-color: #f0f8ff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+
+
+        .project-row:last-child {
+            border-bottom: none;
+        }
+
+        .project-row>div {
+            padding: 2px 0;
+        }
+
+        .project-row .project-name {
+            font-weight: 700;
+            color: #EE4E13;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-name2 {
+            font-weight: 500;
+            color: #337AB7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-row .project-name .material-icons.expand-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .project-row .project-name .material-icons.expand-icon.rotated {
+            transform: rotate(90deg);
+        }
+
+
+        .project-row .executor,
+        .project-row .plan-dates,
+        .project-row .deadline {
+            color: #337AB7;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .project-row.project-subtask {
+            background-color: #fff;
+            border-left: 3px solid #e0e0e0;
+            display: none;
+        }
+
+        .project-row.project-subtask.visible {
+            display: grid;
+        }
+
+        .project-row.project-subtask:hover {
+            background-color: #f8f9fa;
+
+        }
+
+        .project-row.project-subtask .project-name.indented {
+            margin-left: 5px;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+        }
+
+        .project-row.project-subtask .project-name.indented .material-icons {
+            font-size: 0.9em;
+            color: #999;
+            vertical-align: middle;
+        }
+
+
+        .completion-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-bar-container {
+            width: 70px;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #28a745;
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+
+        .percentage-pill,
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .percentage-pill {
+            background-color: #28a745;
+            min-width: 45px;
+        }
+
+        .status-pill.completed {
+            background-color: #28a745;
+        }
+
+        .status-pill.in_progress {
+            background-color: #007bff;
+        }
+
+        .status-pill.delayed {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+
+
+        .completion-text {
+            font-size: 0.85em;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .project-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .project-actions .btn-action {
+            background-color: #f2f4f6;
+            border: 1px solid #dcdfe3;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #495057;
+            font-weight: 500;
+            white-space: nowrap;
+
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .project-actions .btn-action:hover {
+            background-color: #e6e9ed;
+            border-color: #cfd2d6;
+        }
+
+        .project-actions .btn-action.primary-action {
+            background-color: #28A745;
+            color: white;
+            border-color: #28A745;
+
+        }
+
+        .project-actions .btn-action.edit {
+            background-color: #1870FD;
+            color: white;
+            border-color: #1870FD;
+
+        }
+
+        .project-actions .btn-action.edit:hover {
+            background-color: #0c60e9;
+            border-color: #0c60e9;
+        }
+
+        .project-actions .btn-action-detail {
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            font-weight: 500;
+            white-space: nowrap;
+
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border: none;
+
+        }
+
+        .project-actions .btn-action-detail:hover {
+            background-color: #cdf5d0;
+            border-color: #cdf5d0;
+        }
+
+
+
+        .project-actions .btn-action-edit {
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            font-weight: 500;
+            white-space: nowrap;
+
+            background-color: #E3F2FD;
+            color: #1565C0;
+            border: none;
+
+        }
+
+        .project-actions .btn-action-edit:hover {
+            background-color: #c8e4f8;
+            border-color: #c8e4f8;
+        }
+
+        .project-actions .btn-action .material-icons {
+            font-size: 1.5em;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+
+
+        .col-deadline,
+        .deadline {
+            text-align: left;
+        }
+
+        .col-completion,
+        .completion-status {
+            justify-content: flex-start;
+        }
+
+        .col-actions {
+            text-align: right;
+        }
+
+        .deadline .estimated-time.red-text {
+            color: #dc3545;
+        }
+
+        .deadline .actual-time,
+        .deadline .estimated-time {
+            color: inherit;
+        }
+
+        .completion-date-text {
+            font-weight: 600;
+            ;
+            font-size: 16px;
+            color: #337AB7;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        .delay-text-info {
+            font-size: 0.8em;
+            color: #dc3545;
+            font-weight: 600;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        .hidden-view {
+            display: none !important;
+        }
+
+        .divLogo {
+            padding: 2px 20px;
+            background-color: #fff;
+        }
+
+        #vis_timeline_here {
+            width: 100%;
+            height:100%;
+            min-height: 500px ;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            background-color: white;
+        }
+        .vis-group {
+            background-color: #F8F8F8;
+            font-weight: 500;
+            color: #202124;
+            padding-left: 16px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .vis-group:hover {
+            background-color: #F0F0F0;
+        }
+
+        .vis-group.project-color-hung {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .vis-group.project-color-nam {
+            background-color: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .vis-group.project-color-viethung {
+            background-color: #FFEBEE;
+            color: #B71C1C;
+        }
+
+        .vis-item.vis-range {
+            border-width: 1px;
+            border-style: solid;
+            background-color: #6200EE;
+            color: white;
+            font-size: 13px;
+            padding: 4px 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            min-width: 10%;
+        }
+        .vis-item.vis-range:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(-1px);
+        }
+        .vis-item.project-color-hung {
+            background-color: #4CAF50 !important;
+            border-color: #388E3C !important;
+            color: white !important;
+        }
+        .vis-item.project-color-nam {
+            background-color: #2196F3 !important;
+            border-color: #1976D2 !important;
+            color: white !important;
+        }
+        .vis-item.project-color-viethung {
+            background-color: #F44336 !important;
+            border-color: #D32F2F !important;
+            color: white !important;
+        }
+
+
+        .vis-item.completed {
+            background-color: #66BB6A !important;
+            border-color: #4CAF50 !important;
+        }
+
+        .vis-item.in_progress {
+            background-color: #64B5F6 !important;
+            border-color: #2196F3 !important;
+        }
+
+        .vis-item.delayed {
+            background-color: #EF5350 !important;
+            border-color: #F44336 !important;
+        }
+
+      .vis-tooltip {
+            background-color: #2e3032 !important; /* Đặt lại màu nền đen đậm */
+            color: #FFFFFF;
+            font-weight: bold;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+            font-size: 14px;
+            line-height: 1.4;
+            max-width: 90%;
+            z-index: 99999 !important; /* Tăng z-index và thêm !important */
+            text-align: left;
+            white-space: normal;
+            position: fixed !important;
+        }
+
+        .vis-tooltip p {
+            margin: 6px 0;
+            color: #FFFFFF;
+            font-weight: normal;
+            font-size: 13px;
+        }
+
+        .vis-tooltip p:last-child {
+            margin-bottom: 0;
+        }
+        .vis-inner{
+            font-weight: 700;
+            color: #EE4E13;
+            cursor: pointer;
+        }
+        .vis-time-axis .vis-text{
+            font-weight: 600;
+            color: black !important;
+        }
+        .vis-item .vis-item-content {
+            font-size:15px
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 25%;
+            @* max-height: 80%; *@
+            transform: scale(0.95);
+            opacity: 0;
+            animation: fadeInScale 0.3s forwards;
+            position: relative;
+        }
+
+        @@keyframes fadeInScale {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #757575;
+        }
+
+        .modal-body label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #424242;
+        }
+
+        .modal-body input[type="text"],
+        .modal-body input[type="date"],
+        .modal-body input[type="number"],
+        .modal-body select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 6px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .modal-body input[type="text"]:focus,
+        .modal-body input[type="date"]:focus,
+        .modal-body input[type="number"]:focus,
+        .modal-body select:focus {
+            border-color: #2196F3;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+
+       .modal-footer button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s, box-shadow 0.2s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+        }
+
+        .modal-footer .btn-cancel {
+            background-color: #f0f0f0;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+
+        .modal-footer .btn-cancel:hover {
+            background-color: #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-footer .btn-delete {
+            background-color: #ef5350;
+            /* Material Red */
+            color: white;
+            border: none;
+        }
+
+        .modal-footer .btn-delete:hover {
+            background-color: #d32f2f;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-footer .btn-save {
+            background-color: #2196F3;
+            /* Material Blue */
+            color: white;
+            border: none;
+        }
+
+        .modal-footer .btn-save:hover {
+            background-color: #1976D2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input[readonly] {
+  background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+  color: #5f6368;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+cursor: not-allowed;
+  outline: none;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.project-subtask.dragging {
+    opacity: 0.5;
+}
+
+.project-subtask.drag-over {
+    border: 2px dashed #007bff;
+}
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="divLogo">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#"><span class="material-icons">pie_chart</span> Báo cáo</a></li>
+                <li class="active"><a href="#"><span class="material-icons">dashboard</span> Dự án tổng </a></li>
+                <li><a href="#"><span class="material-icons">assignment</span> Dự án</a></li>
+                <li><a href="#"><span class="material-icons">calendar_month</span> Ngày làm việc</a></li>
+                <li><a href="#"><span class="material-icons">work</span> Công việc</a></li>
+                <li><a href="#"><span class="material-icons">settings</span> Cài đặt</a></li>
+                <li><a href="#"><span class="material-icons">logout</span> Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="total-time">
+                <span class="material-icons">arrow_back</span> Tổng thời gian công việc: <span>1485 giờ 50
+                    phút</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn primary"><span class="material-icons">add</span> Thêm</button>
+                <button class="btn secondary"><span class="material-icons">trending_up</span> Tiến độ</button>
+                <button class="btn file"><span class="material-icons">folder</span> File</button>
+                <button class="btn "><span class="material-icons">filter_list</span> Lọc</button>
+            </div>
+        </div>
+
+        <div class="project-list-controls">
+            <div class="list-type-nav">
+                <span class="active" id="tab-list">Danh sách</span>
+                <span id="tab-calendar">Lịch</span>
+            </div>
+        </div>
+
+        <div class="project-table-header " id="project-table-header">
+            <div class="col-name">
+                <span class="header-text">Tên dự án</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-executor">
+                <span class="header-text">Thực hiện</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-plan">
+                <span class="header-text">Kế hoạch</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-completion">
+                <span class="header-text">Mức độ hoàn thành</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-deadline">
+                <span class="header-text">Kỳ hạn</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-actions"></div>
+        </div>
+
+        <div class="project-list view-content" id="project-list-container">
+        </div>
+        <div id="calendar-view-container" class="view-content hidden-view">
+            <div id="vis_timeline_here"></div>
+        </div>
+    </main>
+
+    <div id="editTaskModal" class="modal-overlay hidden-view">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Chỉnh sửa công việc</h3>
+                <button class="modal-close-btn" id="closeEditModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editTaskId">
+                <input type="hidden" id="editTaskProjectId">
+
+                <label for="taskName">Công việc:</label>
+                <input type="text" id="taskName" required>
+
+                <label for="taskExecutor">Người thực hiện:</label>
+                <input type="text" id="taskExecutor" readonly>
+
+                <label for="taskPlanStart">Ngày bắt đầu kế hoạch:</label>
+                <input type="date" id="taskPlanStart" required>
+
+                <label for="taskPlanEnd">Ngày kết thúc kế hoạch:</label>
+                <input type="date" id="taskPlanEnd" required>
+
+                <label for="taskPercentage">Mức độ hoàn thành (%):</label>
+                <input type="number" id="taskPercentage" min="0" max="100">
+
+                <label for="taskCompletionDate">Ngày hoàn thành :</label>
+                <input type="date" id="taskCompletionDate">
+
+                <label for="taskDeadline">Kỳ hạn :</label>
+                <input type="text" id="taskDeadline">
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn-delete" id="deleteTask"><span class="material-icons">delete</span>
+                    Xóa</button>
+                @* <button class="btn-cancel" onclick="closeEditModal()">Hủy</button> *@
+                <button class="btn-save" id="saveTaskChanges"><span class="material-icons">save</span>
+                    Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/locale/vi.js"></script>
+
+
+   <script>
+
+window.projectsData = [
+    {
+        id: 'p1',
+        name: 'RV0000 - Hung Task',
+        executor: '4076 - Đỗ Quang Hùng',
+        planDates: '26/06/2025 - 27/06/2025',
+        deadline: '27/06/2025',
+        completion: {
+            percentage: 100,
+            statusText: 'Đã hoàn thành',
+            statusType: 'completed',
+            completionDate: '29/06/2025',
+            delayDays: null
+        },
+        colorClass: 'project-color-hung',
+        tasks: [
+            {
+                id: 't1_1',
+                name: 'Chỉnh sửa nội dung PAS -> CAS',
+                executor: '4076 - Đỗ Quang Hùng',
+                planDates: '26/06/2025 - 26/06/2025',
+                deadline: '00:50/00:30',
+                completion: {
+                    percentage: 100,
+                    statusText: 'Đã hoàn thành',
+                    statusType: 'completed',
+                    completionDate: '29/06/2025',
+                    delayDays: null
+                },
+            },
+            {
+                id: 't1_2',
+                name: 'Tạo báo cáo tuần',
+                executor: '4076 - Đỗ Quang Hùng',
+                planDates: '30/06/2025 - 01/07/2025',
+                deadline: '09:00/16:00',
+                completion: {
+                    percentage: 60,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+            },
+            {
+                id: 't1_3',
+                name: 'Review tài liệu mới',
+                executor: '4076 - Đỗ Quang Hùng',
+                planDates: '27/06/2025 - 29/06/2025',
+                deadline: '00:50/00:30',
+                completion: {
+                    percentage: 95,
+                    statusText: 'Hoàn thành trễ hạn',
+                    completionDate: '30/06/2025',
+                    statusType: 'delayed',
+                    delayDays: 1
+                },
+            }
+        ]
+    },
+    {
+        id: 'p2',
+        name: 'RV0000 - Nam Task',
+        executor: '5931 - admin',
+        planDates: '01/01/2025 - 03/01/2025',
+        deadline: '03/01/2025',
+        completion: {
+            percentage: 100,
+            statusText: 'Đã hoàn thành',
+            statusType: 'completed',
+            completionDate: '03/01/2025',
+            delayDays: null
+        },
+        colorClass: 'project-color-nam',
+        tasks: [
+            {
+                id: 't2_1',
+                name: 'Phân tích yêu cầu khách hàng',
+                executor: '5931 - admin',
+                planDates: '01/01/2025 - 02/01/2025',
+                deadline: '08:00/08:00',
+                completion: {
+                    percentage: 90,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+            },
+            {
+                id: 't2_2',
+                name: 'Thiết kế cơ sở dữ liệu',
+                executor: '5931 - admin',
+                planDates: '02/01/2025 - 03/01/2025',
+                deadline: '10:00/12:00',
+                completion: {
+                    percentage: 50,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+            },
+            {
+                id: 't2_3',
+                name: 'Thiết kế giao diện',
+                executor: '5931 - admin',
+                planDates: '27/06/2025 - 28/06/2025',
+                deadline: '06:00/05:00',
+                completion: {
+                    percentage: 50,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+            }
+        ]
+    },
+    {
+        id: 'p3',
+        name: 'RV0000 - Viet Hung Task',
+        executor: '3939 - Hoàng Việt Hưng',
+        planDates: '01/01/2025 - 03/01/2025',
+        deadline: '03/01/2025',
+        completion: {
+            percentage: 80,
+            statusText: 'Đang tiến hành',
+            statusType: 'in_progress',
+            completionDate: null,
+            delayDays: null
+        },
+        colorClass: 'project-color-viethung',
+        tasks: [
+            {
+                id: 't3_1',
+                name: 'Kiểm thử module A',
+                executor: '3939 - Hoàng Việt Hưng',
+                planDates: '01/01/2025 - 02/01/2025',
+                deadline: '00:50/00:30',
+                completion: {
+                    percentage: 100,
+                    statusText: 'Đã hoàn thành',
+                    statusType: 'completed',
+                    completionDate: '02/01/2025',
+                    delayDays: null
+                },
+            },
+            {
+                id: 't3_2',
+                name: 'Viết tài liệu hướng dẫn',
+                executor: '3939 - Hoàng Việt Hưng',
+                planDates: '02/01/2025 - 03/01/2025',
+                deadline: '00:50/00:30',
+                completion: {
+                    percentage: 20,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+            }
+        ]
+    }
+];
+
+
+
+const VisTimelineView = (() => {
+    let visTimeline = null;
+    let visItems = null;
+    let visGroups = null;
+
+    const MIN_TASK_DURATION_MS = 24 * 60 * 60 * 1000; // 1 ngày
+
+    // --- Utility Functions ---
+    function parseDateForVis(dateString) {
+        if (!dateString) return null;
+        // Try parsing with DD/MM/YYYY format
+        let m = moment(dateString, "DD/MM/YYYY");
+        if (m.isValid()) {
+            return m.toDate();
+        }
+        // If not DD/MM/YYYY, try parsing with YYYY-MM-DD format (from HTML date input)
+        m = moment(dateString, "YYYY-MM-DD");
+        if (m.isValid()) {
+            return m.toDate();
+        }
+        console.warn(`[parseDateForVis] Could not parse date string: ${dateString}`);
+        return null; // Return null if unable to parse
+    }
+
+    function formatDateFromYYYYMMDD(date) {
+        if (!date) return '';
+        const m = moment(date);
+        return m.format("DD/MM/YYYY");
+    }
+
+    function formatDateToYYYYMMDD(date) {
+        if (!date) return '';
+        const m = moment(date);
+        return m.format("YYYY-MM-DD");
+    }
+
+    function checkMinDuration(startDate, endDate) {
+        if (!(startDate instanceof Date) || isNaN(startDate.getTime())) {
+            console.error(`[checkMinDuration] Invalid startDate: ${startDate}`);
+            return false;
+        }
+        if (!(endDate instanceof Date) || isNaN(endDate.getTime())) {
+            console.error(`[checkMinDuration] Invalid endDate: ${endDate}`);
+            return false;
+        }
+        // Tính số ngày giữa start và end (end là exclusive cho Vis.js)
+        const durationDays = moment(endDate).diff(moment(startDate), 'days');
+        return durationDays >= 1;
+    }
+
+    // Function to find a valid start date for a task within a group
+    function findValidStartTimeInGroup(movingItemId, groupId, proposedStart, proposedEnd) {
+        console.log(`[findValidStartTimeInGroup] BẮT ĐẦU cho công việc ${movingItemId} trong nhóm ${groupId}. Đề xuất: ${formatDateFromYYYYMMDD(proposedStart)} - ${formatDateFromYYYYMMDD(proposedEnd)}`);
+        const durationDays = moment(proposedEnd).diff(moment(proposedStart), 'days');
+        let currentProposedStart = moment(proposedStart).startOf('day');
+        let currentProposedEnd = moment(currentProposedStart).add(durationDays, 'days');
+
+        let overlapDetected = false;
+        let iterationCount = 0;
+        const MAX_ITERATIONS = 100;
+
+        do {
+            overlapDetected = false;
+            const tasksInGroup = visItems.get({
+                filter: item => item.group === groupId && item.id !== movingItemId
+            }).sort((a, b) => moment(a.start).valueOf() - moment(b.start).valueOf());
+
+            for (const otherTask of tasksInGroup) {
+                const otherStart = moment(otherTask.start).startOf('day');
+                const otherEnd = moment(otherTask.end).startOf('day'); // end exclusive
+                if (currentProposedStart.isBefore(otherEnd) && currentProposedEnd.isAfter(otherStart)) {
+                    console.warn(`[findValidStartTimeInGroup] PHÁT HIỆN CHỒNG CHÉO với ${otherTask.id}. Đẩy sang ngày: ${otherEnd.format('DD/MM/YYYY')}`);
+                    currentProposedStart = otherEnd.clone();
+                    currentProposedEnd = moment(currentProposedStart).add(durationDays, 'days');
+                    overlapDetected = true;
+                    break;
+                }
+            }
+            iterationCount++;
+        } while (overlapDetected && iterationCount < MAX_ITERATIONS);
+
+        console.log(`[findValidStartTimeInGroup] KẾT THÚC cho công việc ${movingItemId}. Vị trí hợp lệ cuối cùng: ${currentProposedStart.format('DD/MM/YYYY')} - ${currentProposedEnd.format('DD/MM/YYYY')}`);
+        return { start: currentProposedStart.toDate(), end: currentProposedEnd.toDate() };
+    }
+
+
+    function reorderTasksInGroup(groupId) {
+        console.log(`[reorderTasksInGroup] START reordering for group ${groupId}`);
+        const groupTasks = visItems.get({
+            filter: function (item) {
+                return item.group === groupId;
+            }
+        }).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+
+        console.log(`[reorderTasksInGroup] Tasks in group ${groupId} (sorted initially):`, groupTasks.map(t => `${t.id}: ${formatDateFromYYYYMMDD(t.start)} - ${formatDateFromYYYYMMDD(t.end)}`));
+
+        let currentTime = null; // Represents the *next available start time*
+        const updatesForVisItems = [];
+        const updatesForProjectsData = [];
+
+        groupTasks.forEach(task => {
+            let newStart = task.start;
+            let newEnd = task.end;
+            let originalDurationMs = new Date(task.end).getTime() - new Date(task.start).getTime();
+
+            // If this is not the first task AND there's a currentTime (i.e., a previous task)
+            if (currentTime !== null && newStart.getTime() < currentTime) { // Only adjust if current task starts before next available slot
+                newStart = moment(currentTime).toDate();
+                newEnd = moment(newStart).add(originalDurationMs, 'milliseconds').toDate();
+
+                console.log(`[reorderTasksInGroup] Task ${task.id}: Adjusting to new start: ${formatDateFromYYYYMMDD(newStart)}`);
+            } else if (currentTime === null) {
+                // First task, keep its original position
+                console.log(`[reorderTasksInGroup] Task ${task.id}: First task. Original start: ${formatDateFromYYYYMMDD(newStart)}`);
+            } else {
+                // Task is already after or at currentTime, no adjustment needed here (it was likely moved by user)
+                console.log(`[reorderTasksInGroup] Task ${task.id}: No reorder needed based on previous task. Current: ${formatDateFromYYYYMMDD(newStart)}`);
+            }
+
+
+            // Check if update is actually needed for Vis.js item
+            const currentVisItem = visItems.get(task.id);
+            const isVisItemDifferent = currentVisItem &&
+                                        (newStart.getTime() !== currentVisItem.start.getTime() ||
+                                         newEnd.getTime() !== currentVisItem.end.getTime());
+
+            // Get original project data task for comparison
+            const currentProject = window.projectsData.find(p => p.id === groupId);
+            const currentProjectsDataTask = currentProject?.tasks.find(t => t.id === task.id);
+
+            // Calculate actual end date for projectsData (subtract 1 day from Vis.js end date)
+            const actualEndForProjectsData = moment(newEnd).subtract(1, 'days').toDate();
+            const originalPlanStartStr = currentProjectsDataTask ? currentProjectsDataTask.planDates.split(' - ')[0] : null;
+            const originalPlanEndStr = currentProjectsDataTask ? currentProjectsDataTask.planDates.split(' - ')[1] : null;
+
+            const isProjectsDataDifferent = currentProjectsDataTask &&
+                                            (formatDateFromYYYYMMDD(newStart) !== originalPlanStartStr ||
+                                             formatDateFromYYYYMMDD(actualEndForProjectsData) !== originalPlanEndStr);
+
+            if (isVisItemDifferent || isProjectsDataDifferent) {
+                console.log(`[reorderTasksInGroup] Update calculated for task ${task.id}. New Start: ${formatDateFromYYYYMMDD(newStart)}, New End (Vis): ${formatDateFromYYYYMMDD(newEnd)}`);
+                updatesForVisItems.push({
+                    id: task.id,
+                    start: newStart,
+                    end: newEnd,
+                    // Note: className and originalTaskData are not strictly needed here for just position updates
+                    // But if you re-render with renderProjects(), they'd be regenerated from projectsData anyway.
+                    // For direct visItems.update, better to include them if they might change.
+                    className: `${currentProject.colorClass || ''} ${currentProjectsDataTask?.completion.statusType || ''}`.trim(),
+                    originalTaskData: { ...currentProjectsDataTask, planDates: `${formatDateFromYYYYMMDD(newStart)} - ${formatDateFromYYYYMMDD(actualEndForProjectsData)}` }
+                });
+
+                if (currentProjectsDataTask) {
+                    updatesForProjectsData.push({
+                        id: task.id,
+                        groupId: groupId, // Store groupId to find correct project later
+                        planDates: `${formatDateFromYYYYMMDD(newStart)} - ${formatDateFromYYYYMMDD(actualEndForProjectsData)}`
+                    });
+                }
+            } else {
+                console.log(`[reorderTasksInGroup] Task ${task.id} already in correct position. No update needed.`);
+            }
+
+            // Update currentTime for the next task: it's the *new* end date of the current task.
+            currentTime = newEnd.getTime();
+        });
+
+        if (updatesForVisItems.length > 0) {
+            visItems.update(updatesForVisItems);
+            console.log(`[reorderTasksInGroup] visItems updated with ${updatesForVisItems.length} changes. Details:`, updatesForVisItems.map(u => `${u.id}: ${formatDateFromYYYYMMDD(u.start)} - ${formatDateFromYYYYMMDD(u.end)}`));
+
+            updatesForProjectsData.forEach(update => {
+                const project = window.projectsData.find(p => p.id === update.groupId);
+                if (project) {
+                    const task = project.tasks.find(t => t.id === update.id);
+                    if (task) {
+                        task.planDates = update.planDates;
+                        console.log(`[reorderTasksInGroup] Updated window.projectsData for task ${task.id}: ${task.planDates}`);
+                    }
+                }
+            });
+            // NO window.renderProjects() CALL HERE. visItems.update() handles the visual update.
+        } else {
+            console.log("[reorderTasksInGroup] No updates needed for visItems or window.projectsData in group " + groupId + ".");
+        }
+        console.log(`[reorderTasksInGroup] END reordering for group ${groupId}`);
+    }
+
+    function transformDataForVisTimeline(data) {
+        console.log("[transformDataForVisTimeline] START transforming data.");
+        const groups = [];
+        const items = [];
+
+        data.forEach(project => {
+            groups.push({
+                id: project.id,
+                content: project.name,
+                className: project.colorClass
+            });
+
+            project.tasks.forEach(task => {
+                const dates = task.planDates.split(' - ');
+                let startDateVis = parseDateForVis(dates[0]);
+                let endDateVis = parseDateForVis(dates[1]);
+
+                if (!startDateVis || !endDateVis) {
+                    console.warn(`[transform] Skipping task ${task.id} due to invalid dates: Start=${dates[0]}, End=${dates[1]}`);
+                    return;
+                }
+
+                // Vis.js end date is 0h of the next day relative to the actual end date
+                endDateVis = moment(endDateVis).add(1, 'days').toDate();
+
+                const combinedCssClass = `${project.colorClass || ''} ${task.completion.statusType || ''}`.trim();
+
+                items.push({
+                    id: task.id,
+                    group: project.id,
+                    content: task.name,
+                    start: startDateVis,
+                    end: endDateVis,
+                    type: 'range',
+                    className: combinedCssClass,
+                    originalTaskData: { ...task },
+                    originalProjectData: { ...project }
+                });
+            });
+        });
+
+        console.log("[transformDataForVisTimeline] END transforming data. Groups:", groups.length, "Items:", items.length);
+        return { groups, items };
+    }
+
+    // --- Modal Functions ---
+    function openEditModal(itemId) {
+        const modal = document.getElementById('editTaskModal');
+        const currentItem = visItems.get(itemId);
+
+        if (!currentItem || !currentItem.originalTaskData || !currentItem.originalProjectData) {
+            console.error("Task data not found for editing:", itemId);
+            return;
+        }
+
+        const task = currentItem.originalTaskData;
+        const project = currentItem.originalProjectData;
+
+        document.getElementById('modalTitle').innerText = `Chỉnh sửa công việc`;
+        document.getElementById('editTaskId').value = task.id;
+        document.getElementById('editTaskProjectId').value = project.id;
+        document.getElementById('taskName').value = task.name;
+        document.getElementById('taskExecutor').value = task.executor;
+        // CurrentItem.start/end are already Date objects for Vis.js
+        document.getElementById('taskPlanStart').value = formatDateToYYYYMMDD(currentItem.start);
+        // Subtract 1 day for actual end date when displaying in modal
+        document.getElementById('taskPlanEnd').value = formatDateToYYYYMMDD(moment(currentItem.end).subtract(1, 'days').toDate());
+        document.getElementById('taskPercentage').value = task.completion.percentage;
+        document.getElementById('taskCompletionDate').value = task.completion.completionDate ? formatDateToYYYYMMDD(parseDateForVis(task.completion.completionDate)) : '';
+        document.getElementById('taskDeadline').value = task.deadline || '';
+        modal.classList.remove('hidden-view');
+        console.log(`[openEditModal] Opened modal for task ${itemId}`);
+    }
+
+    function closeEditModal() {
+        document.getElementById('editTaskModal').classList.add('hidden-view');
+        console.log("[closeEditModal] Closed modal.");
+    }
+
+    function saveTaskChanges() {
+        const taskId = document.getElementById('editTaskId').value;
+        const projectId = document.getElementById('editTaskProjectId').value;
+        const taskName = document.getElementById('taskName').value;
+        const taskExecutor = document.getElementById('taskExecutor').value;
+        const taskPlanStartStr = document.getElementById('taskPlanStart').value; // YYYY-MM-DD
+        const taskPlanEndStr = document.getElementById('taskPlanEnd').value;     // YYYY-MM-DD
+        const taskPercentage = parseInt(document.getElementById('taskPercentage').value, 10);
+        const taskCompletionDateInput = document.getElementById('taskCompletionDate').value; // YYYY-MM-DD
+        const taskDeadline = document.getElementById('taskDeadline').value;
+
+        console.log(`[saveTaskChanges] Saving changes for task ${taskId}`);
+        console.log(`[saveTaskChanges] Raw plan dates from modal: Start='${taskPlanStartStr}', End='${taskPlanEndStr}'`);
+
+        let updatedTask = null;
+        let currentProject = null;
+
+        for (const project of window.projectsData) {
+            if (project.id === projectId) {
+                currentProject = project;
+                updatedTask = project.tasks.find(t => t.id === taskId);
+                break;
+            }
+        }
+
+        if (updatedTask && currentProject) {
+            updatedTask.name = taskName;
+            updatedTask.executor = taskExecutor;
+            // !!! IMPORTANT: Ensure format when saving to planDates is DD/MM/YYYY !!!
+            // `formatDateFromYYYYMMDD` takes YYYY-MM-DD (or Date) and returns DD/MM/YYYY
+            updatedTask.planDates = `${formatDateFromYYYYMMDD(taskPlanStartStr)} - ${formatDateFromYYYYMMDD(taskPlanEndStr)}`;
+            console.log(`[saveTaskChanges] Updated planDates in projectsData: ${updatedTask.planDates}`);
+
+            updatedTask.completion.percentage = taskPercentage;
+            if (taskPercentage === 100) {
+                updatedTask.completion.statusText = 'Đã hoàn thành';
+                updatedTask.completion.statusType = 'completed';
+                updatedTask.completion.completionDate = taskCompletionDateInput ? formatDateFromYYYYMMDD(taskCompletionDateInput) : formatDateFromYYYYMMDD(new Date());
+                updatedTask.completion.delayDays = null;
+            } else if (taskPercentage >= 0 && taskPercentage < 100) {
+                updatedTask.completion.statusText = 'Đang tiến hành';
+                updatedTask.completion.statusType = 'in_progress';
+                updatedTask.completion.completionDate = null;
+                updatedTask.completion.delayDays = null;
+            } else {
+                updatedTask.completion.statusText = 'Đang tiến hành'; // Default or error state
+                updatedTask.completion.statusType = 'in_progress';
+                updatedTask.completion.completionDate = null;
+                updatedTask.completion.delayDays = null;
+            }
+
+            if (updatedTask.completion.statusType === 'completed' && updatedTask.completion.completionDate) {
+                const plannedEnd = parseDateForVis(updatedTask.planDates.split(' - ')[1]);
+                const actualCompletion = parseDateForVis(updatedTask.completion.completionDate);
+
+                if (plannedEnd && actualCompletion && actualCompletion > plannedEnd) {
+                    const diffTime = Math.abs(actualCompletion.getTime() - plannedEnd.getTime());
+                    updatedTask.completion.delayDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    updatedTask.completion.statusText = 'Hoàn thành trễ hạn';
+                    updatedTask.completion.statusType = 'delayed';
+                } else {
+                    updatedTask.completion.delayDays = null;
+                }
+            }
+
+            updatedTask.deadline = taskDeadline;
+
+            console.log("Updated projectsData for task:", updatedTask);
+
+            // !!! IMPORTANT: Ensure dates for newVisItemData are valid Date objects !!!
+            let newVisItemStart = parseDateForVis(taskPlanStartStr);
+            let newVisItemEnd = moment(parseDateForVis(taskPlanEndStr)).add(1, 'days').toDate();
+
+            console.log(`[saveTaskChanges] Calculated newVisItemData dates: Start=${newVisItemStart}, End=${newVisItemEnd}`);
+
+            // Add check here before creating newVisItemData
+            if (!newVisItemStart || isNaN(newVisItemStart.getTime()) || !newVisItemEnd || isNaN(newVisItemEnd.getTime())) {
+                console.error(`[saveTaskChanges] ERROR: Invalid dates calculated for Vis.js item update. Reverting changes for task ${taskId}.`);
+                alert('Lỗi: Ngày bắt đầu hoặc ngày kết thúc không hợp lệ. Vui lòng kiểm tra lại.');
+                closeEditModal();
+                return;
+            }
+
+            const newVisItemData = {
+                id: taskId,
+                group: projectId,
+                content: taskName,
+                start: newVisItemStart, // Use validated variables
+                end: newVisItemEnd,     // Use validated variables
+                className: `${currentProject.colorClass || ''} ${updatedTask.completion.statusType || ''}`.trim(),
+                originalTaskData: { ...updatedTask },
+                originalProjectData: { ...currentProject }
+            };
+
+            // Before updating visItems, run findValidStartTimeInGroup to push it out of overlap
+            const validTime = findValidStartTimeInGroup(taskId, projectId, newVisItemStart, newVisItemEnd);
+            newVisItemData.start = validTime.start;
+            newVisItemData.end = validTime.end;
+
+            visItems.update(newVisItemData);
+            console.log(`[saveTaskChanges] visItems updated for task ${taskId}.`);
+
+            // Also update the original projectsData again with the final pushed dates
+            // This is crucial for consistency when `reorderTasksInGroup` or future `renderProjects` are called
+            const finalActualEndDateForSaving = moment(newVisItemData.end).subtract(1, 'days');
+            updatedTask.planDates = `${formatDateFromYYYYMMDD(newVisItemData.start)} - ${formatDateFromYYYYMMDD(finalActualEndDateForSaving)}`;
+            console.log(`[saveTaskChanges] Final planDates in projectsData after overlap check: ${updatedTask.planDates}`);
+
+
+            closeEditModal();
+            reorderTasksInGroup(projectId);
+            // NO window.renderProjects() CALL HERE. visItems.update() and reorderTasksInGroup handle this.
+        } else {
+            console.error("Task or project not found for update.");
+        }
+    }
+
+    // --- Vis.js Timeline Rendering ---
+    function render(data) {
+        console.log("[render] START rendering timeline.");
+        const transformedData = transformDataForVisTimeline(data);
+        const timelineContainer = document.getElementById('vis_timeline_here');
+        if (!timelineContainer) {
+            console.error("Vis.js Timeline container 'vis_timeline_here' not found!");
+            return;
+        }
+
+        if (visTimeline) {
+            console.log("[render] Destroying existing timeline.");
+            visTimeline.destroy();
+            visTimeline = null;
+        }
+        timelineContainer.innerHTML = ''; // Clear previous content
+
+        visGroups = new vis.DataSet(transformedData.groups);
+        visItems = new vis.DataSet(transformedData.items);
+
+        const oneDayMs = 1000 * 60 * 60 * 24;
+        const today = new Date();
+        const defaultViewStart = moment(today).subtract(3, 'days').toDate();
+        const defaultViewEnd = moment(today).add(4, 'days').toDate();
+        const defaultViewDurationMs = defaultViewEnd.getTime() - defaultViewStart.getTime();
+
+        const options = {
+            groupOrder: 'id',
+            stack: false,
+            zoomMax: defaultViewDurationMs,
+            zoomMin: oneDayMs,
+            min: moment('2024-01-01').toDate().getTime(),
+            max: moment('2026-12-31').endOf('day').toDate().getTime(),
+            start: defaultViewStart,
+            end: defaultViewEnd,
+            orientation: 'top',
+            locale: 'vi',
+            showTooltips: false,
+            editable: {
+                updateTime: true,
+                updateGroup: true,
+                add: true,
+                remove: true,
+                overrideItems: false
+            },
+            format: {
+                minorLabels: {
+                    weekday: 'DD/MM',
+                    day: 'DD/MM',
+                    week: 'DD/MM',
+                    month: 'MM/YYYY',
+                    year: 'YYYY'
+                },
+                majorLabels: {
+                    weekday: 'MM/YYYY',
+                    day: 'MM/YYYY',
+                    week: 'MM/YYYY',
+                    month: 'YYYY',
+                    year: 'YYYY'
+                }
+            },
+            moment: function (date) {
+                const m = moment(date);
+                m.format = function (pattern) {
+                    if (/[HhmsS]/.test(pattern)) {
+                        return moment.fn.format.call(this, pattern);
+                    }
+                    return moment.fn.format.call(this, pattern);
+                };
+                return m;
+            },
+            snap: function (date, scale, step) {
+                return moment(date).startOf('day').valueOf();
+            },
+            onMoving: function (item, callback) {
+                console.log(`[onMoving] Công việc ${item.id} đang di chuyển. Đề xuất: ${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(item.end)}. Nhóm: ${item.group}`);
+                if (!(item.start instanceof Date) || isNaN(item.start.getTime()) || !(item.end instanceof Date) || isNaN(item.end.getTime())) {
+                    console.error(`[onMoving] LỖI: Công việc ${item.id} có ngày bắt đầu/kết thúc không hợp lệ từ Vis.js.`);
+                    callback(null);
+                    return;
+                }
+                if (!checkMinDuration(item.start, item.end)) {
+                    console.warn(`[onMoving] Thời lượng không hợp lệ cho công việc ${item.id}. Hiển thị cảnh báo.`);
+                    item.className = (item.className || '').replace(' valid-move', '').replace(' overlap-warning', '') + ' invalid-duration';
+                    callback(item);
+                    return;
+                }
+                let isOverlapping = false;
+                const tasksInGroup = visItems.get({
+                    filter: otherItem => otherItem.group === item.group && otherItem.id !== item.id
+                });
+                for (const otherTask of tasksInGroup) {
+                    const otherTaskStart = (otherTask.start instanceof Date) ? otherTask.start : new Date(otherTask.start);
+                    const otherTaskEnd = (otherTask.end instanceof Date) ? otherTask.end : new Date(otherTask.end);
+                    const epsilon = 1;
+                    if (item.start.getTime() < (otherTaskEnd.getTime() - epsilon) && item.end.getTime() > (otherTaskStart.getTime() + epsilon)) {
+                        isOverlapping = true;
+                        break;
+                    }
+                }
+                let currentClasses = (item.className || '')
+                    .replace(' invalid-duration', '')
+                    .replace(' overlap-warning', '');
+                if (isOverlapping) {
+                    currentClasses += ' overlap-warning';
+                    console.log(`[onMoving] Công việc ${item.id} hiện đang chồng chéo TRỰC QUAN.`);
+                }
+                item.className = currentClasses.trim();
+                callback(item);
+                console.log(`[onMoving] Công việc ${item.id} đã được chấp nhận di chuyển tạm thời.`);
+            },
+            onUpdate: function (item, callback) {
+                console.log(`[onUpdate] BẮT ĐẦU cập nhật công việc ${item.id}. Trạng thái: Nhóm=${item.group}, Bắt đầu=${formatDateFromYYYYMMDD(item.start)}, Kết thúc=${formatDateFromYYYYMMDD(item.end)}`);
+                if (!(item.start instanceof Date) || isNaN(item.start.getTime()) || !(item.end instanceof Date) || isNaN(item.end.getTime())) {
+                    console.error(`[onUpdate] LỖI: Công việc ${item.id} có ngày bắt đầu/kết thúc không hợp lệ từ Vis.js. Hoàn tác cập nhật.`);
+                    callback(null);
+                    return;
+                }
+                item.className = (item.className || '')
+                    .replace(' invalid-overlap', '')
+                    .replace(' valid-move', '')
+                    .replace(' invalid-duration', '')
+                    .replace(' overlap-warning', '');
+                let updatedStart = item.start;
+                let updatedEnd = item.end;
+                const updatedGroupId = item.group;
+                if (!checkMinDuration(updatedStart, updatedEnd)) {
+                    alert('Thời lượng công việc phải tối thiểu 1 ngày (24 giờ)!');
+                    console.warn(`[onUpdate] Thời lượng không hợp lệ cho công việc ${item.id}. Hoàn tác cập nhật.`);
+                    callback(null);
+                    return;
+                }
+                let originalGroupId = null;
+                let foundTaskInOriginalData = null;
+                for (const project of window.projectsData) {
+                    const taskIndex = project.tasks.findIndex(t => t.id === item.id);
+                    if (taskIndex !== -1) {
+                        originalGroupId = project.id;
+                        foundTaskInOriginalData = project.tasks[taskIndex];
+                        if (project.id !== updatedGroupId) {
+                            project.tasks.splice(taskIndex, 1);
+                            console.log(`[onUpdate] Công việc ${item.id} đã bị xóa khỏi nhóm gốc ${originalGroupId}.`);
+                        }
+                        break;
+                    }
+                }
+                if (!foundTaskInOriginalData) {
+                    console.error(`[onUpdate] Không tìm thấy dữ liệu công việc gốc cho ${item.id}. Hoàn tác cập nhật.`);
+                    alert('Có lỗi: Không tìm thấy dữ liệu công việc gốc. Vui lòng tải lại trang.');
+                    callback(null);
+                    return;
+                }
+                let targetProject = window.projectsData.find(p => p.id === updatedGroupId);
+                if (!targetProject) {
+                    console.error(`[onUpdate] Không tìm thấy nhóm dự án đích ${updatedGroupId}. Hoàn tác cập nhật.`);
+                    alert('Có lỗi: Không tìm thấy dự án đích. Vui lòng tải lại trang.');
+                    callback(null);
+                    return;
+                }
+                let taskInTargetGroup = targetProject.tasks.find(t => t.id === item.id);
+                if (!taskInTargetGroup) {
+                    taskInTargetGroup = { ...foundTaskInOriginalData };
+                    targetProject.tasks.push(taskInTargetGroup);
+                    console.log(`[onUpdate] Công việc ${item.id} đã được thêm vào nhóm đích ${updatedGroupId}.`);
+                }
+                const validTime = findValidStartTimeInGroup(item.id, updatedGroupId, updatedStart, updatedEnd);
+                updatedStart = validTime.start;
+                updatedEnd = validTime.end;
+                item.start = updatedStart;
+                item.end = updatedEnd;
+                item.group = updatedGroupId;
+                console.log(`[onUpdate] Công việc ${item.id} đã được đẩy sang vị trí không chồng chéo: ${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(item.end)} trong nhóm ${item.group}`);
+                const actualEndDateForSaving = moment(item.end).subtract(1, 'days');
+                taskInTargetGroup.planDates = `${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(actualEndDateForSaving)}`;
+                console.log(`[onUpdate] Đã cập nhật planDates cho công việc ${item.id}: ${taskInTargetGroup.planDates}`);
+                callback(item);
+                reorderTasksInGroup(updatedGroupId);
+                if (originalGroupId && originalGroupId !== updatedGroupId) {
+                    reorderTasksInGroup(originalGroupId);
+                }
+                console.log(`[onUpdate] KẾT THÚC cập nhật cho công việc ${item.id}.`);
+            },
+            onAdd: function (item, callback) { /* ... giữ nguyên ... */ },
+            onRemove: function (item, callback) { /* ... giữ nguyên ... */ },
+            onMove: function (item, callback) {
+                console.log(`[onMove] BẮT ĐẦU cập nhật công việc ${item.id}. Trạng thái: Nhóm=${item.group}, Bắt đầu=${formatDateFromYYYYMMDD(item.start)}, Kết thúc=${formatDateFromYYYYMMDD(item.end)}`);
+                if (!(item.start instanceof Date) || isNaN(item.start.getTime()) || !(item.end instanceof Date) || isNaN(item.end.getTime())) {
+                    console.error(`[onMove] LỖI: Công việc ${item.id} có ngày bắt đầu/kết thúc không hợp lệ từ Vis.js. Hoàn tác cập nhật.`);
+                    callback(null);
+                    return;
+                }
+                let updatedStart = item.start;
+                let updatedEnd = item.end;
+                const updatedGroupId = item.group;
+                if (!checkMinDuration(updatedStart, updatedEnd)) {
+                    alert('Thời lượng công việc phải tối thiểu 1 ngày (24 giờ)!');
+                    console.warn(`[onMove] Thời lượng không hợp lệ cho công việc ${item.id}. Hoàn tác cập nhật.`);
+                    callback(null);
+                    return;
+                }
+                let originalGroupId = null;
+                let foundTaskInOriginalData = null;
+                for (const project of window.projectsData) {
+                    const taskIndex = project.tasks.findIndex(t => t.id === item.id);
+                    if (taskIndex !== -1) {
+                        originalGroupId = project.id;
+                        foundTaskInOriginalData = project.tasks[taskIndex];
+                        if (project.id !== updatedGroupId) {
+                            project.tasks.splice(taskIndex, 1);
+                            console.log(`[onMove] Công việc ${item.id} đã bị xóa khỏi nhóm gốc ${originalGroupId}.`);
+                        }
+                        break;
+                    }
+                }
+                if (!foundTaskInOriginalData) {
+                    console.error(`[onMove] Không tìm thấy dữ liệu công việc gốc cho ${item.id}. Hoàn tác cập nhật.`);
+                    alert('Có lỗi: Không tìm thấy dữ liệu công việc gốc. Vui lòng tải lại trang.');
+                    callback(null);
+                    return;
+                }
+                let targetProject = window.projectsData.find(p => p.id === updatedGroupId);
+                if (!targetProject) {
+                    console.error(`[onMove] Không tìm thấy nhóm dự án đích ${updatedGroupId}. Hoàn tác cập nhật.`);
+                    alert('Có lỗi: Không tìm thấy dự án đích. Vui lòng tải lại trang.');
+                    callback(null);
+                    return;
+                }
+                let taskInTargetGroup = targetProject.tasks.find(t => t.id === item.id);
+                if (!taskInTargetGroup) {
+                    taskInTargetGroup = { ...foundTaskInOriginalData };
+                    targetProject.tasks.push(taskInTargetGroup);
+                    console.log(`[onMove] Công việc ${item.id} đã được thêm vào nhóm đích ${updatedGroupId}.`);
+                }
+                // --- INSERT & PUSH LOGIC ---
+                let inserted = false;
+                const groupTasks = targetProject.tasks;
+                const droppedStart = moment(item.start).startOf('day');
+                // Sắp xếp tasks theo start
+                groupTasks.sort((a, b) => {
+                    const aStart = moment(a.planDates.split(' - ')[0], 'DD/MM/YYYY');
+                    const bStart = moment(b.planDates.split(' - ')[0], 'DD/MM/YYYY');
+                    return aStart - bStart;
+                });
+                for (let i = 0; i < groupTasks.length; i++) {
+                    const t = groupTasks[i];
+                    if (t.id === item.id) continue;
+                    const tDates = (t.planDates || '').split(' - ');
+                    const tStart = moment(tDates[0], 'DD/MM/YYYY').isValid() ? moment(tDates[0], 'DD/MM/YYYY').startOf('day') : moment();
+                    const tEnd = (tDates[1] && moment(tDates[1], 'DD/MM/YYYY').isValid())
+                        ? moment(tDates[1], 'DD/MM/YYYY').add(1, 'days').startOf('day')
+                        : tStart.clone().add(1, 'days');
+                    if (droppedStart.isSame(tStart)) {
+                        // Đặt task đang kéo vào vị trí này
+                        const itemDuration = moment(item.end).diff(moment(item.start), 'days');
+                        item.start = tStart.toDate();
+                        item.end = moment(item.start).add(itemDuration, 'days').toDate();
+                        taskInTargetGroup.planDates = `${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(moment(item.end).subtract(1, 'days'))}`;
+                        // Đẩy các task sau sang phải nếu bị chồng chéo
+                        let prevEnd = moment(item.end).startOf('day');
+                        for (let j = i; j < groupTasks.length; j++) {
+                            const pushTask = groupTasks[j];
+                            if (pushTask.id === item.id) continue;
+                            const pushDates = (pushTask.planDates || '').split(' - ');
+                            const pushStart = moment(pushDates[0], 'DD/MM/YYYY').isValid() ? moment(pushDates[0], 'DD/MM/YYYY') : moment();
+                            const pushEnd = (pushDates[1] && moment(pushDates[1], 'DD/MM/YYYY').isValid())
+                                ? moment(pushDates[1], 'DD/MM/YYYY')
+                                : pushStart.clone();
+                            const pushDuration = pushEnd.diff(pushStart, 'days') + 1;
+                            const newStart = prevEnd.clone();
+                            const newEnd = newStart.clone().add(pushDuration, 'days');
+                            pushTask.planDates = `${formatDateFromYYYYMMDD(newStart)} - ${formatDateFromYYYYMMDD(newEnd.clone().subtract(1, 'days'))}`;
+                            // Cập nhật trên visItems nếu cần
+                            visItems.update({
+                                id: pushTask.id,
+                                start: newStart.toDate(),
+                                end: newEnd.toDate()
+                            });
+                            prevEnd = newEnd.clone();
+                        }
+                        inserted = true;
+                        console.log(`[onMove] Đã CHÈN công việc ${item.id} vào vị trí ${t.id} và đẩy các task sau sang phải.`);
+                        break;
+                    }
+                }
+                if (!inserted) {
+                    // Logic chống chồng chéo như cũ
+                    const validTime = findValidStartTimeInGroup(item.id, updatedGroupId, updatedStart, updatedEnd);
+                    updatedStart = validTime.start;
+                    updatedEnd = validTime.end;
+                    item.start = updatedStart;
+                    item.end = updatedEnd;
+                    item.group = updatedGroupId;
+                    const actualEndDateForSaving = moment(item.end).subtract(1, 'days');
+                    taskInTargetGroup.planDates = `${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(actualEndDateForSaving)}`;
+                    console.log(`[onMove] Công việc ${item.id} đã được đẩy sang vị trí không chồng chéo: ${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(item.end)} trong nhóm ${item.group}`);
+                    console.log(`[onMove] Đã cập nhật planDates cho công việc ${item.id}: ${taskInTargetGroup.planDates}`);
+                }
+                callback(item);
+                reorderTasksInGroup(updatedGroupId);
+                if (originalGroupId && originalGroupId !== updatedGroupId) {
+                    reorderTasksInGroup(originalGroupId);
+                }
+                console.log(`[onMove] KẾT THÚC cập nhật cho công việc ${item.id}.`);
+            }
+        };
+
+        visTimeline = new vis.Timeline(timelineContainer, visItems, visGroups, options);
+
+        // Thêm sự kiện 'move' để xử lý chống chồng chéo khi kéo thả trên timeline
+        visTimeline.on('move', function (item, callback) {
+            console.log(`[move] BẮT ĐẦU cập nhật công việc ${item.id}. Trạng thái: Nhóm=${item.group}, Bắt đầu=${formatDateFromYYYYMMDD(item.start)}, Kết thúc=${formatDateFromYYYYMMDD(item.end)}`);
+            if (!(item.start instanceof Date) || isNaN(item.start.getTime()) || !(item.end instanceof Date) || isNaN(item.end.getTime())) {
+                console.error(`[move] LỖI: Công việc ${item.id} có ngày bắt đầu/kết thúc không hợp lệ từ Vis.js. Hoàn tác cập nhật.`);
+                callback(null);
+                return;
+            }
+            let updatedStart = item.start;
+            let updatedEnd = item.end;
+            const updatedGroupId = item.group;
+            if (!checkMinDuration(updatedStart, updatedEnd)) {
+                alert('Thời lượng công việc phải tối thiểu 1 ngày (24 giờ)!');
+                console.warn(`[move] Thời lượng không hợp lệ cho công việc ${item.id}. Hoàn tác cập nhật.`);
+                callback(null);
+                return;
+            }
+            let originalGroupId = null;
+            let foundTaskInOriginalData = null;
+            for (const project of window.projectsData) {
+                const taskIndex = project.tasks.findIndex(t => t.id === item.id);
+                if (taskIndex !== -1) {
+                    originalGroupId = project.id;
+                    foundTaskInOriginalData = project.tasks[taskIndex];
+                    if (project.id !== updatedGroupId) {
+                        project.tasks.splice(taskIndex, 1);
+                        console.log(`[move] Công việc ${item.id} đã bị xóa khỏi nhóm gốc ${originalGroupId}.`);
+                    }
+                    break;
+                }
+            }
+            if (!foundTaskInOriginalData) {
+                console.error(`[move] Không tìm thấy dữ liệu công việc gốc cho ${item.id}. Hoàn tác cập nhật.`);
+                alert('Có lỗi: Không tìm thấy dữ liệu công việc gốc. Vui lòng tải lại trang.');
+                callback(null);
+                return;
+            }
+            let targetProject = window.projectsData.find(p => p.id === updatedGroupId);
+            if (!targetProject) {
+                console.error(`[move] Không tìm thấy nhóm dự án đích ${updatedGroupId}. Hoàn tác cập nhật.`);
+                alert('Có lỗi: Không tìm thấy dự án đích. Vui lòng tải lại trang.');
+                callback(null);
+                return;
+            }
+            let taskInTargetGroup = targetProject.tasks.find(t => t.id === item.id);
+            if (!taskInTargetGroup) {
+                taskInTargetGroup = { ...foundTaskInOriginalData };
+                targetProject.tasks.push(taskInTargetGroup);
+                console.log(`[move] Công việc ${item.id} đã được thêm vào nhóm đích ${updatedGroupId}.`);
+            }
+            const validTime = findValidStartTimeInGroup(item.id, updatedGroupId, updatedStart, updatedEnd);
+            updatedStart = validTime.start;
+            updatedEnd = validTime.end;
+            item.start = updatedStart;
+            item.end = updatedEnd;
+            item.group = updatedGroupId;
+            console.log(`[move] Công việc ${item.id} đã được đẩy sang vị trí không chồng chéo: ${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(item.end)} trong nhóm ${item.group}`);
+            const actualEndDateForSaving = moment(item.end).subtract(1, 'days');
+            taskInTargetGroup.planDates = `${formatDateFromYYYYMMDD(item.start)} - ${formatDateFromYYYYMMDD(actualEndDateForSaving)}`;
+            console.log(`[move] Đã cập nhật planDates cho công việc ${item.id}: ${taskInTargetGroup.planDates}`);
+            callback(item);
+            reorderTasksInGroup(updatedGroupId);
+            if (originalGroupId && originalGroupId !== updatedGroupId) {
+                reorderTasksInGroup(originalGroupId);
+            }
+            console.log(`[move] KẾT THÚC cập nhật cho công việc ${item.id}.`);
+        });
+
+        // Double click to open edit modal
+        visTimeline.on('doubleClick', function (properties) {
+            if (properties.item) {
+                openEditModal(properties.item);
+            }
+        });
+
+        // Set up event listeners for modal buttons
+        document.getElementById('saveTaskChangesBtn').addEventListener('click', saveTaskChanges);
+        document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+
+        // Store the render function globally if it's used elsewhere for full redraws (e.g., initial load)
+        window.renderProjects = () => render(window.projectsData);
+        console.log("[render] Timeline rendered successfully.");
+    }
+
+    // Public API
+    return {
+        render: render,
+        openEditModal: openEditModal, // Expose if needed externally
+        saveTaskChanges: saveTaskChanges, // Expose if needed externally
+        closeEditModal: closeEditModal // Expose if needed externally
+    };
+})();
+// Global function to re-render the timeline
+window.renderProjects = function() {
+    console.log("[GLOBAL] window.renderProjects() called.");
+    if (window.projectsData) {
+        VisTimelineView.render(window.projectsData);
+    } else {
+        console.warn("[GLOBAL] window.projectsData is not defined. Cannot re-render timeline.");
+    }
+};
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const projectListContainer = document.getElementById('project-list-container');
+    const calendarViewContainer = document.getElementById('calendar-view-container');
+    const projectTableHeader = document.getElementById('project-table-header');
+    const tabList = document.getElementById('tab-list');
+    const tabCalendar = document.getElementById('tab-calendar');
+    const saveTaskBtn = document.getElementById('saveTaskChanges');
+    const cancelEditBtn = document.getElementById('closeEditModal');
+
+    if (!projectListContainer || !calendarViewContainer || !projectTableHeader || !tabList || !tabCalendar) {
+        console.error("Một hoặc nhiều phần tử DOM cần thiết không tìm thấy. Vui lòng kiểm tra HTML.");
+        return;
+    }
+
+
+    function parseTimeToMinutes(timeStr) {
+        if (!timeStr || typeof timeStr !== 'string') {
+            return 0;
+        }
+        const effectiveTimeStr = timeStr.includes('/') ? timeStr.split('/')[0].trim() : timeStr.trim();
+        const parts = effectiveTimeStr.split(':');
+
+        const hours = parseInt(parts[0], 10);
+        const minutes = parseInt(parts[1], 10);
+
+        if (isNaN(hours) || isNaN(minutes)) {
+            console.warn(`Định dạng thời gian không hợp lệ: "${timeStr}"`);
+            return 0;
+        }
+        return hours * 60 + minutes;
+    }
+
+    function createProjectRow(project) {
+        const projectRow = document.createElement('div');
+        projectRow.className = 'project-row project-main';
+        projectRow.dataset.projectId = project.id;
+
+        let completionStatusHtml = `
+            <span class="percentage-pill">${project.completion.percentage}%</span>
+            <span class="status-pill ${project.completion.statusType}">${project.completion.statusText}</span>
+        `;
+        if (project.completion.completionDate) {
+            completionStatusHtml += `<span class="completion-date-text"> ${project.completion.completionDate}</span>`;
+        }
+        if (project.completion.delayDays) {
+            completionStatusHtml += `<span class="delay-text-info">Trễ: ${project.completion.delayDays} ngày</span>`;
+        }
+
+        const projectDeadlineDisplay = project.deadline ? project.deadline : '';
+
+       projectRow.innerHTML = `
+                    <div class="project-name">
+                        <span class="material-icons expand-icon">chevron_right</span> ${project.name}
+                    </div>
+                    <div class="executor">${project.executor}</div>
+                    <div class="plan-dates">${project.planDates}</div>
+                    <div class="completion-status">
+                        ${completionStatusHtml}
+                    </div>
+                    <div class="deadline">${project.completion.completionDate || ''}</div>
+                    <div class="project-actions">
+                        <button class="btn-action primary-action"><span class="material-icons">add</span> Thêm nội dung</button>
+                        <button class="btn-action edit"><span class="material-icons">edit</span> Sửa</button>
+                    </div>
+                `;
+        @* const expandIcon = projectRow.querySelector('.expand-icon'); *@
+       projectRow.addEventListener('click', (event) => {
+                    if (event.target.closest('.btn-action')) {
+                        return;
+                    }
+                    toggleSubtasks(project.id, projectRow);
+                });
+
+        // Event listener cho nút "Sửa" của project (nếu có chức năng này)
+        const editProjectBtn = projectRow.querySelector('.edit-project-btn');
+        if (editProjectBtn) {
+            editProjectBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                console.log(`Edit project button clicked for project ${project.id}. (Chưa cài đặt chức năng này)`);
+            });
+        }
+        const addTaskBtn = projectRow.querySelector('.add-task-btn');
+        if (addTaskBtn) {
+            addTaskBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                console.log(`Add task button clicked for project ${project.id}. (Chưa cài đặt chức năng này)`);
+            });
+        }
+
+        return projectRow;
+    }
+   function createTaskRow(task, parentProjectId) {
+                const taskRow = document.createElement('div');
+                taskRow.className = 'project-row project-subtask';
+
+
+
+                taskRow.setAttribute('draggable', true);
+
+                taskRow.dataset.taskId = task.id;
+                taskRow.dataset.parentProjectId = parentProjectId;
+
+                let deadlineContent = task.deadline;
+
+    taskRow.addEventListener('dragstart', (e) => {
+    e.dataTransfer.setData('text/plain', task.id);
+    e.currentTarget.classList.add('dragging');
+});
+
+taskRow.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+});
+
+taskRow.addEventListener('dragleave', (e) => {
+    e.currentTarget.classList.remove('drag-over');
+});
+
+taskRow.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const draggedTaskId = e.dataTransfer.getData('text/plain');
+    const droppedTaskId = task.id;
+
+    if (draggedTaskId !== droppedTaskId) {
+        const container = taskRow.parentElement;
+        const draggedEl = container.querySelector(`[data-task-id="${draggedTaskId}"]`);
+        const droppedEl = container.querySelector(`[data-task-id="${droppedTaskId}"]`);
+
+        // Đổi vị trí 2 thẻ trong DOM
+        if (draggedEl && droppedEl) {
+            if (draggedEl.compareDocumentPosition(droppedEl) & Node.DOCUMENT_POSITION_FOLLOWING) {
+                container.insertBefore(droppedEl, draggedEl);
+            } else {
+                container.insertBefore(draggedEl, droppedEl);
+            }
+        }
+
+    }
+
+    e.currentTarget.classList.remove('drag-over');
+});
+
+taskRow.addEventListener('dragend', (e) => {
+    e.currentTarget.classList.remove('dragging');
+});
+                if (typeof task.deadline === 'string' && task.deadline.includes('/')) {
+                    const parts = task.deadline.split('/');
+                    if (parts.length === 2) {
+                        const actualTimeStr = parts[0].trim();
+                        const estimatedTimeStr = parts[1].trim();
+
+                        const actualMinutes = parseTimeToMinutes(actualTimeStr);
+                        const estimatedMinutes = parseTimeToMinutes(estimatedTimeStr);
+
+                        let estimatedClass = '';
+                        if (actualMinutes > estimatedMinutes) {
+                            estimatedClass = ' red-text';
+                        }
+                        deadlineContent = `<span class="actual-time">${actualTimeStr}</span>/<span class="estimated-time${estimatedClass}">${estimatedTimeStr}</span>`;
+                    }
+                }
+
+                let completionStatusHtml = `
+                    <span class="percentage-pill">${task.completion.percentage}%</span>
+                    <span class="status-pill ${task.completion.statusType}">${task.completion.statusText}</span>
+                `;
+                if (task.completion.completionDate) {
+                    completionStatusHtml += `<span class="completion-date-text">${task.completion.completionDate}</span>`;
+                }
+                if (task.completion.delayDays) {
+                    completionStatusHtml += `<span class="delay-text-info">trễ: ${task.completion.delayDays}</span>`;
+                }
+
+                taskRow.innerHTML = `
+                    <div class="project-name2 indented">
+                        <span class="material-icons">drag_indicator</span> ${task.name}
+                    </div>
+                    <div class="executor">${task.executor}</div>
+                    <div class="plan-dates">${task.planDates}</div>
+                    <div class="completion-status">
+                        ${completionStatusHtml}
+                    </div>
+                    <div class="deadline">
+                        ${deadlineContent}
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn-action-detail"><span class="material-icons">info</span> Chi tiết</button>
+                        <button class="btn-action-edit"><span class="material-icons">edit</span> Sửa</button>
+                    </div>
+                `;
+                return taskRow;
+            }
+
+    window.renderProjects = function () {
+        projectListContainer.innerHTML = '';
+
+        window.projectsData.forEach(project => {
+            const projectRow = createProjectRow(project);
+            projectListContainer.appendChild(projectRow);
+
+            project.tasks.forEach(task => {
+                const taskRow = createTaskRow(task, project.id);
+                projectListContainer.appendChild(taskRow);
+            });
+        });
+    }
+
+   function toggleSubtasks(projectId, projectRowElement) {
+                const expandIcon = projectRowElement.querySelector('.material-icons.expand-icon');
+                const subtasks = document.querySelectorAll(`.project-row.project-subtask[data-parent-project-id="${projectId}"]`);
+
+                let isCurrentlyVisible = false;
+                if (subtasks.length > 0 && subtasks[0].classList.contains('visible')) {
+                    isCurrentlyVisible = true;
+                }
+
+                subtasks.forEach(subtask => {
+                    if (isCurrentlyVisible) {
+                        subtask.classList.remove('visible');
+                    } else {
+                        subtask.classList.add('visible');
+                    }
+                });
+
+                if (isCurrentlyVisible) {
+                    expandIcon.classList.remove('rotated');
+                } else {
+
+
+                    expandIcon.classList.add('rotated');
+                }
+            }
+    window.renderProjects();
+    tabList.addEventListener('click', () => {
+        tabList.classList.add('active');
+        tabCalendar.classList.remove('active');
+        projectTableHeader.classList.remove('hidden-view');
+        projectListContainer.classList.remove('hidden-view');
+        calendarViewContainer.classList.add('hidden-view');
+        VisTimelineView.clear();
+    });
+
+    tabCalendar.addEventListener('click', () => {
+        tabCalendar.classList.add('active');
+        tabList.classList.remove('active');
+        projectTableHeader.classList.add('hidden-view');
+        projectListContainer.classList.add('hidden-view');
+        calendarViewContainer.classList.remove('hidden-view');
+        VisTimelineView.render(window.projectsData);
+    });
+
+    if (saveTaskBtn) {
+        saveTaskBtn.addEventListener('click', VisTimelineView.saveTaskChanges);
+    }
+    if (cancelEditBtn) {
+        cancelEditBtn.addEventListener('click', VisTimelineView.closeEditModal);
+    }
+    window.VisTimelineView = VisTimelineView;
+
+});
+</script>
+</body>
+
+</html>

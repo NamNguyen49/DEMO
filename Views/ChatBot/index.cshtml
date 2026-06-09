@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+ 
+
+<head>    
+  <meta charset="utf-8" /> 
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Server Chatbot - Tự động học (ASP.NET Core)</title>
+       
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --accent: #0053e2;
+      --muted: #6b7280;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto,
+        Helvetica, Arial;
+      background: var(--bg);
+      margin: 0;
+      padding: 24px;
+      color: #111;
+    }
+
+    .app {
+      max-width: 640px;
+      /* Giảm max-width vì đã xóa cột bên phải */
+      margin: 0 auto;
+      display: flex;
+      /* Dùng flex để dễ căn giữa khi chỉ có 1 cột */
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .chat {
+      height: 640px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages {
+      flex: 1;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fbfdff, #ffffff);
+    }
+
+    .msg {
+      max-width: 78%;
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+
+    .msg.user {
+      margin-left: auto;
+      background: #e8f0ff;
+      border: 1px solid rgba(0, 83, 226, 0.08);
+    }
+
+    .msg.bot {
+      background: #f3f4f6;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0, 83, 226, 0.12);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+     
+</head>
+ 
+
+<body>
+       
+  <div class="app">
+    <!-- 💡 BƯỚC SỬA 1: THÊM ANTI-FORGERY TOKEN -->
+    @Html.AntiForgeryToken()
+             
+    <div class="card chat">
+                   
+      <header>
+                         
+        <h1>Server Chatbot — Học hỏi tự động (.NET Core)</h1>
+                         
+        <div class="small">
+          Dữ liệu kiến thức được lưu trên Server **(file
+          knowledge.txt)**.          
+        </div>
+                       
+      </header>
+
+                   
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+                   
+      <div class="controls">
+                         
+        <input id="userInput" type="text" placeholder="Nhập câu hỏi..." aria-label="User question" />
+        <button id="sendBtn">Gửi</button>          
+        <button id="clearBtn" class="ghost">Xoá chat</button>        
+      </div>
+
+                   
+      <div style="
+            margin-top:10px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+          ">
+                         
+        <div class="muted">
+          Gợi ý: Khi bot không biết, nó sẽ hỏi bạn có muốn dạy
+          không. Dùng lệnh: **dạy: &lt;câu trả lời&gt;**          
+        </div>
+                         
+        <div class="small">
+          Pairs: <span id="pairCount">Server (Tự động)</span>
+        </div>
+                       
+      </div>
+                 
+    </div>
+
+                 
+     
+  </div>
+
+       
+</body>
+
+</html>
+
+
+<!-- BƯỚC SỬA 2: Đảm bảo jQuery được tải bằng CDN tin cậy -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"  
+  integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<!-- Bạn có thể giữ lại các script khác (popper, bootstrap, sweetalert2) nếu chúng cần thiết ở đây -->
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+
+<!-- MÃ JAVASCRIPT CHATBOT -->
+<script>
+  const messagesEl = document.getElementById("messages");
+  const userInput = document.getElementById("userInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const pairCount = document.getElementById("pairCount");
+
+  // 💡 BƯỚC SỬA 3: LẤY ANTI-FORGERY TOKEN
+  const antiForgeryToken = $('[name="__RequestVerificationToken"]').val();
+
+  let lastUnansweredQuestion = null; // Init
+
+  pushBotMessage(
+    "Xin chào — mình là chatbot chạy Server (.NET Core). Dạy mình bằng lệnh: **dạy: <câu trả lời>** khi mình không biết."
+  );
+
+  sendBtn.addEventListener("click", onSend);
+  userInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") onSend();
+  });
+  clearBtn.addEventListener("click", () => {
+    messagesEl.innerHTML = "";
+    pushBotMessage("Chat đã được xoá.");
+    lastUnansweredQuestion = null;
+  });
+
+  function onSend() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    pushUserMessage(text);
+    userInput.value = "";
+
+    const teachMatch = text.match(/^dạy:\s*(.+)/i);
+    if (teachMatch && lastUnansweredQuestion) {
+      handleTeach(lastUnansweredQuestion, teachMatch[1].trim());
+      lastUnansweredQuestion = null;
+    } else {
+      handleAsk(text);
+    }
+  }
+
+  function handleAsk(text) {
+    // Gọi AJAX đến Controller Action Ask
+    $.post("/ChatBot/Ask", {
+      // 💡 BƯỚC SỬA 4: GỬI TOKEN
+      __RequestVerificationToken: antiForgeryToken,
+      question: text
+    })
+      .done(function (response) {
+
+        // 💡 BƯỚC SỬA 5: Xử lý giá trị null/undefined từ Server
+        const botAnswer = response.Answer || 'Lỗi: Server trả về câu trả lời rỗng (null/undefined).';
+
+        pushBotMessage(botAnswer);
+
+        if (response.IsKnown === false) {
+          lastUnansweredQuestion = text;
+        } else {
+          lastUnansweredQuestion = null;
+        }
+      })
+      .fail(function (xhr) {
+        let msg = "Lỗi kết nối Server. Vui lòng kiểm tra lại Controller và Service.";
+        if (xhr.status === 400) {
+          msg = "Lỗi 400 Bad Request: Lỗi Anti-Forgery Token. Đã thêm token vào request chưa?";
+        }
+        pushBotMessage(msg);
+        lastUnansweredQuestion = text;
+      });
+  }
+
+  function handleTeach(question, answer) {
+    pushBotMessage("Đang ghi nhớ...");
+
+    // Gọi AJAX đến Controller Action Teach
+    $.post("/ChatBot/Teach", {
+      // 💡 BƯỚC SỬA 4: GỬI TOKEN
+      __RequestVerificationToken: antiForgeryToken,
+      question: question,
+      answer: answer
+    })
+      .done(function (response) {
+        if (response.Success) {
+          pushBotMessage(
+            `Đã ghi nhớ cặp Q: "${question}" vào file TXT! (Server đã ghi file thành công)`
+          );
+        } else {
+          pushBotMessage(`Lỗi ghi nhớ: ${response.Message}`);
+        }
+      })
+      .fail(function () {
+        pushBotMessage("Lỗi kết nối Server khi dạy.");
+      });
+  }
+
+  // --- HÀM HỖ TRỢ HIỂN THỊ ---
+  function pushUserMessage(text) {
+    appendMessage("user", text);
+  }
+
+  function appendMessage(who, text) {
+    const div = document.createElement("div");
+    div.className = "msg " + (who === "user" ? "user" : "bot");
+
+    // 💡 BƯỚC SỬA 6: Đảm bảo text là string trước khi truyền vào escapeHtml
+    const safeText = text ? String(text) : '';
+
+    div.innerHTML = escapeHtml(safeText).replace(
+      /\*\*(.*?)\*\*/g,
+      "<strong>$1</strong>"
+    );
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function pushBotMessage(text) {
+    appendMessage("bot", text);
+  }
+
+  // Hàm escapeHtml (Đã thêm kiểm tra an toàn)
+  function escapeHtml(s) {
+    // Thêm kiểm tra ở đây chỉ để đề phòng, nhưng logic chính đã được xử lý ở appendMessage
+    if (typeof s !== 'string') return s ? String(s) : '';
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+</script>

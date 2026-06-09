@@ -1,0 +1,1056 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Trợ giúp";
+}
+
+<div class="help-container">
+    <div class="page-header">
+        <div class="page-title">
+            <h1><i class="fas fa-question-circle"></i> Trợ giúp</h1>
+            <p>Hướng dẫn sử dụng và hỗ trợ kỹ thuật</p>
+        </div>
+    </div>
+
+    <!-- Help Navigation -->
+    <div class="help-content">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="help-nav">
+                    <div class="nav-section">
+                        <h5>Bắt đầu</h5>
+                        <div class="tab-item active" data-target="getting-started">
+                            <i class="fas fa-rocket"></i>
+                            <span>Hướng dẫn cơ bản</span>
+                        </div>
+                        <div class="tab-item" data-target="quick-start">
+                            <i class="fas fa-play"></i>
+                            <span>Khởi động nhanh</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <h5>Hướng dẫn</h5>
+                        <div class="tab-item" data-target="evaluation-guide">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Thực hiện đánh giá</span>
+                        </div>
+                        <div class="tab-item" data-target="reports-guide">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Xem báo cáo</span>
+                        </div>
+                        <div class="tab-item" data-target="management-guide">
+                            <i class="fas fa-cog"></i>
+                            <span>Quản lý hệ thống</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-section">
+                        <h5>Hỗ trợ</h5>
+                        <div class="tab-item" data-target="faq">
+                            <i class="fas fa-question"></i>
+                            <span>Câu hỏi thường gặp</span>
+                        </div>
+                        <div class="tab-item" data-target="contact">
+                            <i class="fas fa-envelope"></i>
+                            <span>Liên hệ hỗ trợ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <!-- Getting Started -->
+                <div class="help-panel active" id="getting-started">
+                    <div class="panel-header">
+                        <h3>Hướng dẫn cơ bản</h3>
+                        <p>Làm quen với hệ thống đánh giá MRD</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="guide-section">
+                            <h4>Giới thiệu hệ thống</h4>
+                            <p>Hệ thống đánh giá MRD là một nền tảng toàn diện giúp quản lý và thực hiện đánh giá nhân
+                                viên một cách hiệu quả. Hệ thống được thiết kế với giao diện đơn giản, dễ sử dụng, phù
+                                hợp với mọi đối tượng người dùng.</p>
+
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <h5>Responsive Design</h5>
+                                    <p>Hoạt động tốt trên mọi thiết bị</p>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <h5>Nhanh chóng</h5>
+                                    <p>Tốc độ xử lý nhanh, tiết kiệm thời gian</p>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h5>Bảo mật</h5>
+                                    <p>Bảo vệ dữ liệu an toàn</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-section">
+                            <h4>Các vai trò trong hệ thống</h4>
+                            <div class="roles-guide">
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-crown"></i>
+                                        <h5>Quản trị viên</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Quản lý toàn bộ hệ thống</li>
+                                        <li>Cấu hình và thiết lập</li>
+                                        <li>Phân quyền người dùng</li>
+                                        <li>Xem báo cáo tổng hợp</li>
+                                    </ul>
+                                </div>
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-user-tie"></i>
+                                        <h5>Quản lý</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Tạo và quản lý đánh giá</li>
+                                        <li>Đánh giá nhân viên</li>
+                                        <li>Xem báo cáo nhóm</li>
+                                        <li>Quản lý tiêu chí</li>
+                                    </ul>
+                                </div>
+                                <div class="role-item">
+                                    <div class="role-header">
+                                        <i class="fas fa-user"></i>
+                                        <h5>Nhân viên</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Thực hiện tự đánh giá</li>
+                                        <li>Xem kết quả đánh giá</li>
+                                        <li>Đánh giá đồng nghiệp</li>
+                                        <li>Cập nhật thông tin cá nhân</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Start -->
+                <div class="help-panel" id="quick-start">
+                    <div class="panel-header">
+                        <h3>Khởi động nhanh</h3>
+                        <p>Hướng dẫn sử dụng nhanh hệ thống</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="quick-steps">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h5>Đăng nhập</h5>
+                                    <p>Sử dụng email và mật khẩu để đăng nhập vào hệ thống. Nếu quên mật khẩu, bạn có
+                                        thể sử dụng tính năng "Quên mật khẩu".</p>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h5>Khám phá Dashboard</h5>
+                                    <p>Dashboard hiển thị tổng quan về các hoạt động đánh giá, thống kê và thông báo
+                                        quan trọng.</p>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h5>Thực hiện đánh giá</h5>
+                                    <p>Chọn "Thực hiện đánh giá" để bắt đầu quá trình đánh giá nhân viên theo các tiêu
+                                        chí đã định.</p>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h5>Xem báo cáo</h5>
+                                    <p>Truy cập phần "Báo cáo" để xem các thống kê và phân tích kết quả đánh giá.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evaluation Guide -->
+                <div class="help-panel" id="evaluation-guide">
+                    <div class="panel-header">
+                        <h3>Hướng dẫn thực hiện đánh giá</h3>
+                        <p>Chi tiết cách thực hiện đánh giá nhân viên</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="guide-section">
+                            <h4>Quy trình đánh giá</h4>
+                            <div class="process-flow">
+                                <div class="process-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-plus-circle"></i>
+                                    </div>
+                                    <h5>Tạo đánh giá</h5>
+                                    <p>Quản lý tạo đánh giá mới và chọn nhân viên cần đánh giá</p>
+                                </div>
+
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+
+                                <div class="process-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <h5>Tự đánh giá</h5>
+                                    <p>Nhân viên thực hiện tự đánh giá theo các tiêu chí</p>
+                                </div>
+
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+
+                                <div class="process-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <h5>Đánh giá cấp trên</h5>
+                                    <p>Quản lý trực tiếp đánh giá nhân viên</p>
+                                </div>
+
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+
+                                <div class="process-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <h5>Hoàn thành</h5>
+                                    <p>Kết thúc quá trình đánh giá và lưu kết quả</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-section">
+                            <h4>Thang điểm đánh giá</h4>
+                            <div class="rating-guide">
+                                <div class="rating-item">
+                                    <div class="rating-score">5</div>
+                                    <div class="rating-info">
+                                        <h6>Xuất sắc</h6>
+                                        <p>Vượt trội hơn hẳn yêu cầu công việc</p>
+                                    </div>
+                                </div>
+                                <div class="rating-item">
+                                    <div class="rating-score">4</div>
+                                    <div class="rating-info">
+                                        <h6>Tốt</h6>
+                                        <p>Đáp ứng tốt yêu cầu công việc</p>
+                                    </div>
+                                </div>
+                                <div class="rating-item">
+                                    <div class="rating-score">3</div>
+                                    <div class="rating-info">
+                                        <h6>Khá</h6>
+                                        <p>Đáp ứng cơ bản yêu cầu công việc</p>
+                                    </div>
+                                </div>
+                                <div class="rating-item">
+                                    <div class="rating-score">2</div>
+                                    <div class="rating-info">
+                                        <h6>Trung bình</h6>
+                                        <p>Cần cải thiện để đáp ứng yêu cầu</p>
+                                    </div>
+                                </div>
+                                <div class="rating-item">
+                                    <div class="rating-score">1</div>
+                                    <div class="rating-info">
+                                        <h6>Yếu</h6>
+                                        <p>Không đáp ứng yêu cầu công việc</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Guide -->
+                <div class="help-panel" id="reports-guide">
+                    <div class="panel-header">
+                        <h3>Hướng dẫn xem báo cáo</h3>
+                        <p>Cách sử dụng các tính năng báo cáo</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="guide-section">
+                            <h4>Loại báo cáo</h4>
+                            <div class="reports-types">
+                                <div class="report-type">
+                                    <div class="type-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <h5>Báo cáo tổng hợp</h5>
+                                    <p>Thống kê tổng quan về kết quả đánh giá toàn công ty</p>
+                                </div>
+                                <div class="report-type">
+                                    <div class="type-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h5>Báo cáo xu hướng</h5>
+                                    <p>Phân tích xu hướng đánh giá theo thời gian</p>
+                                </div>
+                                <div class="report-type">
+                                    <div class="type-icon">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                    <h5>Báo cáo phân tích</h5>
+                                    <p>Phân tích chi tiết theo phòng ban và tiêu chí</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-section">
+                            <h4>Cách xuất báo cáo</h4>
+                            <ol class="export-steps">
+                                <li>Chọn loại báo cáo cần xuất</li>
+                                <li>Thiết lập thời gian và bộ lọc</li>
+                                <li>Chọn định dạng xuất (Excel, PDF, CSV)</li>
+                                <li>Nhấn "Xuất báo cáo"</li>
+                                <li>Tải xuống file báo cáo</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Management Guide -->
+                <div class="help-panel" id="management-guide">
+                    <div class="panel-header">
+                        <h3>Hướng dẫn quản lý hệ thống</h3>
+                        <p>Các tính năng quản lý dành cho admin</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="guide-section">
+                            <h4>Quản lý người dùng</h4>
+                            <ul class="management-list">
+                                <li><strong>Thêm người dùng:</strong> Tạo tài khoản mới cho nhân viên</li>
+                                <li><strong>Phân quyền:</strong> Gán vai trò và quyền hạn cho người dùng</li>
+                                <li><strong>Khóa tài khoản:</strong> Tạm dừng hoạt động của tài khoản</li>
+                                <li><strong>Đặt lại mật khẩu:</strong> Hỗ trợ người dùng quên mật khẩu</li>
+                            </ul>
+                        </div>
+
+                        <div class="guide-section">
+                            <h4>Quản lý tiêu chí đánh giá</h4>
+                            <ul class="management-list">
+                                <li><strong>Tạo tiêu chí:</strong> Thêm tiêu chí đánh giá mới</li>
+                                <li><strong>Nhóm tiêu chí:</strong> Tổ chức tiêu chí theo nhóm</li>
+                                <li><strong>Trọng số:</strong> Thiết lập trọng số cho từng tiêu chí</li>
+                                <li><strong>Kích hoạt/ẩn:</strong> Bật/tắt tiêu chí đánh giá</li>
+                            </ul>
+                        </div>
+
+                        <div class="guide-section">
+                            <h4>Cài đặt hệ thống</h4>
+                            <ul class="management-list">
+                                <li><strong>Thông tin công ty:</strong> Cập nhật logo và thông tin</li>
+                                <li><strong>Thông báo:</strong> Cấu hình email và thông báo</li>
+                                <li><strong>Bảo mật:</strong> Thiết lập chính sách bảo mật</li>
+                                <li><strong>Sao lưu:</strong> Cấu hình sao lưu dữ liệu</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="help-panel" id="faq">
+                    <div class="panel-header">
+                        <h3>Câu hỏi thường gặp</h3>
+                        <p>Giải đáp các thắc mắc phổ biến</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <h5>Làm thế nào để đặt lại mật khẩu?</h5>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Bạn có thể sử dụng tính năng "Quên mật khẩu" trên trang đăng nhập. Hệ thống sẽ
+                                        gửi email hướng dẫn đặt lại mật khẩu về địa chỉ email đã đăng ký.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <h5>Có thể thay đổi thông tin cá nhân không?</h5>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Có, bạn có thể thay đổi thông tin cá nhân trong phần "Hồ sơ cá nhân". Tuy nhiên,
+                                        một số thông tin như mã nhân viên và phòng ban cần liên hệ admin để thay đổi.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <h5>Làm sao để xuất báo cáo?</h5>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Vào phần "Báo cáo", chọn loại báo cáo cần xuất, thiết lập thời gian và bộ lọc,
+                                        sau đó chọn định dạng xuất và nhấn "Xuất báo cáo".</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <h5>Hệ thống có hỗ trợ mobile không?</h5>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Có, hệ thống được thiết kế responsive và hoạt động tốt trên mọi thiết bị bao gồm
+                                        điện thoại, máy tính bảng và máy tính.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="help-panel" id="contact">
+                    <div class="panel-header">
+                        <h3>Liên hệ hỗ trợ</h3>
+                        <p>Thông tin liên hệ và hỗ trợ kỹ thuật</p>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h5>Email hỗ trợ</h5>
+                                    <p>support@mrd.com</p>
+                                    <small>Phản hồi trong vòng 24 giờ</small>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h5>Điện thoại</h5>
+                                    <p>1900-1234</p>
+                                    <small>Thứ 2 - Thứ 6, 8:00 - 17:00</small>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h5>Chat trực tuyến</h5>
+                                    <p>Hỗ trợ real-time</p>
+                                    <small>Có sẵn 24/7</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-form">
+                            <h4>Gửi yêu cầu hỗ trợ</h4>
+                            <form>
+                                <div class="form-group">
+                                    <label>Tiêu đề *</label>
+                                    <input type="text" class="form-control" placeholder="Nhập tiêu đề yêu cầu">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Loại yêu cầu</label>
+                                    <select class="form-control">
+                                        <option value="">Chọn loại yêu cầu</option>
+                                        <option value="technical">Hỗ trợ kỹ thuật</option>
+                                        <option value="feature">Yêu cầu tính năng</option>
+                                        <option value="bug">Báo lỗi</option>
+                                        <option value="other">Khác</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mô tả chi tiết *</label>
+                                    <textarea class="form-control" rows="5"
+                                        placeholder="Mô tả chi tiết vấn đề hoặc yêu cầu của bạn"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Gửi yêu cầu
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .help-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .page-title h1 {
+        color: var(--text-primary);
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-title p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .help-content {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .help-nav {
+        background: var(--bg-secondary);
+        padding: 1.5rem 0;
+        height: 100%;
+    }
+
+    .nav-section {
+        margin-bottom: 2rem;
+    }
+
+    .nav-section h5 {
+        padding: 0 1.5rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0;
+    }
+
+    .tab-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1.5rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .tab-item:hover {
+        background: var(--bg-tertiary);
+    }
+
+    .tab-item.active {
+        background: var(--primary-color);
+        color: white;
+        border-left-color: var(--primary-dark);
+    }
+
+    .tab-item i {
+        width: 1.25rem;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .help-panel {
+        display: none;
+        padding: 2rem;
+    }
+
+    .help-panel.active {
+        display: block;
+    }
+
+    .panel-header {
+        margin-bottom: 2rem;
+    }
+
+    .panel-header h3 {
+        color: var(--text-primary);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .panel-header p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .guide-section {
+        margin-bottom: 2rem;
+    }
+
+    .guide-section h4 {
+        color: var(--text-primary);
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .feature-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .feature-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin: 0 auto 1rem;
+    }
+
+    .feature-item h5 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .roles-guide {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .role-item {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .role-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .role-header i {
+        color: var(--primary-color);
+        font-size: 1.25rem;
+    }
+
+    .role-header h5 {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .role-item ul {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    .role-item li {
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .quick-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .step-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .step-content h5 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .process-flow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .process-step {
+        text-align: center;
+        padding: 1rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        min-width: 120px;
+    }
+
+    .step-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin: 0 auto 0.75rem;
+    }
+
+    .process-step h5 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .process-arrow {
+        color: var(--text-secondary);
+        font-size: 1.25rem;
+    }
+
+    .rating-guide {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .rating-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .rating-score {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .rating-info h6 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .rating-info p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .reports-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .report-type {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .type-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin: 0 auto 1rem;
+    }
+
+    .report-type h5 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .report-type p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .export-steps {
+        padding-left: 1.5rem;
+    }
+
+    .export-steps li {
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .management-list {
+        padding-left: 1.5rem;
+    }
+
+    .management-list li {
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+    }
+
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .faq-item {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+    }
+
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: var(--bg-secondary);
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .faq-question:hover {
+        background: var(--bg-tertiary);
+    }
+
+    .faq-question h5 {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .faq-question i {
+        color: var(--text-secondary);
+        transition: transform 0.2s ease;
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        padding: 1rem;
+        background: var(--bg-primary);
+        display: none;
+    }
+
+    .faq-item.active .faq-answer {
+        display: block;
+    }
+
+    .faq-answer p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .contact-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .contact-details h5 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .contact-details p {
+        color: var(--text-secondary);
+        margin: 0 0 0.25rem 0;
+    }
+
+    .contact-details small {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
+
+    .contact-form {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .contact-form h4 {
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+</style>
+
+<script>
+    // Help navigation
+    document.addEventListener('DOMContentLoaded', function () {
+        const navItems = document.querySelectorAll('.tab-item');
+        const panels = document.querySelectorAll('.help-panel');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const target = this.dataset.target;
+
+                // Remove active class from all items
+                navItems.forEach(nav => nav.classList.remove('active'));
+                panels.forEach(panel => panel.classList.remove('active'));
+
+                // Add active class to clicked item
+                this.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    });
+
+    function toggleFAQ(element) {
+        const faqItem = element.parentElement;
+        const isActive = faqItem.classList.contains('active');
+
+        // Close all FAQ items
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+            faqItem.classList.add('active');
+        }
+    }
+</script>

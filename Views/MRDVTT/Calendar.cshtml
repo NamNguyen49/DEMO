@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRDVTT</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css">
+    <link rel="stylesheet" href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler_material.css">
+    <style>
+        /* GIỮ NGUYÊN CSS CŨ CỦA BẠN - KHÔNG THAY ĐỔI */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(@Url.Content("~/img/backvtt.jpg"));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 0px 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            height: 55px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+
+        }
+
+        .navbar .logo {
+            height: 57px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar .nav-links ul li {
+            margin-left: 15px;
+        }
+
+        .navbar .nav-links ul li a:hover {
+            color: #1C274C;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .navbar .nav-links ul li a {
+            color: #1C274C;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 17px;
+            padding: 8px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+        }
+
+        .navbar .nav-links ul li.active a {
+            padding: 8px;
+            background-color: #FFFFFF;
+            color: #1C274C;
+            border-radius: 8px;
+        }
+
+        .dashboard-container {
+            padding: 20px;
+            max-width: 80%;
+            margin: 25px auto;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3px;
+
+
+        }
+
+        .dashboard-header .total-time {
+            font-size: 28px;
+            font-weight: 600;
+            color: black;
+            display: flex;
+            align-items: center;
+        }
+
+        .dashboard-header .total-time span {
+            color: #007bff;
+            margin-left: 5px;
+        }
+
+        .dashboard-header .total-time .material-icons {
+            margin-right: 12px;
+            color: #666;
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+
+        .dashboard-header .action-buttons .btn {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #495057;
+            font-weight: 500;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .dashboard-header .action-buttons .btn:hover {
+            background-color: #dee2e6;
+        }
+
+        .dashboard-header .action-buttons .btn.primary {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .dashboard-header .action-buttons .btn.primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .dashboard-header .action-buttons .btn.secondary {
+            background-color: #17A2B8;
+            color: white;
+            border-color: #17A2B8;
+        }
+
+        .dashboard-header .action-buttons .btn.secondary:hover {
+            background-color: #0f8c9f;
+            border-color: #0f8c9f;
+        }
+
+        .dashboard-header .action-buttons .btn.file {
+            background-color: #5a6268;
+
+            color: white;
+            border-color: #5a6268;
+        }
+
+        .dashboard-header .action-buttons .btn.file:hover {
+            background-color: #444b50;
+            border-color: #444b50;
+        }
+
+        .dashboard-header .action-buttons .btn .material-icons {
+            font-size: 20px;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+
+        .project-list-controls {
+            margin-bottom: 15px;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .project-list-controls .list-type-nav {
+            display: flex;
+            background-color: #EEEEEE;
+            border-radius: 8px;
+            padding: 4px;
+            gap: 15px;
+            width: 11%;
+            overflow: hidden;
+        }
+
+        .project-list-controls .list-type-nav span {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-right: 0;
+            font-size: 16px;
+            font-weight: 500;
+
+            background-color: transparent;
+            color: #495057;
+            border: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .project-list-controls .list-type-nav span:hover:not(.active) {
+            background-color: #E0E0E0;
+            color: #212529;
+        }
+
+        .project-list-controls .list-type-nav span.active {
+            background-color: #343A40;
+            color: white;
+        }
+
+        .project-list-controls .list-type-nav span.active:hover {
+            background-color: #23272B;
+            color: white;
+        }
+
+        .project-table-header {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.5fr 2fr 0.7fr 1.5fr;
+            gap: 10px;
+            padding: 12px 10px;
+            font-weight: bold;
+            color: #002D58;
+            vertical-align: middle;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .project-table-header>div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .project-table-header .col-name,
+        .project-table-header .col-executor,
+        .project-table-header .col-plan,
+        .project-table-header .col-completion,
+        .project-table-header .col-deadline {
+            cursor: pointer;
+        }
+
+        .project-table-header .sort-icon {
+            font-size: 1.1em;
+            color: #999;
+            transition: color 0.2s ease;
+        }
+
+        .project-table-header .col-name:hover .sort-icon,
+        .project-table-header .col-executor:hover .sort-icon,
+        .project-table-header .col-plan:hover .sort-icon,
+        .project-table-header .col-completion:hover .sort-icon,
+        .project-table-header .col-deadline:hover .sort-icon {
+            color: #333;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.5fr 2fr 0.8fr 1.5fr;
+            gap: 30px;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            font-size: 16px;
+            background-color: #f0f8ff;
+            transition: background-color 0.2s;
+
+        }
+
+        .project-row:hover {
+            background-color: #f0f8ff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+
+
+        .project-row:last-child {
+            border-bottom: none;
+        }
+
+        .project-row>div {
+            padding: 2px 0;
+        }
+
+        .project-row .project-name {
+            font-weight: 700;
+            color: #EE4E13;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-name2 {
+            font-weight: 500;
+            color: #337AB7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-row .project-name .material-icons.expand-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .project-row .project-name .material-icons.expand-icon.rotated {
+            transform: rotate(90deg);
+        }
+
+
+        .project-row .executor,
+        .project-row .plan-dates,
+        .project-row .deadline {
+            color: #337AB7;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .project-row.project-subtask {
+            background-color: #fff;
+            border-left: 3px solid #e0e0e0;
+            display: none;
+        }
+
+        .project-row.project-subtask.visible {
+            display: grid;
+        }
+
+        .project-row.project-subtask:hover {
+            background-color: #f8f9fa;
+
+        }
+
+        .project-row.project-subtask .project-name.indented {
+            margin-left: 5px;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+        }
+
+        .project-row.project-subtask .project-name.indented .material-icons {
+            font-size: 0.9em;
+            color: #999;
+            vertical-align: middle;
+        }
+
+
+        .completion-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-bar-container {
+            width: 70px;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #28a745;
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+
+        .percentage-pill,
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .percentage-pill {
+            background-color: #28a745;
+            min-width: 45px;
+        }
+
+        .status-pill.completed {
+            background-color: #28a745;
+        }
+
+        .status-pill.in_progress {
+            background-color: #007bff;
+        }
+
+        .status-pill.delayed {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+
+
+        .completion-text {
+            font-size: 0.85em;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .project-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .project-actions .btn-action {
+            background-color: #f2f4f6;
+            border: 1px solid #dcdfe3;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #495057;
+            font-weight: 500;
+            white-space: nowrap;
+
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .project-actions .btn-action:hover {
+            background-color: #e6e9ed;
+            border-color: #cfd2d6;
+        }
+
+        .project-actions .btn-action.primary-action {
+            background-color: #28A745;
+            color: white;
+            border-color: #28A745;
+
+        }
+
+        .project-actions .btn-action.edit {
+            background-color: #1870FD;
+            color: white;
+            border-color: #1870FD;
+
+        }
+
+        .project-actions .btn-action.edit:hover {
+            background-color: #0c60e9;
+            border-color: #0c60e9;
+        }
+
+        .project-actions .btn-action-detail {
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            font-weight: 500;
+            white-space: nowrap;
+
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border: none;
+
+        }
+
+        .project-actions .btn-action-detail:hover {
+            background-color: #cdf5d0;
+            border-color: #cdf5d0;
+        }
+
+
+
+        .project-actions .btn-action-edit {
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            font-weight: 500;
+            white-space: nowrap;
+
+            background-color: #E3F2FD;
+            color: #1565C0;
+            border: none;
+
+        }
+
+        .project-actions .btn-action-edit:hover {
+            background-color: #c8e4f8;
+            border-color: #c8e4f8;
+        }
+
+        .project-actions .btn-action .material-icons {
+            font-size: 1.5em;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+
+
+        .col-deadline,
+        .deadline {
+            text-align: left;
+        }
+
+        .col-completion,
+        .completion-status {
+            justify-content: flex-start;
+        }
+
+        .col-actions {
+            text-align: right;
+        }
+
+        .deadline .estimated-time.red-text {
+            color: #dc3545;
+        }
+
+        .deadline .actual-time,
+        .deadline .estimated-time {
+            color: inherit;
+        }
+
+        .completion-date-text {
+            font-weight: 600;
+            ;
+            font-size: 16px;
+            color: #337AB7;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        .delay-text-info {
+            font-size: 0.8em;
+            color: #dc3545;
+            font-weight: 600;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        /* NEW: Class để ẩn view */
+        .hidden-view {
+            display: none;
+        }
+
+        .divLogo {
+            padding: 2px 20px;
+            background-color: #fff;
+        }
+
+        /* DHTMLX Scheduler Custom styles */
+        #scheduler_here {
+            width: 100%;
+            height: 600px;
+            /* Adjust height as needed */
+            border: 2px dashed red !important;
+            /* TEMPORARY BORDER FOR DEBUGGING */
+        }
+
+        .dhx_scale_holder_now.dhx_scale_holder_month,
+        .dhx_scale_holder_now.dhx_scale_holder_week,
+        .dhx_scale_holder_now.dhx_scale_holder_day {
+            background-color: rgba(255, 255, 0, 0.1);
+            /* Current day/week/month highlight */
+        }
+
+        .dhx_timeline_data_row {
+            height: 40px !important;
+            /* Height of each resource row */
+        }
+
+        .dhx_timeline_label_container {
+            padding-left: 10px;
+        }
+
+        .my_event {
+            background-color: #A9D18E !important;
+            /* Light green */
+            color: #333 !important;
+            border-color: #8CC067 !important;
+        }
+
+        .my_event.delayed {
+            background-color: #FFC0CB !important;
+            /* Light pink for delayed */
+            border-color: #F08080 !important;
+        }
+
+        .my_event.completed {
+            background-color: #d4edda !important;
+            /* Faded green for completed */
+            border-color: #28a745 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="divLogo">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#"><span class="material-icons">pie_chart</span> Báo cáo</a></li>
+                <li class="active"><a href="#"><span class="material-icons">dashboard</span> Dự án tổng </a></li>
+                <li><a href="#"><span class="material-icons">assignment</span> Dự án</a></li>
+                <li><a href="#"><span class="material-icons">calendar_month</span> Ngày làm việc</a></li>
+                <li><a href="#"><span class="material-icons">work</span> Công việc</a></li>
+                <li><a href="#"><span class="material-icons">settings</span> Cài đặt</a></li>
+                <li><a href="#"><span class="material-icons">logout</span> Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="total-time">
+                <span class="material-icons">arrow_back</span> Tổng thời gian công việc: <span>1485 giờ 50
+                    phút</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn primary"><span class="material-icons">add</span> Thêm</button>
+                <button class="btn secondary"><span class="material-icons">trending_up</span> Tiến độ</button>
+                <button class="btn file"><span class="material-icons">folder</span> File</button>
+                <button class="btn "><span class="material-icons">filter_list</span> Lọc</button>
+            </div>
+        </div>
+
+        <div class="project-list-controls">
+            <div class="list-type-nav">
+                <span class="active" id="tab-list">Danh sách</span>
+
+                <span id="tab-calendar">Lịch</span>
+            </div>
+        </div>
+        </div>
+
+        <div class="project-table-header " id="project-table-header">
+            <div class="col-name">
+                <span class="header-text">Tên dự án</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-executor">
+                <span class="header-text">Thực hiện</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-plan">
+                <span class="header-text">Kế hoạch</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-completion">
+                <span class="header-text">Mức độ hoàn thành</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-deadline">
+                <span class="header-text">Kỳ hạn</span>
+                <span class="sort-icon material-icons">unfold_more</span>
+            </div>
+            <div class="col-actions"></div>
+        </div>
+
+        <div class="project-list view-content" id="project-list-container">
+        </div>
+        <div id="calendar-view-container" class="view-content hidden-view">
+            <div id="scheduler_here" class="dhx_scheduler_container"></div>
+        </div>
+    </main>
+    <script src="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.js" crossorigin="anonymous"></script>
+
+    <script>
+        const projectsData = [
+            {
+                id: 'p1',
+                name: 'RV0000 - Hung Task',
+                executor: '4076 - Đỗ Quang Hùng',
+                planDates: '01/01/2025 - 07/01/2025',
+                deadline: '30/12/2025',
+                completion: {
+                    percentage: 100,
+                    statusText: 'Đã hoàn thành',
+                    statusType: 'completed',
+                    completionDate: '24/06/2025',
+                    delayDays: null
+                },
+                tasks: [
+                    {
+                        id: 't1_1',
+                        name: 'Chỉnh sửa nội dung PAS -> CAS',
+                        executor: '4076 - Đỗ Quang Hùng',
+                        planDates: '01/01/2025 - 01/01/2025',
+                        deadline: '00:50/00:30',
+                        completion: {
+                            percentage: 100,
+                            statusText: 'Đã hoàn thành',
+                            statusType: 'completed',
+                            completionDate: '02/01/2025',
+                            delayDays: null
+                        },
+                    },
+                    {
+                        id: 't1_2',
+                        name: 'Tạo báo cáo tuần',
+                        executor: '4076 - Đỗ Quang Hùng',
+                        planDates: '02/01/2025 - 03/01/2025',
+                        deadline: '09:00/16:00',
+                        completion: {
+                            percentage: 60,
+                            statusText: 'Đang tiến hành',
+                            statusType: 'in_progress',
+                            completionDate: null,
+                            delayDays: null
+                        },
+                    },
+                    {
+                        id: 't1_3',
+                        name: 'Review tài liệu mới',
+                        executor: '4076 - Đỗ Quang Hùng',
+                        planDates: '03/01/2025 - 05/01/2025',
+                        deadline: '00:50/00:30',
+                        completion: {
+                            percentage: 95,
+                            statusText: 'Hoàn thành trễ hạn',
+                            statusType: 'delayed',
+                            completionDate: '19/06/2025',
+                            delayDays: 1
+                        },
+                    }
+                ]
+            },
+            {
+                id: 'p2',
+                name: 'RV0000 - Nam Task',
+                executor: '5931 - admin',
+                planDates: '01/01/2025 - 07/01/2025',
+                completion: {
+                    percentage: 100,
+                    statusText: 'Đã hoàn thành',
+                    statusType: 'completed',
+                    completionDate: '14/06/2025',
+                    delayDays: null
+                },
+                tasks: [
+                    {
+                        id: 't2_1',
+                        name: 'Phân tích yêu cầu khách hàng',
+                        executor: '5931 - admin',
+                        planDates: '01/01/2025 - 02/01/2025',
+                        completion: {
+                            percentage: 90,
+                            statusText: 'Đang tiến hành',
+                            statusType: 'in_progress',
+                            completionDate: null,
+                            delayDays: null
+                        },
+                    },
+                    {
+                        id: 't2_2',
+                        name: 'Thiết kế cơ sở dữ liệu',
+                        executor: '5931 - admin',
+                        planDates: '02/01/2025 - 03/01/2025',
+                        completion: {
+                            percentage: 50,
+                            statusText: 'Đang tiến hành',
+                            statusType: 'in_progress',
+                            completionDate: null,
+                            delayDays: null
+                        },
+                    }
+                ]
+            },
+            {
+                id: 'p3',
+                name: 'RV0000 - Viet Hung Task',
+                executor: '3939 - Hoàng Việt Hưng',
+                planDates: '01/01/2025 - 07/01/2025',
+                completion: {
+                    percentage: 80,
+                    statusText: 'Đang tiến hành',
+                    statusType: 'in_progress',
+                    completionDate: null,
+                    delayDays: null
+                },
+                tasks: [
+                    {
+                        id: 't3_1',
+                        name: 'Kiểm thử module A',
+                        executor: '3939 - Hoàng Việt Hưng',
+                        planDates: '01/01/2025 - 02/01/2025',
+                        deadline: '00:50/00:30',
+                        completion: {
+                            percentage: 100,
+                            statusText: 'Đã hoàn thành',
+                            statusType: 'completed',
+                            completionDate: '14/06/2025',
+                            delayDays: null
+                        },
+                    },
+                    {
+                        id: 't3_2',
+                        name: 'Viết tài liệu hướng dẫn',
+                        executor: '3939 - Hoàng Việt Hưng',
+                        planDates: '02/01/2025 - 03/01/2025',
+                        completion: {
+                            percentage: 20,
+                            statusText: 'Đang tiến hành',
+                            statusType: 'in_progress',
+                            completionDate: null,
+                            delayDays: null
+                        },
+                    }
+                ]
+            }
+        ];
+
+
+
+
+
+        const SchedulerView = (() => {
+            let schedulerInitialized = false;
+
+            function parseDateForScheduler(dateStr) {
+                if (!dateStr) return null;
+                const parts = dateStr.split('/');
+                if (parts.length === 3) {
+                    return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')} 00:00`;
+                }
+                return null;
+            }
+
+            function transformDataForScheduler(data) {
+                const resources = [];
+                const events = [];
+
+                data.forEach(project => {
+                    const resourceKey = `project_${project.id}`;
+                    resources.push({
+                        key: resourceKey,
+                        label: project.name
+                    });
+                    console.log(`[transform] Thêm resource: ${resourceKey}`);
+
+                    project.tasks.forEach(task => {
+                        let startDateStr = task.planDates.split(' - ')[0];
+                        let endDateStr = task.planDates.split(' - ')[1];
+                        const actualCompletionDateStr = task.completion.completionDate;
+
+                        const eventEndDate = actualCompletionDateStr && task.completion.statusType === 'completed'
+                            ? parseDateForScheduler(actualCompletionDateStr)
+                            : parseDateForScheduler(endDateStr);
+
+                        const parsedStartDate = parseDateForScheduler(startDateStr);
+                        if (!parsedStartDate || !eventEndDate) {
+                            console.warn(`[transform] Bỏ qua task ${task.id} vì ngày không hợp lệ: Start=${startDateStr}, End=${endDateStr}`);
+                            return;
+                        }
+
+                        events.push({
+                            id: task.id,
+                            text: task.name,
+                            start_date: parsedStartDate,
+                            end_date: eventEndDate,
+                            resource_id: resourceKey,
+                            css: task.completion.statusType || "",
+                            original_task_data: task
+                        });
+                    });
+                });
+
+                console.log("Transformed Resources:", resources);
+                console.log("Transformed Events:", events);
+
+                return { resources, events };
+            }
+
+            function render(data) {
+                const { resources, events } = transformDataForScheduler(data);
+                console.log("[render] Bắt đầu render với dữ liệu:", data);
+
+                events.forEach((event, index) => {
+                    console.log(`[event ${index}]`, event);
+                });
+
+                const schedulerDiv = document.getElementById('scheduler_here');
+                if (!schedulerDiv) {
+                    console.error("Scheduler container 'scheduler_here' not found!");
+                    return;
+                }
+
+                scheduler.config.xml_date = "%Y-%m-%d %H:%i";
+                scheduler.config.parse_date = scheduler.date.str_to_date("%Y-%m-%d %H:%i");
+                scheduler.config.server_utc = false;
+
+                scheduler.config.lightbox.sections = [
+                    { name: "description", height: 50, map_to: "text", type: "textarea", focus: true },
+                    { name: "time", height: 72, type: "time", map_to: "auto" }
+                ];
+
+                scheduler.templates.event_class = function (start, end, event) {
+                    return typeof event.css === "string" ? event.css : "";
+                };
+
+                scheduler.locale.labels.day_tab = "Ngày";
+                scheduler.locale.labels.week_tab = "Tuần";
+                scheduler.locale.labels.month_tab = "Tháng";
+                scheduler.locale.labels.today_button = "Hôm nay";
+                scheduler.locale.labels.date = "Ngày";
+                scheduler.locale.labels.next = "Tiếp";
+                scheduler.locale.labels.prev = "Trước";
+                scheduler.locale.labels.confirm_deleting = "Bạn có chắc chắn muốn xóa?";
+                scheduler.locale.labels.section_description = "Mô tả";
+                scheduler.locale.labels.section_time = "Thời gian";
+                scheduler.locale.labels.timeline_tab = "Lịch Dự Án";
+
+                scheduler.config.drag_resize = true;
+                scheduler.config.drag_move = true;
+                console.log("[debug] schedulerInitialized =", schedulerInitialized);
+
+                if (!schedulerInitialized) {
+                    try {
+                        scheduler.createTimelineView({
+                            name: "timeline",
+                            x_unit: "day",
+                            x_date: "%D, %M %j",
+                            x_step: 1,
+                            x_size: 30,
+                            x_start: 0,
+                            x_length: 30,
+                            dy: 50,
+                            section_autoheight: false,
+                            x_scrollable: true,
+                            event_dy: "full",
+                            render: "bar",
+                            folder_dy: 50,
+                            y_unit: resources,
+                            y_property: "resource_id",
+                            event_duration: scheduler.date.day,
+                            second_scale: {
+                                x_unit: "month",
+                                x_date: "%F, %Y"
+                            }
+                        });
+                    } catch (err) {
+                        console.error("[scheduler] ❌ Lỗi khi tạo timeline view:", err);
+                    }
+
+
+                    console.log("[scheduler] Timeline view đã được tạo ✅");
+
+
+                    // 2. Cấu hình views và buttons
+                    scheduler.config.views = ["timeline", "day", "week", "month"];
+                    scheduler.init(schedulerDiv, new Date(), "month");
+                    scheduler.config.buttons_right = ["today", "next", "timeline_tab", "day_tab", "week_tab", "month_tab"];
+                    scheduler.config.buttons_left = ["dhx_min_date", "date"];
+                    scheduler.config.columns = [
+                        { name: "text", label: "Dự Án", width: 200 }
+                    ];
+
+
+                    schedulerInitialized = true;
+
+
+
+                } else {
+                    scheduler.clearAll();
+                }
+
+                // ✅ Chỉ gọi 1 lần
+                scheduler.updateCollection("timeline_y_unit", resources);
+
+                try {
+                    scheduler.parse(events, "json");
+                    console.log("[scheduler] ✅ parse xong dữ liệu events:", events);
+                } catch (err) {
+                    console.error("[scheduler] ❌ Lỗi khi parse events", err, events);
+                }
+
+                scheduler.updateView();
+            }
+
+            function clear() {
+                if (schedulerInitialized) {
+                    scheduler.clearAll();
+                    scheduler.destructor();
+                    schedulerInitialized = false;
+                    const schedulerDiv = document.getElementById('scheduler_here');
+                    if (schedulerDiv) {
+                        schedulerDiv.innerHTML = '';
+                    }
+                }
+            }
+
+            return {
+                render: render,
+                clear: clear
+            };
+        })();
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const projectListContainer = document.getElementById('project-list-container');
+            const calendarViewContainer = document.getElementById('calendar-view-container');
+            const projectTableHeader = document.getElementById('project-table-header');
+            const tabList = document.getElementById('tab-list');
+            const tabCalendar = document.getElementById('tab-calendar');
+
+            function parseTimeToMinutes(timeStr) {
+                if (!timeStr || typeof timeStr !== 'string' || !timeStr.includes(':')) {
+                    return 0;
+                }
+                const parts = timeStr.split(':');
+                const hours = parseInt(parts[0], 10);
+                const minutes = parseInt(parts[1], 10);
+                if (isNaN(hours) || isNaN(minutes)) {
+                    return 0;
+                }
+                return hours * 60 + minutes;
+            }
+
+            function createProjectRow(project) {
+                const projectRow = document.createElement('div');
+                projectRow.className = 'project-row project-main';
+                projectRow.dataset.projectId = project.id;
+
+                let completionStatusHtml = `
+                    <span class="percentage-pill">${project.completion.percentage}%</span>
+                    <span class="status-pill ${project.completion.statusType}">${project.completion.statusText}</span>
+                `;
+                if (project.completion.completionDate) {
+                    completionStatusHtml += `<span class="completion-date-text">${project.completion.completionDate}</span>`;
+                }
+                if (project.completion.delayDays) {
+                    completionStatusHtml += `<span class="delay-text-info">trễ: ${project.completion.delayDays}</span>`;
+                }
+                projectRow.innerHTML = `
+                    <div class="project-name">
+                        <span class="material-icons expand-icon">chevron_right</span> ${project.name}
+                    </div>
+                    <div class="executor">${project.executor}</div>
+                    <div class="plan-dates">${project.planDates}</div>
+                    <div class="completion-status">
+                        ${completionStatusHtml}
+                    </div>
+                    <div class="deadline">${project.completion.completionDate || ''}</div>
+                    <div class="project-actions">
+                        <button class="btn-action primary-action"><span class="material-icons">add</span> Thêm nội dung</button>
+                        <button class="btn-action edit"><span class="material-icons">edit</span> Sửa</button>
+                    </div>
+                `;
+
+                projectRow.addEventListener('click', (event) => {
+                    if (event.target.closest('.btn-action')) {
+                        return;
+                    }
+                    toggleSubtasks(project.id, projectRow);
+                });
+
+                const actionButtons = projectRow.querySelectorAll('.btn-action, .btn-action-detail, .btn-action-edit');
+                actionButtons.forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        console.log(`Button "${button.textContent.trim()}" clicked for project ${project.name}. Row will not toggle.`);
+                    });
+                });
+
+                return projectRow;
+            }
+
+            function createTaskRow(task, parentProjectId) {
+                const taskRow = document.createElement('div');
+                taskRow.className = 'project-row project-subtask';
+                taskRow.dataset.taskId = task.id;
+                taskRow.dataset.parentProjectId = parentProjectId;
+
+                let deadlineContent = task.deadline;
+                if (typeof task.deadline === 'string' && task.deadline.includes('/')) {
+                    const parts = task.deadline.split('/');
+                    if (parts.length === 2) {
+                        const actualTimeStr = parts[0].trim();
+                        const estimatedTimeStr = parts[1].trim();
+
+                        const actualMinutes = parseTimeToMinutes(actualTimeStr);
+                        const estimatedMinutes = parseTimeToMinutes(estimatedTimeStr);
+
+                        let estimatedClass = '';
+                        if (actualMinutes > estimatedMinutes) {
+                            estimatedClass = ' red-text';
+                        }
+                        deadlineContent = `<span class="actual-time">${actualTimeStr}</span>/<span class="estimated-time${estimatedClass}">${estimatedTimeStr}</span>`;
+                    }
+                }
+
+                let completionStatusHtml = `
+                    <span class="percentage-pill">${task.completion.percentage}%</span>
+                    <span class="status-pill ${task.completion.statusType}">${task.completion.statusText}</span>
+                `;
+                if (task.completion.completionDate) {
+                    completionStatusHtml += `<span class="completion-date-text">${task.completion.completionDate}</span>`;
+                }
+                if (task.completion.delayDays) {
+                    completionStatusHtml += `<span class="delay-text-info">trễ: ${task.completion.delayDays}</span>`;
+                }
+
+                taskRow.innerHTML = `
+                    <div class="project-name2 indented">
+                        <span class="material-icons">drag_indicator</span> ${task.name}
+                    </div>
+                    <div class="executor">${task.executor}</div>
+                    <div class="plan-dates">${task.planDates}</div>
+                    <div class="completion-status">
+                        ${completionStatusHtml}
+                    </div>
+                    <div class="deadline">
+                        ${deadlineContent}
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn-action-detail"><span class="material-icons">info</span> Chi tiết</button>
+                        <button class="btn-action-edit"><span class="material-icons">edit</span> Sửa</button>
+                    </div>
+                `;
+                return taskRow;
+            }
+
+            function renderProjects() {
+                projectListContainer.innerHTML = '';
+                projectsData.forEach(project => {
+                    const projectRow = createProjectRow(project);
+                    projectListContainer.appendChild(projectRow);
+
+                    project.tasks.forEach(task => {
+                        const taskRow = createTaskRow(task, project.id);
+                        projectListContainer.appendChild(taskRow);
+                    });
+                });
+            }
+
+            function showView(activeTabElement, viewId) {
+                document.querySelectorAll('.view-content').forEach(view => {
+                    view.classList.add('hidden-view');
+                });
+
+                const targetView = document.getElementById(viewId);
+                if (targetView) {
+                    targetView.classList.remove('hidden-view');
+                } else {
+                    console.error(`Error: View with ID "${viewId}" not found!`);
+                }
+
+                document.querySelectorAll('.list-type-nav span').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                if (activeTabElement) {
+                    activeTabElement.classList.add('active');
+                } else {
+                    console.error("Error: activeTabElement is null or undefined!");
+                }
+
+                if (viewId === 'calendar-view-container') {
+                    projectTableHeader.classList.add('hidden-view');
+                    SchedulerView.render(projectsData); // Gọi hàm render Scheduler
+                } else {
+                    projectTableHeader.classList.remove('hidden-view');
+                    SchedulerView.clear(); // Gọi hàm xóa Scheduler
+                }
+
+                if (viewId === 'project-list-container') {
+                    renderProjects();
+                } else if (viewId === 'calendar-view-container') {
+                    console.log('Switching to Calendar View. DHTMLX Scheduler is handled dynamically.');
+                }
+            }
+
+            tabList.addEventListener('click', () => {
+                showView(tabList, 'project-list-container');
+            });
+
+            tabCalendar.addEventListener('click', () => {
+                showView(tabCalendar, 'calendar-view-container');
+            });
+
+            showView(tabList, 'project-list-container');
+
+            function toggleSubtasks(projectId, projectRowElement) {
+                const expandIcon = projectRowElement.querySelector('.material-icons.expand-icon');
+                const subtasks = document.querySelectorAll(`.project-row.project-subtask[data-parent-project-id="${projectId}"]`);
+
+                let isCurrentlyVisible = false;
+                if (subtasks.length > 0 && subtasks[0].classList.contains('visible')) {
+                    isCurrentlyVisible = true;
+                }
+
+                subtasks.forEach(subtask => {
+                    if (isCurrentlyVisible) {
+                        subtask.classList.remove('visible');
+                    } else {
+                        subtask.classList.add('visible');
+                    }
+                });
+
+                if (isCurrentlyVisible) {
+                    expandIcon.classList.remove('rotated');
+                } else {
+                    expandIcon.classList.add('rotated');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

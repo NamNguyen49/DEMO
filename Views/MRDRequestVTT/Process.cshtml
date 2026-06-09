@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Quy trình phê duyệt</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("@Url.Content("~/img/backback.jpg")");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 0px 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            height: 55px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+        }
+
+        .navbar .nav-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li {
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a:hover {
+            color: #1C274C;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a {
+            color: #1C274C;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 17px;
+            padding: 8px 12px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .material-icons {
+            font-size: 18px;
+            vertical-align: middle;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .welcome-title {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: #6b7280;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            margin: 0 0.25rem;
+        }
+
+        .btn-edit:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-delete:hover {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .swal2-confirm {
+            background-color: #0056b3 !important;
+            border-color: #0056b3 !important;
+            color: #ffffff !important;
+        }
+
+        .swal2-confirm:hover {
+            background-color: #004085 !important;
+            border-color: #004085 !important;
+        }
+
+        .swal2-confirm:focus {
+            background-color: #0056b3 !important;
+            border-color: #0056b3 !important;
+            box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25) !important;
+            outline: none !important;
+        }
+
+        .swal2-confirm:active {
+            background-color: #004085 !important;
+            border-color: #004085 !important;
+        }
+
+        .btn-create-flow {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+            border: none !important;
+        }
+
+        .btn-create-flow:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .navbar .nav-links ul li.active a {
+            background-color: #FFFFFF;
+            color: #1C274C;
+            border-radius: 8px;
+            padding: 4px 12px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #1C274C;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+            z-index: 1000;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(28, 39, 76, 0.1);
+        }
+
+        .mobile-menu-btn .material-icons {
+            font-size: 28px;
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+        }
+
+        .mobile-menu-sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-sidebar.show {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            margin: 0;
+            color: #1C274C;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: #1C274C;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background-color: rgba(28, 39, 76, 0.1);
+        }
+
+        .mobile-menu-nav {
+            padding: 20px 0;
+        }
+
+        .mobile-menu-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mobile-menu-nav ul li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-nav ul li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            color: #1C274C;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-menu-nav ul li a:hover {
+            background-color: #f8f9fa;
+            color: #1C274C;
+        }
+
+        .mobile-menu-nav ul li.active a {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .mobile-menu-nav ul li a .material-icons {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .divLogo {
+            padding: 0 20px;
+            background-color: #fff;
+        }
+
+        .navbar .logo {
+            height: 57px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: transparent;
+            color: #1e293b;
+            padding: 20px;
+            margin: -20px -20px 20px -20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .btn-primary .fas {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .system-badge {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status-badge.inactive {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table td {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .table td strong {
+            max-width: 500px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .table {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .table th:first-child,
+        .table td:first-child {
+            width: 150px;
+        }
+
+        .table th:nth-child(2),
+        .table td:nth-child(2) {
+            width: 400px;
+        }
+
+        .table th:nth-child(3),
+        .table td:nth-child(3) {
+            width: 120px;
+        }
+
+        .table th:nth-child(4),
+        .table td:nth-child(4) {
+            width: 100px;
+        }
+
+        .approver-name {
+            max-width: 205px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .approver-chain {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+
+        .approver-arrow {
+            font-size: 20px;
+            color: #ed1313;
+            margin: 0 4px;
+            vertical-align: middle;
+            line-height: 1;
+            position: relative;
+            top: 2px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .flow-step {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .flow-step:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .edit-flow-step {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .edit-flow-step:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25) !important;
+            outline: none !important;
+        }
+
+        .bootstrap-select .dropdown-toggle {
+            border: 1px solid #ced4da !important;
+            border-radius: 0.375rem !important;
+            background-color: #fff !important;
+            color: #495057 !important;
+            padding: 0.375rem 0.75rem !important;
+            font-size: 1rem !important;
+            line-height: 1.5 !important;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+        }
+
+        .bootstrap-select .dropdown-toggle:hover {
+            border-color: #86b7fe !important;
+        }
+
+        .bootstrap-select .dropdown-toggle:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25) !important;
+            outline: none !important;
+        }
+
+        .bootstrap-select .dropdown-toggle .filter-option {
+            color: #495057 !important;
+        }
+
+        .bootstrap-select .dropdown-toggle .bs-caret {
+            color: #6c757d !important;
+        }
+
+        .bootstrap-select .dropdown-menu {
+            border: 1px solid #ced4da !important;
+            border-radius: 0.375rem !important;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        }
+
+        .bootstrap-select .dropdown-menu .dropdown-item:hover {
+            background-color: #f8f9fa !important;
+        }
+
+        .bootstrap-select .dropdown-menu .dropdown-item.active {
+            background-color: #3b82f6 !important;
+            color: #fff !important;
+        }
+
+        .modal-lg {
+            max-width: 600px;
+            width: 90%;
+            margin: 1.75rem auto;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        @@media (max-width: 768px) {
+            .navbar .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .divLogo {
+                padding: 0 10px;
+            }
+
+            .navbar .logo {
+                height: 45px;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .welcome-section {
+                padding: 1rem;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .mobile-menu-sidebar {
+                width: 280px;
+            }
+
+            .table thead th {
+                font-size: 13px;
+            }
+
+            .divLogo {
+                padding: 0 5px;
+            }
+
+            .navbar .logo {
+                height: 56px;
+            }
+
+            .table th:nth-child(5),
+            .table td:nth-child(5) {
+                width: 135px;
+            }
+
+            .welcome-title {
+                font-size: 1rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .card-header {
+                font-size: 0.8rem;
+                padding: 0.5rem;
+            }
+
+            .card-body {
+                font-size: 0.75rem;
+            }
+
+            .table {
+                font-size: 0.7rem;
+            }
+
+            .table th,
+            .table td {
+                padding: 0.25rem 0.125rem;
+            }
+
+            .btn {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.5rem;
+            }
+
+            .form-control {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.5rem;
+            }
+
+            .modal-title {
+                font-size: 0.9rem;
+            }
+
+            .modal-body {
+                font-size: 0.75rem;
+                padding: 10px;
+            }
+
+            .step-number {
+                font-size: 0.7rem;
+                width: 20px;
+                height: 20px;
+            }
+
+            .system-badge {
+                font-size: 0.6rem;
+                padding: 0.125rem 0.25rem;
+            }
+
+            .status-badge {
+                font-size: 0.6rem;
+                padding: 0.125rem 0.25rem;
+            }
+
+            .modal-header {
+                padding: 6px;
+            }
+
+            .form-group {
+                margin-bottom: 5px;
+            }
+
+            .modal-footer {
+                padding: 8px;
+            }
+
+            hr {
+                margin-top: 6px;
+                margin-bottom: 6px;
+
+            }
+
+            .mobile-menu-header {
+                padding: 15px;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .user-name {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="divLogo">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="~/MRDRequestVTT/"><span class="material-icons">home</span> Trang chủ</a></li>
+                <li class="active"><a href="/MRDRequestVTT/Process"><span class="material-icons">description</span> Quy
+                        trình phê duyệt</a></li>
+                <li><a href="/MRDRequestVTT/System"><span class="material-icons">admin_panel_settings</span> Quản lý hệ
+                        thống</a></li>
+                <li><a href="#" onclick="logout()"><span class="material-icons">logout</span> Đăng xuất</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+
+    <div class="mobile-menu-sidebar" id="mobileMenuSidebar">
+        <div class="mobile-menu-header">
+            <div class="user-info">
+                <img src="~/img/ava.png" alt="User Avatar" class="user-avatar">
+                <div class="user-details">
+                    <h4 class="user-name">5931-admin</h4>
+                </div>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li>
+                    <a href="~/MRDRequestVTT/">
+                        <span class="material-icons">home</span>
+                        Trang chủ
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/MRDRequestVTT/Process">
+                        <span class="material-icons">description</span>
+                        Quy trình phê duyệt
+                    </a>
+                </li>
+                <li>
+                    <a href="/MRDRequestVTT/System">
+                        <span class="material-icons">admin_panel_settings</span>
+                        Quản lý hệ thống
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="logout(); closeMobileMenu();">
+                        <span class="material-icons">logout</span>
+                        Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="welcome-section">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="welcome-title">Quy Trình Phê Duyệt</h1>
+                    <p class="welcome-subtitle">Quản lý cấu trúc phê duyệt cho các hệ thống</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-create-flow" onclick="openCreateModal()">
+                    <span class="material-icons mr-1">add</span>
+                    <span>Tạo quy trình phê duyệt</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Hệ thống</th>
+                                        <th>Người phê duyệt</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="approvalTreeList">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="createApprovalFlowModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Tạo quy trình phê duyệt
+                    </h5>
+                    <button type="button" class="close text-dark" onclick="closeModal(this.closest('.modal'))"
+                        aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="createApprovalFlowForm">
+                        <div class="form-group">
+                            <label class="form-label">Hệ thống</label>
+                            <select class="form-control" id="flowType">
+                                <option value="AK System">AK System</option>
+                                <option value="SAS System">SAS System</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-control" id="flowStatus">
+                                <option value="active">Đang hoạt động</option>
+                                <option value="inactive">Không hoạt động</option>
+                            </select>
+                        </div>
+                        <hr>
+                        <h6 class="mb-3">
+                            <span class="material-icons mr-2">layers</span>
+                            Các cấp phê duyệt
+                        </h6>
+                        <div id="flowStepsContainer">
+                            <div class="flow-step mb-3" data-step="1">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="step-number">1</div>
+                                    <div class="flex-grow-1">
+                                        <select class="form-control selectpicker" name="step_1_pic"
+                                            data-live-search="true" data-size="5" required>
+                                            <option value=""></option>
+                                            <option value="5931-admin">5931-admin</option>
+                                            <option value="quanghung">quanghung</option>
+                                            <option value="viethung">viethung</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeStep(1)">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                </div>
+                                <div class="ml-4">
+                                    <input type="text" class="form-control mb-2" placeholder="Nhập tên"
+                                        name="step_1_name">
+                                    <input type="text" class="form-control" placeholder="Nhập mã" name="step_1_code">
+                                </div>
+                            </div>
+
+                            <div class="flow-step mb-3" data-step="2">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="step-number">2</div>
+                                    <div class="flex-grow-1">
+                                        <select class="form-control selectpicker" name="step_2_pic"
+                                            data-live-search="true" data-size="5" required>
+                                            <option value=""></option>
+                                            <option value="5931">5931</option>
+                                            <option value="quanghung">quanghung</option>
+                                            <option value="viethung">viethung</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeStep(2)">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                </div>
+                                <div class="ml-4">
+                                    <input type="text" class="form-control mb-2" placeholder="Nhập tên"
+                                        name="step_2_name">
+                                    <input type="text" class="form-control" placeholder="Nhập mã" name="step_2_code">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-outline-primary" onclick="addStep()"
+                                style="border-radius: 25px; padding: 5px 10px;">
+                                <span class="material-icons">add</span>
+                                Thêm cấp phê duyệt
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-save-modal" onclick="saveApprovalFlow()"> <span
+                            class="material-icons mr-2">save</span>
+                        Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editApprovalTreeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Chỉnh sửa quy trình phê duyệt
+                    </h5>
+                    <button type="button" class="close text-dark" onclick="closeModal(this.closest('.modal'))"
+                        aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editApprovalTreeForm">
+                        <input type="hidden" id="editTreeId">
+
+                        <div class="form-group">
+                            <label class="form-label">Hệ thống</label>
+                            <input type="text" class="form-control" id="editSystem" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-control" id="editFlowStatus">
+                                <option value="active">Đang hoạt động</option>
+                                <option value="inactive">Không hoạt động</option>
+                            </select>
+                        </div>
+                        <hr>
+                        <h6 class="mb-3">
+                            <span class="material-icons mr-2">layers</span>
+                            Các cấp phê duyệt
+                        </h6>
+
+                        <div id="editApprovalLevelsContainer">
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-outline-primary" onclick="addEditStep()"
+                                style="border-radius: 25px; padding: 5px 10px;">
+                                <span class="material-icons">add</span>
+                                Thêm cấp phê duyệt
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" form="editApprovalTreeForm" class="btn btn-primary btn-save-modal">
+                        <span class="material-icons mr-2">save</span>
+                        Lưu thay đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/bootstrap-select.min.js"></script>
+    <script src="~/js/logout.js"></script>
+    <script>
+        let approvalTrees = [
+            {
+                id: 1,
+                name: 'AK System - Quy trình phê duyệt',
+                system: 'AK System',
+                levels: [
+                    { level: 1, pic: 'quanghung', name: 'IS', code: 'CHECK', status: 'active' },
+                    { level: 2, pic: '5931', name: 'MIC', code: 'APPROVE', status: 'active' }
+                ],
+                createdAt: '2024-01-15',
+                status: 'active'
+            },
+            {
+                id: 2,
+                name: 'SAS System - Quy trình phê duyệt',
+                system: 'SAS System',
+                levels: [
+                    { level: 1, pic: 'viethung', name: 'IS', code: 'CHECK', status: 'active' },
+                    { level: 2, pic: '5931', name: 'MIC', code: 'APPROVE', status: 'active' }
+                ],
+                createdAt: '2024-01-10',
+                status: 'active'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadApprovalTrees();
+            setupEventListeners();
+
+            // Initialize selectpicker
+            $('.selectpicker').selectpicker();
+        });
+
+        function closeModal(modalElement) {
+            if (modalElement) {
+                modalElement.classList.remove('show');
+                modalElement.style.display = 'none';
+                document.body.classList.remove('modal-open');
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) {
+                    backdrop.remove();
+                }
+            }
+        }
+
+        function openCreateModal() {
+            const modal = document.getElementById('createApprovalFlowModal');
+            const bootstrapModal = new bootstrap.Modal(modal);
+            bootstrapModal.show();
+        }
+
+        function setupEventListeners() {
+            const editForm = document.getElementById('editApprovalTreeForm');
+            if (editForm) {
+                editForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    updateApprovalTree();
+                });
+            }
+        }
+
+        function createApprovalLevelInputs(levels) {
+            const container = document.getElementById('approvalLevelsContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            for (let i = 1; i <= levels; i++) {
+                const levelHtml = `
+                    <div class="approval-level">
+                        <h6>Cấp ${i}</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Người phê duyệt</label>
+                                    <input type="text" class="form-control" name="approver_${i}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Bộ phận</label>
+                                    <input type="text" class="form-control" name="department_${i}" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', levelHtml);
+            }
+        }
+
+        function loadApprovalTrees() {
+            const tbody = document.getElementById('approvalTreeList');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+
+            approvalTrees.forEach(tree => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <span class="system-badge">${tree.system}</span>
+                    </td>
+                    <td>
+                        <span class="approver-chain">
+                            ${tree.levels
+                        .sort((a, b) => a.level - b.level)
+                        .map((level, idx, arr) =>
+                            `<span class="approver-name">${level.pic}</span>` +
+                            (idx < arr.length - 1
+                                ? '<span class="material-icons approver-arrow">arrow_forward</span>'
+                                : '')
+                        ).join('')}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${tree.status}">
+                            ${tree.status === 'active' ? 'Hoạt động' : 'Không hoạt động'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-edit" onclick="editApprovalTree(${tree.id})">
+                            <span class="material-icons">edit</span>
+                        </button>
+                        <button class="btn-delete" onclick="deleteApprovalTree(${tree.id})">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function editApprovalTree(id) {
+            const tree = approvalTrees.find(t => t.id === id);
+            if (!tree) return;
+
+            console.log('Editing tree:', tree); // Debug log
+
+            const editTreeId = document.getElementById('editTreeId');
+            const editSystem = document.getElementById('editSystem');
+            const editFlowStatus = document.getElementById('editFlowStatus');
+
+            if (editTreeId) editTreeId.value = tree.id;
+            if (editSystem) editSystem.value = tree.system;
+            if (editFlowStatus) editFlowStatus.value = tree.status;
+
+            const container = document.getElementById('editApprovalLevelsContainer');
+            if (container) {
+                container.innerHTML = '';
+
+                tree.levels.forEach(level => {
+                    console.log('Processing level:', level); // Debug log
+
+                    // Handle both old and new data structure
+                    const pic = level.pic || level.approver || '';
+                    const name = level.name || level.department || '';
+                    const code = level.code || '';
+
+                    const levelHtml = `
+                        <div class="edit-flow-step mb-3" data-step="${level.level}">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="step-number">${level.level}</div>
+                                <div class="flex-grow-1">
+                                    <select class="form-control selectpicker" name="edit_step_${level.level}_pic" data-live-search="true" data-size="5" required>
+                                        <option value="">Chọn PIC</option>
+                                        <option value="5931" ${pic === '5931' ? 'selected' : ''}>5931</option>
+                                        <option value="quanghung" ${pic === 'quanghung' ? 'selected' : ''}>quanghung</option>
+                                        <option value="viethung" ${pic === 'viethung' ? 'selected' : ''}>viethung</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeEditStep(${level.level})">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                            </div>
+                            <div class="ml-4">
+                                <input type="text" class="form-control mb-2" placeholder="Nhập tên" name="edit_step_${level.level}_name" value="${name}">
+                                <input type="text" class="form-control" placeholder="Nhập mã" name="edit_step_${level.level}_code" value="${code}">
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', levelHtml);
+                });
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('editApprovalTreeModal'));
+            modal.show();
+
+            // Initialize selectpicker for edit modal
+            setTimeout(() => {
+                $('.selectpicker').selectpicker('refresh');
+            }, 100);
+        }
+
+        function updateApprovalTree() {
+            const editTreeId = document.getElementById('editTreeId');
+            if (!editTreeId) return;
+
+            const id = parseInt(editTreeId.value);
+            const tree = approvalTrees.find(t => t.id === id);
+            if (!tree) return;
+
+            const editFlowStatus = document.getElementById('editFlowStatus');
+
+            if (editFlowStatus) tree.status = editFlowStatus.value;
+
+            const container = document.getElementById('editApprovalLevelsContainer');
+            const editSteps = container.querySelectorAll('.edit-flow-step');
+
+            const newLevels = [];
+
+            editSteps.forEach(step => {
+                const stepNumber = parseInt(step.getAttribute('data-step'));
+                const picSelect = step.querySelector(`select[name="edit_step_${stepNumber}_pic"]`);
+                const nameInput = step.querySelector(`input[name="edit_step_${stepNumber}_name"]`);
+                const codeInput = step.querySelector(`input[name="edit_step_${stepNumber}_code"]`);
+
+                const pic = picSelect ? picSelect.value : '';
+                const name = nameInput ? nameInput.value : '';
+                const code = codeInput ? codeInput.value : '';
+
+                if (!pic) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Thông báo',
+                        text: 'Vui lòng chọn PIC cho tất cả cấp phê duyệt!'
+                    });
+                    return;
+                }
+
+                newLevels.push({
+                    level: stepNumber,
+                    pic: pic,
+                    name: name || 'N/A',
+                    code: code || 'N/A',
+                    status: 'active'
+                });
+            });
+
+            if (newLevels.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thông báo',
+                    text: 'Vui lòng thêm ít nhất một cấp phê duyệt!'
+                });
+                return;
+            }
+
+            tree.levels = newLevels;
+
+
+            loadApprovalTrees();
+
+            const editModal = document.getElementById('editApprovalTreeModal');
+            editModal.classList.remove('show');
+            editModal.style.display = 'none';
+            document.body.classList.remove('modal-open');
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Quy trình phê duyệt đã được cập nhật.',
+                    confirmButtonColor: '#0056b3'
+                });
+            }, 300);
+        }
+
+        function deleteApprovalTree(id) {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc chắn muốn xóa cây phê duyệt này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    approvalTrees = approvalTrees.filter(t => t.id !== id);
+                    loadApprovalTrees();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Quy trình phê duyệt đã được xóa.',
+                        confirmButtonColor: '#0056b3'
+                    });
+                }
+            });
+        }
+
+        function removeEditStep(stepNumber) {
+            const stepElement = document.querySelector(`#editApprovalLevelsContainer .flow-step[data-step="${stepNumber}"]`);
+            if (stepElement) {
+                stepElement.remove();
+                reorderEditSteps();
+            }
+        }
+
+        function reorderEditSteps() {
+            const editFlowSteps = document.querySelectorAll('#editApprovalLevelsContainer .edit-flow-step');
+            editFlowSteps.forEach((step, index) => {
+                const newStepNumber = index + 1;
+                step.setAttribute('data-step', newStepNumber);
+
+                const stepNumberElement = step.querySelector('.step-number');
+                if (stepNumberElement) {
+                    stepNumberElement.textContent = newStepNumber;
+                }
+
+                const inputs = step.querySelectorAll('input[name^="edit_step_"]');
+                inputs.forEach(input => {
+                    const oldName = input.getAttribute('name');
+                    const newName = oldName.replace(/edit_step_\d+_(pic|name|code)/, `edit_step_${newStepNumber}_$1`);
+                    input.setAttribute('name', newName);
+                });
+
+                const removeButton = step.querySelector('button[onclick^="removeEditStep"]');
+                if (removeButton) {
+                    removeButton.setAttribute('onclick', `removeEditStep(${newStepNumber})`);
+                }
+            });
+        }
+        let stepCounter = 2;
+        function addStep() {
+            stepCounter++;
+            const stepHtml = `
+                <div class="flow-step mb-3" data-step="${stepCounter}">
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="step-number">${stepCounter}</div>
+                        <div class="flex-grow-1">
+                            <select class="form-control selectpicker" name="step_${stepCounter}_pic" data-live-search="true" data-size="5" required>
+                                <option value="">Chọn PIC</option>
+                                <option value="5931">5931</option>
+                                <option value="quanghung">quanghung</option>
+                                <option value="viethung">viethung</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeStep(${stepCounter})">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </div>
+                    <div class="ml-4">
+                        <input type="text" class="form-control mb-2" placeholder="Nhập tên" name="step_${stepCounter}_name">
+                        <input type="text" class="form-control" placeholder="Nhập mã" name="step_${stepCounter}_code">
+                    </div>
+                </div>
+            `;
+            const container = document.getElementById('flowStepsContainer');
+            if (container) {
+                container.insertAdjacentHTML('beforeend', stepHtml);
+                // Initialize selectpicker for new select
+                $('.selectpicker').selectpicker('refresh');
+            }
+        }
+
+        function addEditStep() {
+            const container = document.getElementById('editApprovalLevelsContainer');
+            const existingSteps = container.querySelectorAll('.edit-flow-step');
+
+            let maxStepNumber = 0;
+            existingSteps.forEach(step => {
+                const stepNumber = parseInt(step.getAttribute('data-step'));
+                if (stepNumber > maxStepNumber) {
+                    maxStepNumber = stepNumber;
+                }
+            });
+            const newStepNumber = maxStepNumber + 1;
+
+            const stepHtml = `
+                <div class="edit-flow-step mb-3" data-step="${newStepNumber}">
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="step-number">${newStepNumber}</div>
+                        <div class="flex-grow-1">
+                            <select class="form-control selectpicker" name="edit_step_${newStepNumber}_pic" data-live-search="true" data-size="5" required>
+                                <option value="">Chọn PIC</option>
+                                <option value="5931">5931</option>
+                                <option value="quanghung">quanghung</option>
+                                <option value="viethung">viethung</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeEditStep(${newStepNumber})">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </div>
+                    <div class="ml-4">
+                        <input type="text" class="form-control mb-2" placeholder="Nhập tên" name="edit_step_${newStepNumber}_name">
+                        <input type="text" class="form-control" placeholder="Nhập mã" name="edit_step_${newStepNumber}_code">
+                    </div>
+                </div>
+            `;
+
+            if (container) {
+                container.insertAdjacentHTML('beforeend', stepHtml);
+                $('.selectpicker').selectpicker('refresh');
+            }
+        }
+
+        function removeStep(stepNumber) {
+            const stepElement = document.querySelector(`.flow-step[data-step="${stepNumber}"]`);
+            if (stepElement) {
+                stepElement.remove();
+                reorderSteps();
+            }
+        }
+
+        function removeEditStep(stepNumber) {
+            const stepElement = document.querySelector(`.edit-flow-step[data-step="${stepNumber}"]`);
+            if (stepElement) {
+                stepElement.remove();
+                reorderEditSteps();
+            }
+        }
+
+        function reorderSteps() {
+            const flowSteps = document.querySelectorAll('.flow-step');
+            flowSteps.forEach((step, index) => {
+                const newStepNumber = index + 1;
+                step.setAttribute('data-step', newStepNumber);
+
+                const stepNumberElement = step.querySelector('.step-number');
+                if (stepNumberElement) {
+                    stepNumberElement.textContent = newStepNumber;
+                }
+
+                const inputs = step.querySelectorAll('input[name^="step_"]');
+                inputs.forEach(input => {
+                    const oldName = input.getAttribute('name');
+                    const newName = oldName.replace(/step_\d+_(pic|name|code)/, `step_${newStepNumber}_$1`);
+                    input.setAttribute('name', newName);
+                });
+
+                const removeButton = step.querySelector('button[onclick^="removeStep"]');
+                if (removeButton) {
+                    removeButton.setAttribute('onclick', `removeStep(${newStepNumber})`);
+                }
+            });
+            stepCounter = flowSteps.length;
+        }
+
+        function reorderEditSteps() {
+            const editFlowSteps = document.querySelectorAll('.edit-flow-step');
+            editFlowSteps.forEach((step, index) => {
+                const newStepNumber = index + 1;
+                step.setAttribute('data-step', newStepNumber);
+
+                const stepNumberElement = step.querySelector('.step-number');
+                if (stepNumberElement) {
+                    stepNumberElement.textContent = newStepNumber;
+                }
+
+                const inputs = step.querySelectorAll('input[name^="edit_step_"]');
+                inputs.forEach(input => {
+                    const oldName = input.getAttribute('name');
+                    const newName = oldName.replace(/edit_step_\d+_(pic|name|code)/, `edit_step_${newStepNumber}_$1`);
+                    input.setAttribute('name', newName);
+                });
+
+                const removeButton = step.querySelector('button[onclick^="removeEditStep"]');
+                if (removeButton) {
+                    removeButton.setAttribute('onclick', `removeEditStep(${newStepNumber})`);
+                }
+            });
+        }
+
+        function saveApprovalFlow() {
+            const flowType = document.getElementById('flowType').value;
+            const flowStatus = document.getElementById('flowStatus').value;
+
+            const steps = [];
+            const flowSteps = document.querySelectorAll('.flow-step');
+            flowSteps.forEach(step => {
+                const stepNumber = step.getAttribute('data-step');
+                const picSelect = step.querySelector(`select[name="step_${stepNumber}_pic"]`);
+                const nameInput = step.querySelector(`input[name="step_${stepNumber}_name"]`);
+                const codeInput = step.querySelector(`input[name="step_${stepNumber}_code"]`);
+
+                const pic = picSelect ? picSelect.value : '';
+                const name = nameInput ? nameInput.value : '';
+                const code = codeInput ? codeInput.value : '';
+
+                if (pic && pic.trim() !== '') {
+                    steps.push({
+                        step: parseInt(stepNumber),
+                        pic: pic,
+                        name: name,
+                        code: code
+                    });
+                }
+            });
+
+            if (steps.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thông báo',
+                    text: 'Vui lòng chọn PIC cho ít nhất một bước!'
+                });
+                return;
+            }
+
+            const newTree = {
+                id: approvalTrees.length + 1,
+                name: `${flowType} - Quy trình phê duyệt`,
+                system: flowType,
+                levels: steps.map(step => ({
+                    level: step.step,
+                    pic: step.pic,
+                    name: step.name || 'N/A',
+                    code: step.code || 'N/A',
+                    status: 'active'
+                })),
+                createdAt: new Date().toISOString().split('T')[0],
+                status: flowStatus === 'active' ? 'active' : 'inactive'
+            };
+
+            approvalTrees.push(newTree);
+            loadApprovalTrees();
+
+            const createModal = document.getElementById('createApprovalFlowModal');
+            createModal.classList.remove('show');
+            createModal.style.display = 'none';
+            document.body.classList.remove('modal-open');
+
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+
+            const form = document.getElementById('createApprovalFlowForm');
+            if (form) form.reset();
+
+            const container = document.getElementById('flowStepsContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div class="flow-step mb-3" data-step="1">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="step-number">1</div>
+                                                                <div class="flex-grow-1">
+                                        <select class="form-control selectpicker" name="step_1_pic" data-live-search="true" data-size="5" required>
+                                            <option value="">Chọn PIC</option>
+                                            <option value="5931">5931</option>
+                                            <option value="quanghung">quanghung</option>
+                                            <option value="viethung">viethung</option>
+                                        </select>
+                                    </div>
+                            <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeStep(1)">
+                                <span class="material-icons">delete</span>
+                            </button>
+                        </div>
+                        <div class="ml-4">
+                            <input type="text" class="form-control mb-2" placeholder="Nhập tên" name="step_1_name">
+                            <input type="text" class="form-control" placeholder="Nhập mã" name="step_1_code">
+                        </div>
+                    </div>
+                    <div class="flow-step mb-3" data-step="2">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="step-number">2</div>
+                                                                <div class="flex-grow-1">
+                                        <select class="form-control selectpicker" name="step_2_pic" data-live-search="true" data-size="5" required>
+                                            <option value="">Chọn PIC</option>
+                                            <option value="5931">5931</option>
+                                            <option value="quanghung">quanghung</option>
+                                            <option value="viethung">viethung</option>
+                                        </select>
+                                    </div>
+                            <button type="button" class="btn btn-danger btn-sm ml-2" onclick="removeStep(2)">
+                                <span class="material-icons">delete</span>
+                            </button>
+                        </div>
+                        <div class="ml-4">
+                            <input type="text" class="form-control mb-2" placeholder="Nhập tên" name="step_2_name">
+                            <input type="text" class="form-control" placeholder="Nhập mã" name="step_2_code">
+                        </div>
+                    </div>
+                `;
+            }
+            stepCounter = 2;
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Quy trình phê duyệt đã được tạo.',
+                    confirmButtonColor: '#0056b3'
+                });
+            }, 300);
+        }
+
+        function formatMonth(date) {
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${month}/${year}`;
+        }
+
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const sidebar = document.getElementById('mobileMenuSidebar');
+
+            overlay.style.display = 'block';
+            sidebar.style.display = 'block';
+
+            setTimeout(() => {
+                overlay.classList.add('show');
+                sidebar.classList.add('show');
+            }, 10);
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const sidebar = document.getElementById('mobileMenuSidebar');
+
+            overlay.classList.remove('show');
+            sidebar.classList.remove('show');
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                sidebar.style.display = 'none';
+            }, 300);
+
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 1000) {
+                closeMobileMenu();
+            }
+        });
+
+        function checkScreenSize() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (window.innerWidth <= 1000) {
+                if (mobileMenuBtn) mobileMenuBtn.style.display = 'block';
+                if (navLinks) navLinks.style.display = 'none';
+            } else {
+                if (mobileMenuBtn) mobileMenuBtn.style.display = 'none';
+                if (navLinks) navLinks.style.display = 'flex';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            checkScreenSize();
+            window.addEventListener('resize', checkScreenSize);
+        });
+    </script>
+</body>
+
+</html>

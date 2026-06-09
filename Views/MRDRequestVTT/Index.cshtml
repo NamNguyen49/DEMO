@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>MRD Request VTT - Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("@Url.Content("~/img/backback.jpg")");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+            f
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 0px 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            height: 55px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #1C274C;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+            z-index: 1000;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(28, 39, 76, 0.1);
+        }
+
+        .mobile-menu-btn .material-icons {
+            font-size: 28px;
+        }
+
+        .mobile-menu-btn.show-mobile {
+            display: block !important;
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+        }
+
+        .mobile-menu-sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-sidebar.show {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            margin: 0;
+            color: #1C274C;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .user-role {
+            margin: 0;
+            color: #666;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: #1C274C;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background-color: rgba(28, 39, 76, 0.1);
+        }
+
+        .mobile-menu-nav {
+            padding: 20px 0;
+        }
+
+        .mobile-menu-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mobile-menu-nav ul li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-nav ul li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            color: #1C274C;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-menu-nav ul li a:hover {
+            background-color: #f8f9fa;
+            color: #1C274C;
+        }
+
+        .mobile-menu-nav ul li.active a {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .mobile-menu-nav ul li a .material-icons {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        @@media (max-width: 768px) {
+            .navbar .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .divLogo {
+                padding: 0 10px;
+            }
+
+            .navbar .logo {
+                height: 45px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .mobile-menu-sidebar {
+                width: 280px;
+            }
+
+            .divLogo {
+                padding: 0 5px;
+            }
+
+            .navbar .logo {
+                height: 40px;
+            }
+
+            .mobile-menu-header {
+                padding: 15px;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .user-name {
+                font-size: 13px;
+            }
+
+            .user-role {
+                font-size: 11px;
+            }
+        }
+
+        .divLogo {
+            padding: 0 20px;
+            background-color: #fff;
+        }
+
+        .navbar .logo {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li {
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a:hover {
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .nav-links ul li a {
+            color: #1C274C;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 17px;
+            padding: 8px 12px;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .navbar .nav-links ul li.active a {
+            background-color: #FFFFFF;
+            color: #1C274C;
+            border-radius: 8px;
+            padding: 4px 12px;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .welcome-title {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-indicator .badge {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .stat-icon .material-icons {
+            font-size: 28px;
+            color: white;
+        }
+
+        .stat-icon.pending {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+        }
+
+        .stat-icon.approved {
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+        }
+
+        .stat-icon.rejected {
+            background: linear-gradient(135deg, #f44336, #e91e63);
+        }
+
+        .stat-icon.total {
+            background: linear-gradient(135deg, #2196f3, #03a9f4);
+        }
+
+        .stat-content h3 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .stat-content p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid #007bff;
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+        }
+
+        select[multiple] {
+            min-height: 120px;
+        }
+
+        select[multiple] option {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        select[multiple] option:checked {
+            background-color: #007bff;
+            color: white;
+        }
+
+        select[multiple] option:hover {
+            background-color: #f8f9fa;
+        }
+
+        .btn-primary {
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+
+        .checkbox-group {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background-color: #e9ecef;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .swal2-confirm {
+            background-color: #007bff !important;
+            border-color: #007bff !important;
+        }
+
+        .swal2-confirm:hover {
+            background-color: #0056b3 !important;
+            border-color: #0056b3 !important;
+        }
+
+        .request-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.431);
+            border-left: 4px solid #007bff;
+            transition: transform 0.2s ease;
+        }
+
+        .request-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .request-item.pending {
+            border-left-color: #ffc107;
+        }
+
+        .request-item.approved {
+            border-left-color: #28a745;
+        }
+
+        .request-item.rejected {
+            border-left-color: #dc3545;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .request-title {
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+            font-size: 18px;
+            max-width: 80%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .request-status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .request-status.pending {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .request-status.approved {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .request-status.rejected {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .request-details {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .request-details p {
+            margin-bottom: 8px;
+        }
+
+        .detail-form {
+            padding: 0;
+        }
+
+        .detail-form .form-group {
+            margin-bottom: 10px;
+        }
+
+        .detail-form .form-label {
+            display: block;
+            margin-bottom: 2px;
+            color: #495057;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-form .form-value {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #212529;
+            font-weight: 500;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .detail-form .form-value .request-status {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .btn-material-approve {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-material-approve:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-material-approve:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-material-reject {
+            background: #f8f9fa;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-material-reject:hover {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-material-reject:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+        }
+
+        .btn-material-approve .material-icons,
+        .btn-material-reject .material-icons {
+            font-size: 18px;
+        }
+
+        .approval-levels {
+            margin-top: 24px;
+            padding: 24px;
+            background: #fafafa;
+            border-radius: 16px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .approval-levels h6 {
+            margin: 0 0 24px 0;
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            padding: 0 40px;
+            min-height: 120px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 60px;
+            right: 60px;
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 60px;
+            height: 3px;
+            width: var(--progress-width, 0%);
+            background: linear-gradient(90deg, #2196f3 0%, #42a5f5 100%);
+            border-radius: 2px;
+            z-index: 1;
+            transition: width 0.5s ease;
+            max-width: calc(100% - 120px);
+        }
+
+        .timeline-step {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 16px 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            min-width: 140px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-step:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 20px;
+            border: 3px solid #e0e0e0;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-circle.approved {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            border-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .timeline-circle.pending {
+            background: linear-gradient(135deg, #ff9800, #ffb74d);
+            border-color: #ff9800;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+
+        .timeline-circle.rejected {
+            background: linear-gradient(135deg, #f44336, #ef5350);
+            border-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+        }
+
+        .timeline-circle.created {
+            background: linear-gradient(135deg, #2196f3, #42a5f5);
+            border-color: #2196f3;
+            color: white;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .timeline-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .timeline-user {
+            font-size: 12px;
+            font-weight: 500;
+            color: #424242;
+            text-align: center;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .timeline-date {
+            font-size: 11px;
+            font-weight: 400;
+            color: #757575;
+            text-align: center;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .modal-header {
+            padding: 10px 16px !important;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+        }
+
+        .modal.show {
+            display: block;
+        }
+
+        .modal-open {
+            overflow: hidden;
+        }
+
+        .avatar {
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar-online::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #28a745;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            z-index: 2;
+        }
+
+        .avatar img {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            padding: 0;
+            z-index: 1050;
+            right: 0;
+            left: auto;
+        }
+
+        .dropdown-item.user-info {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-item.user-info .d-block {
+            color: #333;
+        }
+
+        .dropdown-item.user-info small {
+            color: #888;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 1.5rem;
+            color: #555;
+            transition: background-color 0.2s ease;
+        }
+
+        @* .dropdown-item:hover,
+        .dropdown-item:focus {
+            background-color: #f8f9fa;
+            color: #007bff;
+        } *@
+
+        .dropdown-divider {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="divLogo">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li class="active"><a href="#"><span class="material-icons">home</span> Trang chủ</a></li>
+                <li><a href="/MRDRequestVTT/Process"><span class="material-icons">description</span> Quy trình phê
+                        duyệt</a></li>
+                <li><a href="/MRDRequestVTT/System"><span class="material-icons">admin_panel_settings</span> Quản lý hệ
+                        thống</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle profile-dropdown-toggle" href="#" id="profileDropdown"
+                        role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div class="avatar avatar-online ">
+                            <img src="~/img/ava.png" alt="User Avatar" class="rounded-circle">
+                        </div>
+                    </a>
+                    <div class="dropdown-menu profile-dropdown-menu" aria-labelledby="profileDropdown">
+                        <a class="dropdown-item" href="#">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    <div class="avatar avatar-online mr-4">
+                                        <img src="~/img/ava.png" class="w-px-40 h-auto rounded-circle">
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span class="fw-semibold d-block">admin</span>
+                                    <small class="text-muted">5931</small>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="Login">
+                            <i class="fa fa-power-off me-2"></i>
+                            <span class="align-middle">Đăng xuất</span>
+                        </a>
+                    </div>
+                </li>
+
+            </ul>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" style="display: none;">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+
+    <div class="mobile-menu-sidebar" id="mobileMenuSidebar">
+        <div class="mobile-menu-header">
+            <div class="user-info">
+                <img src="~/img/ava.png" alt="User Avatar" class="user-avatar">
+                <div class="user-details">
+                    <h4 class="user-name">5931-admin</h4>
+                </div>
+            </div>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li class="active">
+                    <a href="#">
+                        <span class="material-icons">home</span>
+                        Trang chủ
+                    </a>
+                </li>
+                <li>
+                    <a href="/MRDRequestVTT/Process">
+                        <span class="material-icons">description</span>
+                        Quy trình phê duyệt
+                    </a>
+                </li>
+                <li>
+                    <a href="/MRDRequestVTT/System">
+                        <span class="material-icons">admin_panel_settings</span>
+                        Quản lý hệ thống
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="logout(); closeMobileMenu();">
+                        <span class="material-icons">logout</span>
+                        Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="welcome-section">
+            <div class=" mb-4">
+                <div>
+                    <h1 class="welcome-title">Hệ thống Phê duyệt VTT</h1>
+                    <p class="welcome-subtitle">Quản lý và phê duyệt thay đổi cài đặt hệ thống VTT</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="btn-outline-primary" data-toggle="modal" data-target="#requestModal">Yêu cầu cấp
+                        quyền</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card" onclick="showRequests('pending')" style="cursor: pointer;">
+                    <div class="stat-icon pending">
+                        <span class="material-icons">pending</span>
+                    </div>
+                    <div class="stat-content">
+                        <h3><span id="statPending">0</span></h3>
+                        <p>Chờ phê duyệt</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" onclick="showRequests('approved')" style="cursor: pointer;">
+                    <div class="stat-icon approved">
+                        <span class="material-icons">check_circle</span>
+                    </div>
+                    <div class="stat-content">
+                        <h3><span id="statApproved">0</span></h3>
+                        <p>Đã phê duyệt</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" onclick="showRequests('rejected')" style="cursor: pointer;">
+                    <div class="stat-icon rejected">
+                        <span class="material-icons">cancel</span>
+                    </div>
+                    <div class="stat-content">
+                        <h3><span id="statRejected">0</span></h3>
+                        <p>Từ chối</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" onclick="showRequests('all')" style="cursor: pointer;">
+                    <div class="stat-icon total">
+                        <span class="material-icons">all_inbox</span>
+                    </div>
+                    <div class="stat-content">
+                        <h3><span id="statTotal">0</span></h3>
+                        <p>Tổng yêu cầu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-section">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 id="listTitle">Tổng yêu cầu</h4>
+            </div>
+
+            <div id="requestList">
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="requestModalLabel">Yêu cầu</h4>
+                    <button type="button" class="close" onclick="closeModal(this.closest('.modal'))" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="requestForm" onsubmit="submitRequest(event)">
+                        <div class="form-group">
+                            <label>TIÊU ĐỀ</label>
+                            <input type="text" id="requestTitle" class="form-control" placeholder="Nhập tiêu đề"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>HỆ THỐNG CẦN CẤP QUYỀN</label>
+                            <select class="form-control" id="systemSelect" onchange="updateDepartments()" required>
+                                <option value="">Chọn hệ thống</option>
+                                <option value="AK">AK</option>
+                                <option value="SAS">SAS</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>BỘ PHẬN</label>
+                            <div id="departmentCheckboxes" class="checkbox-group">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Gửi yêu cầu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/logout.js"></script>
+
+    <script>
+        const departmentData = {
+            'AK': [
+                { value: 'may_AK', text: 'May_AK' },
+                { value: 'cat_AK', text: 'Cat_AK' },
+                { value: 'kho_AK', text: 'Kho_AK' },
+                { value: 'qc_AK', text: 'QC_AK' }
+            ],
+            'SAS': [
+                { value: 'may_SAS', text: 'May_SAS' },
+                { value: 'cat_SAS', text: 'Cat_SAS' },
+                { value: 'kho_SAS', text: 'Kho_SAS' },
+                { value: 'qc_SAS', text: 'QC_SAS' }
+            ]
+        };
+
+        function updateDepartments() {
+            const systemSelect = document.getElementById('systemSelect');
+            const departmentCheckboxes = document.getElementById('departmentCheckboxes');
+            const selectedSystem = systemSelect.value;
+
+            departmentCheckboxes.innerHTML = '';
+
+            if (selectedSystem && departmentData[selectedSystem]) {
+                departmentData[selectedSystem].forEach(dept => {
+                    const checkboxItem = document.createElement('div');
+                    checkboxItem.className = 'checkbox-item';
+                    checkboxItem.innerHTML = `
+                        <input type="checkbox" id="${dept.value}" value="${dept.value}" name="departments">
+                        <label for="${dept.value}">${dept.text}</label>
+                    `;
+                    departmentCheckboxes.appendChild(checkboxItem);
+                });
+            }
+        }
+
+        function getSelectedDepartments() {
+            const checkboxes = document.querySelectorAll('input[name="departments"]:checked');
+            return Array.from(checkboxes).map(checkbox => ({
+                value: checkbox.value,
+                text: checkbox.nextElementSibling.textContent
+            }));
+        }
+
+        function submitRequest(event) {
+            event.preventDefault();
+
+            const titleInput = document.getElementById('requestTitle');
+            const systemSelect = document.getElementById('systemSelect');
+            const selectedDepartments = getSelectedDepartments();
+
+            if (!titleInput.value.trim()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: 'Vui lòng nhập tiêu đề',
+                    confirmButtonText: 'Đóng',
+                    confirmButtonColor: '#dc3545'
+                });
+                return;
+            }
+
+            if (!systemSelect.value) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: 'Vui lòng chọn hệ thống',
+                    confirmButtonText: 'Đóng',
+                    confirmButtonColor: '#dc3545'
+                });
+                return;
+            }
+
+            if (selectedDepartments.length === 0) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: 'Vui lòng chọn ít nhất một bộ phận',
+                    confirmButtonText: 'Đóng',
+                    confirmButtonColor: '#dc3545'
+                });
+                return;
+            }
+
+            const newRequest = {
+                id: requestData.length + 1,
+                title: titleInput.value.trim(),
+                system: systemSelect.value,
+                departments: selectedDepartments.map(dept => dept.text),
+                date: new Date().toISOString().split('T')[0],
+                approvalLevel1: 'pending',
+                approvalLevel2: 'pending',
+                createdBy: '5931-admin',
+                approvedBy1: '',
+                approvedBy2: '',
+                createdDate: new Date().toLocaleString('vi-VN'),
+                approvedDate1: '',
+                approvedDate2: ''
+            };
+
+            newRequest.status = calculateOverallStatus(newRequest.approvalLevel1, newRequest.approvalLevel2);
+
+            requestData.unshift(newRequest);
+
+            updateStatCards();
+            showRequests('all');
+
+            resetRequestForm();
+
+            document.getElementById('requestModal').classList.remove('show');
+            document.body.classList.remove('modal-open');
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) backdrop.remove();
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Yêu cầu cấp quyền đã được gửi thành công.',
+                confirmButtonText: 'Đóng',
+                confirmButtonColor: '#007bff',
+            });
+        }
+
+        function resetRequestForm() {
+            const titleInput = document.getElementById('requestTitle');
+            if (titleInput) {
+                titleInput.value = '';
+            }
+
+            const systemSelect = document.getElementById('systemSelect');
+            if (systemSelect) {
+                systemSelect.value = '';
+            }
+
+            const departmentCheckboxes = document.getElementById('departmentCheckboxes');
+            if (departmentCheckboxes) {
+                departmentCheckboxes.innerHTML = '';
+            }
+
+            const checkboxes = document.querySelectorAll('input[name="departments"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+
+        const requestData = [
+            {
+                id: 1,
+                title: 'Yêu cầu cấp quyền hệ thống AK',
+                system: 'AK',
+                departments: ['May_AK', 'QC_AK'],
+                date: '2025-01-15',
+                approvalLevel1: 'approved',
+                approvalLevel2: 'pending',
+                createdBy: '5931-admin',
+                approvedBy1: 'Hùng',
+                approvedBy2: '',
+                createdDate: '2025-01-15 09:30:00',
+                approvedDate1: '2025-01-15 14:20:00',
+                approvedDate2: ''
+            },
+            {
+                id: 2,
+                title: 'Yêu cầu cấp quyền hệ thống SAS',
+                system: 'SAS',
+                departments: ['May_SAS'],
+                date: '2025-01-14',
+                approvalLevel1: 'approved',
+                approvalLevel2: 'approved',
+                createdBy: '5931-admin',
+                approvedBy1: 'Hùng',
+                approvedBy2: 'Ohta',
+                createdDate: '2025-01-14 08:15:00',
+                approvedDate1: '2025-01-14 11:30:00',
+                approvedDate2: '2025-01-14 16:45:00'
+            },
+            {
+                id: 3,
+                title: 'Yêu cầu cấp quyền hệ thống AK',
+                system: 'AK',
+                departments: ['Cat_AK', 'Kho_AK'],
+                date: '2025-01-13',
+                approvalLevel1: 'rejected',
+                approvalLevel2: 'pending',
+                createdBy: '5931-admin',
+                approvedBy1: 'Hùng',
+                approvedBy2: '',
+                createdDate: '2025-01-13 10:00:00',
+                approvedDate1: '2025-01-13 15:30:00',
+                approvedDate2: ''
+            },
+            {
+                id: 4,
+                title: 'Yêu cầu cấp quyền hệ thống SAS',
+                system: 'SAS',
+                departments: ['QC_SAS'],
+                date: '2025-01-12',
+                approvalLevel1: 'pending',
+                approvalLevel2: 'pending',
+                createdBy: '5931-admin',
+                approvedBy1: '',
+                approvedBy2: '',
+                createdDate: '2025-01-12 13:45:00',
+                approvedDate1: '',
+                approvedDate2: ''
+            },
+            {
+                id: 5,
+                title: 'Yêu cầu cấp quyền hệ thống AK',
+                system: 'AK',
+                departments: ['May_AK'],
+                date: '2025-01-11',
+                approvalLevel1: 'approved',
+                approvalLevel2: 'approved',
+                createdBy: '5931-admin',
+                approvedBy1: 'Hùng',
+                approvedBy2: 'Ohta',
+                createdDate: '2025-01-11 09:20:00',
+                approvedDate1: '2025-01-11 14:10:00',
+                approvedDate2: '2025-01-11 17:30:00'
+            },
+            {
+                id: 6,
+                title: 'Yêu cầu cấp quyền hệ thống SAS',
+                system: 'SAS',
+                departments: ['Cat_SAS', 'Kho_SAS'],
+                date: '2025-01-10',
+                approvalLevel1: 'approved',
+                approvalLevel2: 'pending',
+                createdBy: '5931-admin',
+                approvedBy1: 'Hùng',
+                approvedBy2: '',
+                createdDate: '2025-01-10 11:30:00',
+                approvedDate1: '2025-01-10 16:45:00',
+                approvedDate2: ''
+            }
+        ];
+
+        function calculateOverallStatus(approvalLevel1, approvalLevel2) {
+            if (approvalLevel1 === 'rejected') {
+                return 'rejected';
+            } else if (approvalLevel1 === 'approved' && approvalLevel2 === 'approved') {
+                return 'approved';
+            } else if (approvalLevel1 === 'approved' && approvalLevel2 === 'rejected') {
+                return 'rejected';
+            } else {
+                return 'pending';
+            }
+        }
+
+        requestData.forEach(request => {
+            request.status = calculateOverallStatus(request.approvalLevel1, request.approvalLevel2);
+        });
+
+        function updateStatCards() {
+            const pending = requestData.filter(r => r.status === 'pending').length;
+            const approved = requestData.filter(r => r.status === 'approved').length;
+            const rejected = requestData.filter(r => r.status === 'rejected').length;
+            const total = requestData.length;
+
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statApproved').textContent = approved;
+            document.getElementById('statRejected').textContent = rejected;
+            document.getElementById('statTotal').textContent = total;
+        }
+
+        function showRequests(filter = 'all') {
+            const requestList = document.getElementById('requestList');
+            const listTitle = document.getElementById('listTitle');
+
+            const titles = {
+                'all': 'Tổng yêu cầu',
+                'pending': 'Chờ phê duyệt',
+                'approved': 'Đã phê duyệt',
+                'rejected': 'Từ chối'
+            };
+            listTitle.textContent = titles[filter];
+
+            let filteredData = requestData;
+            if (filter !== 'all') {
+                filteredData = requestData.filter(item => item.status === filter);
+            }
+
+            const html = filteredData.map(item => `
+                <div class="request-item ${item.status}" onclick="openRequestDetail(${item.id})" style="cursor: pointer;">
+                    <div class="request-header">
+                        <h5 class="request-title">${item.title}</h5>
+                        <span class="request-status ${item.status}">
+                            ${getStatusText(item.status)}
+                        </span>
+                    </div>
+                    <div class="request-details">
+                        <p><strong>Hệ thống:</strong> ${item.system}</p>
+                        <p><strong>Bộ phận:</strong> ${item.departments.join(', ')}</p>
+                        <p><strong>Người yêu cầu:</strong> <span style="color: #007bff; font-weight: 700; font-size: 16px; text-decoration: underline;">${item.createdBy}</span></p>
+                        <p><strong>Ngày yêu cầu:</strong> ${item.date}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            requestList.innerHTML = html;
+        }
+
+        function openRequestDetail(requestId) {
+            const request = requestData.find(item => item.id === requestId);
+            if (!request) return;
+            window.location.href = `/MRDRequestVTT/RequestDetail/${requestId}`;
+        }
+
+        function getStatusText(status) {
+            const statusTexts = {
+                'pending': 'Chờ phê duyệt',
+                'approved': 'Đã phê duyệt',
+                'rejected': 'Từ chối'
+            };
+            return statusTexts[status] || status;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateStatCards();
+            showRequests('pending');
+
+            document.getElementById('requestModal').addEventListener('hidden.bs.modal', function () {
+                resetRequestForm();
+            });
+
+            setupModalCloseEvents();
+
+            checkScreenSize();
+            window.addEventListener('resize', checkScreenSize);
+        });
+
+        function checkScreenSize() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (window.innerWidth <= 1000) {
+                if (mobileMenuBtn) mobileMenuBtn.style.display = 'block';
+                if (navLinks) navLinks.style.display = 'none';
+            } else {
+                if (mobileMenuBtn) mobileMenuBtn.style.display = 'none';
+                if (navLinks) navLinks.style.display = 'flex';
+            }
+        }
+
+        function setupModalCloseEvents() {
+            document.addEventListener('click', function (event) {
+                const modals = document.querySelectorAll('.modal.show');
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    const modals = document.querySelectorAll('.modal.show');
+                    modals.forEach(modal => {
+                        closeModal(modal);
+                    });
+                }
+            });
+        }
+
+        function closeModal(modal) {
+            modal.classList.remove('show');
+            document.body.classList.remove('modal-open');
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            backdrops.forEach(backdrop => backdrop.remove());
+        }
+
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const sidebar = document.getElementById('mobileMenuSidebar');
+
+            overlay.style.display = 'block';
+            sidebar.style.display = 'block';
+
+            setTimeout(() => {
+                overlay.classList.add('show');
+                sidebar.classList.add('show');
+            }, 10);
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const sidebar = document.getElementById('mobileMenuSidebar');
+
+            overlay.classList.remove('show');
+            sidebar.classList.remove('show');
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                sidebar.style.display = 'none';
+            }, 300);
+
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 1000) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-nav a:not([onclick*="logout"])');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    closeMobileMenu();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

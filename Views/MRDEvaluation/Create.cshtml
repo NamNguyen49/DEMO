@@ -1,0 +1,549 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Tạo đánh giá mới";
+    // Sample data - in real application this would come from controller
+    var departments = new[] { "IT", "HR", "Sales", "Marketing", "Finance", "Operations" };
+    var positions = new[] { "Nhân viên", "Trưởng nhóm", "Quản lý", "Giám đốc" };
+    var evaluationTypes = new[] { "Đánh giá định kỳ", "Đánh giá thử việc", "Đánh giá thăng chức", "Đánh giá dự án" };
+    var criteria = new[] { "Chất lượng công việc", "Năng suất", "Tinh thần làm việc nhóm", "Sáng tạo", "Giao tiếp", "Tuân thủ quy định" };
+}
+
+<style>
+/* Tất cả class đều dùng prefix createx- để tránh trùng sidebar */
+.createx-main {
+    padding: 2rem 1.5rem;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+.createx-progress-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.createx-progress-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.createx-progress-title {
+    font-size: 1.5rem;
+    color: #202124;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.createx-progress-subtitle {
+    color: #5f6368;
+    font-size: 1rem;
+    margin: 0;
+}
+.createx-progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 0 2rem;
+}
+.createx-progress-line {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #dadce0;
+    z-index: 1;
+}
+.createx-progress-fill {
+    height: 100%;
+    background: #1a73e8;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+.createx-progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+.createx-step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dadce0;
+    color: #5f6368;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.createx-step-number.active {
+    background: #1a73e8;
+    color: #fff;
+}
+.createx-step-number.completed {
+    background: #34a853;
+    color: #fff;
+}
+.createx-step-label {
+    font-size: 0.95rem;
+    color: #5f6368;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.createx-step-label.active {
+    color: #1a73e8;
+    font-weight: 600;
+}
+.createx-form-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.createx-form-step {
+    display: none;
+}
+.createx-form-step.active {
+    display: block;
+}
+.createx-step-header {
+    margin-bottom: 2rem;
+}
+.createx-step-title {
+    font-size: 1.25rem;
+    color: #202124;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.createx-step-description {
+    color: #5f6368;
+    font-size: 0.95rem;
+    margin: 0;
+}
+.createx-form-group {
+    margin-bottom: 1.5rem;
+}
+.createx-form-group label {
+    display: block;
+    font-weight: 600;
+    color: #202124;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+.createx-form-group input,
+.createx-form-group select,
+.createx-form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e8eaed;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    background: #fff;
+}
+.createx-form-group input:focus,
+.createx-form-group select:focus,
+.createx-form-group textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+.createx-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.createx-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.createx-form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.createx-form-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #1a73e8;
+}
+.createx-form-check label {
+    font-size: 0.95rem;
+    color: #5f6368;
+    cursor: pointer;
+    margin: 0;
+}
+.createx-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+.createx-btn-primary {
+    background: #1a73e8;
+    color: #fff;
+}
+.createx-btn-primary:hover {
+    background: #1557b0;
+    box-shadow: 0 2px 8px rgba(26, 115, 232, 0.15);
+}
+.createx-btn-outline {
+    background: transparent;
+    color: #1a73e8;
+    border: 1px solid #1a73e8;
+}
+.createx-btn-outline:hover {
+    background: #1a73e8;
+    color: #fff;
+}
+.createx-btn-success {
+    background: #34a853;
+    color: #fff;
+}
+.createx-btn-success:hover {
+    background: #257a3e;
+}
+.createx-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e8eaed;
+}
+.createx-form-actions .createx-btn {
+    min-width: 120px;
+}
+.createx-employee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.createx-employee-card {
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.createx-employee-card:hover,
+.createx-employee-card.selected {
+    border-color: #1a73e8;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(26, 115, 232, 0.08);
+}
+.createx-employee-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.createx-employee-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1a73e8;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.createx-employee-info h5 {
+    font-size: 1rem;
+    color: #202124;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+.createx-employee-info p {
+    color: #5f6368;
+    font-size: 0.95rem;
+    margin: 0;
+}
+.createx-employee-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+.createx-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.createx-detail-label {
+    color: #5f6368;
+    font-size: 0.8rem;
+}
+.createx-detail-value {
+    color: #202124;
+    font-weight: 600;
+}
+.createx-criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.createx-criteria-item {
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.createx-criteria-item:hover,
+.createx-criteria-item.selected {
+    border-color: #1a73e8;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(26, 115, 232, 0.08);
+}
+.createx-criteria-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.createx-criteria-title {
+    font-size: 1rem;
+    color: #202124;
+    font-weight: 600;
+}
+.createx-criteria-weight {
+    background: #1a73e8;
+    color: #fff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.createx-criteria-description {
+    color: #5f6368;
+    font-size: 0.95rem;
+    margin: 0;
+}
+.createx-summary-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.createx-summary-header {
+    margin-bottom: 1rem;
+}
+.createx-summary-title {
+    font-size: 1.125rem;
+    color: #202124;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.createx-summary-description {
+    color: #5f6368;
+    font-size: 0.95rem;
+    margin: 0;
+}
+.createx-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+.createx-summary-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+.createx-summary-label {
+    font-size: 0.8rem;
+    color: #5f6368;
+    margin-bottom: 0.25rem;
+}
+.createx-summary-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #202124;
+}
+
+/* Material 3 Responsive - Mobile & Tablet only, không ảnh hưởng code cũ */
+@@media (max-width: 900px) {
+  .createx-main {
+    padding: 0.5rem 0.5rem !important;
+    background: #f5f7fa !important;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .createx-form-container {
+    max-width: 100vw;
+    margin: 1rem auto !important;
+    border-radius: 20px !important;
+    box-shadow: 0 2px 12px #0001 !important;
+    padding: 1rem !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .createx-form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+}
+@@media (max-width: 600px) {
+  .createx-main {
+    padding: 0.2rem 0.1rem !important;
+    min-height: 100vh;
+    background: #f5f7fa !important;
+    overflow-x: hidden;
+  }
+  .createx-form-container {
+    max-width: 99vw;
+    margin: 0.2rem auto !important;
+    border-radius: 24px !important;
+    box-shadow: 0 4px 24px #0002 !important;
+    padding: 0.7rem !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .createx-form-group input,
+  .createx-form-group select,
+  .createx-form-group textarea {
+    font-size: 1rem !important;
+    padding: 0.6rem 0.7rem !important;
+    border-radius: 14px !important;
+  }
+  .createx-btn {
+    font-size: 1rem !important;
+    padding: 0.6rem 1rem !important;
+    border-radius: 14px !important;
+  }
+}
+/* Ngăn mọi thành phần kéo ngang */
+html, body, .createx-main, .createx-form-container {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+</style>
+<body>
+    <main class="createx-main">
+        <div class="createx-form-container">
+            <div class="createx-step-header">
+                <h2 class="createx-step-title">Tạo đánh giá mới</h2>
+                <p class="createx-step-description">Nhập thông tin về đợt đánh giá của bạn</p>
+            </div>
+            <div class="createx-form-group">
+                <label class="createx-form-label required">
+                    <i class="fas fa-tag"></i>
+                    Tên đợt đánh giá
+                </label>
+                <input type="text" class="createx-form-control" placeholder="Ví dụ: Đánh giá Q1 2025" id="evaluation-name" required>
+                <div class="createx-form-text">Đặt tên rõ ràng để dễ nhận biết</div>
+            </div>
+            <div class="createx-form-row">
+                <div class="createx-form-group">
+                    <label class="createx-form-label required">
+                        <i class="fas fa-calendar"></i>
+                        Thời gian bắt đầu
+                    </label>
+                    <input type="date" class="createx-form-control" id="start-date" required>
+                </div>
+                <div class="createx-form-group">
+                    <label class="createx-form-label required">
+                        <i class="fas fa-calendar-check"></i>
+                        Thời gian kết thúc
+                    </label>
+                    <input type="date" class="createx-form-control" id="end-date" required>
+                </div>
+            </div>
+            <div class="createx-form-group">
+                <label class="createx-form-label">
+                    <i class="fas fa-align-left"></i>
+                    Mô tả
+                </label>
+                <textarea class="createx-form-control" rows="3" placeholder="Mô tả chi tiết về đợt đánh giá này..." id="evaluation-description"></textarea>
+            </div>
+            <div class="createx-form-actions" style="justify-content: flex-end; border-top: none; padding-top: 0; margin-top: 1rem;">
+                <button type="button" class="createx-btn createx-btn-primary" id="create-btn">
+                    <i class="fas fa-check"></i>
+                    <span class="btn-text">Tạo đánh giá</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/sweetalert2.js"></script>
+    <script>
+        document.getElementById('create-btn').addEventListener('click', function() {
+            const name = document.getElementById('evaluation-name').value.trim();
+            const startDateStr = document.getElementById('start-date').value;
+            const endDateStr = document.getElementById('end-date').value;
+            const description = document.getElementById('evaluation-description').value.trim();
+            function parseDate(str) {
+                if (!str) return null;
+                if (str.includes('-')) {
+                    const [year, month, day] = str.split('-');
+                    return new Date(Number(year), Number(month) - 1, Number(day));
+                } else if (str.includes('/')) {
+                    const [day, month, year] = str.split('/');
+                    return new Date(Number(year), Number(month) - 1, Number(day));
+                }
+                return null;
+            }
+            const startDateObj = parseDate(startDateStr);
+            const endDateObj = parseDate(endDateStr);
+            if (!name || !startDateStr || !endDateStr) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thông tin chưa đầy đủ',
+                    text: 'Vui lòng điền đầy đủ thông tin bắt buộc',
+                    confirmButtonText: 'OK'
+                });
+                return;
+            }
+            if (!startDateObj || !endDateObj || startDateObj >= endDateObj) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thời gian không hợp lệ',
+                    text: 'Thời gian kết thúc phải sau thời gian bắt đầu',
+                    confirmButtonText: 'OK'
+                });
+                return;
+            }
+            // Giả lập tạo thành công
+            const btn = document.getElementById('create-btn');
+            const btnText = btn.querySelector('.btn-text');
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="loading-spinner"></span> Đang tạo...';
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Tạo thành công!',
+                    text: 'Đánh giá mới đã được tạo thành công.',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+                setTimeout(() => {
+                    window.location.href = "../MRDEvaluation/Evaluate?mode=create";
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigationbar</title>
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+</head>
+<style>
+    :root {
+        --bg-color: #f2f4f8;
+        --primary-color: #006ACD;
+        --primary-dark: #0056b3;
+        --text-color: #333;
+        --light-text: #666;
+        --hover-bg: rgba(0, 0, 0, 0.05);
+        --border-color: #e0e0e0;
+        --sidebar-width-expanded: 250px;
+        --sidebar-width-collapsed: 90px;
+        --tonal-color: #CCE5FF;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        overflow: auto;
+        padding: 20px;
+
+    }
+
+    .sidebar.collapsed~.main-content {
+        margin-left: 90px;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        height: calc(100% - 64px);
+        width: var(--sidebar-width-expanded);
+        background: #ffffff;
+        border-right: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        transition: width 0.3s ease;
+        overflow: hidden;
+        z-index: 900;
+    }
+
+    .sidebar .menu,
+    .sidebar .bottom-menu {
+        width: 100%;
+        flex-grow: 1;
+    }
+
+    .sidebar .menu ul,
+    .sidebar .bottom-menu ul {
+        list-style: none;
+        padding: 0;
+        width: 100%;
+    }
+
+    .sidebar .menu li a,
+    .sidebar .bottom-menu li a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 30px;
+        margin: 10px 20px;
+        text-decoration: none;
+        color: var(--light-text);
+        font-weight: 500;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar .menu li a i,
+    .sidebar .bottom-menu li a i {
+        font-size: 1.2em;
+        color: var(--text-color);
+        flex-shrink: 0;
+        text-align: center;
+        width: 24px;
+    }
+
+    .sidebar .menu li a:hover,
+    .sidebar .bottom-menu li a:hover {
+        background-color: var(--hover-bg);
+        border-color: var(--border-color);
+    }
+
+    .sidebar .menu li a.active {
+        background-color: var(--tonal-color);
+        color: var(--primary-color);
+        border-color: var(--tonal-color);
+    }
+
+    .sidebar .menu li a.active i {
+        color: var(--primary-color);
+    }
+
+    .sidebar .bottom-menu {
+        margin-top: auto;
+        padding-bottom: 20px;
+    }
+
+    .sidebar.collapsed {
+        width: var(--sidebar-width-collapsed);
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sidebar .menu li a span,
+    .sidebar .bottom-menu li a span {
+        display: inline-block;
+        opacity: 1;
+        visibility: visible;
+        max-width: 200px;
+        transition: opacity 0.3s ease, visibility 0.3s ease, max-width 0.3s ease, margin 0.3s ease;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .sidebar.collapsed .menu li a span,
+    .sidebar.collapsed .bottom-menu li a span {
+        opacity: 0;
+        visibility: hidden;
+        max-width: 0;
+        margin: 0;
+    }
+
+    .sidebar.collapsed .menu li a,
+    .sidebar.collapsed .bottom-menu li a {
+        justify-content: center;
+        margin: 10px auto;
+        width: 60px;
+        height: 50px;
+        padding: 0;
+        gap: 0;
+        border-radius: 12px;
+    }
+
+    .app-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        z-index: 1000;
+    }
+
+    .app-bar-left .logo {
+        height: 50px;
+    }
+
+    .app-bar-left .logo:hover {
+        cursor: pointer;
+    }
+
+    .app-bar-center {
+        flex: 1;
+        max-width: 600px;
+        margin: 0 16px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: #f1f3f4;
+        border-radius: 24px;
+        padding: 6px 12px;
+    }
+
+    .search-box i {
+        margin-right: 8px;
+        color: #666;
+    }
+
+    .search-box input {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .app-bar-right .icon-button {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.2s;
+        background: rgba(0, 0, 0, 0.05);
+        font-size: 24px;
+    }
+
+    .app-bar-right .icon-button:hover {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .user-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 120%;
+        width: 250px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+        overflow: hidden;
+        z-index: 1000;
+        font-size: 14px;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+    }
+
+    .user-info img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .user-info strong {
+        display: block;
+        font-size: 14px;
+        color: #000;
+    }
+
+    .user-info p {
+        font-size: 12px;
+        color: #666;
+        margin: 0;
+    }
+
+    .user-dropdown a {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        color: #333;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    .user-dropdown a i {
+        margin-right: 8px;
+        width: 18px;
+        text-align: center;
+    }
+
+    .user-dropdown a:hover {
+        background: #f1f1f1;
+    }
+
+    .user-dropdown hr {
+        margin: 4px 0;
+        border: none;
+        border-top: 1px solid #eee;
+    }
+
+    /* ==== Bottom Nav Bar CSS ==== */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+        height: 70px;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav ul {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        height: 100%;
+    }
+
+    .bottom-nav li {
+        flex: 1;
+        text-align: center;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--light-text);
+        font-size: 12px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        height: 100%;
+        width: 100%;
+    }
+
+    .bottom-nav a i {
+        font-size: 20px;
+        margin-bottom: 2px;
+        color: var(--light-text);
+        transition: all 0.3s ease;
+    }
+
+    .bottom-nav a.active {
+        color: var(--primary-color);
+    }
+
+    .bottom-nav a.active i {
+        color: var(--primary-color);
+        z-index: 2;
+    }
+
+    .bottom-nav a.active span {
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .bottom-nav a.active::before {
+        content: '';
+        position: absolute;
+        top: 62%;
+        left: 50%;
+        transform: translate(-50%, -70%);
+        width: 55px;
+        height: 55px;
+        background-color: var(--tonal-color);
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1;
+
+    }
+
+    @@media (max-width: 1200px) {
+        .main-content {
+            margin-left: 0;
+        }
+
+        .sidebar {
+            display: none;
+        }
+
+        .bottom-nav {
+            display: block;
+        }
+
+    }
+</style>
+
+<body>
+    <header class="app-bar shadow">
+        <div class="app-bar-left">
+            <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+        </div>
+
+        <div class="app-bar-center">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search Anything Hero...">
+            </div>
+        </div>
+
+        <div class="app-bar-right">
+            <div class="icon-button" id="userMenuBtn">
+                <i class="fas fa-user"></i>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <img src="~/img/logo_mrd1.png" alt="Avatar">
+                        <div>
+                            <strong>Username</strong>
+                            <p>username@matsuya.com</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <a href="/Profile"><i class="fas fa-user-circle"></i> Hồ sơ</a>
+                    <a href="/Settings"><i class="fas fa-cog"></i> Cài đặt</a>
+                    <hr>
+                    <a href="/Logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <aside class="sidebar" id="sidebar">
+        <nav class="menu">
+            <ul>
+                <li>
+                    <a href="javascript:void(0)" id="sidebar-toggle"
+                        class="d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="justify-content-end" style="font-weight:900;">ERP System</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                <li><a href="@Url.Action("TrangDashboard", "MRDERP")" class="redirect"><i class="fas fa-home"></i>
+                        <span>Dashboard</span></a></li>
+                <li><a href="@Url.Action("TrangBanHang", "MRDERP")" class="redirect"><i class="fas fa-sitemap"></i>
+                        <span>CRM</span></a></li>
+                <li><a href="@Url.Action("TrangKho", "MRDERP")" class="redirect"><i class="fas fa-warehouse"></i>
+                        <span>Stock</span></a></li>
+                <li><a href="@Url.Action("TrangSanXuat", "MRDERP")" class="redirect"><i class="fas fa-cubes"></i>
+                        <span>Production</span></a></li>
+                <li><a href="@Url.Action("TrangMuaHang", "MRDERP")" class="redirect">
+                        <i class="fas fa-shopping-cart"></i> <span>Procurement</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <nav class="bottom-nav">
+        <ul>
+            <li>
+                <a href="@Url.Action("TrangDashboard", "MRDERP")" class="redirect active">
+                    <i class="fas fa-home"></i>
+
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("TrangBanHang", "MRDERP")" class="redirect">
+                    <i class="fas fa-sitemap"></i>
+
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("TrangKho", "MRDERP")" class="redirect">
+                    <i class="fas fa-warehouse"></i>
+
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("TrangSanXuat", "MRDERP")" class="redirect">
+                    <i class="fas fa-cubes"></i>
+
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("TrangMuaHang", "MRDERP")" class="redirect">
+                    <i class="fas fa-shopping-cart"></i>
+
+                </a>
+            </li>
+        </ul>
+    </nav>
+</body>
+
+</html>
+
+<script src="~/js/jquery-3.6.4.min.js"></script>
+<script src="~/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    const _sidebar = document.getElementById('sidebar');
+    const _sidebarToggle = document.getElementById('sidebar-toggle');
+    const _userMenuBtn = document.getElementById("userMenuBtn");
+    const _userDropdown = document.getElementById("userDropdown");
+
+    if (_sidebar && _sidebarToggle) {
+        function toggleSidebar() {
+            _sidebar.classList.toggle('collapsed');
+            const icon = _sidebarToggle.querySelector('i');
+
+            if (_sidebar.classList.contains('collapsed')) {
+                localStorage.setItem('sidebarState', 'collapsed');
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-bars');
+            } else {
+                localStorage.setItem('sidebarState', '');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-chevron-left');
+            }
+        }
+        _sidebarToggle.addEventListener('click', toggleSidebar);
+    } else {
+        console.warn('CẢNH BÁO: Không tìm thấy các phần tử Sidebar cần thiết. Sidebar toggle có thể không hoạt động.');
+    }
+
+    function setActiveLink() {
+        const redirectPage = document.querySelectorAll('a.redirect');
+        redirectPage.forEach(l => l.classList.remove('active'));
+
+        redirectPage.forEach(link => {
+            if (link.getAttribute('href') === window.location.pathname) {
+                link.classList.add('active');
+            }
+        })
+    }
+    setActiveLink();
+    window.addEventListener('popstate', setActiveLink);
+
+    _userMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        _userDropdown.style.display =
+            userDropdown.style.display === "block" ? "none" : "block";
+    });
+    document.addEventListener("click", () => { _userDropdown.style.display = "none"; });</script>

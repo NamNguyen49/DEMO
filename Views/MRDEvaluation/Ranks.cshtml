@@ -1,0 +1,744 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Sample data - in real application this would come from controller
+    var ranks = new[] {
+new { Id = 3, Name = "Giám đốc", Code = "M3", Level = "1", Description = "", Status = "active", EmployeeCount = 1 },
+new { Id = 5, Name = "Phó giám đốc", Code = "M3", Level = "2", Description = "", Status = "active", EmployeeCount = 2 },
+new { Id = 8, Name = "Trưởng ban", Code = "E1", Level = "2", Description = "", Status = "active", EmployeeCount = 2 },
+new { Id = 10, Name = "Trưởng phòng", Code = "M1", Level = "2", Description = "", Status = "active", EmployeeCount = 3
+},
+new { Id = 6, Name = "Phó trưởng phòng", Code = "M1", Level = "3", Description = "", Status = "active", EmployeeCount =
+3 },
+new { Id = 9, Name = "Trưởng nhóm", Code = "G1", Level = "3", Description = "", Status = "active", EmployeeCount = 6 },
+new { Id = 1, Name = "Chuyên nhiệm", Code = "G1", Level = "4", Description = "", Status = "active", EmployeeCount = 5 },
+new { Id = 4, Name = "Nhân viên", Code = "G1", Level = "4", Description = "", Status = "active", EmployeeCount = 20 },
+new { Id = 7, Name = "Phụ chuyên", Code = "G1", Level = "4", Description = "", Status = "active", EmployeeCount = 4 },
+new { Id = 2, Name = "Công nhân", Code = "E1", Level = "5", Description = "", Status = "active", EmployeeCount = 30 },
+new { Id = 11, Name = "Tổ phó", Code = "E2", Level = "5", Description = "", Status = "active", EmployeeCount = 8 }
+};
+
+    var rankStats = new
+    {
+        TotalRanks = ranks.Length,
+        ActiveRanks = ranks.Count(r => r.Status == "active"),
+        TotalEmployees = ranks.Sum(r => r.EmployeeCount),
+        AverageLevel = ranks.Average(r => int.Parse(r.Level)).ToString("F1")
+    };
+}
+
+<body>
+    <!-- Main Content -->
+    <main class="ranksx-main-container">
+        <!-- Page Header -->
+
+
+        <!-- Page Header -->
+        <div class="ranksx-page-header">
+            <div class="ranksx-header-info">
+                <h1>Quản lý cấp bậc</h1>
+                <p>Quản lý các cấp bậc và chức vụ trong hệ thống</p>
+            </div>
+            <div class="ranksx-page-actions">
+
+                <button class="btn btn-primary" onclick="openAddRankModal()">
+                    <i class="fas fa-plus"></i>
+                    Thêm cấp bậc
+                </button>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="ranksx-overview-section">
+            <div class="ranksx-overview-card">
+                <div class="ranksx-overview-header">
+                    <div class="ranksx-overview-icon primary">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3 class="ranksx-overview-title">Tổng cấp bậc</h3>
+                        <p class="ranksx-overview-value">@rankStats.TotalRanks</p>
+                        <p>Bao gồm tất cả cấp bậc</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ranksx-overview-card">
+                <div class="ranksx-overview-header">
+                    <div class="ranksx-overview-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="ranksx-overview-title">Đang sử dụng</h3>
+                        <p class="ranksx-overview-value">@rankStats.ActiveRanks</p>
+                        <p>Cấp bậc đang hoạt động</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ranksx-overview-card">
+                <div class="ranksx-overview-header">
+                    <div class="ranksx-overview-icon warning">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h3 class="ranksx-overview-title">Tổng nhân viên</h3>
+                        <p class="ranksx-overview-value">@rankStats.TotalEmployees</p>
+                        <p>Nhân viên trong tất cả cấp bậc</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ranksx-overview-card">
+                <div class="ranksx-overview-header">
+                    <div class="ranksx-overview-icon danger">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="ranksx-overview-title">Cấp bậc TB</h3>
+                        <p class="ranksx-overview-value">@rankStats.AverageLevel</p>
+                        <p>Cấp bậc trung bình</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="ranksx-table-section">
+            <div class="ranksx-table-header">
+                <h3>Danh sách cấp bậc</h3>
+                <div class="ranksx-table-actions">
+                    <input type="text" class="form-control" id="searchRanks" placeholder="Tìm kiếm cấp bậc..."
+                        style="width: 200px;">
+                    <select class="form-control" id="filterStatus" style="width: 150px;">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Đang sử dụng</option>
+                        <option value="inactive">Không sử dụng</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table ranksx-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên cấp bậc</th>
+                            <th>Mã</th>
+                            <th>Cấp độ</th>
+                            <th>Số nhân viên</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var rank in ranks)
+                        {
+                            <tr>
+                                <td>@rank.Id</td>
+                                <td>
+                                    <div class="ranksx-rank-info">
+                                        <div class="ranksx-rank-name">@rank.Name</div>
+                                        <div class="ranksx-rank-level">@rank.Description</div>
+                                    </div>
+                                </td>
+                                <td>@rank.Code</td>
+                                <td>@rank.Level</td>
+                                <td>@rank.EmployeeCount</td>
+                                <td>
+                                    <span
+                                        class="ranksx-status-badge @(rank.Status == "active" ? "ranksx-status-active" : "ranksx-status-inactive")">
+                                        @(rank.Status == "active" ? "Đang sử dụng" : "Không sử dụng")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="ranksx-action-buttons">
+                                        <a href="@Url.Action("RanksDetail", "MRDEvaluation")?id=@rank.Id&name=@Uri.EscapeDataString(rank.Name)&desc=@Uri.EscapeDataString(rank.Description)&type=@Uri.EscapeDataString("Cấp bậc " + (rank.Level == "1" || rank.Level == "2" ? "quản lý" : (rank.Level == "3" || rank.Level == "4" ? "chuyên môn" : "phổ thông")))&status=@Uri.EscapeDataString(rank.Status == "active" ? "Đang hoạt động" : "Không hoạt động")&level=@rank.Level"
+                                            class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                            Chi tiết
+                                        </a>
+                                        <button class="btn btn-outline btn-sm" onclick="editRank(@rank.Id)">
+                                            <i class="fas fa-edit"></i>
+                                            Sửa
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="deleteRank(@rank.Id)">
+                                            <i class="fas fa-trash"></i>
+                                            Xóa
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rank Modal -->
+    <div class="modal fade" id="rankModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content ranksx-modal-content">
+                <div class="modal-header ranksx-modal-header">
+                    <h5 class="modal-title" id="rankModalTitle">Thêm cấp bậc mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body ranksx-modal-body">
+                    <form id="rankForm">
+                        <div class="form-group">
+                            <label for="rankName">Tên cấp bậc *</label>
+                            <input type="text" class="form-control" id="rankName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rankCode">Mã cấp bậc *</label>
+                            <input type="text" class="form-control" id="rankCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rankLevel">Cấp độ *</label>
+                            <select class="form-control" id="rankLevel" required>
+                                <option value="">Chọn cấp độ...</option>
+                                <option value="1">1 - Cao nhất</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6 - Thấp nhất</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rankDescription">Mô tả</label>
+                            <textarea class="form-control" id="rankDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="rankStatus">Trạng thái</label>
+                            <select class="form-control" id="rankStatus">
+                                <option value="active">Đang sử dụng</option>
+                                <option value="inactive">Không sử dụng</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer ranksx-modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRank()">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script>
+        let currentRankId = null;
+
+        function openAddRankModal() {
+            currentRankId = null;
+            document.getElementById('rankModalTitle').textContent = 'Thêm cấp bậc mới';
+            document.getElementById('rankForm').reset();
+            new bootstrap.Modal(document.getElementById('rankModal')).show();
+        }
+
+        function editRank(id) {
+            currentRankId = id;
+            document.getElementById('rankModalTitle').textContent = 'Chỉnh sửa cấp bậc';
+
+            // Load rank data (simulated)
+            const rankData = {
+                1: { name: 'Giám đốc', code: 'GD', level: '1', description: 'Quản lý cấp cao nhất của công ty', status: 'active' },
+                2: { name: 'Trưởng phòng', code: 'TP', level: '2', description: 'Quản lý phòng ban', status: 'active' },
+                3: { name: 'Trưởng nhóm', code: 'TN', level: '3', description: 'Quản lý nhóm làm việc', status: 'active' },
+                4: { name: 'Chuyên viên cao cấp', code: 'CVCC', level: '4', description: 'Chuyên viên có kinh nghiệm cao', status: 'active' },
+                5: { name: 'Chuyên viên', code: 'CV', level: '5', description: 'Chuyên viên thực hiện công việc chuyên môn', status: 'active' },
+                6: { name: 'Thực tập sinh', code: 'TT', level: '6', description: 'Nhân viên thực tập', status: 'inactive' }
+            };
+
+            const data = rankData[id];
+            if (data) {
+                document.getElementById('rankName').value = data.name;
+                document.getElementById('rankCode').value = data.code;
+                document.getElementById('rankLevel').value = data.level;
+                document.getElementById('rankDescription').value = data.description;
+                document.getElementById('rankStatus').value = data.status;
+            }
+
+            new bootstrap.Modal(document.getElementById('rankModal')).show();
+        }
+
+        function saveRank() {
+            const form = document.getElementById('rankForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const rankData = {
+                name: document.getElementById('rankName').value,
+                code: document.getElementById('rankCode').value,
+                level: document.getElementById('rankLevel').value,
+                description: document.getElementById('rankDescription').value,
+                status: document.getElementById('rankStatus').value
+            };
+
+            if (currentRankId) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã cập nhật cấp bậc thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            } else {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã thêm cấp bậc mới thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }
+
+            bootstrap.Modal.getInstance(document.getElementById('rankModal')).hide();
+        }
+
+        function deleteRank(id) {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc muốn xóa cấp bậc này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Có',
+                cancelButtonText: 'Không'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Đã xóa cấp bậc thành công',
+                        showConfirmButton: false,
+                        timer: 2000
+                    });
+                }
+            });
+        }
+
+        // Initialize search functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('searchRanks');
+            const filterSelect = document.getElementById('filterStatus');
+
+            searchInput.addEventListener('input', filterRanks);
+            filterSelect.addEventListener('change', filterRanks);
+        });
+
+        function filterRanks() {
+            const searchTerm = document.getElementById('searchRanks').value.toLowerCase();
+            const filterValue = document.getElementById('filterStatus').value;
+            const tableRows = document.querySelectorAll('tbody tr');
+
+            tableRows.forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                const status = row.cells[5].textContent;
+
+                const matchesSearch = name.includes(searchTerm);
+                const matchesFilter = !filterValue || status.includes(filterValue === 'active' ? 'Đang sử dụng' : 'Không sử dụng');
+
+                row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+<style>
+    /* Ranks Page Styles - All class names prefixed with ranksx- */
+    .ranksx-main-container {
+        padding: 2rem;
+        background: var(--bg-secondary, #f8fafc);
+        min-height: 100vh;
+    }
+
+    .ranksx-page-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ranksx-header-info h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .ranksx-header-info p {
+        color: var(--text-muted, #94a3b8);
+        margin-bottom: 0;
+    }
+
+    .ranksx-page-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .ranksx-overview-section {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+    }
+
+    .ranksx-overview-card {
+        background: var(--bg-primary, #fff);
+        border-radius: var(--radius-md, 0.5rem);
+        box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+        padding: 1.5rem 2rem;
+        min-width: 220px;
+        flex: 1 1 220px;
+        display: flex;
+        align-items: center;
+    }
+
+    .ranksx-overview-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .ranksx-overview-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+    }
+
+    .ranksx-overview-icon.primary {
+        background: var(--primary-color, #2563eb);
+    }
+
+    .ranksx-overview-icon.success {
+        background: var(--success-color, #10b981);
+    }
+
+    .ranksx-overview-icon.warning {
+        background: var(--warning-color, #f59e0b);
+    }
+
+    .ranksx-overview-icon.danger {
+        background: var(--danger-color, #ef4444);
+    }
+
+    .ranksx-overview-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .ranksx-overview-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .ranksx-table-section {
+        background: var(--bg-primary, #fff);
+        border-radius: var(--radius-md, 0.5rem);
+        box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+        padding: 2rem;
+    }
+
+    .ranksx-table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .ranksx-table-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .ranksx-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .ranksx-table th,
+    .ranksx-table td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color, #e2e8f0);
+        vertical-align: middle;
+    }
+
+    .ranksx-table th {
+        background: var(--bg-tertiary, #f1f5f9);
+        font-weight: 600;
+        color: var(--text-secondary, #64748b);
+    }
+
+    .ranksx-rank-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ranksx-rank-name {
+        font-weight: 600;
+        color: var(--primary-color, #2563eb);
+    }
+
+    .ranksx-rank-level {
+        color: var(--text-muted, #94a3b8);
+        font-size: 0.95em;
+    }
+
+    .ranksx-status-badge {
+        display: inline-block;
+        padding: 0.35em 0.85em;
+        border-radius: 1em;
+        font-size: 0.95em;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .ranksx-status-active {
+        background: var(--success-color, #10b981);
+    }
+
+    .ranksx-status-inactive {
+        background: var(--danger-color, #ef4444);
+    }
+
+    .ranksx-action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .ranksx-modal-content {
+        border-radius: var(--radius-md, 0.5rem);
+    }
+
+    .ranksx-modal-header {
+        background: var(--primary-color, #2563eb);
+        color: #fff;
+        border-top-left-radius: var(--radius-md, 0.5rem);
+        border-top-right-radius: var(--radius-md, 0.5rem);
+    }
+
+    .ranksx-modal-body {
+        padding: 2rem 1.5rem 1.5rem 1.5rem;
+    }
+
+    .ranksx-modal-footer {
+        padding: 1rem 1.5rem;
+        border-bottom-left-radius: var(--radius-md, 0.5rem);
+        border-bottom-right-radius: var(--radius-md, 0.5rem);
+    }
+
+    @@media (max-width: 900px) {
+
+        html,
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .ranksx-main-container,
+        .ranksx-page-header,
+        .ranksx-overview-section,
+        .ranksx-table-section {
+            max-width: 98vw !important;
+            margin: 8px auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 16px !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .ranksx-page-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding: 16px !important;
+        }
+
+        .ranksx-header-info h1 {
+            font-size: 20px !important;
+        }
+
+        .ranksx-overview-section {
+            flex-direction: column !important;
+            gap: 12px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .ranksx-overview-card {
+            border-radius: 18px !important;
+            padding: 12px 16px !important;
+            min-width: 0 !important;
+            box-shadow: 0 2px 12px #0001 !important;
+        }
+
+        .ranksx-table-section {
+            border-radius: 20px !important;
+            padding: 12px !important;
+        }
+
+        .ranksx-table-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .ranksx-table-actions {
+            gap: 8px !important;
+        }
+
+        .table-responsive {
+            width: 100% !important;
+            max-width: 98vw !important;
+            overflow-x: auto !important;
+            border-radius: 16px !important;
+            margin: 0 auto !important;
+            display: block !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .ranksx-table {
+            min-width: 600px !important;
+            width: max-content !important;
+        }
+
+        .ranksx-table th,
+        .ranksx-table td {
+            font-size: 15px !important;
+            padding: 8px 6px !important;
+            word-break: normal !important;
+            white-space: nowrap !important;
+        }
+
+        .btn,
+        .btn-primary,
+        .btn-outline,
+        .btn-danger,
+        .btn-info {
+            border-radius: 16px !important;
+            font-size: 15px !important;
+            padding: 8px 14px !important;
+        }
+
+        .ranksx-modal-content {
+            border-radius: 20px !important;
+            padding: 8px !important;
+        }
+
+        .ranksx-modal-header {
+            border-top-left-radius: 20px !important;
+            border-top-right-radius: 20px !important;
+            padding: 12px 16px !important;
+        }
+
+        .ranksx-modal-footer {
+            border-bottom-left-radius: 20px !important;
+            border-bottom-right-radius: 20px !important;
+            padding: 12px 16px !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .content-wrapper {
+            margin-left: -14px !important;
+
+        }
+
+        .ranksx-main-container,
+        .ranksx-page-header,
+        .ranksx-overview-section,
+        .ranksx-table-section {
+
+            border-radius: 24px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+
+        .ranksx-header-info h1 {
+            font-size: 17px !important;
+        }
+
+        .ranksx-overview-section {
+            gap: 6px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .ranksx-overview-card {
+            border-radius: 22px !important;
+
+
+            max-width: 98vw !important;
+            max-height: 150px !important;
+        }
+
+        .ranksx-table-section {
+            border-radius: 24px !important;
+            padding: 8px !important;
+        }
+
+        .ranksx-table-header {
+            gap: 4px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .ranksx-table th,
+        .ranksx-table td {
+            font-size: 14px !important;
+            padding: 6px 3px !important;
+        }
+
+        .btn,
+        .btn-primary,
+        .btn-outline,
+        .btn-danger,
+        .btn-info {
+            font-size: 14px !important;
+            padding: 6px 10px !important;
+            border-radius: 18px !important;
+        }
+
+        .ranksx-modal-content {
+            border-radius: 24px !important;
+            padding: 6px !important;
+        }
+
+        .ranksx-modal-header {
+            border-top-left-radius: 24px !important;
+            border-top-right-radius: 24px !important;
+            padding: 8px 10px !important;
+        }
+
+        .ranksx-modal-footer {
+            border-bottom-left-radius: 24px !important;
+            border-bottom-right-radius: 24px !important;
+            padding: 8px 10px !important;
+        }
+
+        .form-control {
+            display: none !important;
+        }
+    }
+</style>

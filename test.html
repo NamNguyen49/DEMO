@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hệ thống phê duyệt MRD</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/all.min.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+          font-family: 'Inter', sans-serif;
+          @* background-image: url('https://images.pexels.com/photos/1036574/pexels-photo-1036574.jpeg'); *@
+           background-image: url("/img/backvtt.jpg");
+            background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-attachment: fixed;
+          min-height: 100vh;
+          padding: 20px;
+      }
+
+      .main-container {
+          padding: 20px;
+          max-width: 80%;
+          margin: 25px auto;
+          background-color: rgba(255, 255, 255, 0.95);
+          border-radius: 8px;
+          box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+          backdrop-filter: blur(10px);
+      }
+
+      .filter-section {
+          background: #F5F5F5;
+          border-radius: 16px;
+          padding: 24px;
+          margin-bottom: 24px;
+          border: 1px solid #E0E0E0;
+      }
+
+      .form-control {
+          border: 1px solid #E0E0E0;
+          padding: 12px 16px;
+          font-size: 14px;
+          color: #212121;
+          transition: all 0.2s ease;
+      }
+
+      .form-control:focus {
+          border-color: #2196F3;
+          box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+          color: #212121;
+      }
+
+      .form-control::placeholder {
+          color: #212121;
+      }
+
+      input[type="date"] {
+          color: #212121 !important;
+      }
+
+      /* Ensure dropdown text is fully visible */
+      select.form-control {
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+      }
+
+      select.form-control option {
+          white-space: normal;
+          word-wrap: break-word;
+      }
+
+      .btn {
+          border-radius: 20px;
+          font-weight: 500;
+          padding: 12px 24px;
+          font-size: 14px;
+          transition: all 0.2s ease;
+          text-transform: none;
+          letter-spacing: 0.25px;
+      }
+
+      .btn-primary {
+          background-color: #1565C0;
+          border-color: #1565C0;
+          color: white;
+          box-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+      }
+
+      .btn-primary:hover {
+          background-color: #1976D2;
+          border-color: #1976D2;
+          color: white;
+          box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+          transform: translateY(-1px);
+      }
+
+      .btn-success {
+          background-color: #4CAF50;
+          border-color: #4CAF50;
+          color: white;
+          box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+      }
+
+      .btn-outline-primary {
+          color: #2196F3;
+          border-color: #2196F3;
+          background-color: transparent;
+      }
+
+      .btn-outline-primary:hover {
+          background-color: #2196F3;
+          border-color: #2196F3;
+          color: white;
+          box-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+      }
+
+      .table {
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .table th {
+          font-weight: 600;
+          color: #212121;
+          background-color: #F5F5F5;
+          border: none;
+          font-size: 15px;
+          letter-spacing: 0.25px;
+      }
+
+      .table td {
+          vertical-align: middle;
+          border-top: 1px solid #E0E0E0;
+          font-size: 15px;
+          color: #424242;
+      }
+
+      .table tbody tr:hover {
+          background-color: #F3F8FF;
+          transition: background-color 0.2s ease;
+      }
+
+      .badge {
+          border-radius: 16px;
+          font-size: 12px;
+          padding: 8px 12px;
+          font-weight: 500;
+          letter-spacing: 0.25px;
+      }
+
+      /* Priority indicators - Material Design 3 compliant */
+      .priority-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          font-size: 12px;
+          font-weight: 500;
+          border-radius: 16px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+          transition: all 0.2s ease;
+      }
+
+      .priority-normal {
+          background-color: #F5F5F5;
+          color: #424242;
+          border: 1px solid #E0E0E0;
+      }
+
+      .priority-normal::before {
+          content: "●";
+          color: #757575;
+          font-size: 10px;
+      }
+
+      .priority-high {
+          background-color: #FFF3E0;
+          color: #E65100;
+          border: 1px solid #FFCC02;
+      }
+
+      .priority-high::before {
+          content: "▲";
+          color: #FF6F00;
+          font-size: 10px;
+      }
+
+      .priority-tag:hover {
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+          transform: translateY(-1px);
+      }
+
+      .document-link {
+          color: #212121 !important;
+          font-weight: 600;
+          text-decoration: none;
+          transition: all 0.2s ease;
+      }
+
+      .document-link:hover {
+          color: #000000 !important;
+          text-decoration: underline;
+          transform: translateY(-1px);
+      }
+
+      .badge-warning {
+          background-color: #FF9800;
+          color: white;
+          box-shadow: 0 2px 4px rgba(255, 152, 0, 0.2);
+      }
+
+      .badge-success {
+          background-color: #0B845C;
+          color: white;
+          box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+      }
+
+      .badge-danger {
+          background-color: #F44336;
+          color: white;
+          box-shadow: 0 2px 4px rgba(244, 67, 54, 0.2);
+      }
+
+      .btn-info {
+          background-color: #1565C0;
+          border-color: #1565C0;
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 20px;
+          box-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+      }
+
+      .btn-info:hover {
+          background-color: #1976D2;
+          border-color: #1976D2;
+          box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+          transform: translateY(-1px);
+      }
+
+      .action-buttons .btn {
+          margin-bottom: 4px;
+      }
+
+      .action-buttons .btn:last-child {
+          margin-bottom: 0;
+      }
+
+      .pagination {
+          margin-bottom: 0;
+      }
+
+      .pagination .page-link {
+          border-radius: 50%;
+          margin: 0 4px;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+          color: #2196F3;
+          font-weight: 500;
+          transition: all 0.2s ease;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+
+      .pagination .page-item.active .page-link {
+          background-color: #2196F3;
+          border-color: #2196F3;
+          color: white;
+          box-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+      }
+
+      .pagination .page-link:hover {
+          background-color: #E3F2FD;
+          color: #2196F3;
+          box-shadow: 0 2px 6px rgba(33, 150, 243, 0.2);
+          transform: translateY(-1px);
+      }
+
+      .form-control-sm {
+          height: 40px;
+          padding: 8px 16px;
+          font-size: 16px;
+          border-radius: 25px;
+      }
+
+      .btn-sm {
+          padding: 6px 12px;
+          font-size: 12px;
+          border-radius: 20px;
+      }
+
+      .btn-md {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 25px;
+          font-weight: 600;
+      }
+
+      .table-responsive {
+          border-radius: 12px;
+          overflow: hidden;
+      }
+
+      .sort-icon {
+          color: #6c757d;
+          font-size: 12px;
+      }
+
+      .header-title {
+          color: #1976d2;
+          font-weight: 600;
+          font-size: 20px;
+      }
+
+      .filter-label {
+          color: #1976d2;
+          font-size: 12px;
+          font-weight: 500;
+          margin-bottom: 5px;
+      }
+
+      .table-container {
+          background: white;
+          border-radius: 12px;
+          overflow: hidden;
+          margin-bottom: 20px;
+      }
+
+      .pagination-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-top: 20px;
+      }
+
+      .items-per-page {
+          margin-left: 20px;
+          display: flex;
+          align-items: center;
+      }
+
+      .items-per-page select {
+          width: 80px;
+          margin-left: 8px;
+      }
+
+      .filter-section .btn {
+          white-space: nowrap;
+          min-width: 80px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main-container">
+      <div class="filter-section">
+        <div class="row align-items-end">
+          <div class="col-md-2 mb-3">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              id="itemCode"
+              placeholder="Document"
+            />
+          </div>
+          <div class="col-md-2 mb-3">
+            <select class="form-control form-control-sm" id="warehouse">
+              <option value="">Operation Unit</option>
+              <option value="kho1">Kho 1</option>
+              <option value="kho2">Kho 2</option>
+              <option value="kho3">Kho 3</option>
+            </select>
+          </div>
+
+          <div class="col-md-2 mb-3">
+            <select class="form-control form-control-sm" id="period">
+              <option value="">Process</option>
+              <option value="2024-01">Nam Test</option>
+              <option value="2024-02">ISO</option>
+              <option value="2024-03">PCCC</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="position-relative flex-grow-1">
+                <input
+                  type="date"
+                  class="form-control form-control-sm"
+                  id="startDate"
+                  value="2024-03-03"
+                />
+              </div>
+              <i
+                class="fas fa-arrow-right mx-2"
+                style="font-size: 14px; color: #000"
+              ></i>
+              <div class="position-relative flex-grow-1">
+                <input
+                  type="date"
+                  class="form-control form-control-sm"
+                  id="endDate"
+                  value="2025-04-09"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-2 mb-3">
+            <div class="d-flex">
+              <button type="button" class="btn btn-outline-primary btn-md mr-2">
+                <i class="fas fa-search mr-1"></i>
+                Search
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary btn-md"
+                onclick="openAddModal()"
+              >
+                <i class="fas fa-plus mr-1"></i>
+                Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Document No.
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Priority
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Operation Unit
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Process
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Name
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Description
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    User
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Date
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3">
+                  <div class="d-flex align-items-center">
+                    Status
+                    <i class="fas fa-sort ml-1 sort-icon"></i>
+                  </div>
+                </th>
+                <th class="py-3 px-3 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination Section -->
+      <div class="pagination-container">
+        <nav aria-label="Page navigation">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Previous">
+                <i class="fas fa-chevron-left"></i>
+              </a>
+            </li>
+            <li class="page-item active">
+              <a class="page-link" href="#">1</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#">2</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#">3</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Next">
+                <i class="fas fa-chevron-right"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="items-per-page">
+          <span>Trang</span>
+          <select class="form-control form-control-sm">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30" selected>30</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Modal -->
+    <div
+      class="modal fade"
+      id="addModal"
+      tabindex="-1"
+      aria-labelledby="addModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addModalLabel">Add</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="documentNo" class="form-label"
+                    >Document No.</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="documentNo"
+                    value="ASM20250730154547"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="operationUnit" class="form-label"
+                    >Operation Unit</label
+                  >
+                  <select class="form-control" id="operationUnit">
+                    <option value="MIC Matsuya Innovation Center" selected>
+                      MIC Matsuya Innovation Center
+                    </option>
+                    <option value="MIC Branch 1">MIC Branch 1</option>
+                    <option value="MIC Branch 2">MIC Branch 2</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="process" class="form-label">Process</label>
+                  <select class="form-control" id="process">
+                    <option value="TUNG TEST" selected>TUNG TEST</option>
+                    <option value="ISO TEST">ISO TEST</option>
+                    <option value="PCCC TEST">PCCC TEST</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="priority" class="form-label">Priority</label>
+                  <select class="form-control" id="priority">
+                    <option value="Normal" selected>Normal</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="documentName" class="form-label"
+                  >Document Name</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="documentName"
+                  placeholder="Enter document name"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  id="description"
+                  rows="3"
+                  placeholder="Enter description"
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Attach file</label>
+                <div class="d-flex align-items-center">
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary me-2"
+                    onclick="document.getElementById('fileInput').click()"
+                  >
+                    <i class="fas fa-paperclip me-1"></i>
+                    Chọn tệp
+                  </button>
+                  <span id="fileSelected" class="text-muted"
+                    >Không có tệp nào được chọn</span
+                  >
+                </div>
+                <input
+                  type="file"
+                  id="fileInput"
+                  style="display: none"
+                  onchange="updateFileSelected()"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-success"
+              onclick="saveDocument()"
+            >
+              <i class="fas fa-check me-1"></i>
+              Save
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="previewDocument()"
+            >
+              <i class="fas fa-file-alt me-1"></i>
+              Preview
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+
+    <script>
+      const sampleData = [
+        {
+          documentNo: "ASM20250703131622",
+          priority: "Normal",
+          operationUnit: "MIC",
+          process: "TUNG TEST",
+          name: "IT TEST",
+          description: "sdfsdf",
+          user: {
+            firstName: "Nguyễn Thanh",
+            lastName: "Phương Tùng",
+          },
+          date: "2025-07-03",
+          time: "13:16:48",
+          status: "REJECT",
+        },
+        {
+          documentNo: "ASM20250703131623",
+          priority: "High",
+          operationUnit: "MIC",
+          process: "ISO TEST",
+          name: "Quality Test",
+          description: "Quality check process",
+          user: {
+            firstName: "Trần Văn",
+            lastName: "Minh Anh",
+          },
+          date: "2025-07-03",
+          time: "14:30:15",
+          status: "PENDING",
+        },
+        {
+          documentNo: "ASM20250703131624",
+          priority: "Normal",
+          operationUnit: "MIC",
+          process: "PCCC TEST",
+          name: "Safety Test",
+          description: "Fire safety check",
+          user: {
+            firstName: "Lê Thị",
+            lastName: "Hồng Nhung",
+          },
+          date: "2025-07-03",
+          time: "15:45:22",
+          status: "APPROVED",
+        },
+      ];
+
+      function renderTableData(data) {
+        const tableBody = document.getElementById("tableBody");
+        tableBody.innerHTML = "";
+
+        data.forEach((item) => {
+          const row = document.createElement("tr");
+          let priorityClass = "priority-normal";
+          if (item.priority === "High") {
+            priorityClass = "priority-high";
+          }
+          let statusHtml = "";
+          if (item.status === "REJECT") {
+            statusHtml = `<span class="badge badge-danger">${item.status}</span>`;
+          } else if (item.status === "PENDING") {
+            statusHtml = `<span class="badge badge-warning">${item.status}</span>`;
+          } else if (item.status === "APPROVED") {
+            statusHtml = `<span class="badge badge-success">${item.status}</span>`;
+          }
+          row.innerHTML = `
+                    <td class="py-3 px-3">
+                        <a href="#" class="document-link">${item.documentNo}</a>
+                    </td>
+                    <td class="py-3 px-3">
+                        <span class="priority-tag ${priorityClass}">${item.priority}</span>
+                    </td>
+                    <td class="py-3 px-3">${item.operationUnit}</td>
+                    <td class="py-3 px-3">${item.process}</td>
+                    <td class="py-3 px-3">${item.name}</td>
+                    <td class="py-3 px-3">${item.description}</td>
+                    <td class="py-3 px-3">
+                        <div>
+                            <div>${item.user.firstName}</div>
+                            <div>${item.user.lastName}</div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3">
+                        <div>
+                            <div>${item.date}</div>
+                            <div>${item.time}</div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3">
+                        ${statusHtml}
+                    </td>
+                    <td class="py-3 px-3">
+                        <div class="d-flex flex-column align-items-center action-buttons">
+                            <button type="button" class="btn btn-light btn-sm mb-1" title="File" onclick="handleFile('${item.documentNo}')" style="border: 1px solid #e9ecef; color: #495057;">
+                                <i class="fas fa-file-pdf mr-1" style="color: #dc3545;"></i>
+                                File
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" title="Phê duyệt" onclick="handleApprove('${item.documentNo}')">
+                                <i class="fas fa-check mr-1"></i>
+                                Approve
+                            </button>
+                        </div>
+                    </td>
+                `;
+          tableBody.appendChild(row);
+        });
+      }
+
+      function handleFile(documentNo) {
+        console.log("File button clicked for:", documentNo);
+      }
+
+      function handleApprove(documentNo) {
+        console.log("Approve button clicked for:", documentNo);
+      }
+
+      function openAddModal() {
+        // Generate new document number
+        const now = new Date();
+        const documentNo =
+          "ASM" +
+          now.getFullYear() +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          String(now.getDate()).padStart(2, "0") +
+          String(now.getHours()).padStart(2, "0") +
+          String(now.getMinutes()).padStart(2, "0") +
+          String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("documentNo").value = documentNo;
+
+        // Reset form
+        document.getElementById("addForm").reset();
+        document.getElementById("fileSelected").textContent =
+          "Không có tệp nào được chọn";
+
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById("addModal"));
+        modal.show();
+      }
+
+      function updateFileSelected() {
+        const fileInput = document.getElementById("fileInput");
+        const fileSelected = document.getElementById("fileSelected");
+
+        if (fileInput.files.length > 0) {
+          fileSelected.textContent = fileInput.files[0].name;
+          fileSelected.className = "text-success";
+        } else {
+          fileSelected.textContent = "Không có tệp nào được chọn";
+          fileSelected.className = "text-muted";
+        }
+      }
+
+      function saveDocument() {
+        const formData = {
+          documentNo: document.getElementById("documentNo").value,
+          operationUnit: document.getElementById("operationUnit").value,
+          process: document.getElementById("process").value,
+          priority: document.getElementById("priority").value,
+          documentName: document.getElementById("documentName").value,
+          description: document.getElementById("description").value,
+          file: document.getElementById("fileInput").files[0],
+        };
+
+        console.log("Saving document:", formData);
+
+        // Here you would typically send the data to your backend
+        // For now, we'll just close the modal
+        const modal = bootstrap.Modal.getInstance(
+          document.getElementById("addModal")
+        );
+        modal.hide();
+
+        // Show success message
+        alert("Document saved successfully!");
+      }
+
+      function previewDocument() {
+        const formData = {
+          documentNo: document.getElementById("documentNo").value,
+          operationUnit: document.getElementById("operationUnit").value,
+          process: document.getElementById("process").value,
+          priority: document.getElementById("priority").value,
+          documentName: document.getElementById("documentName").value,
+          description: document.getElementById("description").value,
+        };
+
+        console.log("Preview document:", formData);
+
+        // Here you would typically open a preview window or show preview data
+        alert("Preview functionality would open here");
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, "0");
+        var mm = String(today.getMonth() + 1).padStart(2, "0");
+        var yyyy = today.getFullYear();
+        var todayStr = yyyy + "-" + mm + "-" + dd;
+
+        document.getElementById("startDate").value = todayStr;
+        document.getElementById("endDate").value = todayStr;
+
+        renderTableData(sampleData);
+      });
+
+      async function loadDataFromAPI() {
+        try {
+          renderTableData(sampleData);
+        } catch (error) {
+          console.error("Error loading data:", error);
+        }
+      }
+    </script>
+  </body>
+</html>

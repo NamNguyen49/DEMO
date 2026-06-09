@@ -1,0 +1,813 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Sample data - in real application this would come from controller
+    var systemSettings = new
+    {
+        SystemName = "MRD Evaluation v2",
+        Version = "2.0.1",
+        LastBackup = "15/03/2025 14:30",
+        TotalUsers = 150,
+        TotalEvaluations = 1250,
+        DatabaseSize = "2.5 GB",
+        BackupSize = "1.8 GB"
+    };
+
+    var notificationSettings = new[] {
+new { Id = "email", Name = "Thông báo qua email", Description = "Gửi thông báo qua email khi có đánh giá mới", Enabled =
+true },
+new { Id = "sms", Name = "Thông báo SMS", Description = "Gửi thông báo qua SMS cho các sự kiện quan trọng", Enabled =
+false },
+new { Id = "push", Name = "Thông báo đẩy", Description = "Hiển thị thông báo trên trình duyệt", Enabled = true },
+new { Id = "weekly", Name = "Báo cáo hàng tuần", Description = "Gửi báo cáo tổng hợp hàng tuần", Enabled = true }
+};
+}
+
+
+<body>
+    <style>
+        .settingsx-main {
+            padding: 2rem;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .settingsx-header {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+        }
+
+        .settingsx-header h1 {
+            font-size: 1.5rem;
+            color: #202124;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .settingsx-header p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .settingsx-layout {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .settingsx-nav {
+            min-width: 220px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .settingsx-tab-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .settingsx-tab-item.active {
+            color: #2563eb;
+            background: #f1f5f9;
+            border-left: 4px solid #2563eb;
+        }
+
+        .settingsx-content {
+            flex: 1;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+        }
+
+        .settingsx-panel {
+            display: none;
+        }
+
+        .settingsx-panel.active {
+            display: block;
+        }
+
+        .settingsx-panel-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .settingsx-panel-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .settingsx-panel-header p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .settingsx-form {
+            max-width: 600px;
+        }
+
+        .settingsx-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .settingsx-form-group label {
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .settingsx-form-group input,
+        .settingsx-form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e8eaed;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .settingsx-form-group input:focus,
+        .settingsx-form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .settingsx-form-group .form-text {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .settingsx-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .settingsx-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .settingsx-btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .settingsx-btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .settingsx-btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .settingsx-btn-outline:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .settingsx-btn-success {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .settingsx-btn-success:hover {
+            background: #059669;
+        }
+
+        .settingsx-btn-warning {
+            background: #f59e0b;
+            color: #fff;
+        }
+
+        .settingsx-btn-warning:hover {
+            background: #d97706;
+        }
+
+        .settingsx-notification-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .settingsx-notification-info h6 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .settingsx-notification-info p {
+            color: #64748b;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .settingsx-switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .settingsx-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .settingsx-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #e5e7eb;
+            border-radius: 24px;
+            transition: .4s;
+        }
+
+        .settingsx-switch input:checked+.settingsx-slider {
+            background: #2563eb;
+        }
+
+        .settingsx-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .4s;
+        }
+
+        .settingsx-switch input:checked+.settingsx-slider:before {
+            transform: translateX(22px);
+        }
+
+        .settingsx-backup-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .settingsx-info-item {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .settingsx-info-label {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .settingsx-info-value {
+            color: #202124;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .settingsx-backup-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @@media (max-width: 900px) {
+
+            html,
+            body {
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+
+            .settingsx-main,
+            .settingsx-header,
+            .settingsx-content,
+            .settingsx-nav,
+            .settingsx-panel,
+            .settingsx-form,
+            .settingsx-backup-info,
+            .settingsx-info-item,
+            .settingsx-backup-actions {
+                max-width: 98vw !important;
+                margin: 8px auto !important;
+                border-radius: 20px !important;
+                box-shadow: 0 2px 12px #0001 !important;
+                padding: 16px !important;
+                background: #fff !important;
+                overflow-x: hidden;
+            }
+
+            .settingsx-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+                padding: 16px !important;
+            }
+
+            .settingsx-header h1 {
+                font-size: 20px !important;
+            }
+
+            .settingsx-layout {
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+
+            .settingsx-nav {
+                min-width: 0 !important;
+                border-radius: 18px !important;
+                padding: 12px 0 !important;
+                box-shadow: 0 2px 12px #0001 !important;
+            }
+
+            .settingsx-tab-item {
+                border-radius: 16px !important;
+                font-size: 15px !important;
+                padding: 10px 18px !important;
+            }
+
+            .settingsx-content {
+                border-radius: 18px !important;
+                padding: 16px !important;
+            }
+
+            .settingsx-form {
+                max-width: 100% !important;
+            }
+
+            .settingsx-form-group {
+                margin-bottom: 12px !important;
+            }
+
+            .settingsx-actions {
+                gap: 8px !important;
+                margin-top: 12px !important;
+            }
+
+            .settingsx-btn {
+                border-radius: 16px !important;
+                font-size: 15px !important;
+                padding: 10px 18px !important;
+            }
+
+            .settingsx-notification-item {
+                border-radius: 16px !important;
+                padding: 10px 14px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .settingsx-backup-info {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+                margin-bottom: 12px !important;
+            }
+
+            .settingsx-info-item {
+                border-radius: 16px !important;
+                padding: 10px !important;
+            }
+
+            .settingsx-backup-actions {
+                gap: 8px !important;
+                margin-bottom: 12px !important;
+            }
+        }
+
+        @@media (max-width: 600px) {
+
+            .settingsx-main,
+            .settingsx-header,
+            .settingsx-content,
+            .settingsx-nav,
+            .settingsx-panel,
+            .settingsx-form,
+            .settingsx-backup-info,
+            .settingsx-info-item,
+            .settingsx-backup-actions {
+                padding: 8px 12px !important;
+                border-radius: 24px !important;
+                margin: 4px auto !important;
+                box-shadow: 0 4px 24px #0002 !important;
+                max-width: 99vw !important;
+            }
+
+            .settingsx-header h1 {
+                font-size: 17px !important;
+            }
+
+            .settingsx-layout {
+                gap: 6px !important;
+            }
+
+            .settingsx-nav {
+                border-radius: 22px !important;
+                padding: 8px 0 !important;
+            }
+
+            .settingsx-tab-item {
+                font-size: 14px !important;
+                padding: 7px 12px !important;
+                border-radius: 18px !important;
+            }
+
+            .settingsx-content {
+                border-radius: 22px !important;
+                padding: 8px !important;
+            }
+
+            .settingsx-form-group {
+                margin-bottom: 8px !important;
+            }
+
+            .settingsx-actions {
+                gap: 4px !important;
+                margin-top: 8px !important;
+            }
+
+            .settingsx-btn {
+                font-size: 14px !important;
+                padding: 7px 12px !important;
+                border-radius: 18px !important;
+            }
+
+            .settingsx-notification-item {
+                border-radius: 22px !important;
+                padding: 7px 10px !important;
+                margin-bottom: 6px !important;
+            }
+
+            .settingsx-backup-info {
+                gap: 4px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .settingsx-info-item {
+                border-radius: 22px !important;
+                padding: 7px !important;
+            }
+
+            .settingsx-backup-actions {
+                gap: 4px !important;
+                margin-bottom: 8px !important;
+            }
+        }
+    </style>
+
+    <main class="settingsx-main">
+        <div class="settingsx-header">
+            <h1>Cài đặt hệ thống</h1>
+            <p>Quản lý cài đặt và cấu hình hệ thống đánh giá</p>
+        </div>
+        <div class="settingsx-layout">
+            <div class="settingsx-nav">
+                <div class="settingsx-tab-item active" data-target="general-panel"> <i class="fas fa-cog"></i> <span>Cài
+                        đặt chung</span> </div>
+                <div class="settingsx-tab-item" data-target="notification-panel"> <i class="fas fa-bell"></i>
+                    <span>Thông báo</span>
+                </div>
+                <div class="settingsx-tab-item" data-target="backup-panel"> <i class="fas fa-database"></i> <span>Sao
+                        lưu & Khôi phục</span> </div>
+                <div class="settingsx-tab-item" data-target="security-panel"> <i class="fas fa-shield-alt"></i>
+                    <span>Bảo mật</span>
+                </div>
+            </div>
+            <div class="settingsx-content">
+                <div class="settingsx-panel active" id="general-panel">
+                    <div class="settingsx-panel-header">
+                        <h3>Cài đặt chung</h3>
+                        <p>Quản lý cài đặt cơ bản của hệ thống</p>
+                    </div>
+                    <div class="settingsx-form">
+                        <div class="settingsx-form-group">
+                            <label>Tên hệ thống</label>
+                            <input type="text" class="settingsx-form-control" value="@systemSettings.SystemName">
+                            <div class="form-text">Tên hiển thị của hệ thống đánh giá</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phiên bản</label>
+                            <input type="text" class="form-control" value="@systemSettings.Version" readonly>
+                            <div class="form-text">Phiên bản hiện tại của hệ thống</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ngôn ngữ</label>
+                            <select class="form-control">
+                                <option value="vi" selected>Tiếng Việt</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Múi giờ</label>
+                            <select class="form-control">
+                                <option value="Asia/Ho_Chi_Minh" selected>Asia/Ho_Chi_Minh (GMT+7)</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+
+                        <div class="settingsx-actions">
+                            <button class="btn btn-outline" onclick="resetSettings()">Đặt lại</button>
+                            <button class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settingsx-panel" id="notification-panel">
+                    <div class="settingsx-panel-header">
+                        <h3>Cài đặt thông báo</h3>
+                        <p>Quản lý các thông báo và cảnh báo hệ thống</p>
+                    </div>
+
+                    <div class="settingsx-form">
+                        @foreach (var notification in notificationSettings)
+                        {
+                            <div class="settingsx-notification-item">
+                                <div class="settingsx-notification-info">
+                                    <h6>@notification.Name</h6>
+                                    <p>@notification.Description</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" @(notification.Enabled ? "checked" : "")>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        }
+
+                        <div class="settingsx-actions">
+                            <button class="btn btn-outline" onclick="resetSettings()">Đặt lại</button>
+                            <button class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup Settings -->
+                <div class="settingsx-panel" id="backup-panel">
+                    <div class="settingsx-panel-header">
+                        <h3>Sao lưu & Khôi phục</h3>
+                        <p>Quản lý sao lưu và khôi phục dữ liệu hệ thống</p>
+                    </div>
+
+                    <div class="settingsx-form">
+                        <div class="settingsx-backup-info">
+                            <div class="info-item">
+                                <span class="info-label">Lần sao lưu cuối:</span>
+                                <span class="info-value">@systemSettings.LastBackup</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Kích thước dữ liệu:</span>
+                                <span class="info-value">@systemSettings.DatabaseSize</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Kích thước sao lưu:</span>
+                                <span class="info-value">@systemSettings.BackupSize</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Tổng số người dùng:</span>
+                                <span class="info-value">@systemSettings.TotalUsers</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Tổng số đánh giá:</span>
+                                <span class="info-value">@systemSettings.TotalEvaluations</span>
+                            </div>
+                        </div>
+
+                        <div class="settingsx-backup-actions">
+                            <button class="btn btn-success" onclick="createBackup()">
+                                <i class="fas fa-save"></i>
+                                Tạo sao lưu
+                            </button>
+                            <button class="btn btn-warning" onclick="restoreBackup()">
+                                <i class="fas fa-undo"></i>
+                                Khôi phục
+                            </button>
+                            <button class="btn btn-outline" onclick="downloadBackup()">
+                                <i class="fas fa-download"></i>
+                                Tải xuống
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sao lưu tự động</label>
+                            <select class="form-control">
+                                <option value="daily">Hàng ngày</option>
+                                <option value="weekly" selected>Hàng tuần</option>
+                                <option value="monthly">Hàng tháng</option>
+                                <option value="never">Không bao giờ</option>
+                            </select>
+                        </div>
+
+                        <div class="settingsx-actions">
+                            <button class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="settingsx-panel" id="security-panel">
+                    <div class="settingsx-panel-header">
+                        <h3>Cài đặt bảo mật</h3>
+                        <p>Quản lý các cài đặt bảo mật và quyền truy cập</p>
+                    </div>
+
+                    <div class="settingsx-form">
+                        <div class="form-group">
+                            <label>Yêu cầu xác thực 2 yếu tố</label>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                            <div class="form-text">Yêu cầu mã xác thực khi đăng nhập</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thời gian phiên làm việc (phút)</label>
+                            <input type="number" class="form-control" value="30" min="5" max="480">
+                            <div class="form-text">Thời gian tự động đăng xuất khi không hoạt động</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Giới hạn đăng nhập sai</label>
+                            <input type="number" class="form-control" value="5" min="3" max="10">
+                            <div class="form-text">Số lần đăng nhập sai tối đa trước khi khóa tài khoản</div>
+                        </div>
+
+                        <div class="settingsx-actions">
+                            <button class="btn btn-outline" onclick="resetSettings()">Đặt lại</button>
+                            <button class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script>
+        // Settings navigation
+        document.addEventListener('DOMContentLoaded', function () {
+            const navItems = document.querySelectorAll('.settingsx-tab-item');
+            const panels = document.querySelectorAll('.settingsx-panel');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    const target = this.dataset.target;
+
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    panels.forEach(panel => panel.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+        });
+
+        function saveSettings() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Đã lưu cài đặt thành công',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
+        function resetSettings() {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc muốn đặt lại tất cả cài đặt?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Có',
+                cancelButtonText: 'Không'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Đã đặt lại',
+                        text: 'Tất cả cài đặt đã được đặt lại về mặc định',
+                        showConfirmButton: false,
+                        timer: 2000
+                    });
+                }
+            });
+        }
+
+        function createBackup() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Đang tạo sao lưu...',
+                text: 'Vui lòng chờ trong giây lát',
+                showConfirmButton: false,
+                timer: 2000
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã tạo sao lưu thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }, 2000);
+        }
+
+        function restoreBackup() {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc muốn khôi phục dữ liệu? Hành động này không thể hoàn tác.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Có',
+                cancelButtonText: 'Không'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Đang khôi phục...',
+                        text: 'Vui lòng chờ trong giây lát',
+                        showConfirmButton: false,
+                        timer: 3000
+                    });
+
+                    setTimeout(() => {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thành công!',
+                            text: 'Đã khôi phục dữ liệu thành công',
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                    }, 3000);
+                }
+            });
+        }
+
+        function downloadBackup() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Đang tải xuống...',
+                text: 'Vui lòng chờ trong giây lát',
+                showConfirmButton: false,
+                timer: 1500
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã tải xuống file sao lưu',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

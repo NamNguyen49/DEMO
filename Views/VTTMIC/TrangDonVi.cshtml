@@ -1,0 +1,3946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Vi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://sap.github.io/fundamental-styles/main.css">
+      <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+.navigation1{
+  display:none
+}
+
+ .mobile-modal {
+  display: none;
+  }
+.mobile-menu-button {
+    display: none; /* Ẩn nút mặc định trên mọi thiết bị */
+   
+}
+
+ .menu1 {
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
+            border: 2px solid transparent; 
+            transition: border-color 0.3s ease;
+            border-radius: 20px;
+            position: relative;
+         
+            
+        }
+
+        
+        .menu1:hover,
+        .menu1:focus { 
+    border-color: #004f9a; 
+    outline: none; 
+    border-radius: 20px;
+
+}
+        .menu1-text {
+  font-weight: bold; 
+} 
+.submenu-item {
+  position: relative;
+  padding-left: 12px; /* tạo khoảng cho viền xanh */
+ 
+}
+
+.submenu-item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 60%;
+  background-color: #0071dc;
+  opacity: 0;
+  transform: translateY(-50%) scaleY(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  border-radius: 4px;
+}
+
+.submenu-item:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) scaleY(1);
+}
+.submenu2 {
+  display: none; /* Mặc định ẩn */
+  padding: 8px 16px;
+  background: #e6f1fc;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  left: 100%; 
+  top: 0;
+
+  z-index: 10; 
+   position: absolute;
+    width: 250px;
+}
+.submenu-visible {
+  display: block !important;
+}
+
+.submenu-item:hover .submenu2,
+.submenu2:hover {
+  display: block;
+}
+.popup-item1:not(:hover)::before {
+  opacity: 0;
+  transform: translateY(-50%) scaleY(0.5);
+}
+/* Submenu2 item */
+.submenu2-item {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #002d58;
+  cursor: pointer;
+}
+
+.submenu2-item:hover {
+ background: #e6f1fc;
+    text-decoration: underline;
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;  
+  color: #004f9a;  
+  padding: 7px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s; 
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);  
+ 
+  font-weight: 600;
+ width: fit-content; 
+  white-space: nowrap; 
+  margin-left: 5px;
+   margin-bottom: 5px;
+}
+
+/* Hiệu ứng hover */
+.nav-items:hover {
+  outline: 2px solid #1e88e5;  
+  outline-offset: 2px; 
+  background-color: #f1f6ff;  
+  box-shadow: 0 0 0 4px rgba(0, 83, 226, 0.3); 
+  transform: scale(1.05);  
+  border-color: #0053E2;  
+  color: #0053E2;  
+}
+.nav-items.selected {
+
+  border: 3px solid #0053e2;  
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+
+
+/* Icon */
+.nav-items .material-icons {
+  font-size: 20px;
+  color: #01407b;  
+  transition: transform 0.3s ease;  
+}
+
+/* Hiệu ứng khi hover trên icon */
+.nav-items:hover .material-icons {
+  transform: scale(1.1);  /* Tăng kích thước icon khi hover */
+}
+
+/* Hiệu ứng focus trên icon */
+.nav-items:focus .material-icons {
+  transform: scale(1.1);  /* Tăng kích thước icon khi focus */
+}
+
+/* Tạo hiệu ứng ripple khi click (cho Material 3) */
+.nav-items:active {
+  background-color: #bbdefb;  /* Màu nền khi click */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);  /* Bóng đậm khi click */
+}
+
+.popup-menu1 {
+  position: absolute;
+  @* top: 63px !important;
+  left: 30px !important;  *@
+  z-index: 10000;
+  display: flex;
+  gap: 16px;
+}
+
+/* Mỗi menu con */
+.popup-item1 {
+  display: none;
+  background-color: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow:
+    0px 1px 2px rgba(0, 0, 0, 0.12),
+    0px 4px 6px rgba(0, 0, 0, 0.08);
+  min-width: 200px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Ẩn title */
+.popup-item1 .main-menu-title {
+  display: none;
+}
+
+/* submenu item */
+.submenu-item {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #002d58; 
+    cursor: pointer;
+    transition: background 0.3s, text-decoration 0.3s;
+}
+
+.submenu-item:hover {
+ background: #e6f1fc;
+  cursor: pointer;
+ 
+}
+
+/* Hiện khi hover */
+.main-menu .nav-item:hover + #popup-menu1 > .popup-item1 {
+  display: block;
+}
+.menu1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+
+/* Hiệu ứng mượt */
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    gap: 5px; 
+    
+}
+
+.add-mobile {
+  display: none !important;
+}
+
+        body {
+           background-image: url('@Url.Content("~/img/background.jpg")');
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+        
+            overflow: hidden;
+  height: 100%;
+        }
+        .see-more-btn{
+  display: none;
+}
+        .mobile-nav {
+        display: none;
+      }
+      .menu-button {
+        display: none;
+      }
+      .mobile-buy-button {
+    display: none; 
+}
+.mobile-search-bar{
+    display: none;
+}
+
+        .header {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.82), rgba(0, 83, 226, 0.82));
+    color: white;
+    padding: 20px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0 12px;
+    justify-content: space-between;
+   
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+ 
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+   
+}
+
+.logo {
+
+    height: 50px;
+    border-radius: 0; 
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px; 
+    background-color: transparent;
+}
+
+.logo img {
+
+    height: 50px;
+}
+
+.company-name {
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+     
+}
+
+.name-primary {
+    color: white;
+    font-weight: bold;
+    font-size: 18px; 
+    line-height: 1.1;
+    letter-spacing: 0.5px; 
+    text-transform: uppercase; 
+}
+
+.name-secondary {
+    color: white; 
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+}
+
+.search-bar {
+    flex-grow: 1;
+    margin: 0 15px;
+    position: relative;
+    max-width: 700px;
+    /* display: none; */
+   
+}
+.search-icon {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #3070C8;
+    cursor: pointer;
+    background-color: #3070C8;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-icon:hover {
+    background-color: #002e99;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 7px 35px 7px 15px;
+    border-radius: 25px;
+    border: none;
+    font-size: 14px;
+    background-color: white;
+    height: 40px;
+}
+
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+}
+
+  
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #FF5722;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.help-section {
+    display: flex;
+    align-items: center;
+       font-size: 14px;
+    font-weight: 600
+    cursor: pointer;
+}
+
+
+
+.lang-text {
+    font-size: 14px;
+    color:#002D58;
+    font-weight: 600;
+}
+.menu-item {
+      font-size: 20px;
+      color: white ;
+      line-height: 1;
+      font-weight: 600;
+      display: flex;        
+      align-items: center; 
+      gap: 8px;             
+    }
+ .lang-selector {
+      display: flex;
+      align-items: center;
+      gap: 5px; 
+      cursor: pointer;
+    }
+
+    .lang-selector img {
+      width: 28px; 
+      height: 28px;
+    }
+
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 3px 0px;
+      min-width: 80px; 
+      height: 36px;    
+      background-color: #f8f9fa; 
+      border-radius: 6px; 
+      font-size: 14px;
+     font-weight: 600;
+      color: black;
+    }
+
+    .profile:hover, .lang-selector:hover {
+      border: 1px solid #0053E2; 
+      background-color: #e9f2ff; 
+      cursor: pointer;
+      color: black;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center; 
+      justify-content: flex-start;
+      gap: 3px;
+      padding: 3px 4px;
+      min-width: 80px;
+      height: 36px;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+          color: black;
+    }
+
+    .profile i {
+   
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+          color: black;
+    }
+
+    .profile .profile-text {
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .profile:hover, .lang-selector:hover {
+      border: 1px solid #0053E2;
+      background-color: #e9f2ff;
+      cursor: pointer;
+    }
+        .navigation {
+            background-color: #F0F5FF;
+            padding: 10px 30px;
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            overflow-x: auto;
+            white-space: nowrap;
+            
+        }
+        .separator {
+            display: flex;
+    align-items: center;
+    margin: 0 10px;
+    color: #002D58; 
+    font-size: 20px;
+    
+}
+        
+        .menu {
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
+            border: 2px solid transparent; 
+            transition: border-color 0.3s ease;
+            border-radius: 20px;
+            display: none;
+        }
+
+        
+        .menu:hover,
+        .menu:focus { 
+    border-color: #004f9a; 
+    outline: none; 
+    border-radius: 20px;
+
+}
+        .menu-text {
+  font-weight: bold; 
+}
+/* Ẩn menu popup */
+#popup-menu {
+    display: none; 
+    background-color: white;
+    position: absolute;
+    top: 122px; 
+    left: 23px;
+    width: 200px;
+   
+    border: 1px solid #ccc;
+    z-index: 1000; 
+    border-bottom-left-radius: 10px; 
+}
+
+
+
+ #popup-menu.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        /* Danh sách menu */
+        .popup-item {
+            position: relative;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+          
+            text-decoration: none;
+            transition: background 0.3s;
+            
+           
+        }
+
+        .popup-item:hover {
+            background: #e6f1fc;
+        }
+        .popup-item::before {
+            content: "";
+    position: absolute;
+    top: 50%; 
+    left: 0;
+    width: 4px;
+    height: 80%;
+    background-color: #0071dc;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 4px;
+    transform: translateY(-50%);
+    
+
+}
+
+.popup-item:hover::before {
+    opacity: 1;
+}
+/* Menu phụ (submenu) */
+.submenu {
+    position: absolute;
+    top: 0px;
+    left: 100%; 
+    background: #e6f1fc;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+   
+    padding: 10px;
+    width: 200px;
+    display: none;  
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1004;
+}
+
+.popup-item:hover .submenu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    
+}
+.submenu-item {
+    padding: 8px 15px;
+    font-size: 14px;
+    color: #002d58; 
+    cursor: pointer;
+    transition: background 0.3s, text-decoration 0.3s;
+}
+.submenu-item:hover {
+    text-decoration: underline;
+}
+
+
+.submenu2 {
+    position: absolute;
+    left: 100%; 
+    
+    top:0;
+    background-color: #f3f3f3;
+    width: 200px;
+    display: none;  
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1001;  
+}
+
+.submenu-item:hover .submenu2,
+.submenu-item2:hover .submenu2 {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+.submenu-item {
+    position: relative; 
+}
+
+.submenu-item2 {
+    padding: 8px 15px;
+    font-size: 14px;
+    color: #002d58;
+    cursor: pointer;
+    transition: background 0.3s, text-decoration 0.3s;
+}
+
+.submenu-item2:hover {
+    text-decoration: underline;
+}
+
+
+#popup-menu:hover {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+       
+.nav-item {
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+
+.nav-item.current-page {
+    color: white; 
+    background-color: rgba(0, 83, 226, 1); 
+    font-weight: 700; 
+    border-radius: 30px;
+     align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+   max-height: 43px;
+  
+margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+
+.nav-item.current-page:hover {
+    background-color: rgba(0, 83, 226, 1); 
+    transform: scale(1.05); 
+}
+
+
+.nav-item.current-page:focus {
+    
+    background-color: rgba(0, 83, 226, 1); 
+    box-shadow: 0 0 0 3px rgba(0, 83, 226, 0.5);
+}
+
+
+.nav-item.current-page:active {
+    background-color: rgba(0, 83, 226, 0.9); 
+    transform: scale(0.98); 
+}
+
+
+.nav-item {
+    color: black; 
+    background-color: transparent; 
+    border-radius: 20px;
+}
+
+
+.nav-item:hover {
+    background-color: rgba(0, 83, 226, 0.1);
+    border-radius: 20px;
+}
+
+
+.nav-item:focus {
+   
+    background-color: rgba(0, 83, 226, 0.2); 
+    border-radius: 20px;
+}
+
+
+.nav-item:active {
+    background-color: rgba(0, 83, 226, 0.3); 
+    border-radius: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+   
+
+}
+
+.tab {
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: white;
+    color: #000000; 
+    border-radius: 20px; 
+    display: flex;
+    align-items: center;
+   
+    transition: all 0.3s ease; 
+    border: 2px solid rgba(0, 83, 226, 0.3);
+}
+
+
+.tab:hover {
+    background-color: rgba(0, 83, 226, 0.08);  
+
+    transform: scale(1.05); 
+}
+
+
+.tab:active {
+    background-color: rgba(0, 83, 226, 0.12); 
+    transform: scale(1.05); 
+}
+
+
+.tab:focus {
+    outline: none; 
+    background-color: rgba(0, 83, 226, 0.1); 
+    box-shadow: 0 0 0 2px rgba(0, 83, 226, 0.4); 
+}
+
+
+.tab .material-symbols-outlined {
+    font-size: 25px; 
+    margin-right: 8px; 
+}
+
+
+.tab.selected {
+    background-color: rgba(0, 83, 226, 0.1); 
+    color: #0053e2; 
+    font-weight: 600; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+
+.main-content{
+    
+
+    display: flex; /* Sử dụng Flexbox */
+    gap: 20px; /* Khoảng cách giữa hai panel */
+    padding: 5px; /* Thêm padding xung quanh */
+  
+            
+}
+
+
+.material-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.2s ease;
+  text-transform: none;
+  text-decoration: none;
+}
+
+/* Nút "Sửa" - màu xanh */
+.material-button.edit {
+  background-color: transparent;
+  color: #0053E2;
+  border: 1px solid #b3c6ff;
+}
+.material-button.edit:hover {
+  background-color: #f3f7ff;
+}
+.material-button.edit:focus {
+  outline: 2px solid #90CAF9;
+  outline-offset: 2px;
+}
+.material-button.edit:active {
+  background-color: #e0efff;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Nút "Xóa" - màu đỏ */
+.material-button.delete {
+
+  color: #d32f2f;
+}
+.material-button.delete:hover {
+  background-color: #b71c1c;
+  color:white;
+}
+.material-button.delete:focus {
+  outline: 2px solid #f8bbd0;
+  outline-offset: 2px;
+}
+.material-button.delete:active {
+  background-color: #9f1b1b;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Icon material */
+.material-button .material-symbols-outlined {
+  font-size: 20px;
+}
+
+        
+.material-button.add {
+  background-color: #dbe6ff; 
+  color: #0043b9;
+    
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.material-button.add:hover {
+  background-color: #0043b9;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+.material-button.add:active {
+  background-color: #003394;
+}
+.material-button.add:focus {
+  outline: 2px solid #90caf9;
+  outline-offset: 2px;
+}     
+        
+        
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Roboto', sans-serif;
+  padding: 24px;
+
+}
+
+.pagination-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.pagination-arrow {
+  border: none;
+  background: transparent;
+  color: #007BFF;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-page {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  color: #007BFF;
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination-page.active {
+  background-color: #007BFF;
+  color: #fff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pagination-select {
+  border: none;
+  font-size: 16px;
+  
+  background-color: transparent;
+  border-bottom: 2px solid #007BFF;
+  padding: 4px 24px 4px 6px;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 18px 18px;
+  cursor: pointer;
+}
+
+.pagination-select:focus {
+  outline: none;
+  border-bottom: 2px solid #0056d2;
+}
+
+
+        .icon-person, .icon-eye, .icon-cart {
+            font-size: 12px;
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            line-height: 16px;
+            text-align: center;
+        }
+       
+        .card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        padding: 1rem 2rem;
+   width: 80%;
+        margin: auto;
+        
+      }
+  
+      .filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.filter-bar input[type="text"],
+.filter-bar input[type="date"] {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  outline: none;
+  font-size: 14px;
+}
+
+.filter-bar input[type="text"]::placeholder {
+  color: #1976d2;
+  font-weight: 500;
+}
+  
+      .filter-bar input,
+      .filter-bar select,
+      .filter-bar button {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        background-color: #f9fafb;
+        font-size: 14px;
+        outline: none;
+      }
+  
+      .filter-bar button {
+  background-color:  #0053E2;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+.filter-bar button:hover {
+  background-color: #155fa0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 14px 12px;
+  text-align: left;
+  background-color: #f6fafd;
+  font-size: 15px;
+  position: relative;
+  white-space: nowrap;
+}
+
+thead th .header-text {
+  font-weight: bold;
+  color: #002D58;
+  vertical-align: middle;
+}
+
+thead th .sort-icon {
+  font-size: 12px;
+  color: #666;
+  margin-left: 6px;
+  vertical-align: middle;
+  display: inline-block;
+  transform: translateY(-1px);
+}
+  
+      tbody tr {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      }
+  
+      tbody td {
+        padding: 12px 10px;
+        font-size: 14px;
+        color: #444;
+      }
+  
+      tbody tr + tr {
+        margin-top: 10px;
+      }
+      .arrow:hover {
+  color: #0b57d0;
+  transform: scale(1.2);
+}
+  
+      .pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+.pagination-bar .label {
+  font-size: 16px;
+  color: #2C2C2C;
+}
+
+.arrow {
+  font-size: 20px;
+  color: #1A73E8;
+  cursor: pointer;
+}
+
+.page-current {
+  background-color: #007BFF;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  font-size: 16px;
+}
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding-top: 6px;
+}
+
+.select-value {
+  font-size: 16px;
+  color: #2C2C2C;
+}
+
+.arrow-down {
+  font-size: 20px;
+  color: #1A73E8;
+}
+
+.select-wrapper .underline {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background-color: #1A73E8;
+}
+
+  
+      .material-icons {
+        font-size: 16px;
+        vertical-align: middle;
+    }
+    .pagination-bar .load-more-btn{
+      display: none;
+    }
+
+        /* Modal */
+.modal {
+  display: none; /* Ẩn modal mặc định */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); 
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  width: 400px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Các form */
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+}
+.form-group input:focus {
+    border: 1px solid #0053E2; 
+    box-shadow: 0 0 4px rgba(0, 83, 226, 0.5); 
+    outline: none;
+}
+
+.required {
+  color: red;
+  font-weight: bold;
+}
+.button-container {
+    display: flex;
+    justify-content: center;  
+    width: 100%;  
+    margin-top: 20px;  
+}
+.submit-btn {
+    display: flex;  
+    align-items: center; 
+    justify-content: center; 
+    padding: 10px 20px;  
+    background-color: #0053E2;  
+    color: white; 
+    border: none;  
+    border-radius: 30px; 
+    cursor: pointer;  
+    font-size: 14px;  
+    transition: background-color 0.3s;  
+}
+
+.submit-btn:hover {
+    background-color: #003ea0;
+}
+
+.submit-btn .material-symbols-outlined {
+    margin-right: 8px; 
+    font-size: 18px;  
+}
+
+
+/* Modal show */
+.modal.show {
+  display: flex;
+}
+@@media (min-width: 768px) and (max-width: 1024px) {
+
+    body {
+          font-size: 14px;
+          margin: 0;
+          padding: 0;
+      
+            overflow:auto;
+  height: 100%;
+        
+        }
+
+        .see-more-btn {
+  background: none;
+  border: none;
+  color: #0053E2;
+  font-size: 14px;
+  padding: 6px 0;
+  
+  margin-left: 110px;
+}
+
+        .info-section .submit-btn {
+          display: none;
+        }
+        .stt-column {
+          display: none;
+        }
+        .bottom-tab {
+          display: block; 
+          display: flex; 
+          align-items: center; 
+          justify-content: center; 
+          gap: 8px; 
+        }
+       .header-right {
+          display: none !important;
+        }
+        .navigation > * {
+        padding: 6px 3px; 
+        border-radius: 5px;
+        text-decoration: none;
+        color: #333;
+        background-color: transparent;
+       
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+   .navigation {
+    gap : 0px;
+    padding: 10px 10px;
+     @* flex-wrap: wrap;  *@
+  }
+  .timeline-container {
+    overflow: hidden;
+    max-height: 100%;
+  }
+  .header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 8px; 
+    height: auto; 
+  }
+  .header .header-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%;
+    
+  }
+  .logo-section {
+    justify-content: flex-start; 
+   
+    margin-right: auto; 
+    
+  }
+
+  .logo {
+  
+    height: 50px;
+  }
+
+  .company-name {
+    align-items: flex-start; 
+    margin-left: 8px; 
+  }
+
+  .name-primary {
+    font-size: 14px;
+  }
+
+  .name-secondary {
+    font-size: 10px;
+  }
+
+  .search-bar {
+    display: none !important;
+  }
+  .menu-button {
+  display: inline-block;
+  
+  line-height: 48px; 
+  text-align: center; 
+  cursor: pointer;
+  font-size: 24px;
+  color: white;
+  background: none;
+  border: none;
+}
+.close-button {
+  font-size: 22px;
+  color: #050404;
+ 
+  background: none;
+  border: none;
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-weight: bold;
+  display: none;
+  
+ 
+}
+.close-button .material-symbols-outlined {
+  justify-content: center; 
+  align-items: center; 
+  display: flex;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.248); 
+  display: none; 
+  z-index: 999; 
+}
+
+.mobile-nav.open + .overlay {
+  display: block;
+}
+.mobile-nav.open .close-button {
+  display: block; 
+  transform: translateX(0);
+}
+
+.menu-button i {
+  vertical-align: middle;
+font-size: 30px;
+
+}
+
+.mobile-nav {
+  position: fixed;
+
+  top: 0px;
+        left: 146px;
+        width: 61%;
+  background-color: #ffffff;
+  color: black;
+  z-index: 1000;
+  display: none;
+}
+
+.mobile-nav.open {
+  display: block !important;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 5px;
+  
+  font-size: 20px;
+  margin-top: 30px;
+}
+
+.menu-item {
+  padding: 10px 2px;
+  color: black;
+  
+  
+}
+
+.menu-item > div {
+  display: flex;
+ gap:10px;
+  align-items: center;
+ 
+}
+
+.submenu {
+  display: none;
+    background-color: white;
+    padding-left: 20px;
+    border-left: 2px solid #3488f6;
+    margin-top: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+.submenu.open {
+  display: block !important;
+  position: absolute;
+  top: 80px; 
+  left: 0;
+  width: 100%;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  min-height: 200px; 
+  opacity: 1;
+  color: black; 
+}
+
+
+.submenu.open .submenu-item {
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+.menu-items.hidden {
+  display: none;
+}
+
+.submenu-item:last-child {
+  border-bottom: none;
+}
+
+.back-button,
+.back-submenu2-button {
+  display: inline-flex;
+  align-items: center; 
+  justify-content: flex-start; 
+  padding: 8px 16px; 
+  margin-bottom: 8px; 
+  border: none; 
+  border-radius: 8px; 
+  background-color: transparent; 
+  color: #1E88E5; 
+
+  font-size: 16px;
+  font-weight: 500; 
+  text-decoration: none; 
+ 
+  transition: background-color 0.15s ease-in-out; 
+}
+
+
+.back-button:active,
+.back-submenu2-button:active {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.back-button::before,
+.back-submenu2-button::before {
+  content: '←';
+  font-size: 20px;
+  margin-right: 8px; 
+}
+
+.back-submenu2-button {
+  color: #4CAF50; 
+  
+}
+
+.back-submenu2-button:active {
+  background-color: rgba(0, 0, 0, 0.12); 
+}
+.tabs {
+        padding: 12px;
+        gap: 12px;
+        justify-content: flex-start; 
+    }
+
+    .tab {
+        font-size: 14px;
+        padding: 10px 16px;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.12); 
+        background-color: transparent;
+        color: rgba(0, 0, 0, 0.87);
+    }
+    .tab.selected {
+        background-color: rgba(0, 83, 226, 0.12);
+        color: #0053e2;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    }
+  
+
+    .tab .material-symbols-outlined {
+        font-size: 20px;
+        margin-right: 6px;
+    }
+
+    .tab:hover {
+    background-color: #007BFF;  
+    color: white;
+
+    transform: scale(1.05); 
+}
+    .filter-tabs {
+        padding: 10px 15px;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .filter-tab {
+        border: 1px solid #ced4da;
+        border-radius: 20px;
+        padding: 8px 15px;
+        font-size: 14px;
+        color: #495057;
+        background-color: white;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .filter-tab.active {
+        background-color: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+
+    .main-content {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-bar input,
+  .filter-bar button {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .filter-bar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #1A73E8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  tbody {
+    width: 100%;
+    display: block;
+  }
+  thead {
+    display: none; 
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 12px;
+    width: 100% !important;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+ 
+
+    
+  }
+
+  tbody td:last-child {
+    border-bottom: none;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #333;
+    
+    flex-shrink: 0; 
+  }
+  tbody td a,
+tbody td span,
+tbody td {
+  text-align: right;
+  flex: 1;
+}
+
+  /* .pagination-bar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .page-current {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  } */
+  .pagination-bar .label,
+  .pagination-bar .arrow,
+  .pagination-bar .page-current {
+    display: none; /* Ẩn số trang và mũi tên trên mobile */
+  }
+
+  .pagination-bar .select-wrapper {
+    display: none; /* Ẩn phần select trên mobile */
+  }
+  .pagination-bar .load-more-btn {
+    display: inline-block; 
+    background-color: white;
+    color: #007BFF;
+    padding: 8px 15px;
+
+  font-size: 13px;
+  font-weight: 500;
+  border: 2px solid #007BFF; 
+  border-radius: 30px;
+  text-align: center;
+  cursor: pointer;
+  background-color: transparent;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  }
+  .pagination-bar .load-more-btn:hover {
+  color: #0056b3; /* Chữ đổi màu khi hover */
+  border-color: #0056b3; /* Viền đổi màu khi hover */
+  transform: translateY(-2px); /* Hiệu ứng di chuyển lên khi hover */
+}
+
+/* Khi nhấn */
+.pagination-bar .load-more-btn:active {
+  color: #003366; /* Chữ đổi màu khi nhấn */
+  border-color: #003366; /* Viền đổi màu khi nhấn */
+  transform: translateY(1px); /* Hiệu ứng nhấn */
+}
+
+  .filter-bar .material-symbols-outlined {
+    display: inline-block;
+    transform: rotate(90deg);
+    transition: transform 0.3s ease;
+  }
+  .material-button .button-text {
+    display: none;
+  }
+
+  .material-button {
+    padding: 8px; /* Thu gọn nút lại */
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .material-button span.material-symbols-outlined {
+    font-size: 20px;
+  }
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .add-mobile {
+    display: inline-flex !important;
+  
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background-color: #0053E2;
+  color: white;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .add-mobile:hover {
+    background-color: #003db8;
+  }
+    .main-menu{
+    display: none; 
+  }
+   .mobile-menu-button {
+        display: flex; 
+    }
+
+      .mobile-menu-button {
+        display: none; 
+        font-size: 16px;
+       align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 12px;
+    color: black;
+  
+    }
+
+    .mobile-menu-button i {
+        margin-right: 5px;
+    }
+
+    .mobile-menu-text {
+        color: black;
+        font-weight: 600;
+    }
+    
+
+.mobile-modal {
+    display: none; 
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 72px;
+    width: 100%;
+    
+  
+    
+ @* height: 88%; *@
+}
+
+
+.mobile-modal-content {
+    background-color: #fff;
+    margin: 1% auto;
+    padding: 20px;
+    width: 83%; 
+    max-width: 600px; 
+    border-radius: 15px;
+ 
+     z-index: 2;
+      overflow-y: auto;
+}
+.mobile-modal-content2 {
+ background-color: #F0F5FF;
+    margin: 1% auto;
+    padding: 8px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+   
+        z-index: 3;
+height: auto;
+ 
+  
+ overflow-y: auto;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.mobile-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.mobile-modal-overlay2 {
+    display: none;
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+.mobile-modal ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-modal ul li {
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: #002d58;
+}
+
+.mobile-modal ul li a {
+    text-decoration: none;
+    color: inherit;
+}
+ .mobile-nav {
+  position: fixed;
+font-weight: 600;
+  top: 0px;
+        left: 146px;
+        width: 62%;
+  background-color: #ffffff;
+   color: #1C1B1F;
+  z-index: 1000;
+  display: none;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        animation: slideIn 0.3s ease-out;
+          border-radius: 12px 0 12px 12px;
+}
+@@keyframes slideIn {
+        from {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+.mobile-close:hover,
+.mobile-close:focus {
+    color: #000;
+    cursor: pointer;
+}
+ .mobile-modal-content {
+        width: 83%;
+ background-color: #F0F5FF;
+ animation: slideUp 0.3s ease-out;
+    
+    }
+@@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+    .mobile-modal ul li {
+        font-size: 16px;
+        font-weight: 600;
+    }
+.nav-item.current-page{
+  align-self: center;
+  padding: 6px 10px;
+  
+}
+    .mobile-close {
+    position: absolute;
+        top: 5px;
+    right: 50px;
+    color: black;
+    font-size: 28px;
+    font-weight: bold;
+}
+.mobile-menu-item i.material-symbols-outlined {
+    font-size: 18px; 
+    margin-right: 4px; 
+    vertical-align: middle; 
+}
+.mobile-close-modal {
+    position: absolute;
+    top: 5px;
+    right: 43px;
+    background-color: #F0F5FF; 
+    color: black;
+    border: none;
+   
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 15px;
+    
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.mobile-modal-content2 h3 {
+    font-size: 1.1rem; 
+    color: #0053E2; 
+    font-weight: 700;
+}
+.nav-item {
+ display: flex;
+    align-items: center;
+    
+}
+.navigation1 {
+    background: linear-gradient(to bottom, #E3F2FD, #ffffff);
+  padding: 8px 5px;
+  display: flex;
+  gap: 15px;
+  
+  overflow: hidden !important; /* Ẩn thanh cuộn dọc nếu có */
+  overflow-x: auto; /* Cho phép cuộn ngang */
+  @* position: sticky;
+  top: 56px;
+  z-index: 100; *@
+  scrollbar-width: none; /* Cho Firefox */
+  -ms-overflow-style: none; /* Cho IE và Edge */
+}
+
+.navigation1::-webkit-scrollbar {
+  height: 0;
+}
+.main-menu1 {
+  display: flex;
+  overflow-x: auto; 
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+}
+      
+
+    
+      /* Mobile specific adjustments for Material 3 */
+@@media (max-width: 767px) {
+    body {
+          font-size: 14px;
+          margin: 0;
+          padding: 0;
+      
+            overflow:auto;
+  height: 100%;
+        
+        }
+
+        .see-more-btn {
+  background: none;
+  border: none;
+  color: #0053E2;
+  font-size: 14px;
+  padding: 6px 0;
+  
+  margin-left: 110px;
+}
+
+        .info-section .submit-btn {
+          display: none;
+        }
+        .stt-column {
+          display: none;
+        }
+        .bottom-tab {
+          display: block; 
+          display: flex; 
+          align-items: center; 
+          justify-content: center; 
+          gap: 8px; 
+        }
+       .header-right {
+          display: none !important;
+        }
+        .navigation > * {
+        padding: 6px 3px; 
+        border-radius: 5px;
+        text-decoration: none;
+        color: #333;
+        background-color: transparent;
+       
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+   .navigation {
+    gap : 0px;
+    padding: 10px 10px;
+     @* flex-wrap: wrap;  *@
+  }
+  .timeline-container {
+    overflow: hidden;
+    max-height: 100%;
+  }
+  .header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 8px; 
+    height: auto; 
+  }
+  .header .header-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%;
+    
+  }
+  .logo-section {
+    justify-content: flex-start; 
+   
+    margin-right: auto; 
+    
+  }
+
+  .logo {
+  
+    height: 50px;
+  }
+
+  .company-name {
+    align-items: flex-start; 
+    margin-left: 8px; 
+  }
+
+  .name-primary {
+    font-size: 14px;
+  }
+
+  .name-secondary {
+    font-size: 10px;
+  }
+
+  .search-bar {
+    display: none !important;
+  }
+  .menu-button {
+  display: inline-block;
+  
+  line-height: 48px; 
+  text-align: center; 
+  cursor: pointer;
+  font-size: 24px;
+  color: white;
+  background: none;
+  border: none;
+}
+.close-button {
+  font-size: 22px;
+  color: #050404;
+ 
+  background: none;
+  border: none;
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-weight: bold;
+  display: none;
+  
+ 
+}
+.close-button .material-symbols-outlined {
+  justify-content: center; 
+  align-items: center; 
+  display: flex;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.248); 
+  display: none; 
+  z-index: 999; 
+}
+
+.mobile-nav.open + .overlay {
+  display: block;
+}
+.mobile-nav.open .close-button {
+  display: block; 
+  transform: translateX(0);
+}
+
+.menu-button i {
+  vertical-align: middle;
+font-size: 30px;
+
+}
+
+.mobile-nav {
+  position: fixed;
+
+  top: 0px;
+        left: 146px;
+        width: 61%;
+  background-color: #ffffff;
+  color: black;
+  z-index: 1000;
+  display: none;
+}
+
+.mobile-nav.open {
+  display: block !important;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 5px;
+  
+  font-size: 20px;
+  margin-top: 30px;
+}
+
+.menu-item {
+  padding: 10px 2px;
+  color: black
+  
+  
+}
+
+.menu-item > div {
+  display: flex;
+ gap:10px;
+  align-items: center;
+ 
+}
+
+.submenu {
+  display: none;
+    background-color: white;
+    padding-left: 20px;
+    border-left: 2px solid #3488f6;
+    margin-top: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+.submenu.open {
+  display: block !important;
+  position: absolute;
+  top: 80px; 
+  left: 0;
+  width: 100%;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  min-height: 200px; 
+  opacity: 1;
+  color: black; 
+}
+
+
+.submenu.open .submenu-item {
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+.menu-items.hidden {
+  display: none;
+}
+
+.submenu-item:last-child {
+  border-bottom: none;
+}
+
+.back-button,
+.back-submenu2-button {
+  display: inline-flex;
+  align-items: center; 
+  justify-content: flex-start; 
+  padding: 8px 16px; 
+  margin-bottom: 8px; 
+  border: none; 
+  border-radius: 8px; 
+  background-color: transparent; 
+  color: #1E88E5; 
+
+  font-size: 16px;
+  font-weight: 500; 
+  text-decoration: none; 
+ 
+  transition: background-color 0.15s ease-in-out; 
+}
+
+
+.back-button:active,
+.back-submenu2-button:active {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.back-button::before,
+.back-submenu2-button::before {
+  content: '←';
+  font-size: 20px;
+  margin-right: 8px; 
+}
+
+.back-submenu2-button {
+  color: #4CAF50; 
+  
+}
+
+.back-submenu2-button:active {
+  background-color: rgba(0, 0, 0, 0.12); 
+}
+.tabs {
+        padding: 12px;
+        gap: 12px;
+        justify-content: flex-start; 
+    }
+
+    .tab {
+        font-size: 14px;
+        padding: 10px 16px;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.12); 
+        background-color: transparent;
+        color: rgba(0, 0, 0, 0.87);
+    }
+    .tab.selected {
+        background-color: rgba(0, 83, 226, 0.12);
+        color: #0053e2;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    }
+  
+
+    .tab .material-symbols-outlined {
+        font-size: 20px;
+        margin-right: 6px;
+    }
+
+    .tab:hover {
+    background-color: #007BFF;  
+    color: white;
+
+    transform: scale(1.05); 
+}
+    .filter-tabs {
+        padding: 10px 15px;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .filter-tab {
+        border: 1px solid #ced4da;
+        border-radius: 20px;
+        padding: 8px 15px;
+        font-size: 14px;
+        color: #495057;
+        background-color: white;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .filter-tab.active {
+        background-color: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+
+    .main-content {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-bar input,
+  .filter-bar button {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .filter-bar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #1A73E8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  tbody {
+    width: 100%;
+    display: block;
+  }
+  thead {
+    display: none; 
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 12px;
+    width: 100% !important;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+ 
+
+    
+  }
+
+  tbody td:last-child {
+    border-bottom: none;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #333;
+    
+    flex-shrink: 0; 
+  }
+  tbody td a,
+tbody td span,
+tbody td {
+  text-align: right;
+  flex: 1;
+}
+
+  /* .pagination-bar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .page-current {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  } */
+  .pagination-bar .label,
+  .pagination-bar .arrow,
+  .pagination-bar .page-current {
+    display: none; /* Ẩn số trang và mũi tên trên mobile */
+  }
+
+  .pagination-bar .select-wrapper {
+    display: none; /* Ẩn phần select trên mobile */
+  }
+  .pagination-bar .load-more-btn {
+    display: inline-block; 
+    background-color: white;
+    color: #007BFF;
+    padding: 8px 15px;
+
+  font-size: 13px;
+  font-weight: 500;
+  border: 2px solid #007BFF; 
+  border-radius: 30px;
+  text-align: center;
+  cursor: pointer;
+  background-color: transparent;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  }
+  .pagination-bar .load-more-btn:hover {
+  color: #0056b3; /* Chữ đổi màu khi hover */
+  border-color: #0056b3; /* Viền đổi màu khi hover */
+  transform: translateY(-2px); /* Hiệu ứng di chuyển lên khi hover */
+}
+
+/* Khi nhấn */
+.pagination-bar .load-more-btn:active {
+  color: #003366; /* Chữ đổi màu khi nhấn */
+  border-color: #003366; /* Viền đổi màu khi nhấn */
+  transform: translateY(1px); /* Hiệu ứng nhấn */
+}
+
+  .filter-bar .material-symbols-outlined {
+    display: inline-block;
+    transform: rotate(90deg);
+    transition: transform 0.3s ease;
+  }
+  .material-button .button-text {
+    display: none;
+  }
+
+  .material-button {
+    padding: 8px; /* Thu gọn nút lại */
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .material-button span.material-symbols-outlined {
+    font-size: 20px;
+  }
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .add-mobile {
+    display: inline-flex !important;
+  
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background-color: #0053E2;
+  color: white;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .add-mobile:hover {
+    background-color: #003db8;
+  }
+    .main-menu{
+    display: none; 
+  }
+   .mobile-menu-button {
+        display: flex; 
+    }
+
+      .mobile-menu-button {
+        display: none; 
+        font-size: 16px;
+       align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 12px;
+    color: black;
+  
+    }
+
+    .mobile-menu-button i {
+        margin-right: 5px;
+    }
+
+    .mobile-menu-text {
+        color: black;
+        font-weight: 600;
+    }
+    
+
+.mobile-modal {
+    display: none; 
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 72px;
+    width: 100%;
+    
+  
+    
+ @* height: 88%; *@
+}
+
+
+.mobile-modal-content {
+    background-color: #fff;
+    margin: 1% auto;
+    padding: 20px;
+    width: 83%; 
+    max-width: 600px; 
+    border-radius: 15px;
+ 
+     z-index: 2;
+      overflow-y: auto;
+}
+.mobile-modal-content2 {
+ background-color: #F0F5FF;
+    margin: 1% auto;
+    padding: 8px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+   
+        z-index: 3;
+height: auto;
+ 
+  
+ overflow-y: auto;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.mobile-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.mobile-modal-overlay2 {
+    display: none;
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+.mobile-modal ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-modal ul li {
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: #002d58;
+}
+
+.mobile-modal ul li a {
+    text-decoration: none;
+    color: inherit;
+}
+ .mobile-nav {
+  position: fixed;
+font-weight: 600;
+  top: 0px;
+        left: 146px;
+        width: 62%;
+  background-color: #ffffff;
+   color: #1C1B1F;
+  z-index: 1000;
+  display: none;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        animation: slideIn 0.3s ease-out;
+          border-radius: 12px 0 12px 12px;
+}
+@@keyframes slideIn {
+        from {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+.mobile-close:hover,
+.mobile-close:focus {
+    color: #000;
+    cursor: pointer;
+}
+ .mobile-modal-content {
+        width: 83%;
+ background-color: #F0F5FF;
+ animation: slideUp 0.3s ease-out;
+    
+    }
+@@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+    .mobile-modal ul li {
+        font-size: 16px;
+        font-weight: 600;
+    }
+.nav-item.current-page{
+  align-self: center;
+  padding: 6px 10px;
+  
+}
+    .mobile-close {
+    position: absolute;
+        top: 5px;
+    right: 50px;
+    color: black;
+    font-size: 28px;
+    font-weight: bold;
+}
+.mobile-menu-item i.material-symbols-outlined {
+    font-size: 18px; 
+    margin-right: 4px; 
+    vertical-align: middle; 
+}
+.mobile-close-modal {
+    position: absolute;
+    top: 5px;
+    right: 43px;
+    background-color: #F0F5FF; 
+    color: black;
+    border: none;
+   
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 15px;
+    
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.mobile-modal-content2 h3 {
+    font-size: 1.1rem; 
+    color: #0053E2; 
+    font-weight: 700;
+}
+.nav-item {
+ display: flex;
+    align-items: center;
+    
+}
+.navigation1 {
+    background: linear-gradient(to bottom, #E3F2FD, #ffffff);
+  padding: 8px 5px;
+  display: flex;
+  gap: 15px;
+  
+  overflow: hidden !important; /* Ẩn thanh cuộn dọc nếu có */
+  overflow-x: auto; /* Cho phép cuộn ngang */
+  @* position: sticky;
+  top: 56px;
+  z-index: 100; *@
+  scrollbar-width: none; /* Cho Firefox */
+  -ms-overflow-style: none; /* Cho IE và Edge */
+}
+
+.navigation1::-webkit-scrollbar {
+  height: 0;
+}
+.main-menu1 {
+  display: flex;
+  overflow-x: auto; 
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+}
+    </style>
+</head>
+<body>
+     <div class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                  <a href="Trangchu">
+  <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+</a>
+
+                </div>
+               
+               <div class="main-menu">
+ <div class="nav-items " onclick="setMainMenu('du-lieu-chu', 'Dữ liệu chủ');window.location.href = 'authz';">
+  <i class="material-icons">folder_open</i>
+  Dữ liệu chủ
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-nguyen-lieu', 'Kho nguyên liệu');window.location.href = 'donmuahang';">
+  <i class="material-icons">storage</i>
+  Kho nguyên liệu
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-san-xuat','Kho sản xuất') ;window.location.href = 'tranggiohang';">
+  <i class="material-icons">precision_manufacturing</i>
+  Kho sản xuất
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-thanh-pham','Kho thành phẩm');window.location.href = 'Giohangchithixh';">
+  <i class="material-icons">inventory_2</i>
+  Kho thành phẩm
+</div>
+
+<div class="nav-items" onclick="setMainMenu('ton-kho','Tồn kho');window.location.href = 'tonkho';">
+  <i class="material-icons">warehouse</i>
+  Tồn kho
+</div>
+</div>
+            </div>
+
+          <div style="display: flex; align-items: center; gap : 10px">
+           
+            <button class="menu-button" id="menu-button">
+                <i class="material-symbols-outlined">menu</i>
+            </button>
+        </div>
+              <div class="overlay"></div>
+              <div class="mobile-nav">
+                <div class="overlay"></div>
+                <button class="close-button" id="close-button">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+      
+               <div class="menu-items">
+               
+                 
+
+                  <div class="menu-item"> <div class="profile">
+          <i class="material-icons">account_circle</i>  
+          <span class="profile-text">phuongtung</span>
+        </div></div>
+                  <div class="menu-item"> <div class="lang-selector">
+                    <img src="~/img/vietnam.png" alt="Vietnam Flag">
+                    <span class="lang-text">VN</span>
+                </div></div>
+                <div class="menu-item"><div class="help-section">
+                    <i class="material-symbols-outlined">question_mark</i>
+                    <span>Hướng dẫn sử dụng</span>
+                </div>  </div>
+                </div>
+
+
+              </div>
+            
+           
+            
+             
+              <div class="header-right">
+               
+                <div class="help-section">
+                    <i class="material-symbols-outlined">question_mark</i>
+                    <span>Hướng dẫn sử dụng</span>
+                </div>
+                
+              
+               <div class="profile">
+          <i class="material-icons">account_circle</i>  
+          <span class="profile-text">phuongtung</span>
+        </div>
+                
+                <div class="lang-selector">
+                    <img src="~/img/vietnam.png" alt="Vietnam Flag">
+                    <span class="lang-text">VN</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <div class="navigation1">
+      
+        <div class="main-menu1">
+ <div class="nav-items " onclick="setMainMenu('du-lieu-chu', 'Dữ liệu chủ');window.location.href = 'authz';">
+  <i class="material-icons">folder_open</i>
+  Dữ liệu chủ
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-nguyen-lieu', 'Kho nguyên liệu');window.location.href = 'donmuahang';">
+  <i class="material-icons">storage</i>
+  Kho nguyên liệu
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-san-xuat','Kho sản xuất') ;window.location.href = 'tranggiohang';">
+  <i class="material-icons">precision_manufacturing</i>
+  Kho sản xuất
+</div>
+
+<div class="nav-items" onclick="setMainMenu('kho-thanh-pham','Kho thành phẩm');window.location.href = 'Giohangchithixh';">
+  <i class="material-icons">inventory_2</i>
+  Kho thành phẩm
+</div>
+
+<div class="nav-items" onclick="setMainMenu('ton-kho','Tồn kho');window.location.href = 'tonkho';">
+  <i class="material-icons">warehouse</i>
+  Tồn kho
+</div>
+</div>
+        
+    </div>
+    <div class="navigation">
+        <div class="menu " id="menu">
+            <i class="material-symbols-outlined">
+            widgets</i> 
+            <span class="menu-text">Tất cả</span>
+            <span class="material-symbols-outlined">
+                keyboard_arrow_down
+            </span>
+            <!-- Popup Menu -->
+              <div class="popup-menu" id="popup-menu">
+        <div class="popup-item">Dữ liệu chủ
+            <div class="submenu">
+                <div style="font-weight: bold; margin-bottom: 10px;text-decoration: none!important;" class="submenu-item">Dữ liệu chủ</div>
+
+                <div class="submenu-item"><a href="AUTHZ" style="text-decoration: none; color: inherit;">AUTHZ</a></div>
+                <div class="submenu-item"><a href="TienTe" style="text-decoration: none; color: inherit;">Tiền tệ</a></div>
+                <div class="submenu-item">Hướng dẫn sử dụng</div>
+            </div>
+
+        </div>
+         <div class="popup-item">Kho nguyên liệu
+
+                    <div class="submenu">
+                      <div style="font-weight: bold; margin-bottom: 10px;text-decoration: none!important;" class="submenu-item">Kho nguyên liệu</div>
+                      <div class="submenu-item">Nhà cung cấp </div>
+                      <div class="submenu-item">Đơn mua hàng </div>
+                      <div class="submenu-item">Hóa đơn
+                         <div class="submenu2">
+                          <div class="submenu-item2">
+                            <a href="TaoHoaDon" style="text-decoration: none; color: inherit;">Trang tạo hóa đơn</a>
+                          </div>
+                          <div class="submenu-item2">
+                            <a href="HoaDonQl" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="submenu-item">Phiếu giao RQ
+                        <div class="submenu2">
+                          <div class="submenu-item2">
+                            <a href="TrangPhieuGiao" style="text-decoration: none; color: inherit;">Trang tạo phiếu giao RQ</a>
+                          </div>
+                          <div class="submenu-item2">
+                            <a href="PhieuGiaoQl" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="submenu-item">Báo cáo</div>
+                      <div class="submenu-item">Đổi tên mặt hàng</div>
+                      
+                      
+                    </div>
+                  </div>
+        <div class="popup-item">Kho sản xuất
+
+            <div class="submenu">
+                <div style="font-weight: bold; margin-bottom: 10px;text-decoration: none!important;" class="submenu-item">Kho sản xuất</div>
+             <div class="submenu-item"><a href="NhomMatHang" style="text-decoration: none; color: inherit;">Nhóm mặt hàng</a></div>
+                <div class="submenu-item"><a href="TrangDonVi" style="text-decoration: none; color: inherit;">Đơn vị</a></div>
+                <div class="submenu-item">Mặt hàng</div>
+                <div class="submenu-item">Yêu cầu
+                  <div class="submenu2">
+                      <div class="submenu-item2">
+                        <a href="GioHangYC" style="text-decoration: none; color: inherit;">Trang tạo phiếu yêu cầu</a>
+                      </div>
+                      
+
+                      <div class="submenu-item2">
+                        <a href="#" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                      </div>
+                     
+                    </div>
+                </div>
+                <div class="submenu-item">Pr
+                    <div class="submenu2">
+                      <div class="submenu-item2">
+                        <a href="TrangGioHang" style="text-decoration: none; color: inherit;">Trang tạo phiếu</a>
+                      </div>
+                      
+
+                      <div class="submenu-item2">
+                        <a href="PRQl" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                      </div>
+                        <div class="submenu-item2">Thông báo</div>
+                    </div>
+                </div>
+                      <div class="submenu-item"><a href="TrangBom" style="text-decoration: none; color: inherit;">BOM</a></div>
+               <div class="submenu-item">Xuất kho
+                         <div class="submenu2">
+                          <div class="submenu-item2">
+                            <a href="GioHangXK" style="text-decoration: none; color: inherit;">Trang tạo phiếu xuất kho</a>
+                          </div>
+                          
+    
+                          <div class="submenu-item2">
+                            <a href="XuatKhoQl" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                          </div>
+                       
+                        </div>
+                      </div>
+               <div class="submenu-item">Thực tích
+                         <div class="submenu2">
+                          <div class="submenu-item2">
+                            <a href="TrangThucTich" style="text-decoration: none; color: inherit;">Trang tạo phiếu thực tích</a>
+                          </div>
+                          
+    
+                          <div class="submenu-item2">
+                            <a href="ThucTichQl" style="text-decoration: none; color: inherit;">Trang quản lý</a>
+                          </div>
+                       
+                        </div>
+                      </div>
+                <div class="submenu-item"><a href="BaoCaoSX" style="text-decoration: none; color: inherit;">Báo cáo</a></div>
+                <div class="submenu-item">Hướng dẫn sử dụng</div>
+            </div>
+        </div>
+
+        <div class="popup-item">Kho thành phẩm</div>
+        <div class="popup-item">Tồn kho</div>
+             </div>
+
+        </div> 
+
+
+
+ <div class="menu1" id="menu1"
+     onmouseenter="showPopup()"
+     onmouseleave="hidePopup()" onclick="togglePopupMenu()">
+  <i class="material-symbols-outlined">widgets</i>
+  <span class="menu1-text" id="menu1-text">Tất cả</span>
+  <span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+
+<!-- Popup -->
+<div class="popup-menu1" id="popup-menu1"
+     onmouseenter="cancelHidePopup()"
+     onmouseleave="hidePopup()">
+  
+  <div id="du-lieu-chu" class="popup-item1" style="display: none;">
+    <div class="submenu1">
+     
+     <div class="submenu-item">
+<a href="AUTHZ" style="text-decoration: none; color: inherit;">AUTHZ</a>
+ 
+</div>
+      <div class="submenu-item"><a href="TienTe" style="text-decoration: none; color: inherit;"><a href="TienTe" style="text-decoration: none; color: inherit;">Tiền tệ</a></a>
+        
+      </div>
+      
+    </div>
+  </div>
+
+  <div id="kho-nguyen-lieu" class="popup-item1" style="display: none;">
+    <div class="submenu1">
+    
+                      <div class="submenu-item"><a href="NhaCungCap" style="text-decoration: none; color: inherit;">Nhà cung cấp</a></div>
+                      <div class="submenu-item">
+                         <a href="DonMuaHang" style="text-decoration: none; color: inherit;">Đơn mua hàng</a>
+                        
+                      </div>
+                      <div class="submenu-item"><a href="TaoHoaDon" style="text-decoration: none; color: inherit;">Hóa đơn</a>
+                         
+                      </div>
+                      <div class="submenu-item">
+                        <a href="TrangPhieuGiao" style="text-decoration: none; color: inherit;">Phiếu giao RQ</a>
+                        
+                      </div>
+                      <div class="submenu-item"><a href="BaoCaoNL" style="text-decoration: none; color: inherit;">Báo cáo</a></div>
+                      <div class="submenu-item">Đổi tên mặt hàng</div>
+                      
+                      
+                  
+     
+    </div>
+  </div>
+   <div id="kho-san-xuat" class="popup-item1" style="display: none;">
+    <div class="submenu1">
+      <div class="submenu-item"><a href="NhomMatHang" style="text-decoration: none; color: inherit;">Nhóm mặt hàng</a></div>
+      <div class="submenu-item"><a href="TrangDonVi" style="text-decoration: none; color: inherit;">Đơn vị</a></div>
+      <div class="submenu-item"><a href="MatHang" style="text-decoration: none; color: inherit;">Mặt hàng</a></div>
+      <div class="submenu-item">
+       
+         <a href="GioHangYC" style="text-decoration: none; color: inherit;"> Yêu cầu</a>
+       </div>
+      <div class="submenu-item">
+         
+           <a href="TrangGioHang" style="text-decoration: none; color: inherit;"> PR</a>
+        </div>
+      <div class="submenu-item"><a href="TrangBOM"style="text-decoration: none; color: inherit;">BOM</a></div>
+      <div class="submenu-item">
+     <a href="GioHangXK" style="text-decoration: none; color: inherit;">Xuất kho</a>
+       </div>
+      <div class="submenu-item">
+          <a href="TrangThucTich" style="text-decoration: none; color: inherit;">Thực tích</a>
+        </div>
+      <div class="submenu-item"><a href="BaoCaoSX" style="text-decoration: none; color: inherit;">Báo cáo</a></div>
+      
+    </div>
+  </div>
+
+  <!-- Kho thành phẩm -->
+  <div id="kho-thanh-pham" class="popup-item1" style="display: none;">
+    <div class="submenu1">
+      <div class="submenu-item"><a href="TrangKhachHang" style="text-decoration: none; color: inherit;">Khách hàng</a></div>
+<div class="submenu-item">
+    
+     <a href="GioHangChiThiXH" style="text-decoration: none; color: inherit;"> Chỉ thị xuất hàng</a>
+       </div>
+
+
+      <div class="submenu-item">
+    
+     <a href="XuatHang" style="text-decoration: none; color: inherit;"> Xuất hàng</a>
+      </div>
+      <div class="submenu-item"><a href="BaoCaoTp" style="text-decoration: none; color: inherit;">Báo cáo</a></div>
+      
+    </div>
+  </div>
+
+  <!-- Tồn kho -->
+  <div id="ton-kho" class="popup-item1" style="display: none;">
+    <div class="submenu1">
+      <div class="submenu-item"><a href="TonKho" style="text-decoration: none; color: inherit;">Tồn kho</a></div>
+      <div class="submenu-item"><a href="KiemKe" style="text-decoration: none; color: inherit;">Kiểm kê</a></div>
+     
+    </div>
+  </div>
+</div>
+
+
+ <div class="mobile-menu-button" id="mobile-menu-button" onclick="openModal()">
+        <i class="material-symbols-outlined">widgets</i>
+        <span class="mobile-menu-text">Tất cả</span>
+    </div>
+
+
+
+
+
+
+    <!-- Modal -->
+    <div class="mobile-modal" id="mobileModal">
+      
+        <div class="mobile-modal-content">
+            <span class="mobile-close" onclick="closeModal()">&times;</span>
+           <ul class="mobile-menu">
+    <li class="mobile-menu-item" data-target="mobile-modal-danh-muc"> <i class="material-symbols-outlined">folder_open</i>Dữ liệu chủ</li>
+    <li class="mobile-menu-item" data-target="mobile-modal-kho-nguyen-lieu"><i class="material-symbols-outlined">storage</i> Kho nguyên liệu</li>
+    <li class="mobile-menu-item" data-target="mobile-modal-kho-san-xuat">  <i class="material-symbols-outlined">precision_manufacturing</i>Kho sản xuất</li>
+    <li class="mobile-menu-item" data-target="mobile-modal-kho-thanh-pham"><i class="material-symbols-outlined">inventory_2</i>Kho thành phẩm</li>
+    <li class="mobile-menu-item" data-target="mobile-modal-ton-kho"> <i class="material-symbols-outlined">warehouse</i>Tồn kho</li>
+</ul>
+
+<!-- Modal Dữ liệu chủ -->
+<div>
+<div id="mobile-modal-danh-muc" class="mobile-modal">
+ <div class="mobile-modal-overlay" id="mobileModalOverlay"></div>
+    <div class="mobile-modal-content2">
+        <h3>Dữ liệu chủ</h3>
+        <ul>
+      
+            <li class="mobile-submenu-item"><a href="AUTHZ" style="text-decoration: none; color: inherit;">AUTHZ</a></li>
+            <li class="mobile-submenu-item"><a href="TienTe" style="text-decoration: none; color: inherit;">Tiền tệ</a></li>
+            <li class="mobile-submenu-item">Hướng dẫn sử dụng</li>
+        </ul>
+        <button class="mobile-close-modal"> <span class="material-symbols-outlined">close</span></button>
+    </div>
+</div>
+
+<!-- Modal Kho nguyên liệu -->
+<div id="mobile-modal-kho-nguyen-lieu" class="mobile-modal">
+    <div class="mobile-modal-content2">
+        <h3>Kho nguyên liệu</h3>
+        <ul>
+          
+             <li class="mobile-submenu-item"><a href="NhaCungCap" style="text-decoration: none; color: inherit;">Nhà cung cấp</a></li>
+            <li class="mobile-submenu-item"><a href="DonMuaHang" style="text-decoration: none; color: inherit;">Đơn mua hàng</a></li>
+            <li class="mobile-submenu-item"><a href="TaoHoaDon" style="text-decoration: none; color: inherit;">Hóa đơn</a></li>
+            <li class="mobile-submenu-item"><a href="TrangPhieuGiao" style="text-decoration: none; color: inherit;">Phiếu giao RQ</a></li>
+            <li class="mobile-submenu-item"><a href="BaoCaoNl" style="text-decoration: none; color: inherit;">Báo cáo</a></li>
+            <li class="mobile-submenu-item"><a href="#" style="text-decoration: none; color: inherit;">Đổi tên mặt hàng</a></li>
+            <li class="mobile-submenu-item"><a href="#" style="text-decoration: none; color: inherit;">Hướng dẫn sử dụng</a></li>
+        </ul>
+        <button class="mobile-close-modal"> <span class="material-symbols-outlined">close</span></button>
+    </div>
+</div>
+<!-- Modal Kho sản xuất -->
+<div id="mobile-modal-kho-san-xuat" class="mobile-modal">
+    <div class="mobile-modal-content2">
+        <h3>Kho sản xuất</h3>
+       <ul>
+    <li class="mobile-submenu-item"><a href="NhomMatHang" style="text-decoration: none; color: inherit;">Nhóm mặt hàng</a></li>
+    <li class="mobile-submenu-item"><a href="TrangDonVi" style="text-decoration: none; color: inherit;">Đơn vị</a></li>
+    <li class="mobile-submenu-item"><a href="MatHang" style="text-decoration: none; color: inherit;">Mặt hàng</a></li>
+    <li class="mobile-submenu-item"><a href="GioHangYC" style="text-decoration: none; color: inherit;">Yêu cầu</a></li>
+    <li class="mobile-submenu-item"><a href="TrangGioHang" style="text-decoration: none; color: inherit;">PR</a></li>
+    <li class="mobile-submenu-item"><a href="TrangBOM"style="text-decoration: none; color: inherit;">BOM</a></li>
+    <li class="mobile-submenu-item"><a href="GioHangXK" style="text-decoration: none; color: inherit;">Xuất kho</a></li>
+    <li class="mobile-submenu-item"><a href="TrangThucTich" style="text-decoration: none; color: inherit;">Thực tích</a></li>
+    <li class="mobile-submenu-item"><a href="BaoCaoSX" style="text-decoration: none; color: inherit;">Báo cáo</a></li>
+    <li class="mobile-submenu-item"><a href="HuongDanSanXuat" style="text-decoration: none; color: inherit;">Hướng dẫn sử dụng</a></li>
+</ul>
+        <button class="mobile-close-modal">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+</div>
+
+<!-- Modal Kho thành phẩm -->
+<div id="mobile-modal-kho-thanh-pham" class="mobile-modal">
+
+    <div class="mobile-modal-content2">
+        <h3>Kho thành phẩm</h3>
+        <ul>
+    <li class="mobile-submenu-item"><a href="TrangKhachHang" style="text-decoration: none; color: inherit;">Khách hàng</a></li>
+    <li class="mobile-submenu-item"><a href="GioHangChiThiXH" style="text-decoration: none; color: inherit;">Chỉ thị xuất hàng</a></li>
+    <li class="mobile-submenu-item"><a href="XuatHang" style="text-decoration: none; color: inherit;">Xuất hàng</a></li>
+    <li class="mobile-submenu-item"><a href="BaoCaoTp" style="text-decoration: none; color: inherit;">Báo cáo</a></li>
+    <li class="mobile-submenu-item"><a href="HuongDanThanhPham" style="text-decoration: none; color: inherit;">Hướng dẫn sử dụng</a></li>
+</ul>
+        <button class="mobile-close-modal">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+</div>
+
+<!-- Modal Tồn kho -->
+<div id="mobile-modal-ton-kho" class="mobile-modal">
+      <div class="mobile-modal-overlay2" id="mobileModalOverlay2"></div>
+
+    <div class="mobile-modal-content2">
+        <h3>Tồn kho</h3>
+        <ul>
+    <li class="mobile-submenu-item"><a href="TonKho" style="text-decoration: none; color: inherit;">Tồn kho</a></li>
+    <li class="mobile-submenu-item"><a href="KiemKe" style="text-decoration: none; color: inherit;">Kiểm kê</a></li>
+    <li class="mobile-submenu-item"><a href="HuongDanTonKho" style="text-decoration: none; color: inherit;">Hướng dẫn sử dụng</a></li>
+</ul>
+        <button class="mobile-close-modal">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+</div>
+</div>
+
+        </div>
+    </div>
+        <span class="separator">|</span>
+
+         <div class="nav-item  trang-tao-phieu current-page " data-link="TrangBom"  tabindex="0"> Đơn vị</div>
+        
+        
+        
+        
+    </div>
+   
+   
+    <!-- <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm tựa thư, thương hiệu sản phẩm...">
+      
+        <i class=" search-icon material-symbols-outlined">
+            search
+        </i>
+
+    </div> -->
+
+    <div class="main-content">
+        
+        <div class="card">
+            <div class="filter-bar">
+                <input type="text" placeholder="Mã" />
+              <!-- <input type="date" value="2024-03-03" />
+              <span class="material-symbols-outlined">
+                trending_flat
+                </span>
+              <input type="date" value="2025-04-09" /> -->
+              <input type="text" placeholder="Tên" />
+              <button><span class="material-symbols-outlined">
+                search
+                </span> Tìm</button>
+            </div>
+            <button class="material-button add add-mobile" onclick="openModalThem()">
+                <span class="material-symbols-outlined">add</span> 
+              </button>
+        
+            <table>
+              <thead>
+                <tr>
+                    <th><span class="header-text" >Mã </span><span class="sort-icon">⬍</span></th>
+                    <th><span class="header-text" >Tên</span><span class="sort-icon">⬍</span></th>
+                    <th><span class="header-text" >Mô tả</span><span class="sort-icon">⬍</span></th>
+                   
+                    <th>
+                        <button class="material-button add" onclick="openModalThem()">
+                            <span class="material-symbols-outlined">add</span>Thêm
+                          </button>
+                      </th>
+                  
+                  
+                  </tr>
+              </thead>
+              <tbody>
+                <!-- Lặp dòng -->
+                <tr>
+                  <td data-label="Mã"><a href="#" style="color: #005eff; text-decoration: none;">	Lorem Ipsum is simply dummy text</a></td>
+                  <td data-label="Tên">	Lorem Ipsum </td>
+                  <td data-label="Mô tả">Lorem Ipsum is simply dummy text </td>
+                
+                  <td data-label="" class="action-buttons">
+                    <button class="material-button edit">
+                      <span class="material-symbols-outlined">edit</span>
+                      <span class="button-text">Sửa</span>
+                    </button>
+                    <button class="material-button delete">
+                      <span class="material-symbols-outlined">delete</span>
+                      <span class="button-text">Xóa</span>
+                    </button>
+                  </td>
+                  
+                  
+                </tr>
+                <tr>
+                    <td data-label="Mã"><a href="#" style="color: #005eff; text-decoration: none;">	Lorem Ipsum is simply dummy text</a></td>
+                    <td data-label="Tên">	Lorem Ipsum </td>
+                    <td data-label="Mô tả">Lorem Ipsum is simply dummy text </td>
+                  
+                    <td data-label="" class="action-buttons">
+                      <button class="material-button edit">
+                        <span class="material-symbols-outlined">edit</span>
+                        <span class="button-text">Sửa</span>
+                      </button>
+                      <button class="material-button delete">
+                        <span class="material-symbols-outlined">delete</span>
+                        <span class="button-text">Xóa</span>
+                      </button>
+                    </td>
+                    
+                    
+                  </tr>
+                  <tr>
+                    <td data-label="Mã"><a href="#" style="color: #005eff; text-decoration: none;">	Lorem Ipsum is simply dummy text</a></td>
+                    <td data-label="Tên">	Lorem Ipsum </td>
+                    <td data-label="Mô tả">Lorem Ipsum is simply dummy text </td>
+                  
+                    <td data-label="" class="action-buttons">
+                      <button class="material-button edit">
+                        <span class="material-symbols-outlined">edit</span>
+                        <span class="button-text">Sửa</span>
+                      </button>
+                      <button class="material-button delete">
+                        <span class="material-symbols-outlined">delete</span>
+                        <span class="button-text">Xóa</span>
+                      </button>
+                    </td>
+                    
+                    
+                  </tr>
+                  <tr>
+                    <td data-label="Mã"><a href="#" style="color: #005eff; text-decoration: none;">	Lorem Ipsum is simply dummy text</a></td>
+                    <td data-label="Tên">	Lorem Ipsum </td>
+                    <td data-label="Mô tả">Lorem Ipsum is simply dummy text </td>
+                  
+                    <td data-label="" class="action-buttons">
+                      <button class="material-button edit">
+                        <span class="material-symbols-outlined">edit</span>
+                        <span class="button-text">Sửa</span>
+                      </button>
+                      <button class="material-button delete">
+                        <span class="material-symbols-outlined">delete</span>
+                        <span class="button-text">Xóa</span>
+                      </button>
+                    </td>
+                    
+                    
+                  </tr>
+                
+               
+                
+                    
+                
+               
+              </tbody>
+            </table>
+             <!-- Modal -->
+             <div id="myModal" class="modal">
+                <div class="modal-content">
+                  <span class="close-btn" onclick="closeModalThem()">&times;</span>
+                  <h2>Đơn vị</h2>
+                  <form id="addForm">
+                    <div class="form-group">
+                      <label for="code">Mã <span class="required">*</span></label>
+                      <input type="text" id="code" name="code" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="name">Tên <span class="required">*</span></label>
+                      <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="description">Mô tả</label>
+                      <input type="text" id="description" name="description">
+                    </div>
+                   
+                    <div class="button-container">
+                        <button type="submit" class="submit-btn">
+                            <span class="material-symbols-outlined">check</span> Lưu
+                        </button>
+                    </div>
+                    
+                  </form>
+                </div>
+              </div>
+        
+            <div class="pagination-bar">
+                <span class="label">Trang</span>
+                <span class="arrow material-symbols-outlined">chevron_left</span>
+                <span class="page-current">1</span>
+                <span class="arrow material-symbols-outlined">chevron_right</span>
+              
+                <div class="select-wrapper">
+                  <span class="select-value">30</span>
+                  <span class="material-symbols-outlined arrow-down">expand_more</span>
+                  <div class="underline"></div>
+                </div>
+
+                <button class="load-more-btn">Xem thêm</button>
+              </div>
+              
+              
+          </div>
+    
+    </div>
+   
+       
+</body>
+
+</html>
+
+<!-- <script src="js/jquery.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script> -->
+<!-- jQuery từ CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Popper.js từ CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+
+<!-- Bootstrap từ CDN -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+<script>
+
+
+
+
+const menu = document.getElementById('menu');
+const popupMenu = document.getElementById('popup-menu');
+
+menu.addEventListener('click', function(event) {
+    event.stopPropagation();
+    popupMenu.style.display = popupMenu.style.display === 'block' ? 'none' : 'block';
+});
+
+document.addEventListener('click', function(event) {
+    if (!menu.contains(event.target) && !popupMenu.contains(event.target)) {
+        popupMenu.style.display = 'none';
+    }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const menuButton = document.getElementById("menu-button");
+    const mobileNav = document.querySelector(".mobile-nav");
+    const menuItems = document.querySelector(".menu-items");
+    const menuItemDivs = document.querySelectorAll(".menu-item > div");
+    const submenus = document.querySelectorAll(".submenu");
+    const closeButton = document.getElementById("close-button");
+    const overlay = document.querySelector(".overlay");
+
+    const backButton = document.createElement("div");
+    backButton.classList.add("back-button");
+    backButton.innerText = " Quay lại";
+    backButton.style.display = "none";
+    mobileNav.prepend(backButton);
+
+    const backSubmenu2Button = document.createElement("div");
+    backSubmenu2Button.classList.add("back-submenu2-button");
+    backSubmenu2Button.innerText = " Quay lại ";
+    backSubmenu2Button.style.display = "none";
+
+    let lastSubmenu = null;
+
+    function resetMenu() {
+      const activeSubmenu = document.querySelector(".active-submenu");
+      if (activeSubmenu) {
+        activeSubmenu.remove();
+      }
+
+      const activeSubmenu2 = document.querySelector(".active-submenu2");
+      if (activeSubmenu2) {
+        activeSubmenu2.remove();
+      }
+
+      menuItems.style.display = "flex";
+      backButton.style.display = "none";
+      backSubmenu2Button.style.display = "none";
+    }
+
+    menuButton.addEventListener("click", function (event) {
+      event.stopPropagation();
+      mobileNav.classList.toggle("open");
+      overlay.style.display = mobileNav.classList.contains("open")
+        ? "block"
+        : "none";
+
+      if (!mobileNav.classList.contains("open")) {
+        resetMenu();
+      }
+    });
+
+    overlay.addEventListener("click", function () {
+      mobileNav.classList.remove("open");
+      overlay.style.display = "none";
+      resetMenu();
+    });
+
+    closeButton.addEventListener("click", function () {
+      mobileNav.classList.remove("open"); // Tắt menu
+      overlay.style.display = "none";
+      resetMenu();
+    });
+
+    menuItemDivs.forEach((item) => {
+      item.addEventListener("click", function (event) {
+        event.stopPropagation();
+        const parentMenuItem = this.parentNode;
+        const submenuContent =
+          parentMenuItem.querySelector(".submenu").innerHTML;
+
+        const mobileNav = document.querySelector(".mobile-nav");
+        const menuItemsContainer = document.querySelector(".menu-items");
+
+        menuItemsContainer.style.display = "none";
+
+        const submenuContainer = document.createElement("div");
+        submenuContainer.className = "active-submenu";
+        submenuContainer.innerHTML = submenuContent;
+        submenuContainer.style.padding = "20px";
+        submenuContainer.style.color = "#333";
+
+        const backButton = document.querySelector(".back-button");
+        backButton.style.display = "block";
+        backButton.after(submenuContainer);
+
+        console.log("Đã thêm submenu vào DOM", submenuContainer);
+
+        lastSubmenu = submenuContainer;
+
+        const submenuItems = submenuContainer.querySelectorAll(".submenu-item");
+        submenuItems.forEach((subItem) => {
+          subItem.addEventListener("click", function () {
+            const submenu2 = this.querySelector(".submenu2");
+            if (submenu2) {
+              openSubmenu2(submenu2);
+            } else {
+              mobileNav.classList.remove("open");
+              overlay.style.display = "none";
+              resetMenu();
+            }
+          });
+        });
+      });
+    });
+
+    function openSubmenu2(submenu2) {
+      const existingSubmenu2 = document.querySelector(".active-submenu2");
+      if (existingSubmenu2) {
+        existingSubmenu2.remove();
+      }
+
+      const activeSubmenu = document.querySelector(".active-submenu");
+      if (activeSubmenu) {
+        activeSubmenu.style.display = "none";
+      }
+
+      const backButtonElement = document.querySelector(".back-button");
+      if (backButtonElement) {
+        backButtonElement.style.display = "none";
+      }
+
+      const submenu2Container = document.createElement("div");
+      submenu2Container.className = "active-submenu2";
+      submenu2Container.innerHTML = submenu2.innerHTML;
+      submenu2Container.style.padding = "20px";
+      submenu2Container.style.color = "#333";
+
+      const backButton = document.querySelector(".back-button");
+      backButton.after(submenu2Container);
+
+      submenu2Container.prepend(backSubmenu2Button);
+      backSubmenu2Button.style.display = "block";
+
+      backSubmenu2Button.addEventListener("click", function () {
+        submenu2Container.remove();
+        if (lastSubmenu) {
+          lastSubmenu.style.display = "block";
+          backButton.style.display = "block";
+          menuItems.style.display = "none";
+        } else {
+          resetMenu();
+        }
+      });
+    }
+
+    function closeAllSubmenus() {
+      resetMenu();
+    }
+
+    backButton.addEventListener("click", function () {
+      resetMenu();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        mobileNav.classList.contains("open") &&
+        !mobileNav.contains(event.target) &&
+        event.target !== menuButton
+      ) {
+        mobileNav.classList.remove("open");
+        overlay.style.display = "none";
+        resetMenu();
+      }
+    });
+
+    mobileNav.addEventListener("click", function (event) {
+      event.stopPropagation();
+    });
+  });
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const link = item.getAttribute('data-link');
+      if (link) window.location.href = link;
+    });
+  });
+
+  function openModalThem() {
+  const modal = document.getElementById("myModal");
+  modal.style.display = "flex"; 
+}
+
+// Hàm đóng modal
+function closeModalThem() {
+  const modal = document.getElementById("myModal");
+  modal.style.display = "none"; 
+}
+
+// Đóng modal khi người dùng nhấn ngoài modal
+window.addEventListener("click", function(event) {
+  const modal = document.getElementById("myModal");
+  if (event.target === modal) {
+    modal.style.display = "none"; 
+  }
+});
+ 
+let selectedMenuId = null;
+let popupTimeout = null;
+let submenuVisible = false; // Biến theo dõi trạng thái submenu2
+document.addEventListener("DOMContentLoaded", function () {
+  const currentPath = window.location.pathname.toLowerCase();
+
+  if (currentPath.includes("/vttmic/trangdonvi")) {
+    // Mặc định chọn menu "Kho Nguyên Liệu"
+    setMainMenu("kho-san-xuat", "Kho Sản Xuất");
+    showSubMenuFor("kho-san-xuat");
+    document.getElementById("sub-title").innerText = "Tất cả kho sản xuất";
+
+    // Thêm class "selected" vào nút Kho Nguyên Liệu
+    const khoNguyenLieuButton = document.querySelector(".nav-items[onclick*='kho-san-xuat']");
+    if (khoNguyenLieuButton) {
+      khoNguyenLieuButton.classList.add("selected");
+    }
+  }
+});
+
+function setMainMenu(id, label) {
+  selectedMenuId = id;
+
+  // Cập nhật label nếu tồn tại
+  const labelEl = document.getElementById("menu1-text");
+  if (labelEl) labelEl.innerText = label;
+
+  // Ẩn popup nếu có
+  const popup = document.getElementById("popup-menu1");
+  if (popup) popup.style.display = "none";
+
+  document.querySelectorAll(".popup-item1").forEach(el => {
+    el.style.display = "none";
+  });
+
+  // Bỏ .selected khỏi tất cả nav-items (desktop + mobile)
+  document.querySelectorAll(".nav-items").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  // Thêm .selected vào nav-item đang chọn trong cả main-menu và main-menu1
+  const allNavs = document.querySelectorAll(".main-menu .nav-items, .main-menu1 .nav-items");
+  allNavs.forEach(item => {
+    if (item.getAttribute("onclick")?.includes(id)) {
+      item.classList.add("selected");
+    }
+  });
+}
+
+function showPopup() {
+  clearTimeout(popupTimeout);
+  if (!selectedMenuId) return;
+
+  // Hiển thị popup tổng
+  const popup = document.getElementById("popup-menu1");
+  popup.style.display = "block";
+
+  // Ẩn các popup con
+  document.querySelectorAll(".popup-item1").forEach(el => {
+    el.style.display = "none";
+  });
+
+  // Hiện đúng menu con
+  const targetPopup = document.getElementById(selectedMenuId);
+  if (targetPopup) {
+    targetPopup.style.display = "block";
+  }
+
+  // Đặt vị trí popup dưới menu
+  const menu = document.getElementById("menu1");
+  const rect = menu.getBoundingClientRect();
+  popup.style.position = "absolute";
+  popup.style.top = `${rect.bottom + window.scrollY}px`;
+  popup.style.left = `${rect.left + window.scrollX}px`;
+}
+
+function hidePopup() {
+  popupTimeout = setTimeout(() => {
+    document.getElementById("popup-menu1").style.display = "none";
+  }, 200);
+}
+
+function cancelHidePopup() {
+  clearTimeout(popupTimeout);
+}
+
+// Đảm bảo submenu2 hiển thị đúng
+document.querySelectorAll('.submenu-item').forEach(function(item) {
+  item.addEventListener('mouseenter', function() {
+    // Hiển thị submenu2 khi hover vào submenu-item
+    const submenu2 = item.querySelector('.submenu2');
+    if (submenu2 && !submenuVisible) {
+      submenu2.classList.add('submenu-visible'); // Thêm class để hiển thị submenu với hiệu ứng transition
+      submenuVisible = true; // Đánh dấu submenu2 đang hiển thị
+    }
+  });
+
+  item.addEventListener('mouseleave', function() {
+    // Không làm gì nếu đang giữ submenu2 hiển thị
+  });
+});
+
+// Đảm bảo submenu2 không mất khi hover vào submenu2
+document.querySelectorAll('.submenu-item').forEach(item => {
+  const submenu2 = item.querySelector('.submenu2');
+
+  item.addEventListener('mouseenter', () => {
+    // Ẩn tất cả các submenu2 trước đó
+    document.querySelectorAll('.submenu2').forEach(sm => {
+      sm.classList.remove('submenu-visible');
+    });
+
+    // Hiển thị submenu2 của item hiện tại nếu có
+    if (submenu2) {
+      submenu2.classList.add('submenu-visible');
+    }
+  });
+
+  item.addEventListener('mouseleave', () => {
+    // Delay để tránh submenu2 biến mất ngay khi di chuyển chuột
+    setTimeout(() => {
+      if (!item.matches(':hover') && !submenu2.matches(':hover')) {
+        submenu2.classList.remove('submenu-visible');
+      }
+    }, 200);
+  });
+});
+
+
+// Hàm kiểm tra click ra ngoài submenu
+document.addEventListener('click', function(event) {
+  // Kiểm tra xem click có nằm ngoài submenu-item và submenu2 không
+  const isClickInside = event.target.closest('.submenu-item') || event.target.closest('.submenu2');
+  
+  if (!isClickInside && submenuVisible) {
+    // Ẩn submenu2 nếu click ra ngoài
+    document.querySelectorAll('.submenu2').forEach(function(submenu2) {
+      submenu2.classList.remove('submenu-visible'); // Ẩn submenu2
+    });
+    submenuVisible = false; // Đánh dấu submenu2 không còn hiển thị
+  }
+});
+
+function openModal() {
+    document.getElementById("mobileModal").style.display = "block";
+}
+
+// Function to close the modal
+function closeModal() {
+    document.getElementById("mobileModal").style.display = "none";
+}
+
+// Optional: Close modal when clicking outside of it
+window.onclick = function(event) {
+    if (event.target == document.getElementById("mobileModal")) {
+        closeModal();
+    }
+}
+// Lấy tất cả các menu items
+const mobileMenuItems = document.querySelectorAll('.mobile-menu-item');
+
+// Lấy tất cả các modal
+const mobileModals = document.querySelectorAll('.mobile-modal');
+
+// Lấy các nút đóng modal
+const mobileCloseModalButtons = document.querySelectorAll('.mobile-close-modal');
+
+// Thêm sự kiện click cho các menu items để mở modal
+mobileMenuItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const targetModalId = item.getAttribute('data-target');
+        const targetModal = document.getElementById(targetModalId);
+        targetModal.style.display = 'flex';  // Mở modal
+    });
+});
+
+// Thêm sự kiện click cho các nút đóng modal
+mobileCloseModalButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const modal = button.closest('.mobile-modal');
+        modal.style.display = 'none';  // Đóng modal
+    });
+});
+
+// Đóng modal khi click ra ngoài modal
+mobileModals.forEach(modal => {
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';  // Đóng modal khi click ra ngoài
+        }
+    });
+});
+// Mở modal và hiển thị lớp phủ
+function openModal() {
+    document.getElementById('mobileModal').style.display = 'block';
+    document.getElementById('mobileModalOverlay').style.display = 'block';
+     document.getElementById('mobileModalOverlay2').style.display = 'block';
+}
+
+// Đóng modal và ẩn lớp phủ
+function closeModal() {
+    document.getElementById('mobileModal').style.display = 'none';
+    document.getElementById('mobileModalOverlay').style.display = 'none';
+      document.getElementById('mobileModalOverlay2').style.display = 'none';
+}
+  // Đảm bảo bạn đã chọn tất cả các mục nav-item
+document.querySelectorAll('.nav-items').forEach(item => {
+  item.addEventListener('click', function() {
+    // Loại bỏ class 'selected' khỏi tất cả các mục
+    document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('selected'));
+
+    // Thêm class 'selected' vào mục đang được chọn
+    this.classList.add('selected');
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const mainMenu = document.querySelector('.main-menu1');
+
+  function moveSelectedItemToStart() {
+    const selectedItem = mainMenu.querySelector('.nav-items.selected');
+
+    if (mainMenu && selectedItem) {
+      // Di chuyển item được chọn lên đầu
+      mainMenu.prepend(selectedItem);
+
+      // Sau khi di chuyển, cuộn về đầu (vị trí 0) để đảm bảo nó hiển thị ở bên trái
+      mainMenu.scrollTo({
+        left: 0,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  // Gọi moveSelectedItemToStart khi trang tải để xử lý item selected ban đầu (nếu có)
+  moveSelectedItemToStart();
+
+  // (Giả sử hàm setMainMenu được gọi khi click và cập nhật class 'selected')
+  function setMainMenu(menuId, menuName) {
+    console.log(`Menu ID: ${menuId}, Menu Name: ${menuName}`);
+
+    // Loại bỏ class 'selected' khỏi item hiện tại (nếu có)
+    mainMenu.querySelector('.nav-items.selected')?.classList.remove('selected');
+
+    // Tìm item tương ứng và thêm class 'selected'
+    const targetItem = mainMenu.querySelector(`.nav-items[onclick*="'${menuId}'"]`);
+    if (targetItem) {
+      targetItem.classList.add('selected');
+      moveSelectedItemToStart(); // Gọi hàm di chuyển sau khi chọn item
+    }
+  }
+
+  // Gán hàm setMainMenu vào window
+  window.setMainMenu = setMainMenu;
+});
+
+let isPopupOpen = false; // Biến theo dõi trạng thái của popup
+
+// Hàm mở hoặc đóng popup khi nhấn vào menu
+function togglePopupMenu() {
+  const popupMenu = document.getElementById("popup-menu1");
+  
+  if (isPopupOpen) {
+    // Đóng popup khi đã mở
+    popupMenu.style.display = "none";
+    isPopupOpen = false;
+  } else {
+    // Mở popup khi chưa mở
+    popupMenu.style.display = "block";
+    isPopupOpen = true;
+  }
+}
+
+// Hàm hủy bỏ hành động ẩn khi hover lên popup
+function cancelHidePopup() {
+  const popupMenu = document.getElementById("popup-menu1");
+  popupMenu.style.display = "block"; // Giữ popup mở khi hover vào
+}
+
+// Hàm ẩn popup khi hover ra ngoài
+function hidePopup() {
+  if (window.innerWidth > 768 && !isPopupOpen) { // Chỉ ẩn popup trên desktop nếu chưa mở
+    const popupMenu = document.getElementById("popup-menu1");
+    popupMenu.style.display = "none";
+  }
+}
+
+// Sự kiện click bên ngoài để đóng popup nếu nhấn ngoài menu và popup
+document.addEventListener("click", function (event) {
+  const menu = document.getElementById("menu1");
+  const popupMenu = document.getElementById("popup-menu1");
+  
+  // Nếu nhấn ngoài menu hoặc popup thì đóng popup
+  if (!menu.contains(event.target) && !popupMenu.contains(event.target)) {
+    if (isPopupOpen) {
+      popupMenu.style.display = "none";
+      isPopupOpen = false;
+    }
+  }
+});
+  </script>

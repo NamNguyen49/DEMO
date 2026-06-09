@@ -1,0 +1,977 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Quản lý nội dung đánh giá";
+    // Sample data - in real application this would come from controller
+    var criteriaGroups = new[] {
+        new { Id = 1, Name = "Thành quả", Description = "Đánh giá kết quả công việc và đóng góp", Icon = "fas fa-trophy", CriteriaCount = 4, Salary = 20, Bonus = 30 },
+        new { Id = 2, Name = "Năng lực", Description = "Đánh giá năng lực chuyên môn, giải quyết vấn đề, phát triển bản thân", Icon = "fas fa-brain", CriteriaCount = 10, Salary = 40, Bonus = 40 },
+        new { Id = 3, Name = "Cảm xúc", Description = "Đánh giá cảm xúc, tinh thần, thái độ tuân thủ quy định", Icon = "fas fa-heart", CriteriaCount = 4, Salary = 40, Bonus = 30 }
+    };
+
+    var evaluationCriteria = new[] {
+        // Nhóm 1: Thành quả
+        new { Id = 1, Name = "Mục tiêu hàng năm", Group = "Thành quả", Description = "Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.", Weight = 3, Scale = "0-4", Status = "active", Salary = 5, Bonus = 7 },
+        new { Id = 2, Name = "Quá trình", Group = "Thành quả", Description = "Để hoàn thành mục tiêu nhiệm vụ, mục tiêu công việc thì tự bản thân thực hiện theo lịch trình các công việc nên làm.", Weight = 3, Scale = "0-4", Status = "active", Salary = 7, Bonus = 6 },
+        new { Id = 3, Name = "Sự đóng góp trong nội bộ", Group = "Thành quả", Description = "Khả năng tổ chức các hoạt động tuyên truyền, phổ biến thông tin như phương pháp Know-How nhằm nâng cao năng suất của toàn thể bộ phận. Khi trả lời ý kiến của bản thân mang tính tích cực.", Weight = 2, Scale = "0-4", Status = "active", Salary = 4, Bonus = 8 },
+        new { Id = 4, Name = "Chuyên cần · An toàn", Group = "Thành quả", Description = "Khi nghỉ phép theo kế hoạch thì dù vắng mặt cũng không gây phiền phức cho những người xung quanh. Quan tâm đến sự an toàn.", Weight = 2, Scale = "0-4", Status = "active", Salary = 4, Bonus = 9 },
+        // Nhóm 2: Năng lực
+        new { Id = 5, Name = "Giao tiếp HORENSO", Group = "Năng lực", Description = "Có thể hiểu ý nhau tương tác hai chiều hay không? Có thể làm việc theo nguyên tắc HORENSO kịp thời hay không?", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 6, Name = "Khả năng phát hiện vấn đề", Group = "Năng lực", Description = "Không chỉ phát hiện các vấn đề phát sinh thực tế, mà còn có các vấn đề tiềm ẩn", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 7, Name = "Năng lực hình thành nhiệm vụ", Group = "Năng lực", Description = "Từ các vấn đề thiết lập được nhiệm vụ một cách chính xác", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 8, Name = "Năng lực giải quyết vấn đề", Group = "Năng lực", Description = "Có năng lực thực hiện", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 9, Name = "Mức độ hiểu biết về khách hàng", Group = "Năng lực", Description = "Hiểu được công việc * thực lực * cương vị của đồng nghiệp để có thể nắm bắt được cơ cấu vấn đề.", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 10, Name = "Mức độ hiểu biết về công ty", Group = "Năng lực", Description = "Khi đã biết thực lực của bản thân thì có thể nhận thức được việc nào nên làm", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 11, Name = "Sự trưởng thành của bản thân", Group = "Năng lực", Description = "Nhận diện điểm thiếu sót của bản thân, rèn luyện học hỏi những điểm cần thiết. Phát triển hơn nữa điểm mạnh của bản thân.", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 12, Name = "Phát triển nguồn nhân lực", Group = "Năng lực", Description = "Nhận diện điểm thiếu sót của tổ chức, tiến hành lớp đào tạo cần thiết", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 13, Name = "Khả năng quản lý kế hoạch", Group = "Năng lực", Description = "Chu trình PDCA hoạt động liên tục", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 14, Name = "Kỹ năng đàm phán", Group = "Năng lực", Description = "Giao tiếp linh hoạt, thuyết phục với người phù hợp để hoàn thành mục đích của bộ phận mình", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 15, Name = "Kỹ thuật chuyên môn (Năng lực)", Group = "Năng lực", Description = "Có kỹ thuật chuyên môn cần thiết cho bộ phận mình", Weight = 4, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        // Nhóm 3: Cảm xúc
+        new { Id = 16, Name = "Tinh thần trách nhiệm", Group = "Cảm xúc", Description = "Đã làm những việc nên làm để duy trì chuẩn mực SMQCD (SMQCD là công cụ đo lường và quản trị chất lượng sản phẩm dịch vụ của doanh nghiệp: SAFELY (an toàn) – MORALE (động lực tinh thần) – QUALITY (chất lượng) – COST (chi phí) – DELIVERY (giao hàng))", Weight = 2, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 17, Name = "Tính tích cực", Group = "Cảm xúc", Description = "Tự mình nỗ lực tìm ra những việc nên làm thay vì chỉ đợi chỉ thị của cấp trên", Weight = 3, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 18, Name = "Tính thần hợp tác", Group = "Cảm xúc", Description = "Xem xét quan điểm của đối phương, đưa ra hành động phù hợp nhất, đối với ai cũng có thể chào hỏi với tâm trạng thoải mái để chịu như bình thường", Weight = 3, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 },
+        new { Id = 19, Name = "Tuân thủ pháp luật (Sự tuân thủ quy định)", Group = "Cảm xúc", Description = "Có hành động chuẩn mực. Khi xung quanh có những sai phạm có thể khắc phục chính xác lại", Weight = 2, Scale = "0-4", Status = "active", Salary = 0, Bonus = 0 }
+    };
+
+    var contentStats = new {
+        TotalGroups = criteriaGroups.Length,
+        TotalCriteria = evaluationCriteria.Length,
+        ActiveCriteria = evaluationCriteria.Count(c => c.Status == "active"),
+        TotalWeight = evaluationCriteria.Sum(c => c.Weight)
+    };
+}
+
+<style>
+    /* Style riêng cho Content.jsx (class contentx-...) */
+    .contentx-main {
+        padding: 2rem 1.5rem;
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+    .contentx-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .contentx-header-info h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+    .contentx-header-info p {
+        color: #5f6368;
+        margin: 0;
+    }
+    .contentx-header-actions {
+        display: flex;
+        gap: 1rem;
+    }
+    .contentx-btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+    .contentx-btn-primary {
+        background: #2563eb;
+        color: #fff;
+    }
+    .contentx-btn-primary:hover {
+        background: #1d4ed8;
+        box-shadow: 0 2px 8px rgba(26, 115, 232, 0.15);
+    }
+    .contentx-btn-outline {
+        background: transparent;
+        color: #2563eb;
+        border: 1px solid #2563eb;
+    }
+    .contentx-btn-outline:hover {
+        background: #2563eb;
+        color: #fff;
+    }
+    .contentx-btn-danger {
+        background: #ef4444;
+        color: #fff;
+    }
+    .contentx-btn-danger:hover {
+        background: #d93025;
+    }
+    .contentx-overview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .contentx-overview-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        transition: box-shadow 0.2s;
+    }
+    .contentx-overview-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+        transform: translateY(-2px);
+    }
+    .contentx-overview-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .contentx-overview-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: #fff;
+    }
+    .contentx-overview-icon.primary { background: #2563eb; }
+    .contentx-overview-icon.success { background: #34a853; }
+    .contentx-overview-icon.warning { background: #fbbc04; }
+    .contentx-overview-icon.danger { background: #ea4335; }
+    .contentx-overview-title {
+        font-size: 0.95rem;
+        color: #5f6368;
+        margin: 0;
+    }
+    .contentx-overview-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #202124;
+        margin: 0 0 0.25rem 0;
+    }
+    .contentx-groups-section {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .contentx-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    .contentx-section-title {
+        font-size: 1.25rem;
+        color: #202124;
+        font-weight: 700;
+        margin: 0;
+    }
+    .contentx-groups-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    .contentx-group-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid #dadce0;
+        transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .contentx-group-card:hover {
+        border-color: #2563eb;
+        box-shadow: 0 2px 8px rgba(26, 115, 232, 0.10);
+    }
+    .contentx-group-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+    .contentx-group-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .contentx-group-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        object-fit: contain;
+        aspect-ratio: 1/1;
+    }
+    .contentx-group-details h4 {
+        font-size: 1rem;
+        color: #202124;
+        margin: 0 0 0.25rem 0;
+        font-weight: 700;
+    }
+    .contentx-group-details p {
+        font-size: 0.9rem;
+        color: #5f6368;
+        margin: 0;
+    }
+    .contentx-group-stats {
+        text-align: right;
+    }
+    .contentx-group-stat {
+        font-size: 0.9rem;
+        color: #5f6368;
+        margin-bottom: 0.25rem;
+    }
+    .contentx-group-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .contentx-btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    .contentx-criteria-table-section {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+    .contentx-table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #dadce0;
+    }
+    .contentx-table-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #202124;
+    }
+    .contentx-table-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    .contentx-form-control {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        background: #fff;
+    }
+    .contentx-form-control:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.10);
+    }
+    .contentx-table {
+        width: 100%;
+        margin: 0;
+    }
+    .contentx-table th {
+        background: #f8f9fa;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #202124;
+        border-bottom: 1px solid #dadce0;
+    }
+    .contentx-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #f1f3f4;
+        vertical-align: middle;
+    }
+    .contentx-table tbody tr:hover {
+        background: #f1f3f4;
+    }
+    .contentx-criteria-info {
+        display: flex;
+        flex-direction: column;
+    }
+    .contentx-criteria-name {
+        font-weight: 700;
+        color: #202124;
+    }
+    .contentx-criteria-description {
+        font-size: 0.85rem;
+        color: #9aa0a6;
+    }
+    .contentx-weight-badge {
+        background: #2563eb;
+        color: #fff;
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    .contentx-status-badge {
+        padding: 0.375rem 0.75rem;
+        border-radius: 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+        min-width: 100px;
+    }
+    .contentx-status-active {
+        background: #e6f4ea;
+        color: #34a853;
+    }
+    .contentx-status-inactive {
+        background: #fce8e6;
+        color: #ea4335;
+    }
+    .contentx-action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .contentx-modal-header {
+        background: #2563eb;
+        color: #fff;
+    }
+    .contentx-modal-title {
+        color: #fff;
+    }
+    .contentx-form-group {
+        margin-bottom: 1rem;
+    }
+    .contentx-form-group label {
+        font-weight: 600;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    .contentx-form-group input,
+    .contentx-form-group select,
+    .contentx-form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        background: #fff;
+    }
+    .contentx-form-group input:focus,
+    .contentx-form-group select:focus,
+    .contentx-form-group textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.10);
+    }
+
+
+/* Material 3 Responsive - Mobile & Tablet only, không ảnh hưởng code cũ */
+@@media (max-width: 1200px) and (min-width: 900px) {
+  .contentx-main, .contentx-header, .contentx-overview, .contentx-groups-section, .contentx-criteria-table-section {
+    max-width: 100vw;
+    margin: 1rem auto !important;
+    border-radius: 20px !important;
+    box-shadow: 0 2px 12px #0001 !important;
+    padding: 1rem !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .contentx-overview {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .contentx-groups-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .contentx-section-header, .contentx-header, .contentx-table-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+  .contentx-table-actions {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  .contentx-form-control {
+    width: 100% !important;
+  }
+  .contentx-action-buttons {
+    flex-direction: column !important;
+    gap: 0.3rem !important;
+  }
+  .contentx-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+@@media (max-width: 600px) {
+  .contentx-main, .contentx-header, .contentx-overview, .contentx-groups-section, .contentx-criteria-table-section {
+    max-width: 99vw;
+    margin: 0.2rem auto !important;
+    border-radius: 24px !important;
+    box-shadow: 0 4px 24px #0002 !important;
+    padding: 8px !important;
+    background: #fff !important;
+    overflow-x: hidden;
+  }
+  .contentx-overview-card, .contentx-group-card {
+    border-radius: 18px !important;
+    padding: 0.7rem !important;
+  }
+  .contentx-section-title, .contentx-header-info h1 {
+    font-size: 1.1rem !important;
+  }
+  .contentx-overview-value {
+    font-size: 1.5rem !important;
+  }
+  .contentx-table th, .contentx-table td {
+    padding: 0.5rem 0.3rem !important;
+    font-size: 0.9rem !important;
+  }
+  .contentx-criteria-name {
+    font-size: 0.9rem !important;
+  }
+  .contentx-criteria-description {
+    font-size: 0.8rem !important;
+  }
+  .contentx-weight-badge, .contentx-status-badge {
+    font-size: 0.8rem !important;
+    padding: 0.2rem 0.4rem !important;
+  }
+  .contentx-btn-sm {
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.8rem !important;
+  }
+   .contentx-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 10px 10px !important;
+  }
+
+
+  #searchCriteria , #filterGroup{
+    display: none !important;
+  }
+  .contentx-btn-primary span{
+    display: none !important;
+  }
+      .content-wrapper {
+        margin-left: -13px !important;
+
+    }
+}
+/* Ngăn mọi thành phần kéo ngang */
+html, body, .contentx-main, .contentx-header, .contentx-overview, .contentx-groups-section, .contentx-criteria-table-section, .contentx-overview-card, .contentx-group-card, .modal-content {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+</style>
+
+
+<body>
+    <!-- Main Content -->
+    <main class="contentx-main">
+
+
+        <!-- Page Header -->
+        <div class="contentx-header">
+            <div class="contentx-header-info">
+                <h1>Quản lý nội dung đánh giá</h1>
+                <p>Quản lý các nhóm tiêu chí và tiêu chí đánh giá</p>
+            </div>
+
+        </div>
+
+        <!-- Overview Section -->
+        <div class="contentx-overview">
+            <div class="contentx-overview-card">
+                <div class="contentx-overview-header">
+                    <div class="contentx-overview-icon primary">
+                        <i class="fas fa-folder"></i>
+                    </div>
+                    <div>
+                        <h3 class="contentx-overview-title">Tổng nhóm tiêu chí</h3>
+                        <p class="contentx-overview-value">@contentStats.TotalGroups</p>
+                        <p>Nhóm tiêu chí đánh giá</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contentx-overview-card">
+                <div class="contentx-overview-header">
+                    <div class="contentx-overview-icon success">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="contentx-overview-title">Tổng tiêu chí</h3>
+                        <p class="contentx-overview-value">@contentStats.TotalCriteria</p>
+                        <p>Tiêu chí đánh giá</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contentx-overview-card">
+                <div class="contentx-overview-header">
+                    <div class="contentx-overview-icon warning">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="contentx-overview-title">Đang sử dụng</h3>
+                        <p class="contentx-overview-value">@contentStats.ActiveCriteria</p>
+                        <p>Tiêu chí đang hoạt động</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contentx-overview-card">
+                <div class="contentx-overview-header">
+                    <div class="contentx-overview-icon danger">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div>
+                        <h3 class="contentx-overview-title">Tổng trọng số</h3>
+                        <p class="contentx-overview-value">@contentStats.TotalWeight</p>
+                        <p>Tổng trọng số đánh giá</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Groups Section -->
+        <div class="contentx-groups-section">
+            <div class="contentx-section-header">
+                <h2 class="contentx-section-title">Nhóm tiêu chí đánh giá</h2>
+                <button class="contentx-btn contentx-btn-outline" onclick="openAddGroupModal()">
+                    <i class="fas fa-folder-plus"></i>
+                    Thêm nhóm
+                </button>
+            </div>
+
+            <div class="contentx-groups-grid">
+                @foreach (var group in criteriaGroups)
+                {
+                    <div class="contentx-group-card">
+                        <div class="contentx-group-header">
+                            <div class="contentx-group-info">
+                                <div class="contentx-group-icon">
+                                    <i class="@group.Icon"></i>
+                                </div>
+                                <div class="contentx-group-details">
+                                    <h4>
+                                        @group.Name
+                                        <span class="badge badge-success" style="background:green; margin-left:8px;">Tăng lương: <span id="salary-group-@group.Id">@group.Salary</span></span>
+                                        <span class="badge badge-success" style="background:green; margin-left:8px;">Thưởng: <span id="bonus-group-@group.Id">@group.Bonus</span></span>
+                                    </h4>
+                                    <p>@group.Description</p>
+                                    <div class="contentx-group-stat" style="margin-bottom: 0.5rem;">@group.CriteriaCount tiêu chí</div>
+                                </div>
+                            </div>
+                            <div class="contentx-group-stats">
+                                <!-- Đã bỏ số lượng tiêu chí ở đây -->
+                            </div>
+                        </div>
+                        <div class="contentx-group-actions">
+                            <button class="contentx-btn contentx-btn-outline contentx-btn-sm" onclick="editGroup(@group.Id, @group.Salary, @group.Bonus)">
+                                <i class="fas fa-edit"></i>
+                                Sửa
+                            </button>
+                            <button class="contentx-btn contentx-btn-danger contentx-btn-sm" onclick="deleteGroup(@group.Id)">
+                                <i class="fas fa-trash"></i>
+                                Xóa
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Criteria Table Section -->
+        <div class="contentx-criteria-table-section">
+            <div class="contentx-table-header">
+                <h3>Danh sách tiêu chí đánh giá</h3>
+                <div class="contentx-table-actions">
+                    <button class="contentx-btn contentx-btn-primary" onclick="openAddCriteriaModal()">
+                        <i class="fas fa-plus"></i>
+                        <span>Thêm tiêu chí </span>
+                    </button>
+                    <input type="text" class="contentx-form-control" id="searchCriteria" placeholder="Tìm kiếm tiêu chí..." style="width: 200px;">
+                    <select class="contentx-form-control" id="filterGroup" style="width: 150px;">
+                        <option value="">Tất cả nhóm</option>
+                        @foreach (var group in criteriaGroups)
+                        {
+                            <option value="@group.Name">@group.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="contentx-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">ID</th>
+                            <th style="width: 220px;">Tên tiêu chí</th>
+                            <th style="width: 110px;">Nhóm</th>
+                            <th style="width: 90px;">Trọng số</th>
+                            <th style="width: 100px;">Thang điểm</th>
+                            <th style="width: 120px;">Trạng thái</th>
+                            <th style="width: 130px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var criteria in evaluationCriteria)
+                        {
+                            <tr>
+                                <td>@criteria.Id</td>
+                                <td>
+                                    <div class="contentx-criteria-info">
+                                        <div class="contentx-criteria-name">@criteria.Name</div>
+                                        <div class="contentx-criteria-description">@criteria.Description</div>
+                                    </div>
+                                </td>
+                                <td>@criteria.Group</td>
+                                <td>
+                                    <span class="contentx-weight-badge">@criteria.Weight</span>
+                                </td>
+                                <td>@criteria.Scale</td>
+                                <td>
+                                    <span class="contentx-status-badge @(criteria.Status == "active" ? "contentx-status-active" : "contentx-status-inactive")">
+                                        @(criteria.Status == "active" ? "Đang sử dụng" : "Không sử dụng")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="contentx-action-buttons">
+                                        <a href="@Url.Action("ContentDetail", "MRDEvaluation", new { id = criteria.Id })" class="contentx-btn contentx-btn-info contentx-btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                            Chi tiết
+                                        </a>
+                                        <button class="contentx-btn contentx-btn-outline contentx-btn-sm" onclick="editCriteria(@criteria.Id)">
+                                            <i class="fas fa-edit"></i>
+                                            Sửa
+                                        </button>
+                                        <button class="contentx-btn contentx-btn-danger contentx-btn-sm" onclick="deleteCriteria(@criteria.Id)">
+                                            <i class="fas fa-trash"></i>
+                                            Xóa
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Criteria Modal -->
+    <div class="modal fade" id="criteriaModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="criteriaModalTitle">Thêm tiêu chí mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="criteriaForm">
+                        <div class="contentx-form-group">
+                            <label for="criteriaName">Tên tiêu chí *</label>
+                            <input type="text" class="form-control" id="criteriaName" required>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="criteriaGroup">Nhóm tiêu chí *</label>
+                            <select class="form-control" id="criteriaGroup" required>
+                                <option value="">Chọn nhóm...</option>
+                                @foreach (var group in criteriaGroups)
+                                {
+                                    <option value="@group.Name">@group.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="criteriaDescription">Mô tả</label>
+                            <textarea class="form-control" id="criteriaDescription" rows="3"></textarea>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="criteriaWeight">Trọng số *</label>
+                            <input type="number" class="form-control" id="criteriaWeight" min="1" max="100" required>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label>Thang điểm</label>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <input type="number" class="form-control" id="criteriaScaleFrom" min="0" max="100" value="0" style="width: 80px;"> -
+                                <input type="number" class="form-control" id="criteriaScaleTo" min="0" max="100" value="4" style="width: 80px;">
+                            </div>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="criteriaStatus">Trạng thái</label>
+                            <select class="form-control" id="criteriaStatus">
+                                <option value="active">Đang sử dụng</option>
+                                <option value="inactive">Không sử dụng</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="contentx-btn contentx-btn-outline" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="contentx-btn contentx-btn-primary" onclick="saveCriteria()">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Modal -->
+    <div class="modal fade" id="groupModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="groupModalTitle">Sửa nhóm tiêu chí</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="groupForm">
+                        <input type="hidden" id="groupId">
+                        <div class="contentx-form-group">
+                            <label for="groupName">Tên nhóm *</label>
+                            <input type="text" class="form-control" id="groupName" required>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="groupDescription">Mô tả</label>
+                            <textarea class="form-control" id="groupDescription" rows="3"></textarea>
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="editSalary">Tổng Tăng lương</label>
+                            <input type="number" class="form-control" id="editSalary" min="0">
+                        </div>
+                        <div class="contentx-form-group">
+                            <label for="editBonus">Tổng Thưởng</label>
+                            <input type="number" class="form-control" id="editBonus" min="0">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="contentx-btn contentx-btn-outline" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="contentx-btn contentx-btn-primary" onclick="saveGroup()">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script>
+        let currentCriteriaId = null;
+        let currentGroupId = null;
+
+        function openAddCriteriaModal() {
+            currentCriteriaId = null;
+            document.getElementById('criteriaModalTitle').textContent = 'Thêm tiêu chí mới';
+            document.getElementById('criteriaForm').reset();
+            document.getElementById('criteriaScaleFrom').value = 0;
+            document.getElementById('criteriaScaleTo').value = 4;
+            new bootstrap.Modal(document.getElementById('criteriaModal')).show();
+        }
+
+        function editCriteria(id) {
+            currentCriteriaId = id;
+            document.getElementById('criteriaModalTitle').textContent = 'Chỉnh sửa tiêu chí';
+            // Load criteria data (simulated)
+            const criteriaData = {
+                1: { name: 'Kiến thức chuyên môn', group: 'Chuyên môn', description: 'Mức độ nắm vững kiến thức chuyên môn cần thiết', weight: 20, scale: '0-4', status: 'active' },
+                2: { name: 'Kỹ năng thực hành', group: 'Chuyên môn', description: 'Khả năng áp dụng kiến thức vào thực tế', weight: 10, scale: '0-4', status: 'active' },
+                3: { name: 'Chủ động học hỏi', group: 'Chuyên môn', description: 'Chủ động cập nhật kiến thức mới', weight: 10, scale: '0-4', status: 'active' },
+                4: { name: 'Chất lượng công việc', group: 'Hiệu quả công việc', description: 'Mức độ hoàn thành công việc đúng yêu cầu', weight: 15, scale: '0-4', status: 'active' },
+                5: { name: 'Năng suất làm việc', group: 'Hiệu quả công việc', description: 'Tốc độ và hiệu quả hoàn thành công việc', weight: 15, scale: '0-4', status: 'active' },
+                6: { name: 'Tinh thần trách nhiệm', group: 'Thái độ', description: 'Mức độ chịu trách nhiệm với công việc', weight: 10, scale: '0-4', status: 'active' },
+                7: { name: 'Hợp tác đồng đội', group: 'Thái độ', description: 'Khả năng phối hợp với đồng nghiệp', weight: 10, scale: '0-4', status: 'active' },
+                8: { name: 'Kỹ năng giao tiếp', group: 'Giao tiếp', description: 'Khả năng giao tiếp hiệu quả', weight: 10, scale: '0-4', status: 'active' }
+            };
+            const data = criteriaData[id];
+            if (data) {
+                document.getElementById('criteriaName').value = data.name;
+                document.getElementById('criteriaGroup').value = data.group;
+                document.getElementById('criteriaDescription').value = data.description;
+                document.getElementById('criteriaWeight').value = data.weight;
+                // Parse scale (e.g. '0-4')
+                if (data.scale && data.scale.includes('-')) {
+                    const [from, to] = data.scale.split('-');
+                    document.getElementById('criteriaScaleFrom').value = from;
+                    document.getElementById('criteriaScaleTo').value = to;
+                } else {
+                    document.getElementById('criteriaScaleFrom').value = 0;
+                    document.getElementById('criteriaScaleTo').value = 4;
+                }
+                document.getElementById('criteriaStatus').value = data.status;
+            }
+            new bootstrap.Modal(document.getElementById('criteriaModal')).show();
+        }
+
+        function saveCriteria() {
+            const form = document.getElementById('criteriaForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const scaleFrom = document.getElementById('criteriaScaleFrom').value;
+            const scaleTo = document.getElementById('criteriaScaleTo').value;
+            const criteriaData = {
+                name: document.getElementById('criteriaName').value,
+                group: document.getElementById('criteriaGroup').value,
+                description: document.getElementById('criteriaDescription').value,
+                weight: document.getElementById('criteriaWeight').value,
+                scale: scaleFrom + '-' + scaleTo,
+                status: document.getElementById('criteriaStatus').value
+            };
+            if (currentCriteriaId) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã cập nhật tiêu chí thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            } else {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã thêm tiêu chí mới thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }
+            bootstrap.Modal.getInstance(document.getElementById('criteriaModal')).hide();
+        }
+
+        function deleteCriteria(id) {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc muốn xóa tiêu chí này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Có',
+                cancelButtonText: 'Không'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Đã xóa tiêu chí thành công',
+                        showConfirmButton: false,
+                        timer: 2000
+                    });
+                }
+            });
+        }
+
+        function openAddGroupModal() {
+            currentGroupId = null;
+            document.getElementById('groupModalTitle').textContent = 'Thêm nhóm tiêu chí mới';
+            document.getElementById('groupForm').reset();
+            new bootstrap.Modal(document.getElementById('groupModal')).show();
+        }
+
+        function editGroup(id, groupSalary, groupBonus) {
+            currentGroupId = id;
+            document.getElementById('groupModalTitle').textContent = 'Chỉnh sửa nhóm tiêu chí';
+            // Load group data (simulated)
+            const groupData = {
+                1: { name: 'Thành quả', description: 'Đánh giá kết quả công việc và đóng góp', icon: 'fas fa-trophy' },
+                2: { name: 'Năng lực', description: 'Đánh giá năng lực chuyên môn, giải quyết vấn đề, phát triển bản thân', icon: 'fas fa-brain' }
+                // Thêm các nhóm khác nếu có
+            };
+            const data = groupData[id];
+            if (data) {
+                document.getElementById('groupName').value = data.name;
+                document.getElementById('groupDescription').value = data.description;
+                // document.getElementById('groupIcon').value = data.icon; // Removed icon field
+            }
+            document.getElementById('groupId').value = id;
+            document.getElementById('editSalary').value = groupSalary;
+            document.getElementById('editBonus').value = groupBonus;
+            new bootstrap.Modal(document.getElementById('groupModal')).show();
+        }
+
+        function saveGroup() {
+            const form = document.getElementById('groupForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            var groupId = document.getElementById('groupId').value;
+            var salary = parseInt(document.getElementById('editSalary').value) || 0;
+            var bonus = parseInt(document.getElementById('editBonus').value) || 0;
+            // Cập nhật badge
+            document.getElementById('salary-group-' + groupId).textContent = salary;
+            document.getElementById('bonus-group-' + groupId).textContent = bonus;
+            // Đóng modal
+            bootstrap.Modal.getInstance(document.getElementById('groupModal')).hide();
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Đã cập nhật nhóm tiêu chí thành công',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
+        function deleteGroup(id) {
+            Swal.fire({
+                title: 'Xác nhận',
+                text: 'Bạn có chắc muốn xóa nhóm tiêu chí này?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Có',
+                cancelButtonText: 'Không'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: 'Đã xóa nhóm tiêu chí thành công',
+                        showConfirmButton: false,
+                        timer: 2000
+                    });
+                }
+            });
+        }
+
+        // Initialize search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchCriteria');
+            const filterSelect = document.getElementById('filterGroup');
+
+            searchInput.addEventListener('input', filterCriteria);
+            filterSelect.addEventListener('change', filterCriteria);
+        });
+
+        function filterCriteria() {
+            const searchTerm = document.getElementById('searchCriteria').value.toLowerCase();
+            const filterValue = document.getElementById('filterGroup').value;
+            const tableRows = document.querySelectorAll('tbody tr');
+
+            tableRows.forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                const group = row.cells[2].textContent;
+
+                const matchesSearch = name.includes(searchTerm);
+                const matchesFilter = !filterValue || group === filterValue;
+
+                row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+            });
+        }
+    </script>
+</body>

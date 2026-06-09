@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRD Evaluation System</title>
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Maitree:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+
+        .left-panel {
+            width: 50%;
+            background-color: #CBDAF7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .left-panel .logo {
+            width: 358px;
+            margin-bottom: 20px;
+        }
+
+        .left-panel h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .left-panel .blue {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .left-panel .illustration {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+        }
+
+        .right-panel {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: white
+        }
+
+        .right-panel h1 {
+            font-size: 70px;
+            margin-bottom: 100px;
+            text-align: center;
+            font-family: 'Maitree', serif;
+            /*   font-family: 'Playfair Display', serif;*/
+            font-weight: 700;
+            color: #1D3557;
+            white-space: pre-line;
+            max-width: 300px;
+        }
+
+        .input-field,
+        .input-field2 {
+            width: 42%;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            font-size: 18px;
+            outline: none;
+            background: transparent;
+            margin-top: 30px;
+        }
+
+        .input-field:hover,
+        .input-field2:hover {
+            background: #e0e0e0;
+        }
+
+        .input-field:focus,
+        .input-field2:focus {
+            border-bottom: 2px solid #1976D2;
+        }
+
+        .input-field::placeholder,
+        .input-field2::placeholder {
+            color: black;
+            opacity: 1;
+        }
+
+        .login-btn {
+            width: 42%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .language-selector {
+            text-align: center;
+            color: #6193B5;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            transform-origin: center;
+            width: 20%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            font-size: 18px;
+            background-color: #E3F2FF;
+            font-weight: bold
+        }
+
+        .language-selector:hover {
+            transform: scale(1.05);
+            border-color: #6193B5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+
+
+        .login-btn {
+            background-color: #007bff;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            margin-bottom: 30px;
+            margin-top: 40px
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+
+
+
+
+        .copyright {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #6193B5;
+        }
+
+
+
+
+        .left-panel,
+        .right-panel {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .input-field:focus,
+        .input-field2:focus {
+            border-color: #1976D2;
+        }
+
+
+        /*@@keyframes windEffect {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(15px); }
+            100% { transform: translateX(0px); }
+        }
+
+        .illustration {
+            animation: windEffect 4s ease-in-out infinite;
+        }
+
+        */
+
+
+        @@media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+
+
+        @@media (max-width: 767px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .left-panel,
+            .right-panel {
+                width: 100%;
+                height: auto;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .left-panel {
+                order: 1;
+                padding-bottom: 20px;
+            }
+
+            .right-panel {
+                order: 2;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background-color: #CBDAF7
+            }
+
+            .left-panel .logo {
+                width: 200px;
+            }
+
+            .left-panel .illustration {
+                max-width: 80%;
+                height: auto;
+            }
+
+            .right-panel h1 {
+                font-size: 32px;
+                margin-bottom: 30px;
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .language-selector {
+                width: 90%;
+                max-width: 350px;
+                font-size: 20px;
+            }
+
+            .input-field,
+            .password-container,
+            .login-btn,
+            .input-field2 {
+                width: 90%;
+                max-width: 350px;
+            }
+
+
+
+
+
+
+
+
+            .login-btn {
+                padding: 12px;
+                font-size: 20px;
+                border-radius: 8px;
+                margin-top: 0px;
+            }
+
+            .copyright {
+                margin-top: 20px;
+                font-size: 18px;
+                color: #6193B5;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="left-panel">
+        <img src="~/img/login.png" alt="Matsuya R&D Logo" class="logo">
+
+        <img src="~/img/right.png" alt="Illustration" class="illustration">
+    </div>
+    <div class="right-panel">
+        <h1>MRD<br>Evaluation<br>System</h1>
+
+        <select class="language-selector">
+            <option>VN - Tiếng Việt</option>
+            <option>EN - English</option>
+            <option> JP - 日本語</option>
+        </select>
+        <input type="text" placeholder="Tài Khoản" class="input-field">
+
+        <input type="password" id="password" placeholder="Mật khẩu" class="input-field2">
+
+
+        <button class="login-btn" onclick="handleLogin()">Đăng nhập</button>
+
+
+        <p class="copyright">&copy; Copyright MATSUYA R&D Corporation.</p>
+    </div>
+
+</body>
+
+</html>
+
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelector(".input-field2").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                handleLogin();
+            }
+        });
+    });
+    function handleLogin() {
+        var username = document.querySelector(".input-field[type='text']").value.trim();
+        var password = document.querySelector(".input-field2[type='password']").value.trim();
+
+        if (username === "" || password === "") {
+            Swal.fire({
+                icon: "warning",
+                title: "Thiếu thông tin!",
+                text: "Vui lòng nhập đầy đủ tài khoản và mật khẩu.",
+                showConfirmButton: true
+            });
+            return;
+        }
+
+        if (username === "5931" && password === "888666") {
+
+            var userData = {
+                name: "Admin",
+                id: "5931",
+                role: "SADMIN",
+                department: "MIC - Matsuya Innovation Center",
+                level: "M1 - Nhân viên",
+                phone: "+84 399 885 787",
+                email: "namnguyen@gmail.com"
+            };
+
+
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("userData", JSON.stringify(userData));
+
+            Swal.fire({
+                icon: "success",
+                title: "Đăng nhập thành công!",
+                text: "Chào mừng bạn!",
+                timer: 2000,
+                showConfirmButton: false
+            }).then(() => {
+                showLoadingAnimation();
+                setTimeout(() => {
+                    window.location.href = "../DGNS/Index";
+                }, 3000);
+            });
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Đăng nhập thất bại!",
+                text: "Tài khoản hoặc mật khẩu không đúng!",
+                showConfirmButton: true
+            });
+        }
+    }
+
+    function showLoadingAnimation() {
+        Swal.fire({
+            title: "Đang tải...",
+            html: '<div id="lottie-container" style="width: 150px; height: 150px; margin: 0 auto;"></div>',
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                var anim = lottie.loadAnimation({
+                    container: document.getElementById('lottie-container'),
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://assets9.lottiefiles.com/packages/lf20_j1adxtyb.json'
+                });
+            }
+        });
+    }
+
+
+
+
+    console.log("User is logged in:", localStorage.getItem("isLoggedIn"));
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var languageSelector = document.querySelector(".language-selector");
+
+        languageSelector.addEventListener("change", function () {
+            languageSelector.classList.add("active");
+            setTimeout(() => languageSelector.classList.remove("active"), 500);
+        });
+
+
+
+        gsap.to(".left-panel", { opacity: 1, y: 0, duration: 1, ease: "power2.out" });
+        gsap.to(".right-panel", { opacity: 1, y: 0, duration: 1.2, delay: 0.3, ease: "power2.out" });
+
+
+
+    });
+
+
+
+</script>

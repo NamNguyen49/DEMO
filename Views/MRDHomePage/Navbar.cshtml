@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-blue: #009CD0;
+            --primary-blue-dark: #1d4ed8;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e5e7eb;
+        }
+
+        .modal-xxl {
+            max-width: 80vw;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            padding-top: 0;
+            min-width: 320px;
+        }
+
+        .top-header {
+            background: #ffffff;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1050;
+            transition: all 0.3s ease;
+        }
+
+
+        .navbar {
+            background: white;
+            width: 100%;
+            transition: top 0.3s ease;
+        }
+
+        .top-header-content {
+            padding: 0 20px;
+            padding-left: 50px;
+            padding-right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 60px;
+        }
+
+        .logo-divider {
+            height: 2px;
+            background: var(--primary-blue);
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 45px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -21px;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background-color: var(--border-color);
+        }
+
+        .contact-item:last-of-type::before {
+            content: none;
+        }
+
+        .contact-item i {
+            color: var(--primary-blue);
+            font-size: 24px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .contact-item-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .contact-item .label {
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .contact-item .value {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .language-selector {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+            min-width: 80px;
+        }
+
+        .language-selector:hover {
+            background: #f3f4f6;
+        }
+
+        .language-selector-header {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .language-selector .flag {
+            width: 24px;
+            height: 19px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .language-selector .language-label {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .language-selector .language-text {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .language-selector .language-text i {
+            font-size: 10px;
+            color: var(--text-light);
+        }
+
+        .main-navbar {
+            background: #ffffff;
+            padding: 0;
+            position: relative;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            transition: transform 0.6s ease;
+        }
+
+        .main-navbar.fixed {
+            position: fixed !important;
+            top: -2px !important;
+            left: 0;
+            right: 0;
+            z-index: 1031;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            animation: slideDownNavbar 0.5s ease forwards;
+        }
+
+        @@keyframes slideDownNavbar {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-content {
+            padding: 0 20px;
+            padding-left: 60px;
+            padding-right: 50px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 15px 0px !important;
+            color: var(--text-dark) !important;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .nav-link::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .nav-link:hover::before,
+        .nav-item.active .nav-link::before {
+            transform: scaleX(1);
+        }
+
+        .nav-link:hover,
+        .nav-item.active .nav-link {
+            color: var(--primary-blue) !important;
+        }
+
+
+        .nav-link i {
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: var(--text-dark);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s;
+        }
+
+        .search-input {
+            position: absolute;
+            right: 0;
+            width: 0;
+            opacity: 0;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 18px;
+            transition: width 0.3s ease, opacity 0.3s;
+        }
+
+        .search-box:hover .search-input,
+        .search-input:focus {
+            width: 250px;
+            opacity: 1;
+        }
+
+        .search-icon:hover {
+            color: var(--primary-blue);
+        }
+
+        .divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border-color);
+        }
+
+        .quote-btn {
+            background: linear-gradient(to left, var(--primary-blue) 0%, var(--primary-blue) 50%, black 50%, black 100%);
+            background-size: 250% 100%;
+            background-position: right bottom;
+            color: #ffffff !important;
+            border: none;
+            padding: 10px 24px !important;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background-position 0.4s ease-in-out;
+        }
+
+        .quote-btn:hover {
+            background-position: left bottom;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .quote-btn i {
+            font-size: 12px;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            padding: 8px 0;
+            margin-top: 0;
+            min-width: 200px;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .mega-parent .mega-dropdown {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+            padding: 10px 0;
+            min-width: 250px;
+            border-bottom: 4px solid var(--primary-blue);
+            position: absolute;
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-item.has-child::after {
+            content: "›";
+            font-size: 14px;
+            color: #999;
+        }
+
+        .dropdown-submenu-content {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            min-width: 240px;
+            background: #fff;
+            border-radius: 4px;
+            padding: 8px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            border-bottom: 4px solid var(--primary-blue);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(5px);
+            transition: all 0.2s ease;
+            z-index: 999;
+        }
+
+        .dropdown-submenu:hover>.dropdown-submenu-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+            font-size: 14px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .main-footer {
+            background-color: #1e2124;
+            color: #ffffff;
+            padding-top: 50px;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo img {
+            height: 110px;
+            margin-left: 0px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #3A3A3A;
+            border-radius: 4px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #007bff;
+            border-color: #007bff;
+            text-decoration: none;
+        }
+
+        .contact-info-list,
+        .quick-links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-info-list li {
+            position: relative;
+            color: #cccccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .contact-info-list i {
+            color: #6B6B6B;
+            margin-right: 10px;
+            width: 15px;
+            text-align: center;
+        }
+
+        .quick-links-list li a {
+            color: #cccccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .quick-links-list li a:hover {
+            text-decoration: underline;
+            color: white
+        }
+
+        .quick-links-list li:hover::before {
+            background-color: white;
+        }
+
+        .quick-links-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .quick-links-list li::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary-blue);
+            margin-right: 10px;
+            vertical-align: middle;
+            transition: all 0.2s linear;
+        }
+
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .newsletter-form .form-control {
+            border-radius: 0;
+            border: none;
+            height: 50px;
+            flex-grow: 1;
+            padding: 0 10px;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .newsletter-form .btn {
+            border-radius: 0;
+            background-color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 0;
+        }
+
+        .newsletter-form .btn i {
+            display: inline-block;
+            transition: transform 0.4s ease;
+            font-size: 18px;
+        }
+
+        .newsletter-form .btn:hover i {
+            animation: slideOutIn 0.4s ease forwards;
+        }
+
+        @@keyframes slideOutIn {
+            0% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            40% {
+                transform: translateX(20px);
+                opacity: 0;
+            }
+
+            41% {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .footer-question a {
+            color: #ccc !important;
+            text-decoration: underline;
+        }
+
+        .footer-question a:hover {
+            color: #ccc !important;
+            text-decoration: none;
+        }
+
+        .footer-question {
+            color: #cccccc;
+        }
+
+        .footer-bottom {
+            background-color: #151719;
+            padding: 15px 0;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        .copyright-text {
+            margin: 0;
+            color: #cccccc;
+        }
+
+        .footer-utility-links a {
+            color: #cccccc;
+            text-decoration: none;
+            margin-left: 15px;
+            position: relative;
+        }
+
+        .footer-utility-links span {
+            color: #cccccc;
+        }
+
+        .footer-utility-links a::before {
+            content: "•";
+            position: absolute;
+            left: -8px;
+            color: #cccccc;
+            font-size: 16px;
+        }
+
+        .footer-utility-links a:first-child::before {
+            content: none;
+        }
+
+        .mobile {
+            display: none;
+        }
+
+        .desktop {
+            display: block;
+        }
+
+        .mobile-dropdown {
+            display: none;
+        }
+
+        .footer-title2 {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @@media (max-width: 450px) {
+            .mobile {
+                display: block;
+            }
+
+            .desktop {
+                display: none;
+            }
+
+            .mobile-top-nav {
+                display: block;
+                position: fixed;
+                top: 0;
+                width: 100%;
+                z-index: 1020;
+                background: #fff;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .mobile-top-nav .container-fluid {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 15px;
+            }
+
+            .menu-toggle-container {
+                position: relative;
+                width: 30px;
+                height: 30px;
+                cursor: pointer;
+                font-size: 24px;
+            }
+
+            .mobile-nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .menu-open-icon,
+            .menu-close-icon {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                transition: opacity 0.3s;
+                color: #333;
+            }
+
+            .menu-open-icon {
+                opacity: 1;
+            }
+
+            .menu-close-icon {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            body.menu-open #openMenuIcon {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            body.menu-open #closeMenuIcon {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .mobile-menu-dropdown {
+                position: fixed;
+                top: 74px;
+                width: 85%;
+                z-index: 1010;
+                background-color: #fff;
+                box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+                display: none;
+                overflow-y: auto;
+                height: calc(100vh - 70px)
+            }
+
+            .mobile-nav-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                border-top: 1px solid #eee;
+            }
+
+            .mobile-nav-item {
+                border-bottom: 1px solid #eee;
+            }
+
+            .mobile-nav-item a {
+                display: block;
+                padding: 20px 58px 20px 20px;
+                color: #333;
+                text-decoration: none;
+                font-weight: 500;
+                white-space: normal;
+                line-height: 1.3;
+                height: auto
+            }
+
+            .mobile-nav-item>a {
+                white-space: normal;
+                line-height: 1.2;
+                height: auto;
+            }
+
+            .mobile-submenu-title {
+                display: block;
+                padding: 10px 5px 7px 20px;
+                color: var(--primary-blue);
+                font-weight: 500;
+                margin-top: 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .mobile-dropdown-menu li a.mobile-submenu-item {
+                font-weight: 400;
+                padding: 10px 20px 10px 40px;
+                white-space: normal;
+                line-height: 1.3;
+                height: auto;
+                font-size: 15px;
+            }
+
+            .mobile-dropdown-menu li a {
+                font-weight: 400;
+            }
+
+            .mobile-nav-item.has-dropdown {
+                position: relative;
+                display: block;
+            }
+
+            .mobile-nav-item>.dropdown-toggle-icon {
+                position: absolute;
+                right: 15px;
+                top: 5px;
+                cursor: pointer;
+                color: black;
+                background-color: #00000014;
+            }
+
+            .dropdown-toggle-icon:before {
+                transition: transform 0.3s ease;
+                transform: rotate(0deg);
+                display: inline-block;
+            }
+
+            .dropdown-toggle-icon.rotated:before {
+                transform: rotate(180deg);
+            }
+
+            .mobile-nav-item.has-dropdown a {
+                flex-grow: 1;
+            }
+
+            .dropdown-toggle-icon {
+                padding: 12px 15px;
+                cursor: pointer;
+                color: #999;
+                transition: transform 0.3s;
+            }
+
+            .mobile-dropdown-menu {
+                display: none;
+                list-style: none;
+                padding: 0;
+                background-color: #f7f7f7;
+                width: 100%;
+                overflow: hidden;
+            }
+
+            .mobile-dropdown-menu li a {
+                display: block;
+                padding: 10px 5px 7px 40px;
+                color: #555;
+            }
+
+            .mobile-quote-action {
+                padding: 15px;
+                border-top: 1px solid #eee;
+            }
+
+            .quote-btn {
+                width: fit-content;
+            }
+
+            .footer-logo img {
+                margin-bottom: 30px;
+            }
+
+            .social-links {
+                margin-bottom: 30px;
+            }
+
+            .contact-info-list,
+            .quick-links-list {
+                margin-bottom: 35px;
+            }
+
+            .footer-title {
+                margin-bottom: 5px;
+                padding-bottom: 10px;
+            }
+
+            .footer-title2 {
+                flex-direction: column;
+            }
+
+            .search-box:hover .search-input,
+            .search-input:focus {
+                width: 150px;
+                opacity: 1;
+            }
+        }
+
+        @@media (max-width: 991px) {
+
+            .top-header-content {
+                padding-left: 20px;
+                padding-right: 20px;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .logo-container img {
+                height: 50px;
+            }
+
+            .contact-info {
+                gap: 25px;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .contact-item::before {
+                right: -13px;
+                height: 80%;
+            }
+
+            .contact-item .label,
+            .contact-item .value {
+                font-size: 14px;
+            }
+
+            .language-selector {
+                display: none;
+            }
+
+            .navbar-content {
+                padding-left: 20px;
+                padding-right: 20px;
+                justify-content: space-between;
+            }
+
+            .navbar-nav {
+                gap: 15px;
+            }
+
+            .nav-link {
+                padding: 12px 0px !important;
+                font-size: 15px;
+            }
+
+            .quote-btn {
+                padding: 8px 18px !important;
+                font-size: 14px;
+                gap: 5px;
+            }
+
+            .search-box:hover .search-input,
+            .search-input:focus {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--DESKTOP VIEW-->
+    <div class="desktop">
+        <!--BUTTON EDIT-->
+        <header class="top-header">
+            <div class="top-header-content">
+                <div class="logo-container"><img src="~/img/logo_mrd1.png" alt="MRD Logo"></div>
+                <button id="editHeaderBtn" class="btn btn-sm btn-warning" style="margin-left: 15px;">
+                    <i class="fas fa-edit"></i> Edit Header
+                </button>
+                <div class="dropdown" style="margin-left: 10px;">
+                    <button class="btn btn-success btn-sm dropdown-toggle" type="button" id="adminDropdownMenuButton"
+                        data-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-cog"></i> SEO Editer
+                    </button>
+
+                    <div class="dropdown-menu" aria-labelledby="adminDropdownMenuButton">
+                        <button class="dropdown-item" type="button" onclick="fnOpenAddSectionModal()">
+                            <i class="fas fa-plus fa-fw"></i> Widget
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" type="button" onclick="fnOpenSeoModal()">
+                            <i class="fas fa-tools fa-fw"></i>SEO
+                        </button>
+                        <div class="dropdown-divider"></div>
+                    </div>
+                </div>
+                <div id="top-header-contact-area"></div>
+            </div>
+        </header>
+        <!--NAVBAR-->
+        <nav class="navbar navbar-expand-lg main-navbar shadow">
+            <div class="navbar-content">
+                <ul class="navbar-nav">
+                    <li class="nav-item active" id="home-nav-desktop">
+                        <a class="nav-link" href="@Url.Action("index", "MRDHomePage")">Home</a>
+                    </li>
+                    <li class="nav-item dropdown" id="about-nav-desktop">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">About Us</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#">President’s Message</a>
+                            <a class="dropdown-item" href="#">Company Overview</a>
+                            <a class="dropdown-item" href="#">Business Operations</a>
+                            <a class="dropdown-item" href="#">Organization Chart</a>
+                            <a class="dropdown-item" href="#">Vision & Mission</a>
+                            <a class="dropdown-item" href="#">Achievements, Certificates & Patents</a>
+                            <a class="dropdown-item" href="#">Company History</a>
+                            <a class="dropdown-item" href="#">Locations</a>
+                            <a class="dropdown-item" href="#">Environmental Initiatives</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown mega-parent" id="services-nav-desktop">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown">Services &
+                            Automatic Machines</a>
+                        <div class="dropdown-menu mega-dropdown">
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item has-child" href="#">Services</a>
+                                <div class="dropdown-menu dropdown-submenu-content">
+                                    <a class="dropdown-item" href="#">OEM Textile Manufacturing</a>
+                                    <a class="dropdown-item" href="#">Comprehensive OEM Manufacturing Services</a>
+                                    <a class="dropdown-item" href="#">Automated Machinery Engineering</a>
+                                    <a class="dropdown-item" href="#">Smart Factory & Management Software</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item has-child" href="#">Automatic Machines</a>
+                                <div class="dropdown-menu dropdown-submenu-content">
+                                    <a class="dropdown-item" href="#">Automatic Sewing Machines</a>
+                                    <a class="dropdown-item" href="#">Automatic Laser Machines</a>
+                                    <a class="dropdown-item" href="#">Other Automatic Machines</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown" id="news-nav-desktop">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">News</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#"> Company News</a>
+                            <a class="dropdown-item" href="#">Industry News</a>
+                        </div>
+                    </li>
+                    <li class="nav-item" id="contacts-nav-desktop">
+                        <a class="nav-link" href="#">Contacts</a>
+                    </li>
+                    <li class="nav-item dropdown mega-parent" id="services-nav-desktop">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown">Explore</a>
+                        <div class="dropdown-menu mega-dropdown">
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item has-child" href="#">Strategic Fields</a>
+                                <div class="dropdown-menu dropdown-submenu-content">
+                                    <a class="dropdown-item" href="#">Medical</a>
+                                    <a class="dropdown-item" href="#">Mobility</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item" href="#"> Careers</a>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item" href="#"> R&D / Technology</a>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item" href="#"> Case Studies</a>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a class="dropdown-item" href="#"> Library</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="navbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </div>
+                    <div class="divider"></div>
+                    <a href="#" class="quote-btn">
+                        GET A QUOTE
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!--MOBILE VIEW-->
+    <div class="mobile">
+        <!--NAV LOGO-->
+        <nav class="mobile-top-nav d-lg-none">
+            <div class="container-fluid">
+                <div class="mobile-logo-container">
+                    <img src="~/img/logo_mrd1.png" alt="MRD Logo Mobile" style="height: 55px;">
+                </div>
+                <div class="mobile-nav-actions">
+                    <i class="fas fa-search search-icon-mobile"></i>
+                    <div class="menu-toggle-container" id="menuToggleContainer">
+                        <i class="fas fa-bars menu-open-icon" id="openMenuIcon"></i>
+                        <i class="fas fa-times menu-close-icon" id="closeMenuIcon"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!--NAVBAR-->
+        <div id="mobileMenuDropdown" class="mobile-menu-dropdown">
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item active" id="home-nav-mobile">
+                    <a href="@Url.Action("index", "MRDHomePage")">Home</a>
+                </li>
+                <li class="mobile-nav-item has-dropdown" id="services-nav-mobile">
+                    <a href="#">About Us</a>
+                    <i class="fas fa-chevron-down dropdown-toggle-icon"></i>
+                    <ul class="mobile-dropdown-menu">
+                        <li><span class="mobile-submenu-title">President’s Message</span></li>
+                        <li><span class="mobile-submenu-title">Company Overview</span></li>
+                        <li><span class="mobile-submenu-title">Business Operations</span></li>
+                        <li><span class="mobile-submenu-title">Organization Chart</span></li>
+                        <li><span class="mobile-submenu-title">Vision & Mission</span></li>
+                        <li><span class="mobile-submenu-title">Achievements, Certificates & Patents</span></li>
+                        <li><span class="mobile-submenu-title">Company History</span></li>
+                        <li><span class="mobile-submenu-title">Locations</span></li>
+                        <li><span class="mobile-submenu-title">Environmental Initiatives</span></li>
+                    </ul>
+                </li>
+                <li class="mobile-nav-item has-dropdown" id="services-nav-mobile">
+                    <a href="#">Services & Automatic Machines</a>
+                    <i class="fas fa-chevron-down dropdown-toggle-icon"></i>
+                    <ul class="mobile-dropdown-menu">
+                        <li><span class="mobile-submenu-title">Services</span></li>
+                        <li><a class="mobile-submenu-item" href="@Url.Action("OemPage", "MRDHomePage")">OEM Textile
+                                Manufacturing</a></li>
+                        <li><a class="mobile-submenu-item"
+                                href="@Url.Action("servicePage", "MRDHomePage")">Comprehensive OEM Manufacturing
+                                Services</a></li>
+                        <li><a class="mobile-submenu-item" href="#">Automated Machinery Engineering</a></li>
+                        <li><a class="mobile-submenu-item" href="#">Smart Factory & Management Software</a></li>
+                        <li><span class="mobile-submenu-title">Automatic Machines</span></li>
+                        <li><a class="mobile-submenu-item" href="#">Automatic Sewing Machines</a></li>
+                        <li><a class="mobile-submenu-item" href="#">Automatic Laser Machines</a></li>
+                        <li><a class="mobile-submenu-item" href="#">Other Automatic Machines</a></li>
+                    </ul>
+                </li>
+                <li class="mobile-nav-item has-dropdown" id="news-nav-mobile">
+                    <a href="#">News</a>
+                    <i class="fas fa-chevron-down dropdown-toggle-icon"></i>
+                    <ul class="mobile-dropdown-menu">
+                        <li><span class="mobile-submenu-title">Company News</span></li>
+                        <li><span class="mobile-submenu-title">Industry News</span></li>
+                    </ul>
+                </li>
+                <li class="mobile-nav-item" id="contacts-nav-mobile"><a href="#">Contacts</a></li>
+                <li class="mobile-nav-item has-dropdown" id="explore-nav-mobile">
+                    <a href="#">Explore</a>
+                    <i class="fas fa-chevron-down dropdown-toggle-icon"></i>
+                    <ul class="mobile-dropdown-menu">
+                        <li><span class="mobile-submenu-title">Strategic Fields</span></li>
+                        <li><a class="mobile-submenu-item" href="#">Medical</a></li>
+                        <li><a class="mobile-submenu-item" href="#">Mobility</a></li>
+                        <li><span class="mobile-submenu-title">Careers</span></li>
+                        <li><span class="mobile-submenu-title">R&D/Technology</span></li>
+                        <li><span class="mobile-submenu-title">Case Studies</span></li>
+                        <li><span class="mobile-submenu-title">Library</span></li>
+                    </ul>
+                </li>
+                <li class="mobile-nav-item mobile-quote-item">
+                    <div class="mobile-quote-action">
+                        <a href="#" class="quote-btn">GET A QUOTE<i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    @* modal edit widget *@
+    <div class="modal fade" id="addSectionModal" tabindex="-1" role="dialog" aria-labelledby="addSectionModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document" id="widgetModalDialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addSectionModalLabel">Management Custom Widgets </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="widgetModalRow">
+                        <div id="widgetListContainer">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0">List Widgets </h5>
+                                <button type="button" class="btn btn-success btn-sm" id="btnAddNewWidget"
+                                    onclick="fnToggleWidgetForm(true)">
+                                    <i class="fas fa-plus"></i> Add Widget
+                                </button>
+                            </div>
+                            <div id="customSectionsListContainer" style="max-height: 500px; overflow-y: auto;">
+                                <table class="table table-sm table-striped table-hover">
+                                    <thead class="thead-dark sticky-top">
+                                        <tr>
+                                            <th style="width: 5%;">ID</th>
+                                            <th style="width: 45%;">Name</th>
+                                            <th style="width: 30%;">Page</th>
+                                            <th style="width: 10%;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customSectionsTableBody">
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted">No Widgets added yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="widgetFormContainer" style="display: none;">
+                            <h5 id="widgetFormTitle">Add New Widget</h5>
+                            <form id="addSectionForm">
+                                <div class="form-group">
+                                    <label for="widgetNameInput">Widget Name :</label>
+                                    <input type="text" class="form-control" id="widgetNameInput"
+                                        placeholder="Example: Promotional Popup">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sectionHtmlInput">HTML/Script Content:</label>
+                                    <textarea class="form-control" id="sectionHtmlInput" rows="10"
+                                        placeholder="Nội dung HTML/Script"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pageSelectInput">Select Applicable Page:</label>
+                                    <select class="form-control" id="pageSelectInput">
+                                        <option value="all">All Pages</option>
+                                        <option value="home">Home</option>
+                                        <option value="service">Service</option>
+                                        <option value="product">Product</option>
+                                        <option value="contact">Contact</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary mt-3" id="saveWidgetButton"
+                                    onclick="fnHandleSaveWidget()">Save Widget</button>
+                                <button type="button" class="btn btn-secondary mt-3" id="cancelWidgetButton"
+                                    onclick="fnToggleWidgetForm(false)">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    <div id="customSectionsContainer"></div>
+
+    @* modal edit navbar *@
+    <div class="modal fade" id="editContactModal" tabindex="-1" role="dialog" aria-labelledby="editContactModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editContactModalLabel">Edit Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editContactForm">
+                        <div class="form-group">
+                            <label for="hotlineValue">Hotline:</label>
+                            <input type="text" class="form-control" id="hotlineValue">
+                        </div>
+                        <div class="form-group">
+                            <label for="emailValue">Email (Customer Service):</label>
+                            <input type="email" class="form-control" id="emailValue">
+                        </div>
+                        <div class="form-group">
+                            <label for="addressValue">Office Address:</label>
+                            <textarea class="form-control" id="addressValue" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnHandleSaveContactChanges()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit SEO *@
+    <div class="modal fade" id="editSeoSettingsModal" tabindex="-1" role="dialog"
+        aria-labelledby="editSeoSettingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document" id="seoModalDialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editSeoSettingsModalLabel">Edit General SEO/OG Settings</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="seoModalRow">
+                        <div id="seoListContainer">
+                            <h5 class="mb-3">Page list</h5>
+                            <div style="max-height: 500px; overflow-y: auto;">
+                                <table class="table table-sm table-striped table-hover">
+                                    <thead class="thead-dark sticky-top">
+                                        <tr>
+                                            <th style="width: 25%;">Page</th>
+                                            <th style="width: 50%;">Meta Title</th>
+                                            <th style="width: 25%;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="seoTableBody">
+                                        <tr></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="seoFormContainer" style="display: none;">
+                            <h5 id="seoFormTitle">Edit page: <span id="currentSeoPage"></span></h5>
+                            <form id="editSeoForm">
+                                <div class="form-group">
+                                    <label for="seoMetaTitleInput">Meta Title:</label>
+                                    <input type="text" class="form-control" id="seoMetaTitleInput" maxlength="60">
+                                </div>
+                                <div class="form-group">
+                                    <label for="seoMetaDescriptionInput">Meta Description:</label>
+                                    <textarea class="form-control" id="seoMetaDescriptionInput" rows="3"
+                                        maxlength="160"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seoCanonicalInput">Canonical Tag:</label>
+                                    <input type="text" class="form-control" id="seoCanonicalInput"
+                                        placeholder="Để trống nếu không cần">
+                                </div>
+                                <div class="form-group">
+                                    <label for="seoIndexSelect">Index / Noindex:</label>
+                                    <select class="form-control" id="seoIndexSelect">
+                                        <option value="index">index</option>
+                                        <option value="noindex">noindex</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seoRedirectSelect">Redirect Type:</label>
+                                    <select class="form-control" id="seoRedirectSelect">
+                                        <option value="" selected>None</option>
+                                        <option value="301">301</option>
+                                        <option value="302">302</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="redirectUrlGroup" style="display: none;">
+                                    <label for="seoRedirectUrlInput">Redirect URL:</label>
+                                    <input type="text" class="form-control" id="seoRedirectUrlInput"
+                                        placeholder="Redirect URL">
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="form-group">
+                                    <label for="seoOgImageHiddenInput">OG Image:</label>
+                                    <div class="custom-file mb-2">
+                                        <input type="file" class="custom-file-input" id="seoOgImageFileInput"
+                                            accept="image/*" onchange="updateOgImageLabel(this)">
+                                        <label class="custom-file-label" for="seoOgImageFileInput"
+                                            id="seoOgImageFileLabel">Select Image</label>
+                                    </div>
+                                    <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                                    <input type="hidden" id="seoOgImageHiddenInput">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="fnToggleSeoForm(false)">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveSeoSettings"
+                        onclick="fnHandleSeoSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+<script>
+    let _headerData = [];
+    let _customSections = [];
+    let _sectionIdCounter = 1;
+    let _pageMapping = {};
+    let _widgetData = [];
+    let _seoData = [];
+    let currentEditPage = null;
+
+    $(document).ready(function () {
+        fnGetHeaderData();
+        $('.nav-link').not('.dropdown-toggle').on('click', function (e) {
+            $('.nav-item').removeClass('active');
+            $(this).closest('.nav-item').addClass('active');
+        });
+
+        if ($(window).width() > 992) {
+            $('.dropdown').hover(
+                function () {
+                    $(this).addClass('show');
+                    $(this).find('.dropdown-menu').addClass('show');
+                },
+                function () {
+                    $(this).removeClass('show');
+                    $(this).find('.dropdown-menu').removeClass('show');
+                }
+            );
+        }
+
+        //navbar desktop
+        const $topHeader = $('.top-header');
+        const $mainNavbar = $('.main-navbar');
+        let fixedTimeout = null;
+
+        const THRESHOLD_SHOW = 150;
+        const THRESHOLD_HIDE = 10;
+
+        $(window).on('scroll', function () {
+            const scrollTop = $(this).scrollTop();
+
+            if (scrollTop > THRESHOLD_SHOW) {
+
+                $topHeader.css({
+                    'opacity': '0',
+                    'height': '0',
+                    'overflow': 'hidden'
+                });
+
+                if ($mainNavbar.hasClass('fixed')) {
+                    clearTimeout(fixedTimeout);
+                    return;
+                }
+
+                clearTimeout(fixedTimeout);
+                fixedTimeout = setTimeout(() => {
+
+                    $mainNavbar.removeClass('fixed');
+                    void $mainNavbar[0].offsetWidth;
+                    $mainNavbar.addClass('fixed');
+                }, 1000);
+
+            } else {
+                clearTimeout(fixedTimeout);
+
+                $topHeader.css({
+                    'opacity': '1',
+                    'height': '',
+                    'overflow': ''
+                });
+
+                if (scrollTop <= THRESHOLD_HIDE && $mainNavbar.hasClass('fixed')) {
+                    $mainNavbar.removeClass('fixed');
+                }
+            }
+        });
+
+        //navbar mobile
+        var $menuDropdown = $('#mobileMenuDropdown');
+        var $body = $('body');
+
+        $('#menuToggleContainer').on('click', function () {
+            $menuDropdown.slideToggle(300, function () {
+                if ($menuDropdown.is(':visible')) {
+                    $body.addClass('menu-open');
+                    // @* $body.addClass('disable-scroll'); *@
+                } else {
+                    $body.removeClass('menu-open');
+                    // @* $body.removeClass('disable-scroll'); *@
+                }
+            });
+        });
+
+        $('.mobile-nav-item.has-dropdown .dropdown-toggle-icon').on('click', function (e) {
+            e.stopPropagation();
+
+            var $toggleIcon = $(this);
+            var $item = $toggleIcon.closest('.mobile-nav-item');
+            var $subMenu = $item.find('.mobile-dropdown-menu');
+
+            $('.mobile-dropdown-menu').not($subMenu).slideUp(300);
+            $('.mobile-nav-item.has-dropdown').not($item).removeClass('open');
+            $('.dropdown-toggle-icon').not($toggleIcon).removeClass('rotated');
+
+            $subMenu.slideToggle(300);
+            $toggleIcon.toggleClass('rotated');
+            $item.toggleClass('open');
+        });
+
+        $('head').append('<style>.disable-scroll { overflow: hidden !important; }</style>');
+
+        $(window).scroll(function () {
+            if ($(window).scrollTop() > 50) {
+                $('.main-navbar').addClass('shadow');
+            } else {
+                $('.main-navbar').removeClass('shadow');
+            }
+        });
+
+        $('a[href^="#"]').on('click', function (event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 150
+                }, 1000);
+            }
+        });
+
+        //dropdown mobile
+        $("#mobile-mic").html($("#why-mic-content").html());
+        $("#mobile-rd").html($("#why-rd-content").html());
+        $("#mobile-sus").html($("#why-sustainability-content").html());
+
+        $(".dropdown-toggle-btn").on("click", function () {
+            const content = $(this).next(".dropdown-content");
+
+            if (content.is(":visible")) {
+                content.slideUp(250);
+            } else {
+                content.slideDown(250);
+            }
+        });
+
+        fnSetupModalHandlers();
+
+        $('#saveCustomSection').off('click').on('click', fnHandleCustomSection);
+
+        $('#seoRedirectSelect').on('change', function () {
+            // Gọi hàm kiểm tra và hiển thị/ẩn
+            fnUpdateRedirectUrlDisplay($(this).val());
+        });
+
+    });
+
+    // -------------------------------------------------------------------------HEADER-------------------------------------------------------------------------
+    function fnGetHeaderData() {
+        var model = {
+            "STATUS_ID": "ACTIVE"
+        }
+        $.ajax({
+            url: '@Url.Action("fnGetHeaderData", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(model),
+            success: function (msg) {
+                if (msg["ErrCode"] == "1") {
+                    _headerData = msg["DataList"]["headerData"];
+                    fnUpdateTopHeader();
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: msg["ErrMsg"]
+                    });
+                }
+            }
+        })
+    }
+    function fnSetupModalHandlers() {
+        $('#editHeaderBtn').on('click', function () {
+            $('#hotlineValue').val(_headerData.contacts[0].value);
+            $('#emailValue').val(_headerData.contacts[1].value);
+            $('#addressValue').val(_headerData.contacts[2].value);
+            $('#editContactModal').modal('show');
+        });
+        $('#saveCustomSection').off('click').on('click', fnHandleCustomSection);
+    }
+    function fnUpdateTopHeader() {
+        const headerData = _headerData;
+
+        const $mainContainer = $('#top-header-contact-area');
+        $mainContainer.empty();
+
+        const $contactInfoWrapper = $('<div>').addClass('contact-info');
+        const contactsIcon = ["fas fa-phone", "fas fa-envelope", "fas fa-home"];
+        const contactsLabel = ["Hotline", "Customer Service", "Office Address"];
+        const contactsStyle = ["transform: rotate(90deg);", "", ""]
+
+        headerData.contacts.forEach((item, index) => {
+            const $contactItem = $('<div>').addClass('contact-item').append(
+                $('<i>').addClass(contactsIcon[index]).attr('style', contactsStyle[index]),
+                $('<div>').addClass('contact-item-content').append(
+                    $('<span>').addClass('label').text(contactsLabel[index]),
+                    $('<span>').addClass('value').text(item.value)
+                )
+            );
+            $contactInfoWrapper.append($contactItem);
+        });
+
+        const $languageSelector = $('<div>').addClass('language-selector').append(
+            $('<div>').addClass('language-selector-header').append(
+                $('<img>').attr({
+                    'src': "https://flagcdn.com/w20/gb.png",
+                    'alt': "English",
+                    'class': 'flag'
+                })
+            ),
+            $('<div>').append(
+                $('<span>').addClass('language-label').text("Language"),
+                $('<span>').addClass('language-text').html(`English <i class="fas fa-chevron-down"></i>`)
+            )
+        );
+        $contactInfoWrapper.append($languageSelector);
+        $mainContainer.append($contactInfoWrapper);
+    }
+    // Edit Header
+    function fnHandleSaveContactChanges() {
+        var headerData = {
+            contacts: [
+                { value: $('#hotlineValue').val() },
+                { value: $('#emailValue').val() },
+                { value: $('#addressValue').val() },
+            ]
+        };
+
+        $.ajax({
+            url: '@Url.Action("fnEditHeader", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(headerData),
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHeaderData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#editContactModal').modal('hide');
+            }
+        })
+    }
+
+
+    // -------------------------------------------------------------------------WIDGET-------------------------------------------------------------------------
+    function fnGetWidgetData() {
+        var model = {
+            "STATUS_ID": "ACTIVE"
+        }
+        $.ajax({
+            url: '@Url.Action("fnGetWidgetData", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(model),
+            success: function (msg) {
+                if (msg["ErrCode"] == "1") {
+                    _widgetData = msg["DataList"]["WidgetsData"];
+                    _pageMapping = msg["DataList"]["PageMapping"];
+                    fnLoadWidgetData();
+                    fnLoadMappingPage();
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: msg["ErrMsg"]
+                    });
+                }
+            }
+        })
+    }
+    function fnLoadMappingPage() {
+        const select = document.getElementById("pageSelectInput");
+        select.innerHTML = "";
+        for (const key in _pageMapping) {
+            if (_pageMapping.hasOwnProperty(key)) {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = _pageMapping[key];
+                select.appendChild(option);
+            }
+        }
+    }
+    function fnLoadWidgetData() {
+        const $tbody = $('#customSectionsTableBody');
+        $tbody.empty();
+        if (_widgetData.length === 0) {
+            $tbody.append(`
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Chưa có Widget nào được thêm.</td>
+                </tr>
+            `);
+            return;
+        }
+
+        _widgetData.forEach((widget, index) => {
+            const pageName = _pageMapping[widget.page] || widget.page;
+            const isAllPages = widget.page === 'all';
+            var countWidget = index + 1;
+            const row = `
+                <tr>
+                    <td>${countWidget}</td>
+                    <td>${widget.name}</td>
+                    <td><span class="badge badge-${isAllPages ? 'primary' : 'secondary'}">${pageName}</span></td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="fnDeleteWidget(${countWidget})">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </td>
+                </tr>
+            `;
+            $tbody.append(row);
+        });
+    }
+    function fnOpenAddSectionModal() {
+        fnGetWidgetData();
+        fnToggleWidgetForm(false);
+        $('#addSectionModal').modal('show');
+    }
+    function fnHandleCustomSection() {
+        const rawContent = $('#sectionHtmlInput').val().trim();
+
+        const selectedPages = [];
+        $('.section-target-checkbox:checked').each(function () {
+            selectedPages.push($(this).val());
+        });
+
+        if (!rawContent) {
+            alert('Lỗi: Vui lòng nhập nội dung cho Section.');
+            return;
+        }
+
+        if (selectedPages.length === 0) {
+            alert('Lỗi: Vui lòng chọn ít nhất một trang áp dụng.');
+            return;
+        }
+
+        const isCurrentPageSelected = selectedPages.includes('current');
+
+        if (isCurrentPageSelected) {
+            const $tempContainer = $('<div>').html(rawContent);
+            const $elementsToInsert = $tempContainer.contents();
+
+            if ($elementsToInsert.length > 0) {
+                try {
+                    $elementsToInsert.each(function () {
+                        $('body').append(this);
+                    });
+                    alert('Thành công! Section đã được nhúng vào trang hiện tại.');
+                } catch (e) {
+                    console.error("Lỗi khi nhúng nội dung tùy chỉnh:", e);
+                    alert('Lỗi Nhúng: Có lỗi xảy ra khi nhúng nội dung. Vui lòng kiểm tra cú pháp.');
+                    return;
+                }
+            }
+        } else {
+            console.log("Section Data Captured - Target Pages:", selectedPages, "Content:", rawContent);
+            alert(`Thành công! Section HTML và các trang áp dụng (${selectedPages.join(', ')}) đã được ghi nhận TẠM THỜI.`);
+        }
+
+        $('#addSectionModal').modal('hide');
+
+        $('#sectionHtmlInput').val('');
+        $('.section-target-checkbox').prop('checked', false);
+        $('#pageMultiSelect').html('Chọn trang... <span class="caret"></span>');
+    }
+    function fnToggleWidgetForm(show = true) {
+        const $modalDialog = $('#widgetModalDialog');
+        const $modalRow = $('#widgetModalRow');
+        const $listContainer = $('#widgetListContainer');
+        const $formContainer = $('#widgetFormContainer');
+
+        if (show) {
+            $modalDialog.removeClass('modal-lg').addClass('modal-xxl');
+            $modalRow.addClass('d-flex');
+            $listContainer.css('width', '60%');
+            $formContainer.css('display', 'block')
+                .css('width', '40%')
+                .css('padding-left', '15px');
+            $('#widgetFormTitle').text('Thêm Widget Mới');
+            $('#addSectionForm')[0].reset();
+        } else {
+            $modalDialog.removeClass('modal-xxl').addClass('modal-lg');
+            $modalRow.removeClass('d-flex');
+            $listContainer.css('width', '100%');
+            $formContainer.css('display', 'none')
+                .css('width', 'auto')
+                .css('padding-left', '0');
+            $('#addSectionForm')[0].reset();
+        }
+    }
+    // Edit Widget
+    function fnDeleteWidget(id) {
+        var widgetIndex = id - 1;
+        var widgetDelete = _widgetData[widgetIndex];
+        const widgetData = {
+            name: widgetDelete.name,
+            desc: widgetDelete.desc,
+            page: widgetDelete.page,
+            action: "delete"
+        }
+        fnSaveWidget(widgetData);
+    }
+    function fnHandleSaveWidget() {
+        const name = $('#widgetNameInput').val().trim();
+        const htmlContent = $('#sectionHtmlInput').val().trim();
+        const page = $('#pageSelectInput').val();
+        const desc = htmlContent;
+        if (!name || !desc || !page) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Warning!',
+                text: 'Please enter all information.',
+                timer: 3000,
+                showConfirmButton: false
+            });
+            return;
+        }
+
+        const widgetData = {
+            name: name,
+            desc: desc,
+            page: page,
+            action: "add"
+        };
+
+        fnSaveWidget(widgetData);
+    }
+    function fnSaveWidget(widgetData) {
+        $.ajax({
+            url: '@Url.Action("fnEditWidget", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(widgetData),
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#addSectionModal').modal('hide');
+            }
+        })
+    }
+
+
+    // --------------------------------------------------------------------------SEO---------------------------------------------------------------------------
+    function fnGetMetaData() {
+        var model = {
+            "STATUS_ID": "ACTIVE"
+        }
+        $.ajax({
+            url: '@Url.Action("fnGetMetaData", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(model),
+            success: function (msg) {
+                if (msg["ErrCode"] == "1") {
+                    _seoData = msg["DataList"]["MetaData"];
+                    fnLoadSeoData();
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: msg["ErrMsg"]
+                    });
+                }
+            }
+        })
+    }
+    function fnOpenSeoModal() {
+        fnToggleSeoForm(false);
+        fnGetMetaData();
+        $('#editSeoSettingsModal').modal('show');
+    }
+    function fnLoadSeoData() {
+        const $tbody = $('#seoTableBody');
+        $tbody.empty();
+
+        _seoData.forEach((meta, index) => {
+            const displayId = index + 1;
+            const row = `
+                <tr>
+                    <td>${displayId}</td>
+                    <td>${meta.Page.toUpperCase()}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="fnToggleSeoForm(true, '${meta.Page}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </td>
+                </tr>
+            `;
+            $tbody.append(row);
+        });
+    }
+    function fnToggleSeoForm(show = true, pageKey = null) {
+        const $modalDialog = $('#seoModalDialog');
+        const $modalRow = $('#seoModalRow');
+        const $listContainer = $('#seoListContainer');
+        const $formContainer = $('#seoFormContainer');
+
+        if (show && pageKey) {
+
+            currentEditPage = pageKey;
+            const data = _seoData.find(d => d.Page === pageKey);
+
+            $modalDialog.removeClass('modal-lg').addClass('modal-xxl');
+
+            $modalRow.addClass('d-flex');
+
+            $listContainer.css('width', '40%');
+            $formContainer.css('display', 'block').css('width', '60%').css('padding-left', '15px');
+
+            $('#currentSeoPage').text(data.Page.toUpperCase());
+            $('#seoMetaTitleInput').val(data.Title);
+            $('#seoMetaDescriptionInput').val(data.Desc);
+            $('#seoOgImageHiddenInput').val(data.Image);
+            if (data.Image) {
+                $('#currentOgImageUrl').text(`URL hiện tại: ${data.Image}`);
+                $('#currentOgImageDisplay').show();
+            } else {
+                $('#currentOgImageUrl').text('');
+                $('#currentOgImageDisplay').hide();
+            }
+            $('#seoCanonicalInput').val(data.Canonical);
+            $('#seoIndexSelect').val(data.Index);
+            $('#seoRedirectSelect').val(data.Redirect);
+            $('#seoRedirectUrlInput').val(data.RedirectUrl);
+            $('#seoOgImageFileInput').val('');
+            $('#seoOgImageFileLabel').text('Chọn ảnh...');
+            fnUpdateRedirectUrlDisplay(data.Redirect);
+
+        } else {
+
+            $modalDialog.removeClass('modal-xxl').addClass('modal-lg');
+
+            $modalRow.removeClass('d-flex');
+
+            $listContainer.css('width', '100%');
+            $formContainer.css('display', 'none').css('width', 'auto').css('padding-left', '0');
+            currentEditPage = null;
+            $('#editSeoForm')[0].reset();
+            fnClearOgImage();
+        }
+    }
+    function fnUpdateRedirectUrlDisplay(redirectType) {
+        if (redirectType === '301' || redirectType === '302') {
+            $('#redirectUrlGroup').show();
+        } else {
+            $('#redirectUrlGroup').hide();
+            $('#seoRedirectUrlInput').val('');
+        }
+    }
+    function updateOgImageLabel(input) {
+        const $label = $('#seoOgImageFileLabel');
+        if (input.files.length > 0) {
+            $label.text(input.files[0].name);
+            $('#seoOgImageHiddenInput').val(input.files[0].name);
+
+        } else {
+            $label.text('Chọn ảnh...');
+            $('#seoOgImageHiddenInput').val('');
+        }
+    }
+    function fnClearOgImage() {
+        $('#seoOgImageFileInput').val('');
+        $('#seoOgImageFileLabel').text('Chọn ảnh...');
+        $('#seoOgImageHiddenInput').val('');
+
+        $('#currentOgImageDisplay').hide();
+    }
+    // Edit SEO
+    function fnHandleSeoSave() {
+        var formData = new FormData();
+        if (!currentEditPage) {
+            Swal.fire({
+                icon: "error",
+                title: "Cannot file the editing page!",
+            });
+            return;
+        }
+        const redirectType = $('#seoRedirectSelect').val();
+        const redirectUrl = $('#seoRedirectUrlInput').val().trim();
+
+        if ((redirectType === '301' || redirectType === '302') && !redirectUrl) {
+            Swal.fire({
+                icon: "error",
+                title: "Please enter the URL for redirecting!",
+            });
+            return;
+        }
+
+        const fileInput = $(`#seoOgImageFileInput`)[0];
+        const oldImageName = $(`#seoOgImageHiddenInput`).val()?.trim() || "";;
+
+        if ((!oldImageName || oldImageName.trim() === "") && (!fileInput || fileInput.files.length === 0)) {
+            Swal.fire({
+                icon: "error",
+                title: "No image",
+            });
+            return false;
+        }
+
+        let finalImageName = oldImageName;
+
+        if (fileInput && fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+            const newFileName = `${generateGuidNoDash()}${extension}`;
+
+            finalImageName = newFileName;
+            formData.append("images", file, newFileName);
+        }
+
+        let seoDataCaptured = {
+            page: currentEditPage,
+            title: $('#seoMetaTitleInput').val().trim(),
+            desc: $('#seoMetaDescriptionInput').val().trim(),
+            image: finalImageName,
+            canonical: $('#seoCanonicalInput').val().trim(),
+            index: $('#seoIndexSelect').val(),
+            redirect: redirectType,
+            redirectUrl: (redirectType === '301' || redirectType === '302') ? redirectUrl : ""
+        };
+
+        formData.append("metaStr", JSON.stringify(seoDataCaptured));
+        $.ajax({
+            url: '@Url.Action("fnEditMeta", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#editSeoSettingsModal').modal('hide');
+            }
+        })
+    }
+</script>

@@ -1,0 +1,1100 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRD Evaluation System</title>
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="../js/auth.js"></script>
+
+    <style>
+        .menu {
+            background-color: white;
+            padding: 10px 80px;
+            margin: 0;
+            margin-bottom: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+        .menu .container {
+            display: flex;
+            align-items: center;
+        }
+
+        d.flex {
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+        menu .navbar-brand img {
+            height: 50px;
+        }
+
+        /* Thanh điều hướng */
+        ul.nav {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            padding-left: 250px;
+        }
+
+        ul.nav li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        ul.nav li a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        ul.nav li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+
+        ul.nav.d-md-flex {
+            display: none;
+        }
+
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            position: absolute;
+            right: 20px;
+        }
+
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .nav-item:hover {
+            background-color: #18171780;
+            border-radius: 4px;
+        }
+
+
+        /* Dropdown */
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none;
+        }
+
+
+        ul.nav li.dropdown:hover>a {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ul.nav li.dropdown ul {
+            display: none;
+            position: absolute;
+            background-color: white;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul.nav li.dropdown:hover ul {
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li {
+            display: block;
+            padding: 10px;
+        }
+
+        ul.nav li.dropdown ul li a {
+            color: black;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li a:hover {
+            background-color: #f1f1f1;
+        }
+
+
+
+
+
+        body {
+            background: url('background.jpg') no-repeat center center;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .evaluation-form {
+            background: white;
+            border-radius: 10px;
+            box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+            width: 30%;
+            max-height: 430px;
+        }
+
+        .evaluation-form h2 {
+            text-align: start;
+            margin: 20px;
+        }
+
+
+        .evaluation-form label,
+        .evaluation-form select,
+        .evaluation-form input {
+            display: block;
+            width: 80%;
+            margin: 1px 30px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .button-container {
+            display: flex;
+
+        }
+
+        .create-btn {
+            width: 33%;
+            padding: 10px;
+            color: #ffffff;
+            border: 1px solid #1565c0;
+            cursor: pointer;
+            background: #1565c0;
+            border-radius: 10px;
+            margin-top: 15px;
+            margin-left: 30px;
+            height: 50px;
+            font-size: 18px
+        }
+
+        .loading {
+            position: relative;
+            color: white;
+        }
+
+        .loading::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+
+
+        .search-btn {
+            width: 30%;
+            padding: 10px;
+            background: #ffffff;
+            color: #007BFF;
+            border: 1px solid #007BFF;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-left: 46px;
+            margin-bottom: 10px;
+            margin-top: 15px;
+            height: 50px;
+            font-size: 18px
+        }
+
+        .search-btn:hover {}
+
+        .processing-list,
+        .all-list {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            width: 700px;
+            box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .processing-list h2,
+        .all-list h2 {
+            text-align: center;
+        }
+
+        .table-header {
+            display: flex;
+            gap: 5px;
+        }
+
+        .table-header div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-header label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+
+        .table-header input {
+            width: 80%;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .date {
+            margin-right: 10px;
+
+        }
+
+        .table-header input#time {
+            width: 135px;
+            font-size: 16px;
+            height: 28px
+        }
+
+
+        .table-row {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            font-size: 18px;
+
+        }
+
+        .table-row .ten {
+            min-width: 156px;
+        }
+
+        .table-row .capbac {
+            min-width: 121px;
+        }
+
+        .table-row .thoigian {
+            min-width: 100px;
+        }
+
+        .table-row a:hover {
+            text-decoration: none;
+        }
+
+        .table-row {
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* Khi hover, hàng phóng to và thay đổi màu */
+        .table-row:hover {
+            transform: scale(1.02);
+            background-color: #f0f0f0;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ánh sáng chạy ngang */
+        .table-row::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: skewX(-30deg);
+        }
+
+        .table-row:hover::after {
+            left: 100%;
+            animation: shine 0.5s ease-out;
+        }
+
+        /* Trượt nhẹ nội dung */
+        .table-row span {
+
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .table-row:hover span {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        /* Hiệu ứng ánh sáng */
+        @@keyframes shine {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status.processing {
+            background: green;
+            color: white;
+        }
+
+        .status.processing1 {
+            color: #df1010ad;
+            background: green;
+        }
+
+        .status.complete {
+            background: linear-gradient(to right, #FFD700 90%, #FFA500 30%);
+            color: white;
+        }
+
+        .status.complete1 {
+            color: #007AFF;
+        }
+
+        .evaluation-form select {
+            color: #337ab7;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            display: table;
+            background-color: white;
+            margin: 0 auto;
+            padding: 5px 15px;
+            border-radius: 5px;
+            opacity: 0.8;
+        }
+
+        input:focus {
+            border-color: #337ab7;
+            box-shadow: 0 0 5px #337ab7;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #337ab7;
+            box-shadow: 0 0 5px #337ab7;
+            outline: none;
+        }
+
+        #time1 {
+            border: 1px solid black;
+        }
+
+        .date input {
+            color: #337ab7;
+        }
+
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        .all,
+        .container,
+        .left-column,
+        .processing-list,
+        .all-list {
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        button,
+        .search-btn {
+            transition: all 0.3s ease-in-out;
+            transform: scale(1);
+        }
+
+        button:hover,
+        .search-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+
+        @@media (max-width: 767px) {
+
+            menu {
+                padding: 10px;
+            }
+
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            ul.nav {
+                flex-direction: column;
+                padding-left: 0;
+                align-items: center;
+            }
+
+            ul.nav li {
+                margin: 10px 0;
+            }
+
+            .navbar-toggler {
+                display: block;
+                position: absolute;
+                right: 15px;
+            }
+
+            /* Form đánh giá */
+            .evaluation-form {
+                width: 100%;
+                max-width: 90%;
+                padding: 20px;
+                max-height: 461px
+            }
+
+            .evaluation-form label,
+            .evaluation-form select,
+            .evaluation-form input {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .button-container button {
+                padding: 12px;
+                font-size: 16px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                transition: 0.3s;
+            }
+
+            .search-btn {
+                width: 33%;
+                margin: 15px 0;
+
+            }
+
+            .create-btn {
+                width: 33%;
+                margin: 10px 0;
+                margin-right: 40px;
+
+            }
+
+            /* Danh sách đánh giá */
+            .processing-list,
+            .all-list {
+                width: 100%;
+                max-width: 90%;
+                padding: 15px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .table-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+
+            /* Điều chỉnh dropdown trên mobile */
+            .dropdown-menu {
+                width: 100%;
+                text-align: center;
+            }
+
+            .navbar-collapse {
+                position: absolute;
+                top: 120px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+
+            .navbar-nav {
+                display: block;
+                width: 100%;
+                padding: 0;
+                margin-top: 0;
+            }
+
+            .navbar-nav li {
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+                text-align: center;
+            }
+
+            .navbar-nav li:last-child {
+                border-bottom: none;
+            }
+
+            .navbar-nav li a {
+                color: black;
+                padding: 10px 0;
+                font-size: 16px;
+                display: block;
+            }
+
+            .navbar-nav li a:hover {
+                background-color: rgba(0, 0, 0, 0.1);
+            }
+
+            .d-flex {
+                margin-top: 15px;
+                margin-left: 7px;
+            }
+
+            .date label,
+            .date input {
+                margin-left: 27px
+            }
+
+
+        }
+    </style>
+</head>
+
+<body style="background: url('@Url.Content("~/img/background5.jpg")') no-repeat center center;
+        background-size: 100%;
+        backdrop-filter: blur(5px);">
+
+    <nav class="menu">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a href="../DGNS/Index"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px;"></a>
+
+            <!-- Thanh điều hướng -->
+            <ul class="nav d-none d-md-flex ">
+                <li class="nav-item">
+                    <a class="nav-link" href="../DGNS/Index">
+                        <i class="fas fa-file-signature"></i> Tổng quan
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cog"></i> Cài đặt
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown1">
+                        <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung
+                            đánh giá </a>
+                        <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm
+                            luồng đánh giá </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span id="user-info"></span>
+
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown3">
+                        <a class="dropdown-item" href="../DGNS/Thongtin">
+                            <i class="fas fa-address-card"></i>Thông tin người dùng
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp
+                        </a>
+                        <a class="dropdown-item" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+                        <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"
+                                style="width: 25px;height: 25px;"> VN -Tiếng Việt </a>
+                        <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                        <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- menu mobile -->
+
+            <button class="navbar-toggler d-md-none " type="button" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars ml-2"></i>
+            </button>
+
+
+
+            <!-- Menu mobile -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-md-none">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../DGNS/Index">
+                            <i class="fas fa-file-signature"></i> Tổng quan
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobile" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-cog"></i> Cài đặt
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobile">
+                            <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp
+                                bậc </a>
+                            <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung
+                                đánh giá </a>
+                            <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i>
+                                Nhóm luồng đánh giá </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2Mobile" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="user-info-mobile"></span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdown3Mobile">
+                            <a class="dropdown-item" href="../DGNS/Thongtin">
+                                <i class="fas fa-address-card"></i>Thông tin người dùng
+                            </a>
+                            <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp
+                            </a>
+                            <a class="dropdown-item" href="#"> <i class="fas fa-sign-out-alt"></i>Đăng xuất </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobileLang" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobileLang">
+                            <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"> VN -Tiếng Việt </a>
+                            <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                            <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+    <div class="all">
+
+
+        <div class="container">
+            <!-- Form đánh giá -->
+            <section class="evaluation-form">
+                <h2>ĐÁNH GIÁ</h2>
+                <label for="department">Bộ phận:</label>
+                <select id="department">
+                    <option>Chọn bộ phận</option>
+                </select>
+
+                <label for="group">Nhóm:</label>
+                <select id="group">
+                    <option>Chọn nhóm</option>
+                </select>
+
+                <div class="date1">
+                    <label for="time-all">Thời gian:</label>
+                    <input type="month" id="time1">
+                </div>
+                <div class="button-container">
+
+                    <button class="create-btn btn btn-primary d-flex align-items-center justify-content-center"
+                        onclick="handleLoading(this)">
+                        <span class="button-text">Tạo mới</span>
+                    </button>
+
+
+
+
+
+
+
+
+
+                    <button class="search-btn"><i class="fas fa-search"></i> Tìm</button>
+                </div>
+
+            </section>
+            <div class="left-column">
+                <!-- Danh sách đang xử lý -->
+                <section class="processing-list">
+                    <h2>DANH SÁCH ĐANG XỬ LÝ</h2>
+                    <div class="table-header">
+                        <div>
+                            <label for="name-all">Tên:</label>
+                            <input type="text" id="name-all">
+                        </div>
+                        <div class="date" style="margin-left: -25px ; margin-right:25px ">
+                            <label for="time-all">Thời gian:</label>
+                            <input type="month" id="time">
+                        </div>
+                        <div>
+                            <label for="rank-all">Cấp bậc:</label>
+                            <input type="text" id="rank-all">
+                        </div>
+                    </div>
+
+                    <div class="table-body"></div>
+                </section>
+
+                <!-- Tất cả danh sách -->
+                <section class="all-list">
+                    <h2>TẤT CẢ DANH SÁCH</h2>
+
+                    <div class="table-header">
+                        <div>
+                            <label for="name-all">Tên:</label>
+                            <input type="text" id="name-all">
+                        </div>
+                        <div class="date" style="margin-left: -25px ; margin-right:25px ">
+                            <label for="time-all">Thời gian:</label>
+                            <input type="month" id="time">
+                        </div>
+                        <div>
+                            <label for="rank-all">Cấp bậc:</label>
+                            <input type="text" id="rank-all">
+                        </div>
+                    </div>
+
+                    <div id="list-container"></div>
+
+                </section>
+            </div>
+
+
+        </div>
+        <footer>
+            © Copyright MATSUYA R&D Corporation.
+        </footer>
+    </div>
+
+
+
+
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+            if (isLoggedIn !== "true") {
+                console.warn("Người dùng chưa đăng nhập! Chuyển về trang login...");
+                window.location.href = "../DGNS/login";
+            } else {
+                var userData = JSON.parse(localStorage.getItem("userData"));
+
+                if (userData) {
+                    console.log("Dữ liệu user:", userData);
+
+                    var userInfoElements = document.querySelectorAll("#user-info, #user-info-mobile");
+
+                    if (userInfoElements.length > 0) {
+                        userInfoElements.forEach(function (element) {
+                            element.innerText = userData.name;
+                        });
+                    } else {
+                        console.warn("Không tìm thấy phần tử #user-info hoặc #user-info-mobile trên trang.");
+                    }
+                } else {
+                    console.warn("Dữ liệu user không tồn tại trong localStorage. Đăng xuất...");
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("userData");
+                    window.location.href = "../DGNS/login";
+                }
+            }
+
+
+            var logoutBtn = document.getElementById("logout-btn");
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    console.log("Nút đăng xuất được nhấn!");
+                    handleLogout();
+                });
+            } else {
+                console.error("Không tìm thấy nút #logout-btn trong DOM!");
+            }
+        });
+
+        $(document).ready(function () {
+            var x = [
+                {
+                    ten: "Hoàng Minh Trung",
+                    thoigian: "03/2025",
+                    capbac: "G1 - Nhân viên",
+                    status: "Đang xử lý",
+                    progress: "2/4"
+                },
+                {
+                    ten: "Nguyễn Văn A",
+                    thoigian: "04/2025",
+                    capbac: "G2 - Quản lý",
+                    status: "Đang xử lý",
+                    progress: "3/4"
+                },
+                {
+                    ten: "Nguyễn Văn B",
+                    thoigian: "04/2025",
+                    capbac: "G2 - Quản lý",
+                    status: "Đang xử lý",
+                    progress: "1/4"
+                }
+            ];
+
+            var tableContainer = $(".table-body");
+
+
+            tableContainer.empty();
+
+
+            x.forEach(item => {
+                var newRow = `
+                <div class="table-row">
+                    <span class="ten">${item.ten}</span>
+                    <span class="thoigian">${item.thoigian}</span>
+                    <span class="capbac">${item.capbac}</span>
+                    <a href="../DGNS/DGNS">
+                        <span class="status processing">${item.status} <span  style="color: #df1010ad; class="processing1">${item.progress}</span></span>
+                    </a>
+                </div>
+            `;
+                tableContainer.append(newRow);
+            });
+        });
+
+        var y = [
+            {
+                ten: "Hoàng Minh Trung",
+                thoigian: "03/2025",
+                capbac: "G1 - Nhân viên",
+                status: "Đang xử lý",
+                progress: "2/4"
+            },
+            {
+                ten: "Nguyễn Văn A",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý ",
+                progress: "3/4"
+            },
+            {
+                ten: "Nguyễn Văn B",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý ",
+                progress: "1/4"
+            },
+            {
+                ten: "Phuong Tung",
+                thoigian: "01/2025",
+                capbac: "G1 - Trưởng nhóm",
+                status: "Hoàn thành",
+                progress: "4/4"
+            },
+            {
+                ten: "Admin",
+                thoigian: "01/2025",
+                capbac: "G1 - Trưởng nhóm",
+                status: "Hoàn thành",
+                progress: "4/4"
+            },
+        ];
+
+
+        y.sort((a, b) => (a.progress === "4/4" ? 1 : -1));
+
+
+        var listContainer = document.querySelector(".all-list");
+
+
+
+
+        y.forEach(item => {
+            let rowHTML = `
+            <div class="table-row">
+                <span class="ten">${item.ten}</span>
+                <span class="thoigian">${item.thoigian}</span>
+                <span class="capbac">${item.capbac}</span>
+                <a href="../DGNS/DGNS">
+                    <span class="status ${item.progress === "4/4" ? "complete" : "processing"}">
+                        ${item.status} <span class="status ${item.progress === "4/4" ? "complete1" : "processing1"}" style="color: #df1010ad;">${item.progress}</span>
+                    </span>
+                </a>
+            </div>
+        `;
+            listContainer.innerHTML += rowHTML;
+        });
+
+
+
+        $(document).ready(function () {
+            $(document).click(function (event) {
+                if (!$(event.target).closest('.dropdown').length) {
+                    $('.dropdown-menu').removeClass('show');
+                }
+            });
+
+            $('.dropdown-toggle').click(function (event) {
+                event.stopPropagation();
+
+                $('.dropdown-menu').not($(this).next()).removeClass('show');
+
+                $(this).next('.dropdown-menu').toggleClass('show');
+            });
+        });
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            var menu = document.getElementById('navbarNav');
+            if (menu.classList.contains('collapse')) {
+                menu.classList.remove('collapse');
+                menu.classList.add('show');
+            } else {
+                menu.classList.remove('show');
+                menu.classList.add('collapse');
+            }
+        });
+
+
+        $('.d-flex').click(function () {
+            $(this).next('.table').toggleClass('show');
+        });
+
+        function showToast(message, type = "success") {
+            Swal.fire({
+                toast: true,
+                position: "bottom-end",
+                icon: type,
+                title: message,
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: "#fff",
+                color: "#333",
+                didOpen: (toast) => {
+                    toast.addEventListener("mouseenter", Swal.stopTimer);
+                    toast.addEventListener("mouseleave", Swal.resumeTimer);
+                }
+            });
+        }
+
+        function handleLoading(button) {
+            let buttonText = button.querySelector(".button-text");
+            let loadingText = "Loading...";
+            let index = 0;
+
+            button.classList.add("loading");
+            button.disabled = true;
+            buttonText.textContent = "";
+
+            let interval = setInterval(() => {
+                if (index < loadingText.length) {
+                    buttonText.textContent += loadingText[index];
+                    index++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        buttonText.textContent = "Tạo mới";
+                        button.classList.remove("loading");
+                        button.disabled = false;
+
+                        // Hiển thị Toast bằng SweetAlert2
+                        showToast("Tạo mới thành công!", "success");
+
+                        // Chuyển trang sau 3 giây
+                        setTimeout(() => {
+                            window.location.href = "../DGNS/Taomoi";
+                        }, 3000);
+                    }, 500);
+                }
+            }, 200);
+        }
+
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>

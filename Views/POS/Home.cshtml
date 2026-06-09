@@ -1,0 +1,4233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS_Staff</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #1A72DD;
+            --secondary-color: #f0f0f0;
+            --text-color: #333;
+            --light-text-color: #666;
+            --white: #fff;
+            --border-color: #e0e0e0;
+            --star-color: #facc15;
+            --red-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+        .sidebar {
+            width: 250px;
+            background-color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            transition: width 0.3s ease, padding 0.3s ease;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+        .sidebar .logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            margin: 0 auto 30px;
+            transition: margin 0.3s ease;
+        }
+
+        .sidebar.collapsed .logo {
+             margin: 0 auto 30px;
+        }
+         .sidebar .logo-text {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+       .sidebar .logo-group {
+            display: flex;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        .sidebar.collapsed .logo-group {
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+            overflow: hidden;
+        }
+        .sidebar .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+         .sidebar .logo-details {
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .sidebar .logo-details .title {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+
+
+
+
+       .sidebar .logo-details .subtitle {
+            font-size: 13px;
+            color: var(--light-text-color);
+        }
+
+
+        .sidebar .menu-section-title {
+            font-size: 12px;
+            color: var(--light-text-color);
+            padding: 10px 20px;
+
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar.collapsed .menu-section-title {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sidebar .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar .nav-list li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar .nav-list li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0 10px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar .nav-list li a:hover,
+        .sidebar .nav-list li a.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .sidebar .nav-list li a .icon {
+            font-size: 22px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar.collapsed .nav-list li a .icon {
+            margin-right: 0;
+        }
+
+        .sidebar .nav-list li a .text {
+            opacity: 1;
+            transition: opacity 0.3s ease, margin-left 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar.collapsed .nav-list li a .text {
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+        }
+
+
+        .sidebar .menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: transparent;
+            color: var(--light-text-color);
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar .menu-toggle:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+         .sidebar .menu-toggle .icon {
+            font-size: 24px;
+        }
+
+        .sidebar .menu-toggle .text {
+            display: none;
+        }
+
+        .sidebar.collapsed .logo-text {
+            justify-content: center;
+            padding: 0;
+        }
+
+        .sidebar.collapsed .menu-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+        .sidebar.collapsed .menu-toggle:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .sidebar .menu-toggle-item {
+            margin-top: auto;
+        }
+
+        .sidebar .menu-toggle-item a {
+            justify-content: center;
+            background-color: transparent !important;
+            color: var(--light-text-color) !important;
+            border-top: 1px solid var(--border-color);
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .sidebar.collapsed .menu-toggle-item a {
+            padding: 12px 0;
+        }
+
+        .sidebar .menu-toggle-item a:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .sidebar .menu-toggle-item a .text {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-list li a {
+            justify-content: center;
+            padding: 12px 0;
+            margin: 0 15px;
+        }
+         .sidebar.collapsed .nav-list li a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            margin-left: 10px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.shifted {
+            margin-left: -10px;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header .search-bar {
+            position: relative;
+            flex-grow: 1;
+            margin-right: 20px;
+            max-width: 500px;
+        }
+
+        .header .search-bar input {
+            width: 80%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .header .search-bar input::placeholder {
+            color: var(--light-text-color);
+        }
+
+        .header .search-bar .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text-color);
+        }
+
+       .header .controls {
+            display: flex;
+            align-items: center;
+            
+            border-radius: 20px; 
+            padding: 4px; 
+            position: relative; 
+            overflow: hidden; 
+            height: 40px; 
+            min-width: 200px; 
+            box-sizing: border-box; 
+        }
+        .header .controls::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px); 
+            height: calc(100% - 8px); 
+            background-color: var(--primary-color);
+            border-radius: 16px; 
+            z-index: 1; 
+            transition: transform 0.3s ease-in-out; 
+        }
+
+        .header .controls.staff-active::before { /* Class cho trạng thái Staff */
+            transform: translateX(100%); 
+        }
+
+       .header .controls .control-btn {
+            padding: 8px 15px;
+            border-radius: 16px; 
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background-color: transparent; 
+            color: var(--light-text-color); 
+            flex: 1; 
+            text-align: center;
+            z-index: 2; 
+            transition: color 0.3s ease; 
+            white-space: nowrap; 
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header .controls .control-btn.active {
+            color: var(--white); 
+        }
+
+       /* Categories Section */
+        .categories {
+
+        }
+
+        .categories h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+
+        }
+
+        .category-item {
+            display: flex; 
+            align-items: center; 
+            padding: 0px 15px; 
+            background-color: var(--white); 
+            border-radius: 12px; 
+            border: 1px solid var(--border-color); 
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+            text-align: left; 
+            min-height: 70px; 
+        }
+
+        .category-item:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        .category-item.active {
+            border-color: var(--primary-color);
+            background-color: #1A72DD;
+            color: var(--white); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .category-item .category-icon { 
+            font-size: 24px; 
+            margin-right: 12px; 
+            background-color: var(--secondary-color); 
+            padding: 8px; 
+            border-radius: 8px; 
+            flex-shrink: 0; 
+            color: var(--text-color); 
+        }
+
+        .category-item.active .category-icon {
+            background-color: rgba(255, 255, 255, 0.2); 
+            color: var(--white); 
+        }
+
+        .category-item .category-text-group { 
+            display: flex;
+            flex-direction: column; 
+            flex-grow: 1; 
+        }
+
+        .category-item span { 
+            font-weight: 600; 
+            font-size: 16px; 
+            line-height: 1.2; 
+            color: var(--text-color); 
+        }
+
+        .category-item.active span {
+            color: var(--white); 
+        }
+
+        .category-item p { 
+            font-size: 13px; 
+            color: var(--light-text-color); 
+            margin: 2px 0 0 0; /* Giảm khoảng cách margin */
+            line-height: 1.2;
+        }
+
+        .category-item.active p {
+            color: rgba(255, 255, 255, 0.8); /* Màu chữ nhạt hơn một chút khi active */
+        }
+       /* Product Grid */
+       .product-section {
+    overflow-y: auto; 
+
+    
+    -ms-overflow-style: none; 
+    scrollbar-width: none;    
+}
+
+
+.product-section::-webkit-scrollbar {
+    display: none;
+}
+        .product-section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--white); /* Nền trắng mặc định */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease; /* Chuyển đổi mượt mà cho tất cả các thuộc tính */
+            border: 1px solid var(--border-color); /* Viền xám nhạt mặc định */
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px); /* Nâng nhẹ card lên khi hover */
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1); /* Bóng đậm hơn khi hover */
+            border-color: var(--primary-color); /* Viền xanh khi hover */
+        }
+
+       .product-card img {
+     width: calc(100% - 40px);
+    height: 180px;
+    object-fit: cover;
+    margin: 20px;
+    border-radius: 10px;
+    display: block;
+}
+
+        .product-card .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-card .product-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .product-card .product-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-color); /* Màu chữ mặc định (đen đậm) */
+        }
+
+        .product-card .product-price {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color); /* Màu xanh dương mặc định */
+            flex-shrink: 0;
+        }
+
+        .product-card .product-description {
+            font-size: 13px;
+            color: var(--light-text-color); /* Màu chữ xám nhạt mặc định */
+            margin-bottom: 15px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .product-card .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color); /* Đường kẻ xám nhạt mặc định */
+            margin-top: auto;
+        }
+
+        .product-card .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--light-text-color); /* Màu chữ rating mặc định */
+            font-weight: 500;
+        }
+
+        .product-card .rating .star-icon {
+            color: var(--star-color); /* Màu vàng cho sao */
+            font-size: 18px;
+        }
+
+        .product-card .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--secondary-color); /* Nền xám cho nhóm nút mặc định */
+            border-radius: 50px;
+            padding: 3px;
+            transition: background-color 0.3s ease; /* Chuyển đổi màu nền nhóm nút */
+        }
+
+        .product-card .quantity-btn {
+            background-color: transparent; /* Nền trong suốt mặc định */
+            color: var(--primary-color); /* Màu xanh cho icon mặc định */
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .product-card .quantity-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05); /* Hover nhẹ nhàng cho nút +/- */
+        }
+
+        .product-card .quantity-btn.remove { /* Nút trừ */
+            color: var(--text-color); /* Màu đen cho nút trừ mặc định */
+        }
+
+        .product-card .quantity-btn.add { /* Nút cộng */
+            background-color: var(--primary-color); /* Nền xanh cho nút cộng */
+            color: var(--white); /* Chữ trắng cho nút cộng */
+        }
+
+        .product-card .quantity {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-color);
+            padding: 0 5px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+
+.product-card.selected {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #0D62CA 100%);
+
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
+    color: white;
+}
+
+        .product-card.selected .product-name,
+        .product-card.selected .product-price,
+        .product-card.selected .product-description,
+        .product-card.selected .rating,
+        .product-card.selected .quantity {
+            color: var(--white);
+        }
+
+        .product-card.selected .product-description,
+        .product-card.selected .rating {
+             color: rgba(255, 255, 255, 0.8);
+        }
+
+        .product-card.selected .product-footer {
+            border-top-color: rgba(255, 255, 255, 0.2); 
+        }
+
+        .product-card.selected .quantity-control {
+            background-color: rgba(255, 255, 255, 0.15); 
+        }
+
+        .product-card.selected .quantity-btn.remove {
+            background-color: transparent; 
+            color: var(--white); 
+        }
+
+        .product-card.selected .quantity-btn.remove:hover {
+             background-color: rgba(255, 255, 255, 0.25); 
+        }
+
+        .product-card.selected .quantity-btn.add {
+            background-color: var(--white); 
+            color: var(--primary-color); 
+        }
+
+        .product-card.selected .quantity-btn.add:hover {
+            background-color: var(--secondary-color); 
+            color: var(--primary-color);
+        }
+
+        .product-card.selected .quantity-btn:hover {
+        }
+
+         /* Order Details / Cart */
+        .order-details {
+            width: 350px;
+            background-color: var(--white);
+            box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+          
+        }
+
+
+
+        .order-details h2 {
+            font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px; 
+    padding-bottom: 10px; 
+    border-bottom: 1px solid #eee; 
+    text-align: left;
+        }
+
+       .order-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    margin-bottom: 20px; 
+        border-bottom: 1px solid #eee; 
+
+}
+
+.order-info-block > div {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 3px 12px; 
+    border-radius: 10px; 
+    border: 1px solid #eee; 
+}
+
+        .order-info-block div:last-child {
+            margin-bottom: 15px;
+        }
+
+        .order-info-block .icon {
+    font-size: 1.5em; 
+    color: #298cf6; 
+    margin-right: 10px; 
+    min-width: 20px; 
+    text-align: center;
+}
+
+.order-info-block > div {
+    font-size: 0.95em; 
+    color: #333;
+}
+        .order-items {
+    flex-grow: 1;
+    overflow-y: auto; 
+    margin-bottom: 20px;
+    padding-right: 5px; 
+
+    -ms-overflow-style: none; 
+    scrollbar-width: none;    
+}
+
+.order-items::-webkit-scrollbar {
+    display: none;
+}
+
+        .order-item-card {
+    display: flex; 
+    align-items: flex-start; 
+    background-color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    margin-bottom: 15px; 
+}
+
+       .order-item-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 15px;
+    flex-shrink: 0; 
+}
+.item-content-wrapper {
+    display: flex;
+    flex-direction: column; 
+    flex-grow: 1; 
+    justify-content: space-between; 
+    height: 60px; 
+}
+
+      .order-item-details {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%; 
+    margin-bottom: 5px; 
+}
+
+
+.order-item-details .name {
+    font-weight: bold;
+    font-size: 1em;
+    color: #333;
+}
+
+        .order-item-details .price {
+    font-size: 1em; 
+    color: #007bff; 
+    font-weight: bold;
+    flex-shrink: 0; 
+}
+
+        .order-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px; 
+    width: 100%; 
+    justify-content: flex-start; 
+}
+
+        .order-item-actions .quantity-btn {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+            padding-bottom: 2px;
+        }
+
+.order-item-actions .quantity-btn.minus {
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 50%; 
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s;
+}
+.order-item-actions .quantity-btn.minus:hover {
+    background-color: #0056b3;
+}
+
+.order-item-actions .quantity {
+    padding: 0 8px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+.order-item-actions .quantity-btn.add {
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s;
+}
+
+.order-item-actions .quantity-btn.add:hover {
+    background-color: #0056b3;
+}
+
+.order-item-actions .delete-btn {
+    background-color: transparent; 
+    border: none;
+    color: #dc3545; 
+    font-size: 1.5em; 
+    cursor: pointer;
+    outline: none;
+    margin-left: auto; 
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-item-actions .delete-btn:hover {
+    color: #c82333;
+}
+
+        /* Order Summary */
+        .order-summary {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .order-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .order-summary .label {
+            color: var(--light-text-color);
+        }
+
+        .order-summary .value {
+            font-weight: 500;
+        }
+
+
+        .order-summary .total {
+    display: flex; 
+    align-items: baseline; 
+    justify-content: space-between; 
+    font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 15px;
+}
+
+        .order-summary .total .value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+       .order-summary .item-count {
+    font-size: 14px;
+    color: #888;
+    background-color: #f0f0f0; 
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap; 
+    margin-right: 125px;
+}
+
+        .checkout-btn {
+            background-color: #1A72DD;
+            color: var(--white);
+            padding: 15px;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-btn .icon {
+            font-size: 22px;
+        }
+
+/* BILL MODAL STYLING (Phiên bản đầy đủ chi tiết item) */
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Container */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    z-index: 1002;
+    width: 90%;
+    max-width: 650px; 
+    height: 90vh;
+    max-height: 1000vh;
+    display: none;
+    flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Modal Content (trang hóa đơn thực tế) */
+.modal-content-styled {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; 
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Ẩn thanh cuộn của modal-content-styled */
+.modal-content-styled::-webkit-scrollbar {
+    display: none;
+}
+.modal-content-styled {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Bill Page Layout */
+.bill-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%; 
+    box-sizing: border-box;
+}
+
+/* Top Header */
+.bill-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.company-logo {
+    display: flex;
+    position: relative;
+    padding: 8px 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #fff;
+    @* background: linear-gradient(to bottom right, #6A82FB, #FC5C7D); *@
+    clip-path: polygon(0 0, 100% 0%, 100% 75%, 85% 100%, 0% 100%);
+    align-items: baseline;
+
+}
+
+.company-logo-main-text {
+    font-size: 1.8em;
+    font-weight: 800;
+}
+
+.company-logo-sub-text {
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-left: 6px;
+    align-self: flex-end;
+    transform: translateY(-4px);
+    opacity: 0.8;
+}
+
+.company-address-info {
+    text-align: right;
+    font-size: 0.8em;
+    color: #777;
+    line-height: 1.3;
+    margin-top: 5px;
+}
+
+/* Invoice Details Section */
+.invoice-details-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.bill-to-block, .date-block {
+    flex: 1;
+    background-color: #f8f8f8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.bill-title-icon {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #007bff;
+    @* margin-bottom: 10px; *@
+    font-size: 0.95em;
+}
+.date-block .date-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+.date-block p {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.95em;
+
+}
+
+.bill-title-icon .icon {
+    margin-right: 6px;
+    font-size: 2em;
+}
+
+.bill-to-block p {
+    margin: 5px 0;
+    font-size: 0.85em;
+    color: #555;
+}
+
+.bill-customer-name {
+    font-weight: bold;
+    font-size: 1em;
+    color: #333;
+}
+
+/* BẢNG CHI TIẾT ITEM - PHẦN CSS ĐÃ ĐƯỢC KHÔI PHỤC */
+.bill-items-table-container {
+    margin-bottom: 30px;
+    border: 1px solid #eee; 
+    border-radius: 8px;
+
+}
+
+.bill-table-header {
+    display: flex;
+    padding: 12px 15px;
+    background-color: #f0f8ff; 
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #0056b3; 
+    border-bottom: 1px solid #d0e8ff; 
+}
+
+.bill-table-header .icon-label {
+    display: flex;
+    align-items: center;
+}
+.bill-table-header .icon-label .material-symbols-outlined {
+    font-size: 1.1em;
+    margin-right: 5px;
+}
+
+.bill-table-header .item-col { flex: 3; }
+.bill-table-header .quantity-col { flex: 1.5; text-align: center; }
+.bill-table-header .price-col { flex: 1.5; text-align: center; }
+.bill-table-header .total-col {  text-align: right; }
+
+.bill-item-list {
+    max-height: 300px; 
+    overflow-y: auto;
+    padding: 0 15px; 
+    height: 100%; 
+}
+/* Ẩn thanh cuộn của bill-item-list */
+.bill-item-list::-webkit-scrollbar {
+    display: none;
+}
+.bill-item-list {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+.bill-item-row {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee; 
+    font-size: 0.85em;
+    color: #444;
+    align-items: center;
+}
+.bill-item-row:last-child {
+    border-bottom: none; 
+}
+
+.bill-item-row .item-name { flex: 4; font-weight: 600; color: #333; }
+.bill-item-row .item-quantity { flex: 1.5; text-align: center; }
+.bill-item-row .item-price { flex: 2; text-align: right; }
+.bill-item-row .item-total { flex: 2; text-align: right; font-weight: bold; color: #007bff; }
+
+
+/* Bottom Section (QR, Summary) - Khôi phục layout ban đầu */
+.bill-bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; 
+    margin-top: auto; 
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+/* Loại bỏ class này nếu bạn dùng layout 2 cột */
+.bill-bottom-section.full-width-summary {
+    flex-direction: row; 
+    align-items: flex-end; 
+    gap: 0; 
+    margin-top: auto; 
+    padding-top: 25px; 
+    border-top: 1px solid #eee; 
+}
+
+.qr-code-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.qr-code-section p {
+    font-size: 0.75em;
+    color: #666;
+    margin-bottom: 8px;
+}
+.qr-code {
+    width: 120px;
+    height: 120px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+.summary-and-total {
+    width: auto; 
+    max-width: 350px;
+    width: 100%;
+    background-color: #e6f2ff;
+    border-radius: 8px;
+    padding: 15px 20px;
+     margin-left: auto;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95em;
+    color: #444;
+
+}
+.summary-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.invoice-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed #c0e0ff;
+}
+.invoice-total-row span:last-child {
+    color: #007bff;
+}
+
+/* Footer Company Info */
+.bill-footer-company-info {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.75em;
+    color: #888;
+    line-height: 1.2;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    position: relative;
+    padding-bottom: 15px;
+
+}
+.company-logo-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    background: linear-gradient(to right, #6A82FB, #FC5C7D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-dots {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    display: flex;
+    gap: 4px;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.dot.red { background-color: #F87171; }
+.dot.orange { background-color: #FBBF24; }
+.dot.blue { background-color: #60A5FA; }
+
+/* close-button */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: #999;
+    padding: 5px;
+    line-height: 1;
+    z-index: 1002;
+    transition: color 0.2s ease;
+}
+.close-button:hover {
+    color: #333;
+}
+
+/* Nút In Bill */
+.modal-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 20%;
+
+    padding: 15px 20px;
+    text-align: center;
+    z-index: 1002;
+
+
+}
+
+.print-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.print-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+
+@@media print {
+    body > *:not(.modal-backdrop):not(.modal) {
+        display: none !important;
+    }
+
+    .modal-backdrop, .modal {
+        display: block !important;
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+        background-color: transparent !important;
+    }
+
+    .modal-content-styled {
+         height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        position: relative !important;
+        overflow-y: auto !important;
+    }
+
+    .bill-page {
+        margin: 0 !important;
+        padding: 20px !important;
+        background-color: white !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    .close-button, .modal-footer {
+        display: none !important;
+    }
+    .bill-page p, .bill-page span {
+        font-size: 14px;
+    }
+    .bill-items-table-container,
+    .invoice-details-section,
+    .bill-bottom-section {
+        margin-bottom: 15px;
+    }
+    .qr-code-section img {
+        max-width: 100px;
+        height: auto;
+    }
+}
+    .order-info-block {
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+    .order-info-block .input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+    .order-input {
+    flex-grow: 1;
+    padding: 8px 2px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+    transition: border-color 0.2s;
+}
+
+.order-input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+
+.order-info-block .icon {
+    font-size: 2em;
+    color: #007bff;
+}
+  .bottom-tab-container {
+    display: none;
+  }
+
+
+.mobile-header {
+            width: 100%;
+            background-color: #fff;
+
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: none;
+
+        }
+
+        .header-left,
+        .header-center,
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        .header-right {
+           margin-left: auto;
+        }
+        /* Phần bên trái: Icon Hamburger */
+        .menu-icon {
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            margin-right: 15px; 
+        }
+
+        /* Phần trung tâm: Logo và Tên Công ty */
+        .company-logo2 img {
+
+            margin-right: 10px;
+            border-radius: 23%; 
+            object-fit: cover; 
+        }
+
+        .company-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2; 
+        }
+
+        .company-info .name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .company-info .tagline {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Phần bên phải: Các biểu tượng hành động */
+        .action-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0; 
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 10px; 
+        }
+
+        .action-icon-wrapper i {
+            font-size: 20px;
+            color: #555;
+        }
+
+        /* --- Modal Menu CSS với tiền tố "right-menu-" --- */
+        .right-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .right-menu-modal {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: right 0.3s ease-out;
+            overflow-y: auto;
+        }
+
+        .right-menu-modal.open {
+            right: 0;
+        }
+
+        .right-menu-profile {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background-color: #f7f7f7;
+        }
+
+        .right-menu-profile img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .right-menu-profile .name {
+            font-weight: bold;
+            font-size: 17px;
+            color: #333;
+        }
+
+        .right-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .right-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #555;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .right-menu-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .right-menu-item.active {
+            background-color: #e6f2ff;
+            color: #007bff;
+            font-weight: bold;
+            border-left: 4px solid #007bff;
+            padding-left: 16px;
+        }
+
+        .right-menu-item.logout {
+            color: #dc3545;
+        }
+
+        .right-menu-item .material-symbols-outlined,
+        .right-menu-item i {
+            margin-right: 15px;
+            font-size: 27px;
+            width: 27px;
+            text-align: center;
+        }
+        .browse-categories-section{
+            display: none;
+        }
+
+
+ .order-details-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    display: none;
+}
+.order-details-modal {
+    display: none;
+}
+@@media (min-width: 768px) and (max-width: 1024px) {
+
+    body {
+        font-size: 14px;
+
+    }
+
+    /* Container chính */
+    .container {
+        flex-direction: row;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .sidebar {
+        width: 80px;
+        padding: 15px 0;
+        box-shadow: 4px 0 10px rgba(0,0,0,0.08);
+        flex-shrink: 0;
+        overflow-y: auto;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+    .sidebar.collapsed {
+        width: 80px;
+    }
+    .sidebar .logo-text {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    .sidebar .logo-group {
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+        overflow: hidden;
+    }
+    .sidebar .logo-img {
+        width: 40px;
+        height: 40px;
+    }
+    .sidebar .menu-section-title,
+    .sidebar .nav-list li a .text {
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+        overflow: hidden;
+    }
+    .sidebar .nav-list li a {
+        justify-content: center;
+        padding: 12px 0;
+        margin: 0 10px;
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    .sidebar .nav-list li a .icon {
+        font-size: 22px;
+        margin-right: 0;
+    }
+    .sidebar .menu-toggle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: var(--secondary-color);
+        color: var(--primary-color);
+        margin: 0 auto;
+    }
+    .sidebar .menu-toggle .icon {
+        font-size: 24px;
+    }
+    .sidebar .menu-toggle:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+    }
+    .sidebar .menu-toggle-item {
+        margin-top: auto;
+        padding-top: 10px;
+    }
+    .sidebar .menu-toggle-item a {
+        border-top: 1px solid var(--border-color);
+        padding: 12px 0;
+        border-radius: 0;
+        margin: 0;
+        background-color: transparent !important;
+        color: var(--light-text-color) !important;
+    }
+    .sidebar .menu-toggle-item a:hover {
+        background-color: var(--secondary-color) !important;
+        color: var(--primary-color) !important;
+    }
+    .main-content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        margin-left: -11px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .main-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 1px;
+        gap: 15px;
+    }
+
+    .header .search-bar {
+        flex-grow: 1;
+        max-width: 224px;
+        margin-right: 0;
+        margin-bottom: 0;
+    }
+
+    .header .search-bar input {
+        padding: 10px 15px 10px 45px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+
+    .header .search-bar .search-icon {
+        font-size: 22px;
+        left: 15px;
+    }
+
+    .header .controls {
+        width: auto;
+        min-width: 150px;
+        height: 40px;
+        border-radius: 20px;
+        padding: 3px;
+        background-color: var(--secondary-color);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+        flex-shrink: 0;
+    }
+
+    .header .controls::before {
+        border-radius: 18px;
+        box-shadow: 0 2px 4px rgba(0,106,205,0.2);
+    }
+
+    .header .controls .control-btn {
+        font-size: 0.95em;
+        padding: 8px 12px;
+        border-radius: 16px;
+    }
+    .categories {
+        margin-bottom: -5px;
+    }
+    .categories h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: flex-start;
+    }
+    .category-item {
+        padding: 1px 12px;
+        border-radius: 12px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        min-height: 55px;
+        min-width: 31%
+    }
+
+    .category-item .category-icon {
+        font-size: 24px;
+        margin-right: 12px;
+        padding: 6px;
+        border-radius: 10px;
+    }
+
+    .category-item span {
+        font-size: 15px;
+    }
+
+    .category-item p {
+        font-size: 12px;
+    }
+    .product-section {
+        flex-grow: 1;
+        overflow-y: auto;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .product-section::-webkit-scrollbar {
+        display: none;
+    }
+    .product-section h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+        gap: 15px;
+    }
+    .product-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .product-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+        width: calc(100% - 30px);
+        height: 129px;
+        margin: 15px;
+        border-radius: 8px;
+    }
+    .product-card .product-info {
+        padding: 6px 12px;
+    }
+
+    .product-card .product-name,
+    .product-card .product-price {
+        font-size: 14px;
+    }
+    .product-card .product-description {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+    .product-card .product-footer {
+        padding-top: 8px;
+    }
+    .product-card .rating {
+        font-size: 13px;
+    }
+    .product-card .rating .star-icon {
+        font-size: 16px;
+    }
+    .product-card .quantity-control {
+        padding: 2px;
+        border-radius: 20px;
+    }
+    .product-card .quantity-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+    .product-card .quantity {
+        font-size: 14px;
+    }
+    .order-details {
+        width: 200px;
+        padding: 28px;
+        box-shadow: -4px 0 10px rgba(0,0,0,0.08);
+        flex-shrink: 0;
+        overflow-y: auto;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .order-details::-webkit-scrollbar {
+        display: none;
+    }
+
+    .order-details h2 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .order-info-block {
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .order-info-block > div {
+        padding: 5px 10px;
+        border-radius: 8px;
+    }
+
+    .order-info-block .icon {
+        font-size: 1.6em;
+        margin-right: 8px;
+    }
+
+    .order-info-block > div {
+        font-size: 0.9em;
+    }
+
+    .order-items {
+        margin-bottom: 15px;
+    }
+
+   .order-item-card {
+        display: flex;
+        align-items: flex-start;
+        background-color: #ffffff;
+        padding: 8px 5px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        margin-bottom: 12px;
+
+
+        overflow: hidden;
+        height: auto;
+         min-height: fit-content;
+    }
+
+    .order-item-card img {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        margin-right: 6px;
+    }
+
+    .item-content-wrapper {
+        height: 50px;
+    }
+
+    .order-item-details .name,
+    .order-item-details .price {
+        font-size: 12px;
+    }
+
+    .order-item-actions .quantity-btn {
+        width: 20px;
+        height: 20px;
+        font-size: 1em;
+    }
+
+    .order-item-actions .quantity {
+        font-size: 1em;
+    }
+
+    .order-item-actions .delete-btn {
+        font-size: 1.4em;
+    }
+
+
+    .order-summary {
+        padding-top: 15px;
+    }
+
+    .order-summary div {
+
+        font-size: 14px;
+    }
+
+    .order-summary .total {
+        font-size: 1.1em;
+        margin-top: 10px;
+    }
+
+    .order-summary .total .value {
+        font-size: 1.1em;
+    }
+
+    .order-summary .item-count {
+        font-size: 13px;
+        padding: 2px 6px;
+        border-radius: 5px;
+        margin-right: 80px;
+    }
+
+    .checkout-btn {
+        padding: 12px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        margin-top: 15px;
+        gap: 8px;
+    }
+
+    .checkout-btn .icon {
+        font-size: 20px;
+    }
+
+    .modal {
+        max-width: 90%;
+        height: 90vh;
+    }
+
+    .modal-content-styled {
+        padding: 30px;
+    }
+
+    .bill-top-header {
+        margin-bottom: 20px;
+    }
+
+    .company-logo-main-text {
+        font-size: 1.6em;
+    }
+
+    .company-address-info {
+        font-size: 0.8em;
+    }
+
+    .invoice-details-section {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .bill-to-block, .date-block {
+        padding: 12px 15px;
+        border-radius: 10px;
+    }
+
+    .bill-title-icon {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+
+    .bill-title-icon .icon {
+        font-size: 1.8em;
+    }
+
+    .bill-to-block p, .bill-customer-name, .date-block p, .date-block span {
+        font-size: 0.85em;
+    }
+
+    .bill-items-table-container {
+        margin-bottom: 25px;
+    }
+
+    .bill-table-header {
+        padding: 10px 15px;
+        font-size: 0.85em;
+    }
+
+    .bill-table-header .icon-label .material-symbols-outlined {
+        font-size: 1em;
+    }
+
+    .bill-item-list {
+        max-height: 350px;
+        padding: 0 15px;
+    }
+
+    .bill-item-row {
+        padding: 10px 0;
+        font-size: 0.8em;
+    }
+
+    .bill-item-row .item-name {
+        font-size: 0.9em;
+    }
+
+    .bill-item-row .item-quantity, .bill-item-row .item-price, .bill-item-row .item-total {
+        font-size: 0.9em;
+    }
+
+    .bill-bottom-section {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        gap: 20px;
+    }
+
+    .summary-and-total {
+        max-width: 100%; 
+        padding: 15px 20px;
+    }
+
+    .summary-row {
+        font-size: 0.9em;
+    }
+
+    .invoice-total-row {
+        font-size: 1.2em;
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .bill-footer-company-info {
+        margin-top: 20px;
+        font-size: 0.7em;
+        padding-top: 15px;
+    }
+
+    .company-logo-bottom {
+        font-size: 1em;
+    }
+
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .close-button {
+        font-size: 2em;
+        top: 10px;
+        right: 10px;
+    }
+
+    .modal-footer {
+        width: 100%;
+        padding: 15px 20px;
+        position: static;
+        border-top: 1px solid #eee;
+        box-sizing: border-box;
+    }
+
+    .print-button {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+@@media (max-width: 767px) {
+   .product-card.selected {
+    background: linear-gradient(to bottom, #FFFFFF 0%, #0D62CA 100%);
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
+     color: black !important;
+}
+.product-card.selected .product-name, .product-card.selected .product-price, .product-card.selected .product-description, .product-card.selected .rating, .product-card.selected .quantity {
+    color: var(--black);
+}
+    .order-details-modal {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    max-height: 100%;
+    background-color: #fff;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1002;
+    transition: bottom 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.order-info-block > div {
+    font-size: 16px;
+    color: #333;
+}
+.order-details-modal.open {
+    bottom: 0;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    margin: 0;
+    color: #333;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 28px; 
+    color: #888;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.modal-content {
+    flex-grow: 1;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+/* --- Style cho Order Details Content (từ HTML của bạn) --- */
+.order-info-block {
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-info-block .input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+.order-info-block .input-group .icon {
+  font-size: 1.5em;
+    color: #007bff;
+    min-width: 24px;
+    text-align: center;
+
+}
+
+.order-info-block .order-input {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.order-info-block #orderDateDisplay {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    color: #333;
+    background-color: #fff;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1px;
+}
+
+
+
+
+.order-summary {
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    padding: 3px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: auto;
+}
+
+.order-summary > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-summary .label {
+    color: #555;
+    font-size: 15px;
+}
+
+.order-summary .value {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.order-summary .total {
+    border-top: 1px dashed #ddd; 
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.order-summary .total .label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.order-summary .total .value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff; 
+}
+
+.order-summary .total .item-count { 
+    font-size: 14px;
+    color: #777;
+    margin-right: 10px; 
+}
+
+
+.checkout-btn2 {
+   background-color: #1A72DD;
+    color: var(--white);
+    padding: 12px;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 20px;
+    transition: background-color 0.2s ease;
+}
+
+.checkout-btn2:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.checkout-btn2:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.checkout-btn2 .icon {
+    font-size: 24px;
+}
+
+
+    .badge:empty {
+    display: none;
+}
+.categories{
+    display: none;
+}
+    .browse-categories-section {
+            display: block;
+
+
+            margin-top: 10px;
+
+        }
+
+        .browse-categories-header {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .browse-categories-header h2 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin: 0; 
+        }
+
+        .browse-categories-header .count {
+            font-size: 14px;
+            color: #777;
+            font-weight: normal;
+        }
+
+       .browse-category-list {
+    display: flex;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 0 20px 10px 20px;
+    border-radius: 15px;
+
+    /* --- Ẩn thanh cuộn cho Webkit (Chrome, Safari) --- */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* --- Ẩn thanh cuộn cho Firefox --- */
+    scrollbar-width: none; /* "none" sẽ ẩn hoàn toàn */
+
+    -ms-overflow-style: none;
+}
+
+        .browse-category-item {
+            flex: 0 0 auto;
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+     .browse-category-item.active .browse-category-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid #007bff; 
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    pointer-events: none;
+}
+
+
+.browse-category-item .browse-category-image-wrapper {
+    
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+
+    transition: background-color 0.3s ease-out, filter 0.3s ease-out;
+    background-color: white;
+}
+
+.browse-category-item.active .browse-category-image-wrapper {
+    background-color: #0D62CA;
+    color: #fff;
+}
+
+        .browse-category-image-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .browse-category-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .browse-category-item p {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+      .mobile-header {
+                padding: 6px 12px;
+                display: flex;
+                 align-items: center;
+            box-sizing: border-box;
+            border-radius: 0 0 10px 10px;
+            }
+            .menu-icon {
+                font-size: 22px;
+                margin-right: 10px;
+                font-weight: bold;
+                   display: flex;
+                align-items: center;
+                flex-grow: 1;
+            }
+             .menu-icon span {
+
+                font-weight: bold;
+            }
+            .company-logo2 {
+                display: flex;
+                align-items: center;
+                flex-grow: 1;
+            }
+            .company-logo2 img {
+                height: 46px;
+
+            }
+            .company-info .name {
+                font-size: 16px;
+            }
+            .company-info .tagline {
+                font-size: 12px;
+            }
+            .action-icon-wrapper {
+                width: 35px;
+                height: 35px;
+                margin-left: 8px;
+            }
+            .action-icon-wrapper i {
+                font-size: 18px;
+            }
+     .bottom-tab-container {
+            width: 100%;
+
+            background-color: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 17px;
+            align-items: center;
+            border-radius: 15px 15px 0 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+
+        /* CSS cho nút "Select Item Again" */
+      .select-item-again {
+            padding: 15px 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0e0e0; 
+            color: #333; 
+        }
+
+        /* CSS cho nút "Add to Order" */
+        .add-to-order {
+            padding: 15px 39px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative; 
+            background-color: #1C57B6; 
+            color: #fff; 
+        }
+
+     .badge {
+    background-color: #3080e1; 
+    color: #fff;
+    border-radius: 50%;
+    padding: 4px 4px;
+    font-size: 12px;
+    position: absolute;
+    top: 13px;
+    right: 9px;
+    min-width: 15px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+    body {
+        flex-direction: column; 
+        overflow-y: auto; 
+        height: auto; 
+
+        padding-bottom: 80px; 
+    }
+.order-details{
+    display: none;
+}
+    
+    .mobile-fixed-header {
+        display: flex; 
+    }
+
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px; 
+        width: 250px;
+        height: 100vh;
+        padding: 20px 0;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        background-color: var(--white);
+        display: flex; 
+        flex-direction: column;
+        z-index: 1000; 
+        transition: transform 0.3s ease-out; 
+        overflow-y: auto; 
+        -ms-overflow-style: none; 
+        scrollbar-width: none; 
+    }
+    .sidebar::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for WebKit browsers */
+    }
+
+    .sidebar.active {
+        transform: translateX(250px); /* Slide in */
+        left: 0; /* Ensures it is positioned correctly from left:0 */
+    }
+    /* Hide the sidebar's own desktop menu toggle */
+    .sidebar .menu-toggle {
+        display: none;
+    }
+    /* Ensure sidebar elements are visible when active on mobile */
+    .sidebar .logo-text,
+    .sidebar .logo-group,
+    .sidebar .menu-section-title,
+    .sidebar .nav-list li a .text {
+        opacity: 1;
+        width: auto;
+        pointer-events: auto;
+        display: flex; /* Ensure these are flex for layout */
+    }
+    .sidebar.collapsed { /* This class is meant for desktop collapsing, ignore on mobile */
+        width: 250px; /* Force full width if somehow applied */
+        transform: translateX(0);
+        left: -250px;
+    }
+
+
+    /* Main content adjustments for mobile */
+    .main-content {
+        margin-left: 0; /* Remove left margin */
+        padding: 15px; /* Adjust padding for smaller screens */
+        width: 100%;
+        box-sizing: border-box; /* Include padding in width */
+        padding-top: 0; /* No extra padding-top here, handled by body */
+    }
+
+    /* Hide the desktop .header inside main-content on mobile */
+    .main-content > .header {
+        display: none;
+    }
+
+    /* Category and Product Grid adjustments as before for mobile */
+    .categories { margin-bottom: 1px; }
+    .categories h2 { font-size: 16px; margin-bottom: 10px; }
+    .category-list { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+    .category-item { padding: 10px; border-radius: 10px; min-height: 60px; flex-direction: column; text-align: center; justify-content: center; }
+    .category-item .category-icon { font-size: 20px; margin-right: 0; margin-bottom: 5px; padding: 6px; border-radius: 6px; }
+    .category-item span { font-size: 14px; }
+    .category-item p { font-size: 11px; margin-top: 0; }
+
+
+
+
+    .product-section h2 { font-size: 16px; margin-bottom: 10px; }
+    .product-grid {
+        display: flex; /* CHUYỂN TỪ GRID SANG FLEX */
+        flex-direction: column; /* Xếp các thẻ sản phẩm theo chiều dọc */
+        gap: 15px; /* Khoảng cách giữa các thẻ sản phẩm */
+    }
+
+    /* --- Điều chỉnh cho từng Product Card --- */
+    .product-card {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        display: flex; /* CHUYỂN NỘI DUNG BÊN TRONG THẺ SANG DẠNG HÀNG NGANG */
+        align-items: flex-start; /* Căn chỉnh các item con ở trên cùng */
+        flex-direction: row;
+        padding: 10px; /* Padding bên trong card */
+        gap:10px;
+    }
+
+    .product-card img {
+        width: 90px;
+        height: 124px;
+        min-width: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 15px;
+        margin: 0;
+    }
+.product-header-info {
+
+    width: 100%;
+    margin-bottom: 0px !important;
+
+}
+    .product-card .product-info {
+        flex-grow: 1;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;;
+    }
+
+    .product-card .product-name {
+        font-size: 16px; /* Kích thước tên sản phẩm */
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px; /* Khoảng cách với mô tả */
+    }
+
+    .product-card .product-description {
+        font-size: 13px; /* Kích thước mô tả */
+        color: #777;
+        margin-bottom: 3px; /* Khoảng cách với rating */
+        line-height: 1.4;
+        /* Giới hạn số dòng cho mô tả nếu muốn */
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* Hiển thị tối đa 2 dòng */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: 3px;
+    }
+
+    .product-card .product-price {
+        font-size: 18px; /* Kích thước giá */
+        font-weight: bold;
+        color: #1A72DD; /* Màu xanh nổi bật */
+        margin-top: 0px; /* Khoảng cách từ rating */
+         align-items: center;
+    }
+
+    .product-card .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 10px;
+        padding-top: 5px;
+    }
+
+    .product-card .rating {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 13px; /* Kích thước rating */
+        color: #555;
+    }
+
+    .product-card .rating .star-icon {
+        font-size: 16px; /* Kích thước icon sao */
+        color: #FFC107; /* Màu vàng cam cho sao */
+    }
+
+    /* Điều chỉnh Quantity Control */
+    .product-card .quantity-control {
+        display: flex;
+        align-items: center;
+        background-color: #f0f0f0; /* Nền xám cho control */
+        border-radius: 20px; /* Bo tròn */
+        overflow: hidden; /* Đảm bảo các nút và số lượng nằm gọn */
+        padding: 3px; /* Padding bên trong */
+    }
+
+    .product-card .quantity-btn {
+        width: 30px; /* Kích thước nút */
+        height: 30px; /* Kích thước nút */
+        border: none;
+        background-color: transparent; /* Nền trong suốt */
+        color: #007bff; /* Màu xanh cho icon */
+        font-size: 20px; /* Kích thước icon */
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .product-card .quantity-btn.minus {
+        /* Màu cho nút trừ */
+    }
+
+    .product-card .quantity-btn.plus {
+        background-color: #007bff; /* Nền xanh cho nút cộng */
+        color: #fff; /* Chữ trắng cho nút cộng */
+        border-radius: 50%; /* Làm tròn nút cộng */
+    }
+
+    .product-card .quantity {
+        font-size: 15px; /* Kích thước số lượng */
+        font-weight: bold;
+        color: #333;
+        margin: 0 8px; /* Khoảng cách giữa nút và số */
+        min-width: 20px; /* Đảm bảo đủ rộng cho số */
+        text-align: center;
+    }
+
+    /* Order Details (Cart) for Mobile - Bottom Bar */
+    .order-details {
+        width: 100%; /* Full width */
+        height: 80px; /* Collapsed height */
+        padding: 15px;
+        bottom: 0;
+        left: 0;
+        position: fixed; /* Make it fixed at the bottom */
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        z-index: 50;
+        transition: height 0.3s ease, transform 0.3s ease;
+        flex-direction: row; /* Layout items in a row initially */
+        justify-content: space-between;
+        align-items: center;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        overflow: hidden; /* Hide overflow when collapsed */
+    }
+
+    .order-details.expanded {
+        height: 90vh; /* Expanded height */
+        flex-direction: column; /* Stack items when expanded */
+        align-items: stretch;
+    }
+
+
+
+    .order-details.expanded h2,
+    .order-details.expanded .order-info-block,
+    .order-details.expanded .order-items {
+        display: flex; /* Show when expanded */
+    }
+
+    .order-details .order-summary {
+        display: flex; /* Always visible to show total */
+        justify-content: space-between;
+        width: 100%; /* Take full width of the bar */
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+    .order-details.expanded .order-summary {
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+        margin-top: auto; /* Push to bottom when expanded */
+    }
+
+    .order-summary .label { font-size: 14px; }
+    .order-summary .value { font-size: 16px; }
+    .order-summary .total { font-size: 16px; margin-top: 5px; }
+    .order-summary .item-count { margin-right: 0; font-size: 12px; padding: 2px 6px; }
+    .order-summary .total .value { font-size: 16px; }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .order-details:not(.expanded) .order-info-block,
+    .order-details:not(.expanded) .order-items,
+    .order-details:not(.expanded) .checkout-btn {
+        display: none;
+    }
+    .order-details:not(.expanded) .order-summary {
+        flex-grow: 1;
+    }
+    .order-details:not(.expanded)::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: var(--light-text-color);
+    }
+    .order-details:not(.expanded) .checkout-btn {
+        display: flex; /* Show only checkout button and total summary */
+        width: auto;
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-left: 10px; /* Push to the right */
+        margin-top: 0;
+    }
+
+    .order-item-card { padding: 8px; margin-bottom: 10px; }
+    .order-item-card img { width: 50px; height: 50px; margin-right: 10px; }
+    .item-content-wrapper { height: 50px; }
+    .order-item-details .name, .order-item-details .price { font-size: 0.9em; }
+    .order-item-actions .quantity-btn { width: 25px; height: 25px; font-size: 1em; }
+    .order-item-actions .quantity { font-size: 0.9em; }
+    .order-item-actions .delete-btn { font-size: 1.2em; }
+
+    /* Modal for Bill (adjust for mobile full screen) */
+    .modal { width: 100%; max-width: 100%; height: 100vh; max-height: 100vh; border-radius: 0; }
+    .modal-content-styled { padding: 20px; border-radius: 0; }
+    .bill-top-header { flex-direction: column; align-items: center; text-align: center; margin-bottom: 10px; }
+    .bill-top-header .company-logo { padding: 0px 3px; }
+    .bill-top-header .company-logo-main-text img {
+        height: 60px !important;
+    }
+
+
+    .bill-to-block, .date-block {
+        padding: 10px 20px;
+    }
+    .company-address-info { text-align: center; margin-top: -12px; }
+    .invoice-details-section { flex-direction: column; gap: 15px; margin-bottom: 25px; }
+    .bill-table-header { font-size: 0.85em; padding: 10px 12px; }
+    .bill-item-row { font-size: 0.8em; padding: 10px 0; }
+    .bill-bottom-section { flex-direction: column; align-items: center; gap: 20px; padding-top: 20px; }
+    .summary-and-total { max-width: 93%; padding: 15px; }
+    .qr-code-section { margin-top: 15px; }
+    .qr-code { width: 100px; height: 100px; }
+    .modal-footer {
+        width: 100%; left: 0; bottom: 0;
+        position: sticky;
+        background-color: var(--white);
+        padding: 15px;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+    .close-button { top: 10px; right: 10px; font-size: 2em; }
+
+
+
+}
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-text">
+        <div class="logo-group"> <img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px">
+
+        </div>
+        <a href="#" class="menu-toggle">
+         <span class=" icon material-symbols-outlined">
+left_panel_close
+</span>
+            </a>
+    </div>
+
+        <ul class="nav-list">
+
+            <li>
+                <a href="#">
+                   <span class="icon material-symbols-outlined">dashboard</span>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                  <span class="icon material-symbols-outlined">token</span>
+                    <span class="text">Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                   <span class="icon material-symbols-outlined">person</span>
+                    <span class="text">Customers</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="active">
+                    <span class="icon material-symbols-outlined">shopping_cart</span>
+                    <span class="text">Orders</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="icon material-symbols-outlined">bar_chart</span>
+                    <span class="text">Reports</span>
+                </a>
+            </li>
+        </ul>
+
+
+
+        <div class="menu-section-title">Settings</div>
+        <ul class="nav-list">
+            <li>
+                <a href="#">
+                   <span class="icon material-symbols-outlined">security</span>
+                    <span class="text">Access control</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                 <span class="icon material-symbols-outlined">settings</span>
+                    <span class="text">Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="nav-list bottom-nav">
+            <li>
+                <a href="#">
+                   <span class="icon material-symbols-outlined">help</span> <span class="text">Help</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="icon material-symbols-outlined">logout</span> <span class="text">Log out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+<div class="mobile-header">
+        <div class="header-left">
+            <div class="menu-icon" id="openRightMenuBtn">
+               <span class="material-symbols-outlined">
+sort
+</span> </div>
+        </div>
+
+        <div class="header-center">
+            <div class="company-logo2">
+               <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+            </div>
+
+        </div>
+
+        <div class="header-right">
+            <div class="action-icon-wrapper">
+                <span class="material-symbols-outlined">
+search
+</span> </div>
+            <div class="action-icon-wrapper">
+               <span class="material-symbols-outlined">
+developer_guide
+</span> </div>
+        </div>
+    </div>
+    <div class="main-content">
+
+
+       <div class="header">
+    <div class="search-bar">
+        <span class="material-symbols-outlined search-icon">
+search
+</span>
+        <input type="text" placeholder="Search Anything Here...">
+    </div>
+    <div class="controls switch-toggle"> <span class="control-btn" data-role="manager">Unlock</span>
+        <span class="control-btn active" data-role="staff">Lock</span> </div>
+</div>
+
+<div class="right-menu-overlay" id="rightMenuOverlay"></div> <div class="right-menu-modal" id="rightMenuModal"> <div class="right-menu-profile">
+            <div class="avatar"> <img src="~/img/ava.png"></div>
+            <span class="name">Admin</span>
+        </div>
+        <ul class="right-menu-list">
+            <li>
+                <a href="#" class="right-menu-item active">
+                    <span class="material-symbols-outlined">home</span>
+                    Order
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item">
+                    <span class="material-symbols-outlined">description</span>
+                    Management
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item">
+                    <span class="material-symbols-outlined">chat</span>
+                    Messages
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item">
+                    <span class="material-symbols-outlined">notifications</span>
+                    Notifications
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item">
+                    <span class="material-symbols-outlined">bookmark</span>
+                    Bookmarks
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item">
+                    <span class="material-symbols-outlined">person</span>
+                    Profile
+                </a>
+            </li>
+            <li>
+                <a href="#" class="right-menu-item logout">
+                    <span class="material-symbols-outlined">logout</span>
+                    Log out
+                </a>
+            </li>
+        </ul>
+    </div>
+
+        <div class="categories">
+    <h2>Category</h2>
+    <div class="category-list">
+
+        <div class="category-item active"> <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+            <div class="category-text-group">
+                <span>Breakfast</span>
+                <p>12 Menu in Stock</p>
+            </div>
+        </div>
+
+
+        <div class="category-item">
+            <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+            <div class="category-text-group">
+                <span>Breakfast</span>
+                <p>12 Menu in Stock</p>
+            </div>
+        </div>
+        <div class="category-item">
+            <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+            <div class="category-text-group">
+                <span>Breakfast</span>
+                <p>12 Menu in Stock</p>
+            </div>
+        </div>
+        <div class="category-item">
+            <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+            <div class="category-text-group">
+                <span>Breakfast</span>
+                <p>12 Menu in Stock</p>
+            </div>
+        </div>
+        <div class="category-item">
+            <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+            <div class="category-text-group">
+                <span>Breakfast</span>
+                <p>12 Menu in Stock</p>
+            </div>
+        </div>
+    </div>
+</div>
+ <section class="browse-categories-section">
+        <div class="browse-categories-header">
+            <h2>Browse Categories</h2>
+            <span class="count">5+</span>
+        </div>
+        <div class="browse-category-list">
+            <div class="browse-category-item active">
+                <div class="browse-category-image-wrapper">
+                     <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Breakfast</p>
+            </div>
+            <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                     <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item1</p>
+            </div>
+            <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                    <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item2</p>
+            </div>
+            <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                    <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item3</p>
+            </div>
+            <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                    <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item4</p>
+            </div>
+             <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                    <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item5</p>
+            </div>
+             <div class="browse-category-item">
+                <div class="browse-category-image-wrapper">
+                    <span class="material-symbols-outlined category-icon">
+lunch_dining
+</span>
+                </div>
+                <p>Item6</p>
+            </div>
+        </div>
+    </section>
+        <div class="product-section">
+            <h2>Breakfast</h2>
+
+            <div class="product-grid" id="productGridContainer"> </div>
+        </div>
+    </div>
+
+    <div class="order-details">
+        <h2>Order Details</h2>
+        <div class="order-info-block">
+    <div class="input-group">
+        <span class="material-symbols-outlined icon">person_add</span>
+        <input type="text" id="customerNameInput" placeholder="Customer name" class="order-input">
+    </div>
+
+    <div class="input-group">
+        <span class="material-symbols-outlined icon">calendar_month</span>
+        <span id="orderDateDisplay"></span> </div>
+
+    <div class="input-group">
+        <span class="material-symbols-outlined icon">table_view</span>
+        <select id="tableSelect" class="order-input">
+            <option value="">Select a table</option>
+            <option value="Table#01">Table#01</option>
+            <option value="Table#02">Table#02</option>
+            <option value="Table#03">Table#03</option>
+            <option value="Table#26">Table#26</option>
+            </select>
+    </div>
+</div>
+
+        <div class="order-items">
+
+        </div>
+
+        <div class="order-summary">
+            <div>
+                <span class="label">Subtotal</span>
+                <span class="value"></span>
+            </div>
+            <div>
+                <span class="label">VAT</span>
+                <span class="value"></span>
+            </div>
+           <div class="total">
+    <span class="label">Total</span>
+    <span class="item-count" id="total-item-count"></span>
+    <span class="value" id="total-amount-value"></span>
+
+</div>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">
+          <span class="material-symbols-outlined icon">
+attach_money
+</span> Payment
+        </button>
+
+
+        </div>
+
+ <div class="bottom-tab-container">
+        <button class=" select-item-again">Select Item Again</button>
+        <button class=" add-to-order" id="open-order-modal-btn">
+            Add to Order
+
+<span class="badge" id="mobile-add-to-order-count">0</span>
+
+
+        </button>
+    </div>
+</div>
+
+
+<div class="order-details-modal-overlay" id="order-details-modal-overlay"></div>
+
+<div class="order-details-modal" id="order-details-modal">
+    <div class="modal-header">
+        <h2>Order Details</h2>
+        <button class="close-modal-btn" id="close-order-modal-btn">&times;</button> </div>
+
+    <div class="modal-content">
+        <div class="order-info-block">
+            <div class="input-group">
+                <span class="material-symbols-outlined icon">person_add</span>
+                <input type="text" id="customerNameInput" placeholder="Customer name" class="order-input">
+            </div>
+
+            <div class="input-group">
+                <span class="material-symbols-outlined icon">calendar_month</span>
+                <span id="orderDateDisplay2"></span>
+            </div>
+
+            <div class="input-group">
+                <span class="material-symbols-outlined icon">table_view</span>
+                <select id="tableSelect" class="order-input">
+                    <option value="">Select a table</option>
+                    <option value="Table#01">Table#01</option>
+                    <option value="Table#02">Table#02</option>
+                    <option value="Table#03">Table#03</option>
+                    <option value="Table#26">Table#26</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="order-items" id="mobile-order-items-container"> </div>
+
+        <div class="order-summary">
+            <div>
+                <span class="label">Subtotal</span>
+                <span class="value" id="subtotal-value"></span>
+            </div>
+            <div>
+                <span class="label">VAT</span>
+                <span class="value" id="vat-value"></span>
+            </div>
+            <div class="total">
+                <span class="label">Total</span>
+                <span class="item-count" id="total-items-in-summary"></span>
+                <span class="value" id="total-amount-value2">aaaaaa</span>
+            </div>
+        </div>
+    </div> <button class="checkout-btn2" id="checkoutBtn2">
+        <span class="material-symbols-outlined icon">attach_money</span> Payment
+    </button>
+</div>
+<div class="modal-backdrop" id="billModalBackdrop"></div>
+<div class="modal" id="billModal">
+    <div class="modal-content-styled">
+        <div class="bill-page">
+            <div class="bill-top-header">
+                <div class="company-logo">
+                    <span class="company-logo-main-text"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 82px;"></span>
+
+                </div>
+                <div class="company-address-info">
+                    <p>www.matsuya.com</p>
+                    <p>Bien Hoa, Dong Nai, Viet Nam</p>
+                    <p>0251 3936 861</p>
+                </div>
+            </div>
+
+            <div class="invoice-details-section">
+                <div class="bill-to-block">
+                    <div class="bill-title-icon"><span class="material-symbols-outlined icon">person_add</span> Bill To:</div>
+                    <p class="bill-customer-name" id="billCustomerName">Andree Right</p>
+
+
+                </div>
+                <div class="date-block">
+    <div class="bill-title-icon"><span class="material-symbols-outlined icon">calendar_month</span> Date:</div>
+
+    <div class="date-row">
+        <p>Invoice date: </p> <span id="billInvoiceDate"></span>
+    </div>
+
+    <div class="date-row">
+        <p>Due date: </p> <span id="billDueDate"></span>
+    </div>
+</div>
+            </div>
+
+           <div class="bill-items-table-container">
+    <div class="bill-table-header">
+        <div class="icon-label item-col"><span class="material-symbols-outlined">description</span> Item</div>
+        <div class="icon-label quantity-col"><span class="material-symbols-outlined">numbers</span> Quantity</div>
+        <div class="icon-label price-col"><span class="material-symbols-outlined">attach_money</span> Price</div>
+        <div class="icon-label total-col"><span class="material-symbols-outlined">sell</span> Total</div>
+    </div>
+    <div class="bill-item-list" id="bill-item-list">
+     </div>
+</div>
+
+            <div class="bill-bottom-section">
+
+                <div class="summary-and-total">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="bill-subtotal-final">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>TAX</span>
+                        <span id="bill-tax-final">$0.00</span>
+                    </div>
+                    <div class="invoice-total-row">
+                        <span>Invoice Total</span>
+                        <span id="bill-total-final">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="bill-footer-company-info">
+                <div class="company-logo-bottom">
+                    <span class="company-logo-text">MATSUYA</span>
+                    <span class="company-logo-subtext">R&D</span>
+                </div>
+                <p>www.matsuya.com</p>
+                <p>contact@matsuya.com / 0251 3936 861</p>
+                <div class="footer-dots">
+                    <span class="dot red"></span>
+                    <span class="dot orange"></span>
+                    <span class="dot blue"></span>
+                </div>
+
+        </div>
+        <button class="close-button" id="closeModalBtn">&times;</button>
+        <div class="modal-footer">
+            <button class="print-button" id="printBillBtn">Print Bill</button>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
+
+<script>
+      document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.querySelector('.main-content');
+    const orderDetails = document.querySelector('.order-details');
+    const menuToggle = document.querySelector('.menu-toggle');
+
+    let sidebarOpen = true;
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            sidebarOpen = !sidebarOpen;
+
+            if (sidebar) {
+                if (sidebarOpen) {
+                    sidebar.classList.remove('collapsed');
+                    mainContent.classList.remove('shifted');
+                } else {
+                    sidebar.classList.add('collapsed');
+                    mainContent.classList.add('shifted');
+                }
+            }
+        });
+    }
+
+    const switchToggle = document.querySelector('.switch-toggle');
+    const managerBtn = switchToggle.querySelector('[data-role="manager"]');
+    const staffBtn = switchToggle.querySelector('[data-role="staff"]');
+
+    function activateRole(role) {
+        managerBtn.classList.remove('active');
+        staffBtn.classList.remove('active');
+
+        if (role === 'manager') {
+            managerBtn.classList.add('active');
+            switchToggle.classList.remove('staff-active');
+              window.location.href = "Manager";
+        } else if (role === 'staff') {
+            staffBtn.classList.add('active');
+            switchToggle.classList.add('staff-active');
+
+        }
+    }
+
+    activateRole('staff');
+
+    if (managerBtn) {
+        managerBtn.addEventListener('click', () => {
+            activateRole('manager');
+        });
+    }
+
+    if (staffBtn) {
+        staffBtn.addEventListener('click', () => {
+            activateRole('staff');
+        });
+    }
+
+
+    const productsData = [
+        {
+            id: 'P001',
+            name: 'Grill Sandwich',
+            price: '30.00',
+            description: 'Beetroot, Potato, Bell Pepper, Sandwich Masala.',
+            rating: '5.0',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P002',
+            name: 'Chicken Burger',
+            price: '25.50',
+            description: 'Juicy chicken patty, fresh lettuce, tomato, cheese.',
+            rating: '4.7',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P003',
+            name: 'Veggie Pizza',
+            price: '45.00',
+            description: 'Fresh vegetables, mozzarella, homemade sauce.',
+            rating: '4.9',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P004',
+            name: 'French Fries',
+            price: '10.00',
+            description: 'Crispy golden fries, perfectly salted.',
+            rating: '4.5',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P005',
+            name: 'Chocolate Shake',
+            price: '15.00',
+            description: 'Rich chocolate, milk, and ice cream.',
+            rating: '4.8',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P010',
+            name: 'Pancakes',
+            price: '18.00',
+            description: 'Fluffy pancakes with berries and syrup.',
+            rating: '4.6',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P006',
+            name: 'Cheese Pasta',
+            price: '35.00',
+            description: 'Creamy pasta with blend of cheeses.',
+            rating: '4.6',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P007',
+            name: 'Fish & Chips',
+            price: '40.00',
+            description: 'Classic battered fish with crispy fries.',
+            rating: '4.4',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P008',
+            name: 'Tacos',
+            price: '28.00',
+            description: 'Spicy seasoned meat, fresh salsa, and tortillas.',
+            rating: '4.7',
+            image: '@Url.Content("~/img/product.png")'
+        },
+        {
+            id: 'P009',
+            name: 'Sushi Set',
+            price: '60.00',
+            description: 'Assorted fresh sushi and sashimi.',
+            rating: '5.0',
+            image: '@Url.Content("~/img/product.png")'
+        }
+    ];
+
+    let cart = {};
+    const productGridContainer = document.getElementById('productGridContainer');
+    const orderItemsContainer = document.querySelector('.order-details .order-items');
+    const subtotalValueSpan = document.querySelector('.order-summary div:first-child .value');
+    const vatValueSpan = document.querySelector('.order-summary div:nth-child(2) .value');
+    const totalAmountValueSpan = document.getElementById('total-amount-value');
+    const totalItemCountSpan = document.getElementById('total-item-count');
+    const mobileAddToCartCountSpan = document.getElementById('mobile-add-to-order-count');
+
+    if (!subtotalValueSpan || !vatValueSpan || !totalAmountValueSpan || !totalItemCountSpan || !productGridContainer || !orderItemsContainer) {
+        console.error("Thiếu các phần tử HTML cần thiết cho Order Summary hoặc Product/Order Grid. Vui lòng kiểm tra HTML của bạn.");
+        return;
+    }
+    // --- HÀM TẠO HTML CHO PRODUCT CARD TRONG MAIN CONTENT ---
+    function createProductCardHTML(product) {
+        const currentQuantity = cart[product.id] ? cart[product.id].quantity : 0;
+        const isSelected = currentQuantity > 0 ? 'selected' : '';
+        return `
+            <div class="product-card ${isSelected}" data-product-id="${product.id}">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="product-info">
+                    <div class="product-header-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">$${parseFloat(product.price).toFixed(2)}</div>
+                    </div>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-footer">
+                        <div class="rating">
+                            <span class="star-icon">&#9733;</span> ${product.rating}
+                        </div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn remove">-</button>
+                            <span class="quantity">${currentQuantity}</span>
+                            <button class="quantity-btn add">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    // --- HÀM TẠO HTML CHO ORDER ITEM CARD TRONG ORDER DETAILS ---
+    function createOrderItemCardHTML(product, quantity) {
+        return `
+            <div class="order-item-card" data-product-id="${product.id}">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="item-content-wrapper">
+                    <div class="order-item-details">
+                        <div class="name">${product.name}</div>
+                        <div class="price">$${(parseFloat(product.price) * quantity).toFixed(2)}</div>
+                    </div>
+                    <div class="order-item-actions">
+                        <button class="quantity-btn minus-order">-</button>
+                        <span class="quantity">${quantity}</span>
+                        <button class="quantity-btn add-order">+</button>
+                        <span class="material-symbols-outlined delete-btn">delete</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // 3. Hàm xử lý click trên các nút +/-/Xóa trong Order Details (dùng chung cho desktop và mobile modal)
+function handleOrderItemClick(event) { // GIỮ NGUYÊN TÊN VÀ ĐỊNH NGHĨA Ở PHẠM VI NÀY
+
+    const target = event.target;
+    const card = target.closest('.order-item-card');
+    const productId = card?.dataset.productId;
+
+    if (!productId) return;
+
+    if (target.classList.contains('add-order')) {
+        if (cart[productId]) {
+            cart[productId].quantity++;
+        }
+        updateCartDisplay(); // Gọi hàm cập nhật chung
+    } else if (target.classList.contains('minus-order')) {
+        if (cart[productId] && cart[productId].quantity > 1) {
+            cart[productId].quantity--;
+        } else if (cart[productId] && cart[productId].quantity === 1) {
+            delete cart[productId];
+        }
+        updateCartDisplay(); // Gọi hàm cập nhật chung
+    } else if (target.classList.contains('delete-btn')) {
+        if (cart[productId]) {
+            delete cart[productId];
+        }
+        updateCartDisplay();
+    }
+}
+
+
+
+
+function updateCartDisplay() {
+    orderItemsContainer.innerHTML = '';
+    let totalItems = 0;
+    let subtotal = 0;
+    for (const productId in cart) {
+        if (cart.hasOwnProperty(productId) && cart[productId].quantity > 0) {
+            const item = cart[productId];
+            // createOrderItemCardHTML cũng phải được định nghĩa ở đâu đó
+            orderItemsContainer.innerHTML += createOrderItemCardHTML(item.productData, item.quantity);
+            totalItems += item.quantity;
+            subtotal += parseFloat(item.productData.price) * item.quantity;
+        }
+    }
+    const vat = subtotal * 0.1;
+    const total = subtotal + vat;
+    // Cập nhật textContent của các phần tử HTML trong Order Details (desktop)
+    subtotalValueSpan.textContent = `$${subtotal.toFixed(2)}`;
+    vatValueSpan.textContent = `$${vat.toFixed(2)}`;
+    totalAmountValueSpan.textContent = `$${total.toFixed(2)}`;
+    totalItemCountSpan.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+    // Cập nhật trạng thái của nút "Checkout" (desktop)
+    const checkoutBtn = document.getElementById('checkoutBtn'); // desktop checkout button
+    if (checkoutBtn) {
+        if (totalItems === 0) {
+            checkoutBtn.classList.add('disabled'); // Thêm class 'disabled' để làm mờ nút hoặc vô hiệu hóa
+            checkoutBtn.setAttribute('disabled', 'true');
+        } else {
+            checkoutBtn.classList.remove('disabled');
+            checkoutBtn.removeAttribute('disabled');
+        }
+    }
+    // --- KẾT THÚC PHẦN CODE CŨ CỦA BẠN ---
+
+    const mobileOrderItemsContainer = document.getElementById('mobile-order-items-container');
+    const mobileSubtotalValueSpan = document.getElementById('subtotal-value');
+    const mobileVatValueSpan = document.getElementById('vat-value');
+    const mobileTotalAmountValueSpan = document.getElementById('total-amount-value2');
+    const mobileTotalItemsInSummarySpan = document.getElementById('total-items-in-summary');
+    const mobileAddToCartBadgeSpan = document.getElementById('mobile-add-to-order-count');
+    const mobileCheckoutBtn = document.getElementById('checkoutBtn2');
+
+     let currentTotalItems = 0;
+     let currentSubtotal = 0;
+        if (mobileOrderItemsContainer) {
+        mobileOrderItemsContainer.innerHTML = '';
+            for (const productId in cart) {
+                if (cart.hasOwnProperty(productId) && cart[productId].quantity > 0) {
+                const item = cart[productId];
+                mobileOrderItemsContainer.innerHTML += createOrderItemCardHTML(item.productData, item.quantity);
+            }
+        }
+    }
+
+
+    if (mobileSubtotalValueSpan) mobileSubtotalValueSpan.textContent = `$${subtotal.toFixed(2)}`;
+    if (mobileVatValueSpan) mobileVatValueSpan.textContent = `$${vat.toFixed(2)}`;
+  if (mobileTotalAmountValueSpan) {
+        mobileTotalAmountValueSpan.textContent = `$${total.toFixed(2)}`;
+        console.log("Updated mobileTotalAmountValueSpan to:", `$${total.toFixed(2)}`); // Xác nhận đã cập nhật
+    } else {
+        console.error("mobileTotalAmountValueSpan NOT FOUND, cannot update total amount."); // Xác nhận không tìm thấy
+    }
+    if (mobileTotalItemsInSummarySpan) mobileTotalItemsInSummarySpan.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+
+    // --- PHẦN CODE ĐỂ HIỂN THỊ BADGE CHO MOBILE ---
+    // Badge này sẽ hiển thị 'totalItems' đã được tính toán chính xác ở đầu hàm.
+    if (mobileAddToCartBadgeSpan) { // Đảm bảo phần tử badge tồn tại
+        mobileAddToCartBadgeSpan.textContent = totalItems; // Dùng 'totalItems' đã tính chính xác
+        mobileAddToCartBadgeSpan.style.display = totalItems === 0 ? 'none' : 'inline-flex'; // Ẩn nếu 0, hiện nếu > 0
+    }
+    // Cập nhật trạng thái nút Payment mobile
+    // Lưu ý: Đang dùng currentTotalItems bị reset, nên trạng thái có thể sai.
+    if (mobileCheckoutBtn) {
+        if (totalItems === 0) { mobileCheckoutBtn.classList.add('disabled'); mobileCheckoutBtn.setAttribute('disabled', 'true'); }
+        else { mobileCheckoutBtn.classList.remove('disabled'); mobileCheckoutBtn.removeAttribute('disabled'); }
+    }
+
+    // Cập nhật trạng thái 'selected' và số lượng trên product cards chính (cả desktop và mobile view)
+    const productGridContainer = document.getElementById('productGridContainer');
+    if (productGridContainer) {
+        productsData.forEach(product => {
+            const productCard = productGridContainer.querySelector(`.product-card[data-product-id="${product.id}"]`);
+            if (productCard) {
+                const quantitySpan = productCard.querySelector('.quantity-control .quantity');
+                const currentQuantity = cart[product.id] ? cart[product.id].quantity : 0;
+                if (quantitySpan) quantitySpan.textContent = currentQuantity;
+
+                if (currentQuantity > 0) { productCard.classList.add('selected'); }
+                else { productCard.classList.remove('selected'); }
+            }
+        });
+    }
+
+    // Gắn lại listener cho các nút +/-/delete trong Order Details (dùng chung)
+    // Cần phải gắn lại vì innerHTML xóa listener cũ
+
+    if (mobileOrderItemsContainer) { // Cho mobile modal Order Details
+        mobileOrderItemsContainer.removeEventListener('click', handleOrderItemClick);
+        mobileOrderItemsContainer.addEventListener('click', handleOrderItemClick);
+    }
+}
+
+
+
+    // Khởi tạo hiển thị các sản phẩm ban đầu
+    let allProductCardsHTML = '';
+    productsData.forEach(product => {
+        allProductCardsHTML += createProductCardHTML(product);
+    });
+    productGridContainer.innerHTML = allProductCardsHTML;
+
+    // --- GÁN SỰ KIỆN CHO CÁC PRODUCT CARD TRONG MAIN CONTENT ---
+    productGridContainer.querySelectorAll('.product-card').forEach(card => {
+        const productId = card.dataset.productId;
+        const quantitySpan = card.querySelector('.quantity-control .quantity');
+        const removeBtn = card.querySelector('.quantity-btn.remove');
+        const addBtn = card.querySelector('.quantity-btn.add');
+
+        function updateMainCardQuantityAndCart(newQuantity) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            quantitySpan.textContent = newQuantity;
+
+            if (newQuantity > 0) {
+                card.classList.add('selected');
+                cart[productId] = {
+                    productData: product,
+                    quantity: newQuantity
+                };
+            } else {
+                card.classList.remove('selected');
+                delete cart[productId];
+            }
+            updateCartDisplay(); // Cập nhật Order Details sau khi thay đổi giỏ hàng
+        }
+
+        // Click vào bất kỳ đâu trên card (ngoài nút +/-) sẽ tăng số lượng lên 1 nếu đang là 0
+        card.addEventListener('click', (event) => {
+            if (!event.target.closest('.quantity-control')) { // Đảm bảo không click vào nút +/-
+                let currentQuantity = parseInt(quantitySpan.textContent);
+                if (currentQuantity === 0) {
+                    updateMainCardQuantityAndCart(1);
+                }
+            }
+        });
+
+        // Nút '+'
+        addBtn.addEventListener('click', () => {
+            let currentQuantity = parseInt(quantitySpan.textContent);
+            updateMainCardQuantityAndCart(currentQuantity + 1);
+        });
+
+        // Nút '-'
+        removeBtn.addEventListener('click', () => {
+            let currentQuantity = parseInt(quantitySpan.textContent);
+            if (currentQuantity > 0) {
+                updateMainCardQuantityAndCart(currentQuantity - 1);
+            }
+        });
+    });
+
+    // --- GÁN SỰ KIỆN CHO CÁC ORDER ITEM CARD TRONG ORDER DETAILS ---
+    orderItemsContainer.addEventListener('click', (event) => {
+        const target = event.target;
+        const orderCard = target.closest('.order-item-card');
+        if (!orderCard) return;
+
+        const productId = orderCard.dataset.productId;
+        if (!productId || !cart[productId]) return;
+
+        let currentQuantity = cart[productId].quantity;
+        const product = productsData.find(p => p.id === productId); // Lấy lại thông tin sản phẩm
+
+        if (target.classList.contains('minus-order')) {
+            if (currentQuantity > 0) {
+                currentQuantity--;
+            }
+        } else if (target.classList.contains('add-order')) {
+            currentQuantity++;
+        } else if (target.classList.contains('delete-btn')) {
+            currentQuantity = 0; // Đặt số lượng về 0 để xóa sản phẩm
+        } else {
+            return; // Không phải nút nào được xử lý
+        }
+
+        if (currentQuantity > 0) {
+            cart[productId].quantity = currentQuantity;
+        } else {
+            delete cart[productId]; // Xóa hẳn khỏi giỏ hàng nếu số lượng là 0
+        }
+
+        // Cập nhật lại số lượng trên Product Card ở Main Content
+        const productCardInMainContent = document.querySelector(`.product-card[data-product-id="${productId}"]`);
+        if (productCardInMainContent) {
+            const quantitySpanMain = productCardInMainContent.querySelector('.quantity-control .quantity');
+            if (quantitySpanMain) {
+                quantitySpanMain.textContent = currentQuantity;
+                if (currentQuantity === 0) {
+                    productCardInMainContent.classList.remove('selected');
+                } else {
+                    productCardInMainContent.classList.add('selected');
+                }
+            }
+        }
+        updateCartDisplay(); // Cập nhật Order Details sau khi thay đổi giỏ hàng
+    });
+
+    // Cập nhật hiển thị giỏ hàng lần đầu khi tải trang
+    updateCartDisplay();
+
+
+   // --- XỬ LÝ NÚT CHECKOUT ---
+
+    // Các phần tử modal bill
+    const billModal = document.getElementById('billModal');
+    const billModalBackdrop = document.getElementById('billModalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const printBillBtn = document.getElementById('printBillBtn');
+
+    // Các phần tử trong Bill Modal dùng để điền dữ liệu động
+    const billCustomerNameSpan = document.getElementById('billCustomerName');
+    const billInvoiceDateSpan = document.getElementById('billInvoiceDate');
+    const billDueDateSpan = document.getElementById('billDueDate');
+    const billItemListDiv = document.getElementById('bill-item-list');
+    const billSubtotalFinalSpan = document.getElementById('bill-subtotal-final');
+    const billTaxFinalSpan = document.getElementById('bill-tax-final');
+    const billTotalFinalSpan = document.getElementById('bill-total-final');
+    const mobileCheckoutBtn = document.getElementById('checkoutBtn2');
+
+const customerNameInput = document.getElementById('customerNameInput'); // Ô input người dùng nhập tên
+    // --- HÀM TẠO VÀ HIỂN THỊ BILL TRONG MODAL ---
+   function generateAndShowBill() {
+        // Lấy ngày hiện tại
+        const now = new Date();
+        const options = { year: 'numeric', month: 'short', day: '2-digit' };
+        const formattedDate = now.toLocaleDateString('en-US', options);
+const customerName = customerNameInput.value.trim();
+        // Điền thông tin chung của hóa đơn (có thể lấy động từ input hoặc dữ liệu khách hàng)
+     // Cập nhật tên khách hàng trên bill modal
+    if (billCustomerNameSpan) {
+        // Nếu customerName trống, có thể hiển thị một tên mặc định như "Khách vãng lai"
+        billCustomerNameSpan.textContent = customerName || 'CUSTOMER NAME ';
+    } else {
+        console.error("billCustomerNameSpan not found! Cannot update customer name on bill.");
+    }
+        if (billInvoiceDateSpan) billInvoiceDateSpan.textContent = formattedDate;
+        if (billDueDateSpan) billDueDateSpan.textContent = formattedDate; // Giả sử due date là ngày invoice date
+
+        // Xóa các mục sản phẩm cũ trong bảng bill trước khi thêm mới
+        if (billItemListDiv) {
+            billItemListDiv.innerHTML = ''; // Đảm bảo làm rỗng trước khi thêm
+        }
+
+        let billSubtotal = 0; // Khởi tạo Subtotal cho bill
+
+        // DEBUG: Kiểm tra xem giỏ hàng có dữ liệu không
+        console.log("Current Cart for Bill:", cart);
+        let itemsAddedToBill = 0; // Biến đếm số lượng item được thêm vào bill
+
+        // Lặp qua giỏ hàng (`cart`) để tạo và thêm các dòng sản phẩm CHI TIẾT vào bảng bill
+        for (const productId in cart) {
+            if (cart.hasOwnProperty(productId) && cart[productId].quantity > 0 && cart[productId].productData) {
+                const item = cart[productId];
+                const productPrice = parseFloat(item.productData.price);
+                const itemTotalPrice = productPrice * item.quantity;
+
+                // Tạo một chuỗi HTML cho mỗi dòng sản phẩm
+                const itemRowHTML = `
+                    <div class="bill-item-row">
+                        <div class="item-name">${item.productData.name}</div>
+                        <div class="item-quantity">${item.quantity}</div>
+                        <div class="item-price">$${productPrice.toFixed(2)}</div>
+                        <div class="item-total">$${itemTotalPrice.toFixed(2)}</div>
+                    </div>
+                `;
+
+                // Thêm chuỗi HTML này vào container của bảng bill
+                if (billItemListDiv) {
+                    billItemListDiv.innerHTML += itemRowHTML;
+                    itemsAddedToBill++; // Tăng biến đếm
+                }
+                billSubtotal += itemTotalPrice; // Cộng dồn vào Subtotal của bill
+            }
+        }
+
+        // DEBUG: Kiểm tra xem có bao nhiêu item đã được thêm vào bill
+        console.log("Number of items added to bill:", itemsAddedToBill);
+        if (itemsAddedToBill === 0) {
+            console.warn("No items were added to the bill. Check cart data or productData lookup.");
+            // Thêm một dòng báo rỗng nếu không có item nào được thêm
+            if (billItemListDiv) {
+                billItemListDiv.innerHTML = '<div style="text-align: center; padding: 20px; color: #888;">No items in this order.</div>';
+            }
+        }
+
+
+        const billTax = billSubtotal * 0.1; // Tính TAX 10%
+        const billTotal = billSubtotal + billTax;
+
+        // Điền thông tin tổng kết vào hóa đơn
+        if (billSubtotalFinalSpan) billSubtotalFinalSpan.textContent = `$${billSubtotal.toFixed(2)}`;
+        if (billTaxFinalSpan) billTaxFinalSpan.textContent = `$${billTax.toFixed(2)}`;
+        if (billTotalFinalSpan) billTotalFinalSpan.textContent = `$${billTotal.toFixed(2)}`;
+
+        // Hiển thị modal hóa đơn (backdrop và modal chính)
+        if (billModalBackdrop) billModalBackdrop.style.display = 'flex';
+        if (billModal) billModal.style.display = 'flex';
+    }
+    // --- HÀM ĐÓNG MODAL BILL ---
+    function closeBillModal() {
+        if (billModalBackdrop) billModalBackdrop.style.display = 'none';
+        if (billModal) billModal.style.display = 'none';
+    }
+
+    // --- GÁN SỰ KIỆN CHO CÁC NÚT ĐIỀU KHIỂN BILL ---
+
+
+// --- THÊM PHẦN XỬ LÝ NÚT PAYMENT CHO MOBILE ---
+    // Nút mobileCheckoutBtn đã được khai báo ở trên (ID: 'checkoutBtn2')
+    if (mobileCheckoutBtn) {
+        mobileCheckoutBtn.addEventListener('click', () => {
+            let totalItemsInCart = 0;
+            for (const productId in cart) {
+                if (cart.hasOwnProperty(productId)) {
+                    totalItemsInCart += cart[productId].quantity;
+                }
+            }
+
+            if (totalItemsInCart === 0) {
+                alert('Giỏ hàng của bạn đang trống. Vui lòng thêm sản phẩm để thanh toán.');
+                return;
+            }
+            generateAndShowBill(); // Gọi hàm tạo và hiển thị bill (Dùng chung với desktop)
+        });
+    }
+   // 1. Gán sự kiện cho nút "Payment" (Checkout) để mở modal bill
+    // Nút checkoutBtn đã được khai báo ở trên
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            let totalItemsInCart = 0;
+            for (const productId in cart) {
+                if (cart.hasOwnProperty(productId)) {
+                    totalItemsInCart += cart[productId].quantity;
+                }
+            }
+
+            if (totalItemsInCart === 0) {
+                alert('Giỏ hàng của bạn đang trống. Vui lòng thêm sản phẩm để thanh toán.');
+                return;
+            }
+            generateAndShowBill(); // Gọi hàm tạo và hiển thị bill
+        });
+    }
+
+
+
+
+    // 2. Gán sự kiện cho nút Đóng Modal Bill
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeBillModal);
+    }
+
+    // 3. Đóng modal khi click ra ngoài backdrop
+    if (billModalBackdrop) {
+        billModalBackdrop.addEventListener('click', (event) => {
+            if (event.target === billModalBackdrop) { // Đảm bảo chỉ đóng khi click trực tiếp vào backdrop
+                closeBillModal();
+            }
+        });
+    }
+
+    // 4. Gán sự kiện cho nút "In Hóa Đơn"
+    if (printBillBtn) {
+        printBillBtn.addEventListener('click', () => {
+            if (closeModalBtn) closeModalBtn.style.display = 'none';
+            if (printBillBtn) printBillBtn.style.display = 'none';
+
+            window.print();
+
+            setTimeout(() => {
+                if (closeModalBtn) closeModalBtn.style.display = 'block';
+                if (printBillBtn) printBillBtn.style.display = 'block';
+            }, 500);
+        });
+    }
+
+});
+
+const customerNameInput = document.getElementById('customerNameInput');
+const orderDateDisplay = document.getElementById('orderDateDisplay');
+const tableSelect = document.getElementById('tableSelect');
+
+function updateOrderInfo() {
+    const now = new Date();
+    const dateOptionsEnglish = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    orderDateDisplay.textContent = now.toLocaleDateString('en-US', dateOptionsEnglish);
+}
+function updateOrderInfo2() {
+    const now = new Date();
+    const dateOptionsEnglish = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    orderDateDisplay2.textContent = now.toLocaleDateString('en-US', dateOptionsEnglish);
+}
+document.addEventListener('DOMContentLoaded', updateOrderInfo);
+document.addEventListener('DOMContentLoaded', updateOrderInfo2);
+
+document.addEventListener('DOMContentLoaded', function() {
+        const openRightMenuBtn = document.getElementById('openRightMenuBtn');
+        const rightMenuOverlay = document.getElementById('rightMenuOverlay'); // Lấy element overlay
+        const rightMenuModal = document.getElementById('rightMenuModal');
+
+        function openModal() {
+            rightMenuOverlay.style.display = 'block';
+            rightMenuModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            rightMenuModal.classList.remove('open');
+            rightMenuModal.addEventListener('transitionend', function handler() {
+                rightMenuOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+                rightMenuModal.removeEventListener('transitionend', handler);
+            });
+        }
+
+        // Gắn sự kiện click cho icon search
+        openRightMenuBtn.addEventListener('click', openModal);
+
+        // Gắn sự kiện click cho overlay để đóng modal
+        rightMenuOverlay.addEventListener('click', closeModal); // <-- Dòng này xử lý việc đó
+
+        // Tùy chọn: Đóng modal khi nhấn phím Esc
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && rightMenuModal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+    });
+
+
+
+
+
+
+
+// --- HÀM MỞ MODAL ORDER DETAILS ---
+function openOrderDetailsModalMobile() {
+    // Lấy các phần tử trực tiếp trong hàm
+    const orderDetailsModalOverlay = document.getElementById('order-details-modal-overlay');
+    const orderDetailsModal = document.getElementById('order-details-modal');
+
+    if (!orderDetailsModalOverlay || !orderDetailsModal) {
+        console.error("Lỗi: Các phần tử của modal Order Details không tìm thấy. Vui lòng kiểm tra ID HTML.");
+        return;
+    }
+
+    orderDetailsModalOverlay.style.display = 'block';
+    orderDetailsModal.style.display = 'flex';
+
+    setTimeout(() => {
+        orderDetailsModal.classList.add('open');
+    }, 10);
+
+    document.body.style.overflow = 'hidden';
+
+}
+
+// --- HÀM ĐÓNG MODAL ORDER DETAILS ---
+function closeOrderDetailsModalMobile() {
+    // Lấy các phần tử trực tiếp trong hàm
+    const orderDetailsModalOverlay = document.getElementById('order-details-modal-overlay');
+    const orderDetailsModal = document.getElementById('order-details-modal');
+
+    if (!orderDetailsModalOverlay || !orderDetailsModal) {
+        console.error("Lỗi: Các phần tử của modal Order Details không tìm thấy trong hàm đóng modal.");
+        return;
+    }
+
+    orderDetailsModal.classList.remove('open');
+
+    const onTransitionEnd = function(event) {
+        if (event.propertyName === 'bottom') {
+            orderDetailsModalOverlay.style.display = 'none';
+            orderDetailsModal.style.display = 'none';
+            document.body.style.overflow = '';
+            orderDetailsModal.removeEventListener('transitionend', onTransitionEnd);
+        }
+    };
+    orderDetailsModal.addEventListener('transitionend', onTransitionEnd);
+}
+
+
+// --- GỌI HÀM KHỞI TẠO CHÍNH KHI DOM ĐÃ TẢI HOÀN CHỈNH ---
+document.addEventListener('DOMContentLoaded', function() {
+    // === KHAI BÁO VÀ GÁN CÁC BIẾN DOM CHO CÁC LISTENER CHÍNH TẠI ĐÂY ===
+    // (Các biến này sẽ chỉ tồn tại trong phạm vi của khối DOMContentLoaded này)
+    const openOrderModalBtn = document.getElementById('open-order-modal-btn');
+    const orderDetailsModalOverlay = document.getElementById('order-details-modal-overlay');
+    const closeOrderModalBtn = document.getElementById('close-order-modal-btn');
+
+    // Các phần tử khác cần trong DOMContentLoaded
+    const orderDateDisplay = document.getElementById('orderDateDisplay2'); // Dùng ID mới
+
+    // Cập nhật ngày tháng hiện tại
+  if (orderDateDisplay) {
+        const today = new Date();
+        // Use the exact same options for 'en-US' to match the desired format
+        const dateOptionsEnglish = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        orderDateDisplay.textContent = today.toLocaleDateString('en-US', dateOptionsEnglish);
+    }
+
+    // --- GẮN SỰ KIỆN CLICK CHO NÚT MỞ/ĐÓNG MODAL ---
+    if (openOrderModalBtn) {
+        openOrderModalBtn.addEventListener('click', openOrderDetailsModalMobile);
+    } else {
+        console.error("Lỗi: Nút 'Add to Order' (ID: 'open-order-modal-btn') không tìm thấy.");
+    }
+
+    if (orderDetailsModalOverlay) {
+        orderDetailsModalOverlay.addEventListener('click', closeOrderDetailsModalMobile);
+    }
+
+    if (closeOrderModalBtn) {
+        closeOrderModalBtn.addEventListener('click', closeOrderDetailsModalMobile);
+    }
+
+    // Tùy chọn: Đóng modal khi nhấn phím Esc
+    document.addEventListener('keydown', function(event) {
+        const orderDetailsModal = document.getElementById('order-details-modal'); // Lấy lại modal trong handler
+        if (event.key === 'Escape' && orderDetailsModal && orderDetailsModal.classList.contains('open')) {
+            closeOrderDetailsModalMobile();
+        }
+    });
+
+    // --- GẮN LISTENER CHO CÁC NÚT TĂNG/GIẢM TRÊN PRODUCT CARD BÊN NGOÀI ---
+    const productGridContainer = document.getElementById('productGridContainer');
+
+    if (productGridContainer) {
+        productGridContainer.addEventListener('click', function(event) {
+            const target = event.target;
+            // Chỉ bắt click vào nút '+' trên product card
+            if (target.classList.contains('quantity-btn') && target.classList.contains('plus')) {
+                const productCard = target.closest('.product-card');
+                // Lấy thông tin sản phẩm từ productCard (Bạn cần đảm bảo HTML có dữ liệu này)
+                const productId = productCard?.querySelector('.product-name')?.textContent || 'default_id';
+                const productName = productCard?.querySelector('.product-name')?.textContent;
+                const productPriceText = productCard?.querySelector('.product-price')?.textContent;
+                const productPrice = parseFloat(productPriceText.replace('$', ''));
+                const productImage = productCard?.querySelector('img')?.src;
+
+                if (!productId || isNaN(productPrice) || !productName || !productImage) {
+                    console.error("Không thể lấy thông tin sản phẩm đầy đủ từ card:", productCard);
+                    return;
+                }
+
+                // Cập nhật đối tượng cart
+                if (cart[productId]) {
+                    cart[productId].quantity++;
+                } else {
+                    cart[productId] = {
+                        quantity: 1,
+                        productData: {
+                            id: productId,
+                            name: productName,
+                            price: productPrice.toFixed(2),
+                            image: productImage
+                        }
+                    };
+                }
+
+                // Cập nhật số lượng hiển thị trên product card (nếu có)
+                const quantitySpan = target.closest('.quantity-control')?.querySelector('.quantity');
+                if (quantitySpan) {
+                    quantitySpan.textContent = cart[productId].quantity;
+                }
+
+                updateCartDisplay(); // GỌI CẬP NHẬT GIỎ HÀNG SAU KHI THAY ĐỔI CART
+            }
+        });
+    }
+
+
+});
+</script>

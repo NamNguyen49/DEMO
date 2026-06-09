@@ -1,0 +1,317 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Đăng nhập";
+    // Sample data - in real application this would come from controller
+    var departments = new[] { "IT", "HR", "Sales", "Marketing", "Finance", "Operations" };
+    var positions = new[] { "Nhân viên", "Trưởng nhóm", "Quản lý", "Giám đốc" };
+}
+
+<style>
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        min-height: 600px;
+    }
+
+    .login-form-container {
+        flex: 1;
+        padding: 3rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #202124;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: #5f6368;
+        font-size: 0.875rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 500;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e8eaed;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s ease;
+        background: white;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e8eaed;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s ease;
+        background: white;
+        cursor: pointer;
+    }
+
+    .form-select:focus {
+        outline: none;
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #1a73e8;
+    }
+
+    .form-checkbox label {
+        font-size: 0.875rem;
+        color: #5f6368;
+        cursor: pointer;
+    }
+
+    .login-btn {
+        width: 100%;
+        background: #1a73e8;
+        color: white;
+        border: none;
+        padding: 0.875rem 1.5rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        margin-bottom: 1rem;
+    }
+
+    .login-btn:hover {
+        background: #1557b0;
+    }
+
+    .login-btn:disabled {
+        background: #dadce0;
+        cursor: not-allowed;
+    }
+
+    .form-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    .form-footer a {
+        color: #1a73e8;
+        text-decoration: none;
+        font-size: 0.875rem;
+    }
+
+    .form-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .error-message {
+        background: #fce8e6;
+        color: #d93025;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+        display: none;
+    }
+
+    .success-message {
+        background: #e6f4ea;
+        color: #137333;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+        display: none;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <!-- Sidebar -->
+        <div class="login-form-container">
+            <div class="form-header">
+                <h2 class="form-title">Đăng nhập</h2>
+                <p class="form-subtitle">Vui lòng nhập thông tin đăng nhập của bạn</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                Thông tin đăng nhập không chính xác. Vui lòng thử lại.
+            </div>
+
+            <div class="success-message" id="successMessage">
+                Đăng nhập thành công! Đang chuyển hướng...
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" class="form-label">Tên đăng nhập</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Nhập tên đăng nhập"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Nhập mật khẩu"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department" class="form-label">Phòng ban</label>
+                    <select id="department" name="department" class="form-select" required>
+                        <option value="">Chọn phòng ban</option>
+                        @foreach (var dept in departments)
+                        {
+                            <option value="@dept">@dept</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="position" class="form-label">Chức vụ</label>
+                    <select id="position" name="position" class="form-select" required>
+                        <option value="">Chọn chức vụ</option>
+                        @foreach (var pos in positions)
+                        {
+                            <option value="@pos">@pos</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Ghi nhớ đăng nhập</label>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <a href="#" onclick="showForgotPassword()">Quên mật khẩu?</a>
+                <span style="margin: 0 0.5rem;">•</span>
+                <a href="#" onclick="showHelp()">Cần trợ giúp?</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const department = document.getElementById('department').value;
+            const position = document.getElementById('position').value;
+
+            // Show loading state
+            const loginBtn = document.getElementById('loginBtn');
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang đăng nhập...';
+            loginBtn.disabled = true;
+
+            // Hide any existing messages
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+
+            // Simulate login process
+            setTimeout(() => {
+                if (username && password && department && position) {
+                    // Show success message
+                    document.getElementById('successMessage').style.display = 'block';
+
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '@Url.Action("Index", "MRDEvaluation")';
+                    }, 2000);
+                } else {
+                    // Show error message
+                    document.getElementById('errorMessage').style.display = 'block';
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                }
+            }, 1500);
+        });
+
+        function showForgotPassword() {
+            Swal.fire({
+                title: 'Quên mật khẩu?',
+                text: 'Vui lòng liên hệ quản trị viên để được hỗ trợ.',
+                icon: 'info',
+                confirmButtonText: 'OK'
+            });
+        }
+
+        function showHelp() {
+            Swal.fire({
+                title: 'Trợ giúp',
+                html: `
+                                                                        <div style="text-align: left;">
+                                                                            <p><strong>Hướng dẫn đăng nhập:</strong></p>
+                                                                            <ul>
+                                                                                <li>Nhập tên đăng nhập và mật khẩu</li>
+                                                                                <li>Chọn phòng ban và chức vụ</li>
+                                                                                <li>Nhấn "Đăng nhập" để tiếp tục</li>
+                                                                            </ul>
+                                                                            <p><strong>Liên hệ hỗ trợ:</strong></p>
+                                                                            <p>Email: support@mrd.com<br>Điện thoại: 0123-456-789</p>
+                                                                        </div>
+                                                                    `,
+                icon: 'info',
+                confirmButtonText: 'Đã hiểu'
+            });
+        }
+    </script>
+}

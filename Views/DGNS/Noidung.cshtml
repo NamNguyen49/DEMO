@@ -1,0 +1,1218 @@
+﻿@{
+    Layout = null;
+}
+
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nội dung đánh giá</title>
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="../js/auth.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        .menu {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            background-color: white;
+            padding: 10px 80px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            position: absolute;
+            right: 20px;
+        }
+      
+
+
+            .menu .container {
+                display: flex;
+                align-items: center;
+            }
+
+        d.flex {
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+        menu .navbar-brand img {
+            height: 50px;
+        }
+
+        /* Thanh điều hướng */
+        ul.nav {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            padding-left: 250px;
+        }
+
+            ul.nav li {
+                margin: 0 15px;
+                position: relative;
+            }
+
+                ul.nav li a {
+                    color: black;
+                    text-decoration: none;
+                    font-size: 16px;
+                    padding: 8px 12px;
+                    border-radius: 5px;
+                    transition: background 0.3s;
+                }
+
+                    ul.nav li a:hover {
+                        background-color: rgba(255, 255, 255, 0.2);
+                    }
+
+
+            ul.nav.d-md-flex {
+                display: none;
+            }
+
+
+
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+
+
+        /* Dropdown */
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none;
+        }
+
+
+        ul.nav li.dropdown:hover > a {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ul.nav li.dropdown ul {
+            display: none;
+            position: absolute;
+            background-color: white;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul.nav li.dropdown:hover ul {
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li {
+            display: block;
+            padding: 10px;
+        }
+
+            ul.nav li.dropdown ul li a {
+                color: black;
+                padding: 5px 10px;
+                display: block;
+            }
+
+                ul.nav li.dropdown ul li a:hover {
+                    background-color: #f1f1f1;
+                }
+
+        .dropdown-menu .dropdown-item i {
+            margin-right: 8px;
+            font-size: 18px;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar-collapse {
+            position: absolute;
+            top: 120px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+
+        .navbar-nav {
+            display: block;
+            width: 100%;
+            padding: 0;
+            margin-top: 0;
+        }
+
+            .navbar-nav li {
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+                text-align: center;
+            }
+
+                .navbar-nav li:last-child {
+                    border-bottom: none;
+                }
+
+                .navbar-nav li a {
+                    color: black;
+                    padding: 10px 0;
+                    font-size: 16px;
+                    display: block;
+                }
+
+                    .navbar-nav li a:hover {
+                        background-color: rgba(0, 0, 0, 0.1);
+                    }
+
+
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+            .nav-item:hover {
+                background-color: #18171780;
+                border-radius: 4px;
+            }
+
+
+
+        .breadcrumb {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+            .breadcrumb a {
+                text-decoration: none;
+                color: gray;
+                display: flex;
+                align-items: center;
+            }
+
+            .breadcrumb .separator {
+                margin: 0 8px;
+                color: #666;
+            }
+
+            .breadcrumb .icon {
+                font-size: 14px;
+                margin-right: 4px;
+                color: gray;
+            }
+
+            .breadcrumb .current {
+                color: black;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+            }
+
+                .breadcrumb .current .icon {
+                    color: black;
+                    font-weight: bold;
+                }
+
+        .filter-section {
+          
+        }
+
+        .filter-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+            .filter-container div {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .filter-container label {
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+            .filter-container input {
+                width: 100px;
+                padding: 5px;
+                font-size: 14px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+            }
+
+        #capbac {
+            width: 50px;
+        }
+
+        #quandiem {
+            width: 80px;
+            margin-right: 20px;
+        }
+
+        #hangmuc {
+            margin-right: 215px;
+        }
+
+        #mota {
+            margin-right: 130px;
+            width: 180px;
+        }
+
+        #diem {
+            width: 40px;
+            margin-right: 85px;
+        }
+
+        #data-table td {
+            word-wrap: break-word; 
+            white-space: normal; 
+            max-width: 200px; 
+        }
+            #data-table td:last-child {
+                text-align: right; 
+               
+                padding-right: 15px; 
+            }
+            #data-table td:nth-child(4) {
+                padding-right: 60px; 
+            }
+
+        .add-btn {
+            align-self: flex-end;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+
+
+        .table-container {
+            display: block;
+            margin: 20px auto;
+           
+            border-radius: 10px;
+            
+         
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            border-left: none !important;
+            border-right: none !important;
+            font-size: 18px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit {
+            padding: 5px 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.3s ease-in-out;
+            font-size: 14px
+        }
+        
+            .btn-edit:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            }
+
+        .btn-detail {
+            padding: 5px 10px;
+            background: #17A2B8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+        }
+
+
+
+        /* Ẩn card ở chế độ desktop */
+        .mobile-cards {
+            display: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: -100px; /* Ẩn ban đầu */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #98f5a2;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 1000;
+            transition: top 0.5s ease-in-out;
+        }
+
+            .notification img {
+                width: 40px;
+                height: 40px;
+            }
+
+        .close-btn {
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: auto;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+        }
+
+        /* Ani */
+@@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.filter-section {
+    animation: slideInLeft 0.6s ease-in-out forwards;
+}
+
+.table-container {
+    animation: fadeInUp 0.6s ease-in-out forwards;
+}
+
+
+input, button {
+    transition: all 0.3s ease-in-out;
+}
+
+input:hover, input:focus, button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+       
+table tbody tr {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+table tbody tr:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 123, 255, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+
+
+/* Hiệu ứng khi hàng được thêm mới */
+@@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+table tbody tr {
+    animation: fadeInRow 0.4s ease-in-out;
+}
+
+
+
+
+        /* Mobile: Chuyển bảng thành card */
+        @@media (max-width: 767px) {
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            #capbac, #quandiem, #hangmuc, #mota, #diem {
+                width: 100%;
+            }
+
+            .filter-container div {
+                width: 100%;
+            }
+
+            .add-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .table-container {
+                display: none;
+            }
+
+            .mobile-cards {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            /* Ẩn bảng, hiện card */
+            .table {
+                display: none;
+            }
+
+
+            .rank-card:hover {
+                transform: scale(1.02);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            }
+
+            .rank-card {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: white;
+                padding: 10px;
+                border-radius: 10px;
+                box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+                margin-bottom: 10px;
+                border-left: 5px solid #007bff;
+            }
+            /* Bên trái: Thông tin cấp bậc */
+            .rank-info {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+
+
+            .rank-group {
+                background: gray;
+                color: white;
+                padding: 2px 5px;
+                border-radius: 5px;
+                font-size: 14px;
+                width: fit-content;
+            }
+
+            .rank-title {
+                background: #005D8B;
+                color: white;
+                padding: 3px 6px;
+                border-radius: 5px;
+                font-size: 14px;
+                width: fit-content;
+            }
+
+            .rank-desc {
+                background: #8A2BE2;
+                color: white;
+                padding: 3px 6px;
+                border-radius: 5px;
+                font-size: 14px;
+                width: 80%
+            }
+            /* Bên phải: Nút hành động */
+            .rank-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+
+                .rank-actions button {
+                    border-radius: 50%;
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: none;
+                    cursor: pointer;
+                }
+
+            .btn-edit {
+                background-color: #28a745;
+                color: white;
+            }
+
+            .btn-detail {
+                background-color: #17a2b8;
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body style="        background: url('@Url.Content("~/img/background5.jpg")') no-repeat center center;
+        background-size: 90%;
+        backdrop-filter: blur(5px);
+        opacity: 0.95;
+        background-size: cover;
+        background-attachment: fixed;
+ ">
+
+
+    <nav class="menu">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a href="../DGNS/Index"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px;"></a>
+
+            <!-- Thanh điều hướng -->
+            <ul class="nav d-none d-md-flex ">
+                <li class="nav-item">
+                    <a class="nav-link" href="../DGNS/Index">
+                        <i class="fas fa-file-signature"></i> Tổng quan
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cog"></i> Cài đặt
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown1">
+                        <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                        <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                        <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span id="user-info"></span>
+
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown3">
+                        <a class="dropdown-item" href="../DGNS/Thongtin">
+                            <i class="fas fa-address-card"></i>Thông tin người dùng
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                        <a class="dropdown-item" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+                        <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN -Tiếng Việt </a>
+                        <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                        <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- menu mobile -->
+
+            <button class="navbar-toggler d-md-none " type="button" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars ml-2"></i>
+            </button>
+
+
+
+            <!-- Menu mobile -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-md-none">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../DGNS/Index">
+                            <i class="fas fa-file-signature"></i> Tổng quan
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-cog"></i> Cài đặt
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobile">
+                            <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                            <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                            <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2Mobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="user-info-mobile"></span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdown3Mobile">
+                            <a class="dropdown-item" href="../DGNS/Thongtin">
+                                <i class="fas fa-address-card"></i>Thông tin người dùng
+                            </a>
+                            <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                            <a class="dropdown-item" href="#"> <i class="fas fa-sign-out-alt"></i>Đăng xuất </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobileLang" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobileLang">
+                            <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"> VN -Tiếng Việt </a>
+                            <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                            <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="#"><span class="icon">★</span> Trang chủ</a>
+            <span class="separator">/</span>
+            <a href="#"><span class="icon">★</span> Cài đặt</a>
+            <span class="separator">/</span>
+            <span class="current"><span class="icon">★</span> Nội dung đánh giá</span>
+        </nav>
+
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="capbac">
+                    <label for="capbac">Cấp bậc</label>
+                    <input type="text" id="capbac">
+                </div>
+                <div class="quandiem">
+                    <label for="quandiem">Quan điểm</label>
+                    <input type="text" id="quandiem">
+                </div>
+                <div class="hangmuc">
+                    <label for="hangmuc">Hạng mục</label>
+                    <input type="text" id="hangmuc">
+                </div>
+                <div class="mota">
+                    <label for="mota">Mô tả</label>
+                    <input type="text" id="mota">
+                </div>
+                <div class="diem">
+                    <label for="diem">Điểm</label>
+                    <input type="number" id="diem" min="0" max="300">
+                </div>
+
+                <button type="button" class="add-btn" data-toggle="modal" data-target="#exampleModal"> <i class="fas fa-plus"></i> Thêm  </button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table id="data-table">
+
+                <tbody></tbody>
+            </table>
+        </section>
+
+
+
+        <section class="mobile-cards">
+        </section>
+
+        <!-- Modal Thêm Mới -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Thêm mới</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addForm">
+                            <div class="form-group">
+                                <label for="level" class="col-form-label">Cấp bậc:</label>
+                                <input type="text" class="form-control" id="level">
+                            </div>
+                            <div class="form-group">
+                                <label for="perspective" class="col-form-label">Quan điểm:</label>
+                                <input type="text" class="form-control" id="perspective">
+                            </div>
+                            <div class="form-group">
+                                <label for="category" class="col-form-label">Hạng mục:</label>
+                                <input type="text" class="form-control" id="category">
+                            </div>
+                            <div class="form-group">
+                                <label for="description" class="col-form-label">Mô tả:</label>
+                                <textarea class="form-control" id="description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="score" class="col-form-label">Điểm:</label>
+                                <input type="number" class="form-control" id="score" min="1" max="5">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" id="saveButton"><i class="fas fa-check"></i> Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Modal button Sửa -->
+        <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel1">Sửa cấp bậc</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editForm">
+                            <div class="form-group">
+                                <label for="edit-rank-group" class="col-form-label">Nhóm cấp bậc:</label>
+                                <select class="form-control" id="edit-level" style="height: 45px"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="edit-perspective" class="col-form-label">Quan điểm:</label>
+                                <input type="text" class="form-control" id="edit-perspective">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-category" class="col-form-label">Hạng mục:</label>
+                                <input type="text" class="form-control" id="edit-category">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-description" class="col-form-label">Mô tả:</label>
+                                <textarea class="form-control" id="edit-description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-score" class="col-form-label">Điểm:</label>
+                                <input type="number" class="form-control" id="edit-score">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" id="saveEdit"><i class="fas fa-check"></i> Lưu</button>
+                        <button type="button" class="btn btn-danger" id="deleteItem"><i class="fas fa-times"></i> Xóa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="successNotification" class="notification">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Success">
+            <p>Thành công</p>
+            <button class="close-btn" onclick="hideNotification()">&times;</button>
+        </div>
+
+        <div class="footer">
+            © Copyright MATSUYA R&D Corporation.
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn !== "true") {
+            console.warn("Người dùng chưa đăng nhập! Chuyển về trang login...");
+            window.location.href = "../DGNS/login";
+        } else {
+            var userData = JSON.parse(localStorage.getItem("userData"));
+
+            if (userData) {
+                console.log("Dữ liệu user:", userData);
+
+                var userInfoElements = document.querySelectorAll("#user-info, #user-info-mobile");
+
+                if (userInfoElements.length > 0) {
+                    userInfoElements.forEach(function (element) {
+                        element.innerText = userData.name;
+                    });
+                } else {
+                    console.warn("Không tìm thấy phần tử #user-info hoặc #user-info-mobile trên trang.");
+                }
+            } else {
+                console.warn("Dữ liệu user không tồn tại trong localStorage. Đăng xuất...");
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("userData");
+                window.location.href = "../DGNS/login";
+            }
+        }
+    });
+    const x = [
+        {
+            level: "M2",
+            perspective: "Thành quả",
+            category: "Mục tiêu hàng năm",
+            description: "Quản trị theo mục tiêu (MBO) được hoàn thành (Mục tiêu kinh doanh, Mục tiêu cải tiến, Phát triển nguồn nhân lực).",
+            score: 3
+        },
+        {
+            level: "M2",
+            perspective: "Thành quả",
+            category: "Quá trình (Mức độ giống nhau giữa kế hoạch và thực tích)",
+            description: "Để hoàn thành mục tiêu nhiệm vụ, mục tiêu công việc thì tự bản thân thực hiện theo lịch trình các công việc nên làm.",
+            score: 3
+        },
+        {
+            level: "M2",
+            perspective: "Thành quả",
+            category: "Sự đóng góp trong nội bộ",
+            description: "Khả năng tổ chức các hoạt động tuyên truyền, phổ biến thông tin như phương pháp (Know-How) nhằm nâng cao năng suất của toàn thể bộ phận. Sự lắng nghe cấp dưới.",
+            score: 2
+        },
+        {
+            level: "M2",
+            perspective: "Thành quả",
+            category: "Chuyên cần • An toàn",
+            description: "Khi nghỉ phép theo kế hoạch thì dù vắng mặt cũng không gây phiền phức cho những người xung quanh. Liệu rằng khi thực hiện nhiệm vụ có quan tâm tới an toàn?",
+            score: 2
+        },
+        {
+            level: "M2",
+            perspective: "Năng lực",
+            category: "Giao tiếp HORENSO",
+            description: "Có thể hiểu ý nhau tương tác hai chiều hay không? Có lắng nghe ý kiến của cấp dưới không? Có thể tạo bầu không khí giúp trao đổi một cách dễ dàng hay không?",
+            score: 3
+        },
+        {
+            level: "M2",
+            perspective: "Năng lực",
+            category: "Khả năng phát hiện vấn đề",
+            description: "Không chỉ phát hiện các vấn đề phát sinh thực tế, mà còn có các vấn đề tiềm ẩn.",
+            score: 2
+        },
+        {
+            level: "M2",
+            perspective: "Năng lực",
+            category: "Năng lực hình thành nhiệm vụ",
+            description: "Từ các vấn đề thiết lập được nhiệm vụ một cách chính xác.",
+            score: 3
+        },
+        {
+            level: "G1",
+            perspective: "Cảm xúc",
+            category: "Tính tích cực",
+            description: "Tự mình nỗ lực tìm ra những việc nên làm thay vì chỉ đợi chỉ thị của cấp trên.",
+            score: 3
+        },
+        {
+            level: "G1",
+            perspective: "Cảm xúc",
+            category: "Tinh thần hợp tác",
+            description: "Xem xét quan điểm của đối phương, đưa ra hành động phù hợp nhất, đối với ai cũng có thể chào hỏi với tâm trạng thoải mái dễ chịu như bình thường.",
+            score: 3
+        },
+        {
+            level: "G1",
+            perspective: "Cảm xúc",
+            category: "Tuân thủ pháp luật (Sự tuân thủ quy định)",
+            description: "Có hành động chuẩn mực khi xung quanh có những sai phạm có thể khắc phục chính xác lại.",
+            score: 2
+        },
+        {
+            level: "E2",
+            perspective: "Thành quả",
+            category: "Mục tiêu hàng năm",
+            description: "Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.",
+            score: 3
+        },
+        {
+            level: "E2",
+            perspective: "Thành quả",
+            category: "Quá trình (Mức độ giống nhau giữa kế hoạch và thực tích)",
+            description: "Để hoàn thành mục tiêu nhiệm vụ, mục tiêu công việc thì tự bản thân thực hiện theo lịch trình các công việc nên làm.",
+            score: 2
+        },
+        {
+            level: "E2",
+            perspective: "Thành quả",
+            category: "Sự đóng góp trong nội bộ",
+            description: "Khả năng tổ chức các hoạt động tuyên truyền, phổ biến thông tin như phương pháp Know-How nhằm nâng cao năng suất của toàn thể bộ phận. Khi trả lời ý kiến của bản thân với cấp trên.",
+            score: 2
+        }
+    ];
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const tableBody = document.querySelector("#data-table tbody");
+        const saveButton = document.getElementById("saveButton");
+        const editModal = new bootstrap.Modal(document.getElementById("exampleModal1"));
+        let editingIndex = null; 
+        function loadTableData(data) {
+            tableBody.innerHTML = "";
+
+            data.forEach((item, index) => { 
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                <td>${item.level}</td>
+                <td>${item.perspective}</td>
+                <td>${item.category}</td>
+                <td >${item.description}</td>
+                <td>${item.score}</td>
+                <td>
+                    
+                    <button class="btn-edit " data-index="${index}"><i class="fas fa-edit"></i> Sửa</button>
+                    <button class="btn-detail"> <a style="color: white; text-decoration: none;" href="../DGNS/Chitietnoidung">
+                       <i class="fas fa-list" ></i> Chi tiết
+                    </a></button>
+                    
+                    
+                </td>
+            `;
+                tableBody.appendChild(row);
+            });
+            // Gán sự kiện click cho tất cả nút "Sửa"
+            document.querySelectorAll(".btn-edit").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    editingIndex = this.getAttribute("data-index");
+                    const item = x[editingIndex];
+
+                    if (!item) {
+                        console.error("Không tìm thấy dữ liệu để sửa.");
+                        return;
+                    }
+
+                   
+                    const editLevelSelect = document.getElementById("edit-level");
+
+                   
+                    editLevelSelect.innerHTML = "";
+                    
+                    const uniqueLevels = [...new Set(x.map(entry => entry.level))];
+
+
+                    
+                    uniqueLevels.forEach(level => {
+                        const option = document.createElement("option");
+                        option.value = level;
+                        option.textContent = level;
+
+                       
+                        if (level === item.level) {
+                            option.selected = true;
+                        }
+
+                        editLevelSelect.appendChild(option);
+                    });
+
+                 
+                    document.getElementById("edit-perspective").value = item.perspective;
+                    document.getElementById("edit-category").value = item.category;
+                    document.getElementById("edit-description").value = item.description;
+                    document.getElementById("edit-score").value = item.score;
+
+                
+                    editModal.show();
+                });
+            });
+        
+        }
+
+        function loadMobileCards(data) {
+            const mobileCardsContainer = document.querySelector(".mobile-cards");
+            mobileCardsContainer.innerHTML = "";
+
+            data.forEach((item, index) => { 
+                const card = document.createElement("div");
+                card.classList.add("rank-card");
+                card.innerHTML = `
+                <div class="rank-info">
+                    <p><strong>Cấp bậc:</strong> ${item.level}</p>
+                    <p><strong>Quan điểm:</strong> ${item.perspective}</p>
+                    <p><strong>Hạng mục:</strong> ${item.category}</p>
+                    <p><strong>Mô tả:</strong> ${item.description}</p>
+                    <p><strong>Điểm:</strong> ${item.score}</p>
+                </div>
+                <div class="rank-actions">
+                    <button class="btn-detail"> <a style="color: white; text-decoration: none;" href="../DGNS/Chitietnoidung">
+                       <i class="fas fa-list" ></i> 
+                    </a></button>
+                     <button class="btn-edit " data-index="${index}"><i class="fas fa-edit"></i> </button>
+                    
+                </div>
+            `;
+                mobileCardsContainer.appendChild(card);
+            });
+        }
+
+        saveButton.addEventListener("click", function () {
+            const newItem = {
+                level: document.getElementById("level").value,
+                perspective: document.getElementById("perspective").value,
+                category: document.getElementById("category").value,
+                description: document.getElementById("description").value,
+                score: document.getElementById("score").value
+            };
+
+            if (!newItem.level || !newItem.perspective || !newItem.category || !newItem.description || !newItem.score) {
+                alert("Vui lòng điền đầy đủ thông tin!");
+                return;
+            }
+
+            x.unshift(newItem); 
+            loadTableData(x);
+            loadMobileCards(x);
+
+            $("#exampleModal").modal("hide");
+            document.getElementById("addForm").reset();
+
+            showNotification();  
+        });
+
+
+        loadTableData(x);
+        loadMobileCards(x);
+    });
+
+
+
+    $(document).ready(function () {
+        $(document).click(function (event) {
+            if (!$(event.target).closest('.dropdown').length) {
+                $('.dropdown-menu').removeClass('show');
+            }
+        });
+
+        $('.dropdown-toggle').click(function (event) {
+            event.stopPropagation();
+
+            $('.dropdown-menu').not($(this).next()).removeClass('show');
+
+            $(this).next('.dropdown-menu').toggleClass('show');
+        });
+    });
+    document.getElementById('menuToggle').addEventListener('click', function () {
+        var menu = document.getElementById('navbarNav');
+        if (menu.classList.contains('collapse')) {
+            menu.classList.remove('collapse');
+            menu.classList.add('show');
+        } else {
+            menu.classList.remove('show');
+            menu.classList.add('collapse');
+        }
+    });
+
+
+    $('.d-flex').click(function () {
+        $(this).next('.table').toggleClass('show');
+    });
+
+
+    // noti 
+    function showNotification() {
+        const notification = document.getElementById("successNotification");
+        notification.style.top = "20px"; 
+
+        setTimeout(() => {
+            hideNotification();
+        }, 3000); 
+    }
+
+    function hideNotification() {
+        const notification = document.getElementById("successNotification");
+        notification.style.top = "-100px"; 
+    }
+
+
+
+</script>

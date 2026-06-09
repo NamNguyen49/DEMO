@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--META TITLE AND DESCRIPTION-->
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="@ViewData["Description"]" />
+
+    <!--META CANONICAL TAG-->
+    @if (!string.IsNullOrEmpty(ViewData["CanonicalTag"]?.ToString()))
+    {
+        <link rel="canonical" href="@ViewData["CanonicalTag"]" />
+    }
+
+    <!--META INDEX/NOINDEX-->
+    @if (!string.IsNullOrEmpty(ViewData["Robots"]?.ToString()))
+    {
+        <meta name="robots" content="@ViewData["Robots"]" />
+    }
+
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:description" content="@ViewData["Description"]" />
+
+    <!--META OG IMAGE-->
+    @if (!string.IsNullOrEmpty(ViewData["OGImage"]?.ToString()))
+    {
+        <meta property="og:image" content="@Url.Content("../img/MRDHomePage/HomePage/" + ViewData["OGImage"])" />
+    }
+
+    <meta property="og:url" content="http://192.168.11.99:447/mrdhomepage" />
+    <meta property="og:type" content="website" />
+
+
+    <link href="~/css/homepage.css" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link href="~/css/owl.css" rel="stylesheet">
+    <link href="~/css/owldefault.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/png" href="~/img/logo_mrd.png">
+    <style>
+        body {
+            position: relative;
+        }
+
+        .modal-body {
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            height: 100%;
+        }
+
+        #editHeaderBtn {
+            display: none;
+        }
+
+        #adminDropdownMenuButton {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    @{
+        await Html.RenderPartialAsync("Navbar");
+    }
+
+    <!--HTML HERO SECTION-->
+    <div class="hero-section">
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-ride="carousel" data-interval="5000">
+            <div class="carousel-inner"></div>
+            <ol class="carousel-indicators"></ol>
+            <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#heroCarousel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+
+        <div class="info-panel-wrapper desktop">
+            <div class="info-panel" id="info-panel-desktop">
+                <div class="info-panel-title" id="info-desktop-title"></div>
+                <div class="info-panel-description" id="info-desktop-description"></div>
+                <a href="#" class="info-panel-button" id="info-desktop-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="recruitment-section">
+        <div class="recruitment-content">
+            <span class="recruitment-text" id="recruitment-text-content">
+            </span>
+        </div>
+    </div>
+    <div class="info-panel mobile">
+        <div class="info-panel" id="info-panel-mobile">
+            <div class="info-panel-title" id="info-mobile-title"></div>
+            <div class="info-panel-description" id="info-mobile-description"></div>
+            <a href="#" class="info-panel2-button" id="info-mobile-link">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="wrapper"></div>
+
+    <!--HTML WE SECTION-->
+    <div class="we-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-md-12 main-left" id="main-content-container">
+                </div>
+
+                <div class="col-lg-4 col-md-12" id="stats-content-container">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML SERVICE SECTION-->
+    <div class="service-section">
+        <div class="container">
+            <h2 class="section-title" id="service-section-title"></h2>
+            <p class="section-subtitle" id="service-section-subtitle"></p>
+
+            <div class="owl-carousel owl-theme service-slider" id="service-owl-carousel">
+            </div>
+
+            <a href="#" class="our-service-btn" id="service-main-button">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!--HTML PRODUCT SECTION-->
+    <div class="product-section">
+        <div class="product-container">
+            <div class="product-header">
+                <h2 class="section-title" id="product-section-title"></h2>
+                <p class="section-subtitle" id="product-section-subtitle"></p>
+            </div>
+            <div class="owl-carousel owl-theme" id="product-owl-carousel">
+            </div>
+            <div class="text-center mt-4">
+                <a href="" class="btn-view-all-projects" id="product-view-all-button"></a>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML WHY CHOOSE SECTION-->
+    <div class="why-section">
+        <div class="container">
+            <div class="row why-content-row">
+                <div class="col-lg-6 ">
+                    <div class="why-header-left">
+                        <h5 class="why-section-sub-title" id="why-sub-title"></h5>
+                        <h2 class="why-section-title" id="why-title"></h2>
+                    </div>
+                    <div class="why-image-info-block">
+                        <img src="" alt="" class="why-main-img" id="why-main-img">
+                        <div class="why-info-overlay desktop" id="why-stats-desktop"></div>
+                        <div class="why-info-overlay2 mobile" id="why-stats-mobile" style="margin-bottom:25px;"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 ">
+                    <img src="" alt="" class="why-secondary-img-top" id="why-secondary-img">
+                    <ul class="nav why-nav-tabs " id="why-nav-tabs-container" role="tablist"></ul>
+                    <div class="tab-content why-tab-content" id="whyChooseTabsContent"></div>
+                    <div class="mobile-dropdown" id="why-mobile-dropdown-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML STRATEGIC SECTION-->
+    <div class="strategic-section">
+        <div class=" strategic-wrapper">
+            <div class="strategic-row">
+                <div class="strategic-content-col">
+                    <div class="strategic-content-block">
+                        <h2 class="strategic-title" id="strategic-title"></h2>
+                        <p class="strategic-description" id="strategic-description-1"></p>
+                        <p class="strategic-description" id="strategic-description-2"></p>
+                        <div class="strategic-buttons" id="strategic-buttons-container"></div>
+                        <img src="" alt="" class="strategic-bg-logo" id="strategic-bg-logo">
+                    </div>
+
+                    <div class="strategic-image-wrapper">
+                        <img src="" alt="" class="strategic-img" id="strategic-main-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML CERTIFICATE SECTION-->
+    <div class="certificate-section">
+        <h2 class="cert-section-title" id="cert-section-title"></h2>
+        <p class="cert-section-subtitle" id="cert-section-subtitle"></p>
+
+        <div class="certificate-carousel-wrapper">
+            <div id="certificateOwl" class="owl-carousel certificate-owl"></div>
+            <button class="slider-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!--HTML NEWS SECTION-->
+    <div class="news-section">
+        <div class="container ">
+            <div class="news-header">
+                <h2 class="section-title" id="news-section-title"></h2>
+                <p class="section-subtitle" id="news-section-subtitle"></p>
+            </div>
+            <div class="news-carousel-wrapper">
+                <div class="owl-carousel owl-theme news-slider" id="news-owl-carousel"></div>
+                <button id="customPrevBtn" class="custom-owl-nav custom-owl-prev" aria-label="Previous">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="customNextBtn" class="custom-owl-nav custom-owl-next" aria-label="Next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML FOOTER-->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row footer-content">
+                <div class="col-md-3 footer-col" id="footer-col-about">
+                    <div class="footer-logo">
+                        <img src="~/img/fig-logo_footer.png" alt="MRD Logo">
+                    </div>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Contact Information</h5>
+                    <ul class="contact-info-list" id="footer-contact-list"></ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="quick-links-list" id="footer-quicklinks-list"></ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Media</h5>
+                    <p>Subscribe to our newsletter to receive the latest updates & news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="EMAIL*">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <p class="footer-question" id="footer-question-link"></p>
+                </div>
+
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-title2">
+                    <p class="copyright-text" id="footer-copyright"></p>
+                    <div class="footer-utility-links" id="footer-utility-links"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @* GoAHead Button *@
+    <a href="#" id="scrollToTopBtn" class="scroll-to-top-btn" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <div id="pageWidgetInput"></div>
+</body>
+
+</html>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+<script src="~/js/owl.min.js"></script>
+
+<script>
+    let _heroSlidesData = [];
+    let _infoPanelData = {};
+    let _recruitmentData = {};
+    let _weSectionData = {};
+    let _serviceSectionData = [];
+    let _productSectionData = [];
+    let _whyChooseSectionData = [];
+    let _strategicSectionData = [];
+    let _certificateSectionData = [];
+    let _newsSectionData = [];
+    let _imagePath = "../img/MRDHomePage/HomePage"
+    let _footerData = [];
+    let _widgetContent = [];
+
+    $(document).ready(function () {
+        fnGetHomePageData();
+
+        $('.nav-link').not('.dropdown-toggle').on('click', function (e) {
+            $('.nav-item').removeClass('active');
+            $(this).closest('.nav-item').addClass('active');
+        });
+
+        $('#heroCarousel').carousel({
+            interval: 5000,
+            pause: 'hover',
+            wrap: true
+        });
+
+        $('head').append('<style>.disable-scroll { overflow: hidden !important; }</style>');
+
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#scrollToTopBtn').fadeIn();
+            } else {
+                $('#scrollToTopBtn').fadeOut();
+            }
+        });
+
+        $('#scrollToTopBtn').click(function (e) {
+            e.preventDefault();
+            $('html, body').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+
+        $(window).scroll(function () {
+            if ($(window).scrollTop() > 50) {
+                $('.main-navbar').addClass('shadow');
+            } else {
+                $('.main-navbar').removeClass('shadow');
+            }
+        });
+
+        const btn = document.getElementById("scrollToTopBtn");
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 100) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        });
+
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+        $('a[href^="#"]').on('click', function (event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 150
+                }, 1000);
+            }
+        });
+
+        function animateCount($element, target) {
+            let current = 0;
+            let increment = Math.ceil(target / 100);
+            let interval = setInterval(function () {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(interval);
+                }
+                $element.text(current + '+');
+            }, 50);
+        }
+        let counted = false;
+        $(window).on('scroll', function () {
+            let $section = $('.why-section');
+            if (!counted && $(window).scrollTop() + $(window).height() > $section.offset().top + 100) {
+                counted = true;
+
+                // Desktop
+                $('.why-info-overlay .why-stat-number').each(function () {
+                    let target = parseInt($(this).text());
+                    $(this).text('0+');
+                    animateCount($(this), target);
+                });
+
+                // Mobile
+                $('.why-info-overlay2 .why-stat-number').each(function () {
+                    let target = parseInt($(this).text());
+                    $(this).text('0+');
+                    animateCount($(this), target);
+                });
+            }
+        });
+    });
+
+    // ---------------------------------------------------------------GET HOME PAGE DATA-----------------------------------------------------------------
+    function fnGetHomePageData() {
+        var model = {
+            "STATUS_ID": "ACTIVE",
+            "PAGE": "home"
+        }
+        $.ajax({
+            url: '@Url.Action("fnGetHomePageData", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(model),
+            success: function (msg) {
+                if (msg["ErrCode"] == "1") {
+                    _heroSlidesData = msg["DataList"]["heroSlidesData"];
+                    _infoPanelData = msg["DataList"]["infoPanelData"];
+                    _recruitmentData = msg["DataList"]["recruitmentData"];
+                    _weSectionData = msg["DataList"]["weSectionData"];
+                    _serviceSectionData = msg["DataList"]["serviceSectionData"];
+                    _productSectionData = msg["DataList"]["productSectionData"];
+                    _whyChooseSectionData = msg["DataList"]["whyChooseSectionData"];
+                    _strategicSectionData = msg["DataList"]["strategicSectionData"];
+                    _certificateSectionData = msg["DataList"]["certificateSectionData"];
+                    _newsSectionData = msg["DataList"]["newsSectionData"];
+                    _footerData = msg["DataList"]["footerData"];
+
+                    fnUpdateHeroCarousel();
+                    fnUpdateInfoPanel();
+                    fnUpdateRecruitment();
+                    fnUpdateweSection();
+                    fnUpdateService();
+                    fnUpdateProduct();
+                    fnUpdateWhyChoose();
+                    fnUpdateStrategicSection();
+                    fnUpdateCertificateSection();
+                    fnUpdateNews();
+                    fnUpdateFooter();
+
+                    var widgetScripts = '';
+                    var widgetData = msg["DataList"]["WidgetsData"];
+                    widgetData.forEach((item, index) => {
+                        widgetScripts += item.desc;
+                    })
+                    _widgetContent = widgetScripts;
+                    fnHandleWidget()
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: msg["ErrMsg"]
+                    });
+                }
+            }
+        })
+    }
+
+
+    // ------------------------------------------------------------------HERO SECTION--------------------------------------------------------------------
+    function fnUpdateHeroCarousel() {
+        let innerHtml = '';
+        let indicatorsHtml = '';
+
+        _heroSlidesData.forEach((slide, index) => {
+            const isActive = index === 0 ? 'active' : '';
+
+            innerHtml += `
+                <div class="carousel-item ${isActive}" data-slide-index="${index}">
+                        <img src="${_imagePath}/${slide.image}"
+                            class="d-block w-100"
+                            id="hero-image-${index}">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1 id="hero-title-${index}">
+                            ${slide.title}
+                            </h1>
+                        <p id="hero-description-${index}">
+                            ${slide.description}
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="${slide.learnMoreLink || '#'}" class="btn-learn-more" id="hero-learn-more-link-${index}">
+                                LEARN MORE
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#" class="btn-our-services" id="hero-services-link-${index}">
+                                OUR SERVICES
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            indicatorsHtml += `
+            <li data-target="#heroCarousel" data-slide-to="${index}" class="${isActive}"></li>
+        `;
+        });
+
+        $('#heroCarousel .carousel-inner').html(innerHtml);
+        $('#heroCarousel .carousel-indicators').html(indicatorsHtml);
+
+        $('#heroCarousel').carousel();
+    }
+    function fnUpdateInfoPanel() {
+        const data = _infoPanelData;
+        const link = data.link || '#';
+
+        $('#info-desktop-title').html(data.title);
+        $('#info-desktop-description').html(data.description);
+        $('#info-desktop-link').attr('href', link);
+
+        $('#info-mobile-title').html(data.title);
+        $('#info-mobile-description').html(data.description);
+        $('#info-mobile-link').attr('href', link);
+
+    }
+    function fnUpdateRecruitment() {
+        const data = _recruitmentData;
+
+
+        let finalContent = data.textTemplate;
+
+        finalContent = finalContent.replace(`[LINK1]`, `"${data.link1}"`);
+        finalContent = finalContent.replace(`[LINK2]`, `"${data.link2}"`);
+        finalContent = finalContent.replace(`[LINK3]`, `"${data.link3}"`);
+
+        $('#recruitment-text-content').html(finalContent);
+
+    }
+
+
+    //-------------------------------------------------------------------WE SECTION----------------------------------------------------------------------
+    function fnUpdateweSection() {
+        const data = _weSectionData;
+        const $mainContentElements = [
+            $('<h1>').text(data.title),
+            $('<p>').addClass('sub-text').text(data.subtitle),
+            $('<p>').text(data.mainContent),
+            $('<a>')
+                .attr('href', data.linkUrl)
+                .addClass('read-more-btn')
+                .html(`${data.linkText} <i class="fas fa-arrow-right"></i>`)
+        ];
+        $('#main-content-container').empty().append($mainContentElements);
+        const $infoOwl = $('<div>').attr('id', 'infoOwl').addClass('owl-carousel');
+
+        data.stats.forEach((stat) => {
+            const $item = $('<div>').addClass('item').html(`
+            <div class="global-share">
+                <div class="icon-container">
+                    <i class="${stat.iconClass}"></i>
+                </div>
+                <div>
+                    <span class="percentage-text d-block">
+                        <span class="percentage-title mr-1">${stat.value}</span>${stat.title}
+                    </span>
+                </div>
+            </div>
+            <p>${stat.description}</p>
+        `);
+            $infoOwl.append($item);
+        });
+
+        const $statsWrapper = $('<div>')
+            .addClass('info-panel2-wrapper')
+            .append(
+                $('<div>').addClass('info-panel2').append($infoOwl)
+            );
+        $('#stats-content-container').empty().append($statsWrapper);
+
+        if ($.fn.owlCarousel) {
+            $infoOwl.owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: false,
+                dots: true,
+                items: 1
+            });
+        }
+    }
+
+
+    //----------------------------------------------------------------SERVICE SECTION--------------------------------------------------------------------
+    function fnUpdateService() {
+        const data = _serviceSectionData;
+        const listService = data.services;
+
+        const $container = $('#service-owl-carousel');
+        if ($container.length === 0) return;
+
+        $('#service-section-title').text(data.sectionTitle);
+        $('#service-section-subtitle').text(data.sectionSubtitle);
+        const $mainButton = $('#service-main-button');
+        $mainButton.attr('href', data.buttonLink);
+        $mainButton.html(`${data.buttonText} <i class="fas fa-arrow-right"></i>`);
+
+
+        if ($container.hasClass('owl-loaded')) {
+            $container.owlCarousel('destroy');
+        }
+
+        $container.empty();
+
+        let serviceSlidesHTML = '';
+        listService.forEach(service => {
+            serviceSlidesHTML += `
+                <div class="item">
+                    <div class="service-card">
+                        <div class="card-image-container">
+                            <img src="${_imagePath}/${service.image}" alt="${service.title}" class="card-image">
+                            <div class="card-icon-overlay">
+                                <i class="${service.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                        <div>
+                            <h3 class="card-title">${service.title}</h3>
+                                <p class="card-text">${service.sub_title}</p>
+                        </div>
+
+                            <a href="${service.readMoreLink || '#'}" class="read-more-link">
+                                READ MORE <i class="fas fa-plus icon-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        $container.html(serviceSlidesHTML);
+
+        initServiceOwl();
+    }
+    function initServiceOwl() {
+        $('#service-owl-carousel').owlCarousel({
+            loop: false,
+            margin: 30,
+            nav: false,
+            dots: true,
+            autoplay: false,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                768: {
+                    items: 2
+                },
+                992: {
+                    items: 3
+                }
+            }
+        });
+    }
+
+
+    //--------------------------------------------------------------PRODUCTION SECTION-------------------------------------------------------------------
+    function fnUpdateProduct() {
+        const data = _productSectionData;
+        const listProduct = data.products;
+
+        const $container = $('#product-owl-carousel');
+        if ($container.length === 0) return;
+
+        $('#product-section-title').text(data.sectionTitle);
+        $('#product-section-subtitle').text(data.sectionSubtitle);
+        const $viewAllButton = $('#product-view-all-button');
+        $viewAllButton.attr('href', data.buttonLink);
+        $viewAllButton.html(data.buttonText);
+
+        if ($container.hasClass('owl-loaded')) {
+            $container.owlCarousel('destroy');
+        }
+        $container.empty();
+
+        let productSlidesHTML = '';
+        listProduct.forEach(product => {
+            productSlidesHTML += `
+                <div class="item">
+                    <div class="product-card">
+                        <img src="${_imagePath}/${product.image}" alt="${product.alt}" class="product-image">
+                        <div class="product-info-wrapper ">
+                            <div class="product-info-content">
+                                <h3 class="product-name">${product.name}</h3>
+                                <p class="product-specs">${product.specs}</p>
+                            </div>
+                            <a href="#" class="product-link">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        $container.html(productSlidesHTML);
+        initProductOwl();
+    }
+    function initProductOwl() {
+        $('#product-owl-carousel').owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: false,
+            dots: true,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            responsive: {
+                0: {
+                    items: 1,
+                    margin: 10
+                },
+                768: {
+                    items: 3,
+                    margin: 15
+                },
+                992: {
+                    items: 4
+                },
+                1200: {
+                    items: 5,
+                    dots: true,
+                }
+            }
+        });
+    }
+
+
+    //-----------------------------------------------------------------WHY SECTION-----------------------------------------------------------------------
+    function fnUpdateWhyChoose() {
+        const data = _whyChooseSectionData;
+        $('#why-sub-title').text(data.header.subTitle);
+        $('#why-title').html(data.header.title);
+
+        $('#why-main-img').attr('src', `${_imagePath}/${data.images.mainImage}`);
+        $('#why-secondary-img').attr('src', `${_imagePath}/${data.images.secondaryImage}`);
+
+        let statsHTML = '<div class="why-stats-group">';
+        data.stats.forEach(stat => {
+            statsHTML += `
+                <div class="why-stat-item">
+                    <span class="why-stat-number">${stat.number}</span>
+                    <p class="why-stat-text">${stat.text}</p>
+                </div>
+            `;
+        });
+        statsHTML += '</div>';
+
+        $('#why-stats-desktop').html(statsHTML);
+        $('#why-stats-mobile').html(statsHTML);
+
+        let navTabsHTML = '';
+        let tabContentHTML = '';
+        let mobileDropdownHTML = '';
+
+        data.tabs.forEach((item, index) => {
+            const isActive = index === 0 ? 'active' : '';
+            const isShow = index === 0 ? 'show active' : '';
+
+            let contentHTML = '';
+            if (item.description) {
+                const paragraphs = item.description.split('</br></br>').map(p => p.trim());
+
+                paragraphs.forEach((text, pIndex) => {
+                    if (text) {
+                        const className = pIndex === 0 ? 'why-tab-subtitle' : 'why-tab-subtitle-detail';
+                        contentHTML += `<p class="${className}">${text}</p>`;
+                    }
+                });
+                contentHTML += `
+                    <a href="${item.link}" class="why-btn-learn-more">
+                        ${item.button_text} <i class="fas fa-arrow-right"></i>
+                    </a>
+                `;
+            }
+
+            navTabsHTML += `
+                <li class="nav-item ${isActive}" role="presentation">
+                    <button class="nav-link why-nav-link ${isActive}" id="why-tab-${item.id}" data-toggle="tab"
+                        data-target="#${item.id}" type="button" role="tab" aria-controls="${item.id}"
+                        aria-selected="${isActive ? 'true' : 'false'}">${item.title}</button>
+                </li>
+            `;
+
+            tabContentHTML += `
+                <div class="tab-pane fade ${isShow}" id="${item.id}" role="tabpanel" aria-labelledby="why-tab-${item.id}">
+                    ${contentHTML}
+                </div>
+            `;
+
+            mobileDropdownHTML += `
+                <div class="dropdown-item ${isActive ? 'open' : ''}">
+                    <button class="dropdown-toggle-btn">${item.title}</button>
+                    <div class="dropdown-content" id="${item.mobileId}" style="${isActive ? 'display: block;' : 'display: none;'}">
+                        ${contentHTML}
+                    </div>
+                </div>
+            `;
+        });
+
+        $('#why-nav-tabs-container').html(navTabsHTML);
+        $('#whyChooseTabsContent').html(tabContentHTML);
+        $('#why-mobile-dropdown-container').html(mobileDropdownHTML);
+
+
+        $('#why-nav-tabs-container').off('click', '.nav-link').on('click', '.nav-link', function (e) {
+            e.preventDefault();
+
+            const $clickedButton = $(this);
+            const $currentItemLi = $clickedButton.closest('.nav-item');
+            const targetId = $clickedButton.data('target');
+
+            $('#why-nav-tabs-container .nav-item').removeClass('active');
+            $('#why-nav-tabs-container .nav-link').removeClass('active').attr('aria-selected', 'false');
+            $('#whyChooseTabsContent .tab-pane').removeClass('show active');
+
+            $currentItemLi.addClass('active');
+            $clickedButton.addClass('active').attr('aria-selected', 'true');
+
+            $(targetId).addClass('show active');
+        });
+
+        if ($('#why-nav-tabs-container .nav-item.active').length > 0) {
+            $('#why-nav-tabs-container .nav-link.active:first').trigger('click');
+        } else if ($('#why-nav-tabs-container .nav-link:first').length > 0) {
+            $('#why-nav-tabs-container .nav-link:first').trigger('click');
+        }
+
+
+        const $dropdownItems = $('.mobile-dropdown .dropdown-item');
+
+        $dropdownItems.find('.dropdown-toggle-btn').off('click').on('click', function () {
+            const $currentItem = $(this).closest('.dropdown-item');
+            const $currentContent = $currentItem.find('.dropdown-content');
+            const isCurrentlyOpen = $currentContent.is(':visible');
+
+            $dropdownItems.each(function () {
+                if ($(this).get(0) !== $currentItem.get(0)) {
+                    $(this).removeClass('open');
+                    $(this).find('.dropdown-content').slideUp(300);
+                }
+            });
+
+            if (!isCurrentlyOpen) {
+                $currentItem.addClass('open');
+                $currentContent.slideDown(300);
+            } else {
+                $currentItem.removeClass('open');
+                $currentContent.slideUp(300);
+            }
+        });
+    }
+
+
+    //--------------------------------------------------------------STRATEGIC SECTION--------------------------------------------------------------------
+    function fnUpdateStrategicSection() {
+        const data = _strategicSectionData;
+
+        $('#strategic-title').text(data.header.title);
+        $('#strategic-description-1').html(data.header.description1);
+        $('#strategic-description-2').html(data.header.description2);
+
+        $('#strategic-main-img').attr('src', `${_imagePath}/${data.images.mainImage}`);
+        $('#strategic-bg-logo').attr('src', `${_imagePath}/${data.images.bgLogo}`);
+
+        let buttonsHTML = '';
+        data.buttons.forEach(btn => {
+            buttonsHTML += `
+                <a href="${btn.link}" class="btn-strategic">
+                    ${btn.text} <i class="fas fa-arrow-right"></i>
+                </a>
+            `;
+        });
+        $('#strategic-buttons-container').html(buttonsHTML);
+    }
+
+
+    //-------------------------------------------------------------CERTIFICATE SECTION-------------------------------------------------------------------
+    function fnUpdateCertificateSection() {
+        const data = _certificateSectionData;
+
+        $('#cert-section-title').text(data.header.title);
+        $('#cert-section-subtitle').text(data.header.subtitle);
+
+        let itemsHTML = '';
+        data.certificates.forEach((cert, index) => {
+            itemsHTML += `
+                <div class="certificate-item" data-index="${index + 1}">
+                    <img src="${_imagePath}/${cert.imgUrl}" class="certificate-img">
+                </div>
+            `;
+        });
+
+        const $owl = $("#certificateOwl");
+        $owl.html(itemsHTML);
+
+        if ($owl.hasClass('owl-loaded')) {
+            $owl.trigger('destroy.owl.carousel');
+        }
+        initCertificateOwl();
+    }
+    function initCertificateOwl() {
+        const $owl = $("#certificateOwl");
+
+        $owl.owlCarousel({
+            items: 5,
+            loop: true,
+            center: true,
+            autoplay: true,
+            autoplayTimeout: 10000,
+            smartSpeed: 800,
+            nav: false,
+            dots: false,
+            margin: 20,
+            responsive: {
+                0: {
+                    items: 2,
+                    center: false,
+                    stagePadding: 0,
+                    dots: true,
+                    margin: 10
+                },
+                768: {
+                    items: 5,
+                    center: true,
+                    stagePadding: 0,
+                    dots: false
+                }
+            }
+        });
+
+
+        function updateScaleClasses() {
+            if ($owl.data('owl.carousel').options.center) {
+                $(".certificate-item").removeClass("active-slide level-1 level-2");
+
+                const $center = $(".owl-item.center .certificate-item");
+                $center.addClass("active-slide");
+
+                const $prev = $(".owl-item.center").prev().find(".certificate-item");
+                const $next = $(".owl-item.center").next().find(".certificate-item");
+
+                $prev.addClass("level-1");
+                $next.addClass("level-1");
+
+                $prev.prev().find(".certificate-item").addClass("level-2");
+                $next.next().find(".certificate-item").addClass("level-2");
+            } else {
+                $(".certificate-item").removeClass("active-slide level-1 level-2");
+            }
+        }
+
+        $owl.on("changed.owl.carousel", function () {
+            setTimeout(updateScaleClasses, 50);
+        });
+
+        setTimeout(updateScaleClasses, 100);
+
+        $(".next-btn").click(() => $owl.trigger("next.owl.carousel"));
+        $(".prev-btn").click(() => $owl.trigger("prev.owl.carousel"));
+    }
+
+
+    //----------------------------------------------------------------NEW SECTION------------------------------------------------------------------------
+    function fnUpdateNews() {
+        const data = _newsSectionData;
+
+        $('.news-header .section-title').text(data.header.title);
+        $('.news-header .section-subtitle').text(data.header.subtitle);
+
+        const newsContainer = $('#news-owl-carousel');
+        if (!newsContainer.length) return;
+
+        if (newsContainer.hasClass('owl-loaded')) {
+            newsContainer.trigger('destroy.owl.carousel');
+        }
+
+        newsContainer.empty();
+
+        let slideHTML = '';
+        data.articles.forEach(news => {
+            slideHTML += `
+                <div class="item">
+                    <div class="news-card" data-id="${news.id}">
+                        <div class="news-card-image-wrapper">
+                            <img src="${_imagePath}/${news.image}" alt="${news.title}" class="news-card-img" onerror="this.onerror=null; this.src='https://placehold.co/400x300/CCCCCC/333333?text=Image+Not+Found';">
+                            <div class="news-date-box">
+                                <div class="date-day">${news.day}</div>
+                                <div class="date-month">${news.month}</div>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <div>
+                            <span class="news-category">
+                                <i class="fas fa-newspaper"></i> ${news.category}
+                            </span>
+                            <h5 class="news-title">${news.title}</h5>
+                            </div>
+                            <p class="news-excerpt">${news.excerpt}</p>
+                            <a href="${news.link || '#'}" class="read-more-link">
+                                READ MORE <i class="fas fa-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        newsContainer.html(slideHTML);
+        initNewsOwl();
+    }
+    function initNewsOwl() {
+        const owl = $('#news-owl-carousel').owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: false,
+            dots: false,
+            responsive: {
+                0: { items: 1, slideBy: 1, dots: true },
+                768: { items: 2, slideBy: 1 },
+                992: { items: 3, slideBy: 1 }
+            }
+        });
+
+        $('#customNextBtn').off('click').on('click', () => owl.trigger('next.owl.carousel'));
+        $('#customPrevBtn').off('click').on('click', () => owl.trigger('prev.owl.carousel'));
+    }
+
+
+    //-----------------------------------------------------------------FOOTER----------------------------------------------------------------------------
+    function fnUpdateFooter() {
+        const data = _footerData;
+        const socialIconList = ["fab fa-facebook-f", "fab fa-instagram", "fab fa-youtube", "fab fa-linkedin-in", "fab fa-tiktok"];
+        const contactIconList = ["fas fa-phone-alt", "fas fa-envelope", "fas fa-map-marker-alt", "fas fa-globe"];
+        const $aboutCol = $('#footer-col-about');
+        $aboutCol.find('.footer-about, .social-links').remove();
+
+        $aboutCol.append($('<p>').addClass('footer-about').text(data.about.text));
+
+        const $socialLinks = $('<div>').addClass('social-links');
+        data.about.socials.forEach((link, index) => {
+            $socialLinks.append($('<a>').attr('href', link.url).append($('<i>').addClass(socialIconList[index])));
+        });
+        $aboutCol.append($socialLinks);
+
+        const $contactList = $('#footer-contact-list');
+        $contactList.empty();
+        data.contactInfo.forEach((info, index) => {
+            $contactList.append($('<li>').append($('<i>').addClass(contactIconList[index])).append(` ${info.value}`));
+        });
+
+        const $quickLinksList = $('#footer-quicklinks-list');
+        $quickLinksList.empty();
+        data.quickLinks.forEach(link => {
+            $quickLinksList.append($('<li>').append($('<a>').attr('href', link.url).text(` ${link.text}`)));
+        });
+
+        $('#footer-question-link').html(data.question.text);
+
+        $('#footer-copyright').text(data.bottom.copyright);
+
+        const $utilityLinks = $('#footer-utility-links');
+        $utilityLinks.empty();
+        data.bottom.utilityLinks.forEach(link => {
+            $utilityLinks.append($('<a>').attr('href', link.url).text(link.text));
+        });
+    }
+
+    //-----------------------------------------------------------------TOOLS-----------------------------------------------------------------------------
+    function generateGuidNoDash() {
+        return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }
+
+
+    // ------------------------------------------------------------------WIDGET--------------------------------------------------------------------------
+    function fnHandleWidget() {
+        var rawContent = _widgetContent;
+        const wrapper = document.getElementById("pageWidgetInput");
+        wrapper.innerHTML = rawContent;
+
+        activateScripts(wrapper);
+    }
+    function activateScripts(root) {
+        const scripts = root.querySelectorAll("script");
+
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement("script");
+            [...oldScript.attributes].forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            if (!newScript.src) {
+                newScript.textContent = oldScript.textContent;
+            }
+            oldScript.replaceWith(newScript);
+        });
+    }
+</script>

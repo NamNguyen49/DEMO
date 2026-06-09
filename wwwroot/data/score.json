@@ -1,0 +1,46 @@
+{
+  "Tiêu chí đánh giá": [
+    {
+      "Điểm": 4,
+      "Mô tả": "Luôn đáp ứng được yêu cầu của cấp trên, đôi khi hơn cả sự kỳ vọng"
+    },
+    {
+      "Điểm": 3,
+      "Mô tả": "Luôn đáp ứng được yêu cầu của cấp trên"
+    },
+    {
+      "Điểm": 2,
+      "Mô tả": "Đáp ứng được yêu cầu của cấp trên nhưng thỉnh thoảng vẫn cần sự hỗ trợ của người khác"
+    },
+    {
+      "Điểm": 1,
+      "Mô tả": "Cần có sự hỗ trợ và hướng dẫn chi tiết để có thể đáp ứng yêu cầu của cấp trên"
+    },
+    {
+      "Điểm": 0,
+      "Mô tả": "Thường xuyên không đáp ứng được yêu cầu của cấp trên"
+    }
+  ],
+  "Tổng hợp đánh giá": [
+    {
+      "Điểm": 100,
+      "Mô tả": "Hạng xuất sắc, chức vụ hiện tại thấp hơn so với xếp hạng này"
+    },
+    {
+      "Điểm": 90,
+      "Mô tả": "Hạng khá-giỏi, thực tế đang tồn tại sức ảnh hưởng tới những người xung quanh"
+    },
+    {
+      "Điểm": 80,
+      "Mô tả": "Hạng trung bình"
+    },
+    {
+      "Điểm": 50,
+      "Mô tả": "Hạng yếu, cần nỗ lực, cần phải cải thiện nhận thức và hành động"
+    },
+    {
+      "Điểm": 20,
+      "Mô tả": "Hạng kém, tương đối có vấn đề, chức vụ hiện tại cao hơn so với xếp hạng này"
+    }
+  ]
+}

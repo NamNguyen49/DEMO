@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Process</title>
+    <link rel="stylesheet" type="text/css" href="~/css/rowReorder.dataTables.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/bootstrap-select.min.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url("/img/backvtt.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            border-radius: 20px;
+            background-color: rgba(245, 245, 245, 0.9);
+        }
+
+        .btn-add {
+            color: white;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .modal-rounded {
+            border-radius: 20px;
+        }
+
+        .btn-rounded {
+            border-radius: 20px;
+        }
+
+        .approve-modal-bg {
+            background-color: rgba(245, 245, 245, 0.9);
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container m-auto p-2">
+        <div class="p-3 m-1 shadow main-container">
+            <div class="row pb-2 pl-3">
+                <div class="col-12 d-flex">
+                    <h4 class="my-auto">PROCESS ISO</h4>
+                    <div class="form-group ml-2 my-auto">
+                        <select class="form-control w-auto my-auto">
+                            <option value="MIC">MIC - Matsuya Innovation Center</option>
+                        </select>
+                    </div>
+                    <div class="form-group ml-2 my-auto">
+                        <button type="button" class="btn btn-primary form-control btn-add" data-toggle="modal"
+                            data-target="#process-modal">
+                            <i class="fa fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-rounded table-hover" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>PROCESS_NAME</th>
+                        <th>GROUP</th>
+                        <th>DESCRIPTION</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i class="fas fa-edit text-primary cursor-pointer" data-toggle="modal"
+                                data-target="#edit-process-modal"></i></td>
+                        <td>Sample Process 1</td>
+                        <td>Group A</td>
+                        <td>Sample description for process 1</td>
+                        <td><i class="fas fa-trash text-danger cursor-pointer"></i></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-edit text-primary cursor-pointer" data-toggle="modal"
+                                data-target="#edit-process-modal"></i></td>
+                        <td>Sample Process 2</td>
+                        <td>Group B</td>
+                        <td>Sample description for process 2</td>
+                        <td><i class="fas fa-trash text-danger cursor-pointer"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="process-modal" class="modal fade" tabindex="-1" aria-labelledby="modal-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content shadow modal-rounded">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Process</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="control-label">PROCESS_NAME:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME EN:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME JP:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">GROUP:</label>
+                        <select class="form-control mw-100">
+                            <option value="">Select Group</option>
+                            <option value="group1">Group 1</option>
+                            <option value="group2">Group 2</option>
+                            <option value="group3">Group 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">DESCRIPTION:</label>
+                        <input required type="text" class="form-control mw-100" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-rounded">
+                        <i class="fas fa-check"></i> SAVE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-process-modal" class="modal fade" tabindex="-1" aria-labelledby="modal-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content shadow modal-rounded">
+                <div class="modal-header">
+                    <h4 class="modal-title">Edit Process</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="control-label">PROCESS_NAME:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME EN:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME JP:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">GROUP:</label>
+                        <select class="form-control mw-100">
+                            <option value="">Select Group</option>
+                            <option value="group1">Group 1</option>
+                            <option value="group2">Group 2</option>
+                            <option value="group3">Group 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">DESCRIPTION:</label>
+                        <input required type="text" class="form-control mw-100" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-rounded">
+                        <i class="fas fa-check"></i> SAVE
+                    </button>
+                    <button type="button" class="btn btn-danger btn-rounded">
+                        <i class="fas fa-times"></i> DELETE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="approve-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content shadow modal-rounded approve-modal-bg">
+                <div class="modal-header">
+                    <h4 class="modal-title">DETAIL</h4>
+                    <button type="button" class="btn btn-primary form-control mt-1 ml-2 w-auto text-white btn-add"
+                        data-toggle="modal" data-target="#step-modal">
+                        <i class="fas fa-plus"></i> ADD
+                    </button>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-rounded table-hover" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th>LEVEL</th>
+                                <th>CODE</th>
+                                <th>NAME</th>
+                                <th>POSITION</th>
+                                <th>USER</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>APP001</td>
+                                <td>John Doe</td>
+                                <td>Manager</td>
+                                <td>johndoe</td>
+                                <td><i class="fas fa-edit text-primary"></i></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>APP002</td>
+                                <td>Jane Smith</td>
+                                <td>Director</td>
+                                <td>janesmith</td>
+                                <td><i class="fas fa-edit text-primary"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="step-modal" class="modal fade" tabindex="-1" aria-labelledby="modal-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content shadow modal-rounded">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Approval Step</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="control-label">CODE:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">NAME:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">POSITION:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME EN:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group d-none">
+                        <label class="control-label">NAME JP:</label>
+                        <input required type="text" class="form-control mw-100" />
+                        <div class="invalid-feedback">Please fill this field</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">USER:</label>
+                        <select class="form-control mw-100">
+                            <option value="">Select User</option>
+                            <option value="user1">User 1</option>
+                            <option value="user2">User 2</option>
+                            <option value="user3">User 3</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a user</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-rounded">
+                        <i class="fas fa-check"></i> SAVE
+                    </button>
+                    <button type="button" class="btn btn-danger btn-rounded">
+                        <i class="fas fa-times"></i> DELETE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalCC" class="modal fade" tabindex="-1" aria-labelledby="modal-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content shadow modal-rounded">
+                <div class="modal-header">
+                    <h4 class="modal-title">CC</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-md-8">
+                            <select class="form-control mw-100">
+                                <option value="">Select User</option>
+                                <option value="ccuser1">CC User 1</option>
+                                <option value="ccuser2">CC User 2</option>
+                                <option value="ccuser3">CC User 3</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a user</div>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> ADD
+                            </button>
+                        </div>
+                    </div>
+
+                    <table class="table table-rounded table-hover" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>EMAIL</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ccuser1</td>
+                                <td>ccuser1@example.com</td>
+                                <td><i class="fas fa-trash text-danger"></i></td>
+                            </tr>
+                            <tr>
+                                <td>ccuser2</td>
+                                <td>ccuser2@example.com</td>
+                                <td><i class="fas fa-trash text-danger"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+</body>
+
+</html>

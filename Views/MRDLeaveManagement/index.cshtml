@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRDLeaveManagement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        @@media (max-width: 1350px) and (min-width: 1201px) {
+  .combined-leave-details-grid .grid-item label {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+}
+
+.combined-leave-details-grid .grid-item select {
+  width: 110px !important;
+  min-width: 110px !important;
+  max-width: 110px !important;
+  display: inline-block !important;
+}
+        .leave-request-modal-content input[type="date"] {
+  width: 170px !important;
+  min-width: 170px !important;
+  max-width: 170px !important;
+}
+        :root {
+            --md-sys-color-primary: #28a745;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-surface-container-high: #EDE6F0;
+            --md-sys-color-on-surface-variant: #49454F;
+            --md-sys-color-outline: #79747E;
+            --md-sys-color-error: #B3261E;
+            --md-sys-color-on-error: #FFFFFF;
+            --md-sys-color-success: #28a745;
+            --md-sys-color-on-success: #FFFFFF;
+        }
+        .standalone-time-part-group .time-input-container1 {
+                display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    height: 33px;
+    overflow: hidden;
+    width: 80px;
+    max-width: 100%;
+        }
+
+        html, body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            min-width: 375px !important;
+            min-height: 1000px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+
+        }
+
+
+        #leave-request-open-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            margin-right: 15px;
+        }
+
+        #leave-request-open-btn:hover {
+            background-color: #1aed4b;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .leave-request-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .leave-request-modal-content,
+        .timesheet-confirm-modal-content {
+            background-color: #fefefe;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            position: relative;
+            width: 93%;
+            max-width: 56%;
+            height: 103%;
+
+            min-width: 50%;
+            min-height: 50%;
+            box-sizing: border-box;
+            overflow-y: auto;
+
+            &::-webkit-scrollbar {
+                width: 0;
+                height: 0;
+
+            }
+
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+
+        }
+        #leave-request-form, .modal-body-scrollable {
+            padding: 0 2px;
+        }
+        .horizontal-fields, .combined-leave-details-grid, .combined-leave-details-grid1, .leave-request-reasons, .balance-fields-grid {
+            gap: 6px 0px !important;
+            margin-bottom: 6px !important;
+        }
+        .field-group, .grid-item, .reason-select-field, .remark-field, .file-upload-field {
+            margin-bottom: 1px !important;
+            gap: 4px !important;
+        }
+        .field-group label, .grid-item label, .reason-select-field label, .remark-field label {
+            font-size: 15px !important;
+            margin-right: 4px !important;
+        }
+        .field-group input[type="text"],
+        .grid-item input[type="date"],
+        .grid-item input[type="time"],
+        .grid-item select,
+        .reason-select-field select,
+        .remark-field textarea,
+        .balance-field-item input[type="text"],
+        .file-upload-label {
+            width: 100%;
+            max-width: 198px;
+            min-width: 60px;
+            font-size: 15px !important;
+            padding: 4px 6px !important;
+            margin: 0 !important;
+        }
+        .remark-field textarea {
+            min-height: 28px;
+            height: 32px;
+        }
+        .leave-request-reasons > div {
+            margin-bottom: 2px !important;
+        }
+        .leave-request-reasons input[type="radio"] {
+            width: 16px;
+            height: 16px;
+        }
+        .standalone-time-part-group .time-input-container,
+        .standalone-time-part-group .time-input-container1 {
+            width: 100px !important;
+            height: 28px !important;
+        }
+        .standalone-time-part-group label {
+            font-size: 15px !important;
+        }
+        .company-header-section {
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+        .company-header-section .document-title {
+            font-size: 17px !important;
+        }
+        .company-header-section .japanese-title {
+            font-size: 15px !important;
+        }
+        .leave-request-modal-content button[type="submit"],
+        .timesheet-confirm-submit-btn {
+            font-size: 15px !important;
+            padding: 6px 10px !important;
+            border-radius: 4px !important;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+
+        .leave-request-close-btn {
+            color: #aaa;
+            font-size: 32px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .leave-request-close-btn:hover,
+        .leave-request-close-btn:focus {
+            color: #666;
+        }
+
+        .leave-request-modal-content h2 {
+            margin-top: 5px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1D1B20;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .leave-info-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .leave-info-header h3 {
+            margin: 0;
+            color: #ff8c00;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .leave-info-header select {
+            padding: 8px 20px;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            background-color: white;
+            color: var(--md-sys-color-on-surface-variant);
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%2349454F%22%3E%3Cpath%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: left 52px center;
+            background-size: 24px;
+            margin-right: 30px;
+
+        }
+
+        .leave-request-modal-content .horizontal-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 0px;
+                flex-wrap: wrap;
+
+        }
+
+        .leave-request-modal-content .field-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .leave-request-modal-content .field-group label {
+            flex-shrink: 0;
+            width: 194px;
+            margin-right: 5px;
+            text-align: left;
+            font-weight: 400;
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 16px;
+        }
+
+        .leave-request-modal-content .field-group input[type="text"] {
+            flex-grow: 1;
+            padding: 5px 0px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            box-sizing: border-box;
+            min-width: 100px;
+            max-width: 400px;
+            font-size: 16px;
+
+            background-color: transparent;
+            color: #1D1B20;
+            font-weight: bold;
+            outline: none;
+            overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+        }
+
+        .leave-request-modal-content input[readonly] {
+            background-color: transparent !important;
+            cursor: not-allowed;
+        }
+
+        .leave-request-modal-content .checkbox-section-title {
+            margin-top: -4px;
+            margin-bottom: -1px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .leave-request-modal-content .checkbox-section-subtitle {
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: black;
+        }
+
+        .leave-request-reasons {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 10px 20px;
+            margin-bottom: 10px;
+            padding: 0px 20px;
+        }
+
+        .leave-request-reasons>div {
+            display: flex;
+            align-items: center;
+        }
+
+        .leave-request-reasons input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--md-sys-color-outline);
+            border-radius: 4px;
+            margin-right: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+            background-color: #FFFFFF;
+        }
+
+        .leave-request-reasons input[type="radio"]:checked {
+            background-color: var(--md-sys-color-primary);
+            border-color: var(--md-sys-color-primary);
+            box-shadow: 0 0 0 4px rgba(103, 80, 164, 0.2);
+        }
+
+        .leave-request-reasons input[type="radio"]:checked::after {
+            content: '✓';
+            color: var(--md-sys-color-on-primary);
+            font-size: 14px;
+            font-weight: bold;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: block;
+        }
+
+        .leave-request-reasons input[type="radio"]:focus-visible {
+            box-shadow: 0 0 0 3px rgba(103, 80, 164, 0.4);
+        }
+
+        .leave-request-reasons label {
+            cursor: pointer;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .combined-leave-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 20px;
+            gap : 15px 40px;
+        }
+
+         .combined-leave-details-grid1{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 13px;
+            gap : 15px 40px;
+        }
+
+
+        .combined-leave-details-grid .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .combined-leave-details-grid .grid-item label {
+            margin-bottom: 1px;
+            font-weight: 500;
+            color: black;
+            text-align: left;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .combined-leave-details-grid .grid-item input[type="date"],
+        .combined-leave-details-grid .grid-item input[type="time"],
+        .combined-leave-details-grid .grid-item select {
+            width: 100%;
+            max-width: 40%;
+            padding: 5px 9px;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            color: #1D1B20;
+            min-width: 0;
+        }
+
+        .combined-leave-details-grid .grid-item select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%2349454F%22%3E%3Cpath%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 3px center;
+            background-size: 24px;
+            height: 33px;
+        }
+
+        .leave-request-modal-content button[type="submit"] {
+            padding: 12px 24px;
+            margin-top: 5px;
+            background-color: #3f7ecb;
+            color: var(--md-sys-color-on-success);
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+            align-self: flex-end;
+            flex-shrink: 0;
+            margin-bottom: 10px;
+        }
+
+        .leave-request-modal-content button[type="submit"]:hover {
+            background-color: #3468a3;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        #leave-request-form {
+            padding: 0 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            background-color: #fefefe;
+            border-radius: 12px;
+        }
+
+        .reason-select-field {
+            margin-top: 1px;
+            margin-bottom: 1px;
+            display: flex;
+
+            align-items: center;
+            gap: 10px
+        }
+
+        .reason-select-field label {
+            font-weight: 500;
+            color: black;
+            font-size: 15px;
+            display: inline-block;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        .reason-select-field select {
+            width: 40%;
+            padding: 0px 40px 0px 0px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: transparent;
+            color: #1D1B20;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%2349454F%22%3E%3Cpath%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 0px center;
+            background-size: 24px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .remark-field {
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+            width: 52%;
+        }
+
+        .remark-field label {
+
+            font-weight: 500;
+            color: black;
+            font-size: 15px;
+         display: inline-block;
+         white-space: nowrap;
+            text-align: left;
+        }
+
+        .remark-field textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            color: #1D1B20;
+            resize: vertical;
+            height: 30px;
+            margin-top: 6px !important;
+        }
+
+        .remark-field textarea::placeholder {
+            color: #999;
+        }
+
+        .file-upload-field {
+            margin-top: 8px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-field .file-upload-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #e0e0e0;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            margin-right: 15px;
+        }
+
+        .file-upload-field .file-upload-label:hover {
+            background-color: #d0d0d0;
+            border-color: #bbb;
+        }
+
+        .file-upload-field input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-field input[type="file"]+.file-name-display {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: calc(100% - 150px);
+        }
+
+        .leave-balance-form {
+            background-color: #fefefe;
+            padding: 6px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 100%;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .leave-balance-header {
+            margin-bottom: 1px;
+            padding-bottom: 4px;
+        }
+
+        .leave-balance-header h3 {
+            margin: 0;
+            color: #ff8c00;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .balance-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 18px;
+        }
+
+        .balance-field-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap:10px
+        }
+
+        .balance-field-item label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: black;
+            font-size: 15px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .balance-field-item input[type="text"] {
+            width: 70%;
+            padding: 10px 12px;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #f0f0f0;
+            color: #1D1B20;
+            cursor: not-allowed;
+            font-weight: bold;
+        }
+
+        #leave-request-open-btn,
+        #timesheet-confirm-open-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+        }
+
+        #leave-request-open-btn:hover,
+        #timesheet-confirm-open-btn:hover {
+            background-color: #1aed4b;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+
+        }
+
+        .timesheet-confirm-modal-content {
+           height: 92% !important;
+        }
+
+        .timesheet-confirm-modal-content h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .timesheet-section-header {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .timesheet-section-header h3 {
+            margin: 0;
+            color: #ff8c00;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .timesheet-input-grid {
+
+            gap: 20px 25px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .timesheet-top-employee-info {
+            margin-top: 10px;
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .timesheet-input-item,
+        .timesheet-input-item-hour-min {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            font-size: 15px;
+            color: #333;
+            margin-top: 17px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .timesheet-input-item2 {
+            display: flex;
+            align-items: center;
+        }
+
+        .timesheet-input-item2 label {
+            flex-shrink: 0;
+            width: 170px;
+            margin-right: 5px;
+            text-align: left;
+            font-weight: 400;
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 13px;
+        }
+
+        .timesheet-input-item2 input {
+            flex-grow: 1;
+            padding: 5px 0px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            box-sizing: border-box;
+            min-width: 100px;
+            max-width: 400px;
+            font-size: 16px;
+            background-color: transparent;
+            color: #1D1B20;
+            font-weight: bold;
+            outline: none;
+        }
+
+
+        .timesheet-input-grid label {
+            margin-bottom: 5px;
+            font-weight: 400;
+            color: black;
+            font-size: 16px;
+            text-align: left;
+            flex-shrink: 0;
+            white-space: nowrap;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .timesheet-input-grid input[type="text"],
+
+        .timesheet-input-grid input[type="number"],
+        .timesheet-input-grid select {
+            width: auto;
+            padding: 10px 12px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            color: #1D1B20;
+            min-width: 0;
+            font-weight: bold;
+        }
+
+        .timesheet-input-grid input[type="date"]{
+            width: auto;
+            padding: 5px 6px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            color: #1D1B20;
+            min-width: 0;
+            font-weight: bold;
+            border: 1px solid #79747E;
+            margin-bottom: 25px;
+
+        }
+
+        .timesheet-input-grid input[readonly] {
+            background-color: #e9ecef !important;
+            cursor: not-allowed;
+            font-weight: bold;
+        }
+
+        .timesheet-input-grid select {
+            padding: 0px 40px 0px 0px;
+            border: none;
+            border-radius: 0;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: transparent;
+            color: #1D1B20;
+            appearance: none;
+            background-repeat: no-repeat;
+            background-position: right 0px center;
+            background-size: 24px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            outline: none;
+            width: auto !important;
+            min-width: 100px !important;
+        }
+
+        .japanese-label {
+            font-size: 16px;
+            color: #000;
+            margin-top: 3px;
+        }
+
+        .timesheet-input-item .info-value {
+            font-weight: normal;
+            color: #1D1B20;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .grid-span-2-desktop {
+            grid-column: span 2;
+        }
+
+
+
+        .timesheet-empty-col-desktop {
+            display: block;
+        }
+
+        .timesheet-input-item-hour-min .hour-min-inputs {
+            display: flex;
+            align-items: center;
+            width: 5%;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            padding: 0 5px;
+            box-sizing: border-box;
+            min-width: 80px;
+        }
+
+        .timesheet-input-item-hour-min .hour-min-inputs input[type="number"] {
+            border: none;
+            padding: 10px 0;
+            text-align: center;
+            flex-grow: 1;
+            background-color: transparent;
+        }
+
+        .timesheet-input-item-hour-min .time-separator {
+            margin: 0 2px;
+            font-size: 18px;
+            color: black;
+            flex-shrink: 0;
+        }
+
+        .timesheet-input-item-hour-min input[type="number"]::-webkit-inner-spin-button,
+        .timesheet-input-item-hour-min input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .timesheet-input-item-hour-min input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+
+        .timesheet-confirm-submit-btn {
+            display: block;
+            width: auto;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #3f7ecb !important;
+            color: white !important;
+            border: none;
+            border-radius: 4px !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            justify-self: end;
+            grid-column: span 3;
+        }
+
+        .timesheet-confirm-submit-btn:hover {
+            background-color: #3468a3 !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .company-header-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 13px;
+            margin-bottom: 10px;
+
+        }
+
+        .company-header-section .company-info {
+            flex: 1 1 auto;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .company-header-section .document-title {
+            flex: 0 0 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            line-height: 1.2;
+        }
+
+        .company-header-section .document-title .japanese-title {
+            display: block;
+            font-size: 18px;
+            font-weight: normal;
+            color: black;
+            margin-top: 5px;
+        }
+
+        .company-header-section .print-info {
+            flex: 0 0 auto;
+            text-align: left;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .company-header-section .print-info .printer-name,
+        .company-header-section .print-info .print-date {
+            white-space: nowrap;
+        }
+
+        .timesheet-confirm-submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .topic-info {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .topic-info .topic-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            margin: 0;
+            padding-bottom: 5px;
+        }
+
+        .topic-info .japanese-label {
+            font-size: 16px;
+            color: #000;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .timesheet-id-department-section {
+            display: grid;
+            grid-template-columns: auto 0.3fr auto 1fr;
+            gap: 100px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+
+        }
+
+        .timesheet-id-department-section .label-and-value-cell,
+        .timesheet-id-department-section .japanese-label-cell {
+            display: flex;
+            align-items: baseline;
+
+            box-sizing: border-box;
+        }
+
+        .timesheet-id-department-section .label-and-value-cell label {
+            font-size: 15px;
+            color: #333;
+            font-weight: normal;
+            margin-right: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .timesheet-id-department-section .info-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            flex-grow: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .timesheet-id-department-section .japanese-label-cell {
+            padding-top: 5px;
+            padding-bottom: 0;
+            border-bottom: none;
+            font-size: 16px;
+            color: #000;
+            align-items: flex-start;
+        }
+
+        .timesheet-id-department-section .japanese-label-cell .japanese-label {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .hey {
+            appearance: none;
+            background-image: url(data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%2349454F%22%3E%3Cpath%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E);
+            background-repeat: no-repeat;
+            background-position: right -2px center !important;
+            background-size: 24px;
+            height: 33px;
+            width: 100% !important;
+            padding: 5px 9px !important;
+            border: 1px solid var(--md-sys-color-outline) !important;
+            border-radius: 8px !important;
+            box-sizing: border-box !important;
+            font-size: 16px !important;
+            color: #1D1B20 !important;
+            min-width: 0 !important;
+        }
+        .modal-body-scrollable{
+            padding: 0 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            background-color: #fefefe;
+            border-radius: 12px;
+        }
+      .standalone-time-part-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap:10px
+
+
+}
+
+.standalone-time-part-group label {
+    font-size: 15px;
+    color: black;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.standalone-time-part-group .time-input-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    height: 33px;
+    overflow: hidden;
+    width: 252px;
+    max-width: 100%;
+}
+
+.standalone-time-part-group .clock-icon {
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%2349454F%22%3E%3Cpath%20d%3D%22M12%204V3c0-.55-.45-1-1-1s-1%20.45-1%201v1c-3.87%200-7%203.13-7%207s3.13%207%207%207%207-3.13%207-7-3.13-7-7-7zm0%2014c-3.31%200-6-2.69-6-6s2.69-6%206-6%206%202.69%206%206-2.69%206-6%206z%22/%3E%3Cpath%20d%3D%22M12.5%207.7H11v5l4.25%202.5.75-1.23-3.5-2.07z%22/%3E%3C/svg%3E');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px;
+    height: 100%;
+    width: 35px;
+    border-right: 1px solid #ddd;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.standalone-time-part-group .time-part-display-standalone {
+    border: none;
+    background-color: transparent;
+    flex-grow: 1;
+    padding: 0 10px;
+    font-size: 16px;
+    color: #333;
+    font-weight: bold;
+
+    height: 100%;
+    box-sizing: border-box;
+    cursor: default;
+    outline: none;
+}
+
+.time-part-display-standalone::-webkit-inner-spin-button,
+.time-part-display-standalone::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.time-part-display-standalone {
+    -moz-appearance: textfield;
+}
+
+.time-parts-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+        .row1 {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            width: 100%;
+        }
+        .column1{
+            flex: 1 1 80px; /* Cho phép co giãn, min-width nhỏ */
+            min-width: 80px;
+            max-width: 120px;
+        }
+.box2{
+    display: flex;
+    flex-direction: row;
+}
+.box{
+    display: flex;
+    flex-direction: column;
+}
+.box3{
+    display: flex;
+    flex-direction: column;
+}
+
+@@media (max-width: 1200px) and (min-width: 769px) {
+    .leave-info-header {
+            display: flex;
+flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    }
+    .leave-request-modal-content,
+    .timesheet-confirm-modal-content {
+        max-width: 90%;
+        padding: 20px;
+        min-width: unset;
+        height: 99%;
+    }
+
+
+
+    h2 { font-size: 24px !important; }
+    h3 { font-size: 20px !important;white-space: nowrap; }
+    label, p, span, input, select, textarea, button {
+        font-size: 16px !important;
+    }
+#leave-request-form {
+    padding: 0 20px;
+}
+    .company-header-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+        padding-bottom: 10px;
+    }
+     .company-header-section .company-info{
+        font-size: 18px !important;
+    }
+    .company-header-section .company-info,
+    .company-header-section .print-info,
+    .company-header-section .document-title {
+        flex: 0 0 100%;
+        margin-bottom: 5px;
+    }
+    .company-header-section .print-info {
+        text-align: center;
+    }
+    .company-header-section .document-title {
+        font-size: 22px;
+    }
+    .company-header-section .document-title .japanese-title {
+        font-size: 16px;
+    }
+
+    .leave-request-modal-content .horizontal-fields {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .leave-request-modal-content .field-group {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100%;
+    }
+    .leave-request-modal-content .field-group label {
+        width: auto;
+        text-align: left;
+        margin-right: 0;
+    }
+    .leave-request-modal-content .field-group input[type="text"] {
+        width: 100%;
+        max-width: none;
+    }
+
+    .leave-request-reasons {
+        grid-template-columns: repeat(1, 1fr);
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 10px;
+    }
+    .leave-request-reasons>div {
+        width: 100%;
+    }
+
+    .combined-leave-details-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .combined-leave-details-grid .grid-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .combined-leave-details-grid .grid-item label {
+        width: auto;
+        text-align: left;
+    }
+    .date-input-group label {
+        padding-right: 0;
+    }
+    .date-input-group .hidden-date-input {
+        width: 100%;
+        height: 100%;
+        top: 0; left: 0; right: auto; transform: none;
+    }
+    .date-input-group .hidden-date-input::-webkit-calendar-picker-indicator {
+        right: 12px; left: auto;
+        width: 24px; height: 24px;
+    }
+    .combined-leave-details-grid .grid-item input[type="date"]{
+        width: 100% !important;
+    }
+    .standalone-time-part-group .time-input-container {
+min-width: 124px !important;
+    }
+    .date-picker-container {
+        width: 100%;
+        height: auto;
+    }
+    .date-display-grid {
+        grid-template-columns: repeat(2, 1fr) auto repeat(2, 1fr) auto repeat(2, 1fr);
+        height: 40px;
+        padding-right: 35px;
+    }
+    .date-part-cell {
+        font-size: 14px;
+    }
+
+
+    .time-input-group label {
+        padding-right: 0;
+    }
+    .time-input-group .hidden-time-picker-input {
+        width: 100%; height: 100%;
+        top: 0; left: 0; right: auto; transform: none;
+    }
+    .time-input-group .time-input-display-wrapper {
+        width: 100%;
+        height: 40px;
+    }
+    .time-input-group .time-part-input {
+        font-size: 14px;
+    }
+
+    .leave-time-shift-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .leave-time-shift-grid .grid-item label {
+        width: auto;
+        text-align: left;
+    }
+    .leave-time-shift-grid .grid-item select {
+        width: 100% !important;
+        min-width: unset !important;
+    }
+
+    .reason-select-field,
+    .remark-field,
+    .file-upload-field {
+
+
+    }
+    .remark-field{
+        width: 100%;
+    }
+    .reason-select-field label,
+    .remark-field label,
+    .file-upload-field label {
+        width: auto;
+        text-align: left;
+        margin-right: 0;
+    }
+    .reason-select-field select {
+        width: 100% !important;
+        min-width: unset !important;
+
+    }
+    .file-upload-field {
+         width: 34% !important;
+        min-width: unset !important;
+
+    }
+    .file-upload-field label{
+        width: 100% !important;
+        max-width: 60% !important;
+    }
+    .remark-field textarea{
+        width: 100% !important;
+    }
+    .file-upload-field input[type="file"] + .file-name-display {
+        max-width: 100%;
+    }
+
+    .timesheet-top-employee-info {
+
+    gap: 10px;
+    }
+    .timesheet-top-employee-info .employee-name-line {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 5px;
+    }
+    .combined-leave-details-grid1{
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 30px;
+    }
+    .modal-body-scrollable {
+        padding: 0 15px;
+    }
+    .timesheet-section-header {
+        gap:30px
+    }
+    .timesheet-input-item2 label {
+        width: 55%;
+    }
+    .standalone-time-part-group .time-input-container1 {
+width: 100% !important ;
+}
+    .combined-leave-details-grid1 select {
+       width: 266px !important;
+        }
+    .timesheet-top-employee-info .employee-name-line label,
+    .timesheet-top-employee-info .employee-name-line .employee-name-value {
+        width: 100%;
+        text-align: left;
+    }
+    .timesheet-top-employee-info .japanese-label.employee-name-japanese {
+        width: 100%;
+    }
+
+    .timesheet-input-grid {
+
+    }
+    .timesheet-input-item,
+    .timesheet-input-item-hour-min {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .timesheet-input-grid label {
+
+        text-align: left;
+        margin-right: 10px;
+    }
+    .timesheet-input-grid input,
+    .timesheet-input-grid select,
+    .timesheet-input-item .info-value {
+        width: 100%;
+        height: auto;
+    }
+    .timesheet-input-grid .input-and-japanese,
+    .timesheet-input-item-hour-min .hour-min-inputs-wrapper {
+        width: 100%;
+        flex-grow: unset;
+    }
+    .timesheet-input-item-hour-min .hour-min-inputs {
+        width: 100%;
+        height: 40px;
+    }
+    .grid-span-2-desktop,
+    .grid-span-all-desktop,
+    .timesheet-empty-col-desktop {
+        grid-column: span 1 !important;
+    }
+    .timesheet-id-department-section {
+ss
+    }
+    .timesheet-id-department-section .flex-row-display {
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        align-items: flex-start;
+    }
+    .timesheet-id-department-section .flex-item-label-value,
+    .timesheet-id-department-section .flex-item-japanese-label {
+        width: 100%;
+        flex-grow: unset;
+        min-width: unset;
+        text-align: left;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+    .timesheet-id-department-section .flex-item-label-value label,
+    .timesheet-id-department-section .flex-item-label-value .info-value,
+    .timesheet-id-department-section .flex-item-japanese-label .japanese-label {
+        width: 100%;
+        text-align: left;
+    }
+    .timesheet-id-department-section .info-value {
+        height: auto;
+    }
+    .timesheet-id-department-section .japanese-label-cell {
+        padding-top: 0;
+        border-bottom: none;
+    }
+
+    .leave-request-modal-content button[type="submit"],
+    .timesheet-confirm-submit-btn {
+        width: 26% !important;
+        align-self: end;
+        font-size: 16px !important;
+        padding: 10px 15px !important;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .leave-request-close-btn {
+        font-size: 30px !important;
+    }
+    .timesheet-input-grid input[type="date"] {
+                margin-bottom: 30px;
+}
+}
+@@media (max-width: 768px) {
+    .leave-request-close-btn {
+        font-size: 30px !important;
+    }
+    .balance-field-item label {
+        font-size: 13px !important;
+    }
+    .balance-fields-grid {
+        display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    }
+    .leave-info-header {
+            display: flex;
+flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    }
+    .leave-request-modal-content {
+        max-width: 97% ;
+        padding: 20px;
+        min-width: unset;
+        height: 94%;
+    }
+    .timesheet-confirm-modal-content{
+         width: 97% !important;
+        padding: 20px;
+        min-width: unset;
+        height: 94%;
+    }
+    .timesheet-section-header {
+            display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+        }
+        .timesheet-input-item2 {
+             display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+        }
+        .timesheet-input-item2 label {
+                width: 186px;
+        }
+        .modal-body-scrollable {
+            padding: 0 10px;
+        }
+        .topic-info .topic-title {
+            font-size: 13px !important;
+        }
+    #leave-request-form{
+        padding: 15px;
+    }
+
+    h2 { font-size: 24px !important; }
+    h3 { font-size: 18px !important; }
+    label, p, span, input, select, textarea, button {
+        font-size: 14px !important;
+    }
+
+    .company-header-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+        padding-bottom: 10px;
+    }
+    .company-header-section .company-info,
+    .company-header-section .print-info,
+    .company-header-section .document-title {
+        flex: 0 0 100%;
+        margin-bottom: 5px;
+    }
+    .company-header-section .print-info {
+        text-align: center;
+    }
+    .company-header-section .document-title {
+        font-size: 22px;
+    }
+    .company-header-section .document-title .japanese-title {
+        font-size: 16px;
+    }
+
+    .leave-request-modal-content .horizontal-fields {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .leave-request-modal-content .field-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100%;
+    }
+    .leave-request-modal-content .field-group label {
+        width: auto;
+        text-align: left;
+        margin-right: 0;
+    }
+    .leave-request-modal-content .field-group input[type="text"] {
+        width: 100%;
+        max-width: none;
+    }
+
+    .leave-request-reasons {
+        grid-template-columns: repeat(1, 1fr);
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 10px;
+    }
+    .leave-request-reasons>div {
+        width: 100%;
+    }
+
+    .combined-leave-details-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .combined-leave-details-grid .grid-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .combined-leave-details-grid .grid-item label {
+        width: auto;
+        text-align: left;
+    }
+    .date-input-group label {
+        padding-right: 0;
+    }
+    .date-input-group .hidden-date-input {
+        width: 100%;
+        height: 100%;
+        top: 0; left: 0; right: auto; transform: none;
+    }
+    .date-input-group .hidden-date-input::-webkit-calendar-picker-indicator {
+        right: 12px; left: auto;
+        width: 24px; height: 24px;
+    }
+    .combined-leave-details-grid .grid-item input[type="date"]{
+        width: 97% !important;
+    }
+    .standalone-time-part-group .time-input-container {
+width: 100px !important;
+    }
+    .date-picker-container {
+        width: 100%;
+        height: auto;
+    }
+    .date-display-grid {
+        grid-template-columns: repeat(2, 1fr) auto repeat(2, 1fr) auto repeat(2, 1fr);
+        height: 40px;
+        padding-right: 35px;
+    }
+    .date-part-cell {
+        font-size: 14px;
+    }
+
+
+    .time-input-group label {
+        padding-right: 0;
+    }
+    .time-input-group .hidden-time-picker-input {
+        width: 100%; height: 100%;
+        top: 0; left: 0; right: auto; transform: none;
+    }
+    .time-input-group .time-input-display-wrapper {
+        width: 100%;
+        height: 40px;
+    }
+    .time-input-group .time-part-input {
+        font-size: 14px;
+    }
+
+    .leave-time-shift-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    .leave-time-shift-grid .grid-item label {
+        width: auto;
+        text-align: left;
+    }
+    .leave-time-shift-grid .grid-item select {
+        width: 100% !important;
+        min-width: unset !important;
+    }
+
+    .reason-select-field,
+    .remark-field,
+    .file-upload-field {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+    }
+    .remark-field{
+        width: 100%;
+    }
+    .reason-select-field label,
+    .remark-field label,
+    .file-upload-field label {
+        width: auto;
+        text-align: left;
+        margin-right: 0;
+    }
+    .reason-select-field select {
+        width: 100% !important;
+        min-width: unset !important;
+    }
+     .file-upload-label{
+         width: 100% !important;
+        min-width: unset !important;
+        padding: 3px 16px !important;
+    }
+    .file-upload-field{
+         width: 85% !important;
+        min-width: unset !important;
+    }
+    .remark-field textarea{
+        width: 99% !important;
+    }
+    .file-upload-field input[type="file"] + .file-name-display {
+        max-width: 100%;
+    }
+
+    .timesheet-top-employee-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+
+
+    }
+  .timesheet-top-employee-info1 {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    @* justify-content: space-around; *@
+    gap: 1px;
+    width: 100%;
+
+}
+     .timesheet-top-employee-info1 select{
+         display: flex;
+            padding: 0px 1px 0px 0px !important;
+
+                margin-bottom: 6px;
+     }
+    .timesheet-top-employee-info .employee-name-line {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 5px;
+    }
+    .timesheet-top-employee-info .employee-name-line label,
+    .timesheet-top-employee-info .employee-name-line .employee-name-value {
+        width: 100%;
+        text-align: left;
+    }
+    .timesheet-top-employee-info .japanese-label.employee-name-japanese {
+        width: 100%;
+    }
+
+    .timesheet-input-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .timesheet-input-item,
+    .timesheet-input-item-hour-min {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+   .timesheet-input-grid label {
+    margin-bottom: 5px;
+    font-weight: 400;
+    color: black;
+    text-align: left;
+    flex-shrink: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+    white-space: normal;
+}
+    .timesheet-input-grid input,
+    .timesheet-input-grid select,
+    .timesheet-input-item .info-value {
+        width: 100%;
+        height: auto;
+    }
+
+    .timesheet-input-grid .input-and-japanese,
+    .timesheet-input-item-hour-min .hour-min-inputs-wrapper {
+        width: 100%;
+        flex-grow: unset;
+    }
+    .timesheet-input-item-hour-min .hour-min-inputs {
+        width: 100%;
+        height: 40px;
+    }
+    .grid-span-2-desktop,
+
+    .timesheet-empty-col-desktop {
+        grid-column: span 1 !important;
+        display: block !important;
+    }
+    .grid-span-all-desktop{
+        display:flex;
+flex-direction: row;
+gap: 10px;
+@* align-items: center; *@
+
+    }
+    .timesheet-id-department-section {
+     display: flex;
+     flex-direction: column;
+        gap: 10px;
+
+    }
+    .timesheet-id-department-section .flex-row-display {
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        align-items: flex-start;
+    }
+    .timesheet-id-department-section .flex-item-label-value,
+    .timesheet-id-department-section .flex-item-japanese-label {
+        width: 100%;
+        flex-grow: unset;
+        min-width: unset;
+        text-align: left;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+    .timesheet-id-department-section .flex-item-label-value label,
+    .timesheet-id-department-section .flex-item-label-value .info-value,
+    .timesheet-id-department-section .flex-item-japanese-label .japanese-label {
+        width: 100%;
+        text-align: left;
+    }
+    .timesheet-id-department-section .info-value {
+        height: auto;
+    }
+    .timesheet-id-department-section .japanese-label-cell {
+        padding-top: 0;
+        border-bottom: none;
+    }
+
+    .leave-request-modal-content button[type="submit"],
+    .timesheet-confirm-submit-btn {
+        width: 68% !important;
+        align-self: end;
+        font-size: 14px !important;
+        padding: 6px 10px !important;
+
+    }
+
+    .timesheet-input-grid input[type="date"]{
+        width: 98%;
+        margin-top:10px;
+        }
+    .standalone-time-part-group .time-input-container1{
+        width : 121px
+    }
+
+
+}
+
+@@media (max-width: 1680px) and (min-width: 1201px) {
+  .leave-request-modal-content .field-group input[type="text"] {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    height: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+  .leave-request-modal-content .field-group {
+    flex-wrap: wrap !important;
+  }
+  .leave-request-modal-content .field-group label {
+    white-space: normal !important;
+  }
+}
+
+
+
+
+
+.card-body {
+    width: 905px;
+
+}
+  .form-group-horizontal {
+            display: flex;
+
+        margin-bottom: 0.5rem;
+    }
+
+ .value-underline {
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 2px;
+        flex-grow: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+            font-weight: bold;
+    }
+.form-label{
+    width: 205px;
+}
+
+ .form-check-input:disabled {
+        background-color: #fff;
+        border-color: #000;
+        opacity: 1;
+    }
+
+    .form-check-input:disabled + .form-check-label {
+            color: #000;
+        opacity: 1;
+    }
+
+    .form-check-input:checked:disabled {
+        background-color: #fff;
+        border-color: #000;
+        opacity: 1;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 6l8 8M6 14l8-8'/%3e%3c/svg%3e");
+    }
+
+
+
+    .digit-input-container {
+            display: flex;
+        border: 1px solid #3c3b3b;
+        width: fit-content;
+
+    }
+
+    .digit-input-container input {
+        width: 2em;
+        height: 2em;
+            text-align: center;
+        border: none;
+        outline: none;
+        padding: 0;
+        margin: 0;
+            font-weight: bold;
+        font-size: 1.1em;
+        border-right: 1px solid #000;
+            box-sizing: border-box;
+        background-color: transparent;
+    }
+
+    .digit-input-container input:last-child {
+        border-right: none;
+    }
+    </style>
+</head>
+
+<body cz-shortcut-listen="true">
+<div class="main">
+    <button id="leave-request-open-btn">Tạo đơn nghỉ phép</button>
+    <button id="timesheet-confirm-open-btn">Tạo đơn xác nhận công</button>
+
+    <section id="sample-form-section" class="container my-4">
+        <h2 class="mb-3 text-start">Form NGHỈ PHÉP</h2>
+        <div class="card shadow-sm" style="width: 905px;">
+            <div class="card-body">
+                <form>
+                    <div class="row ">
+                        <div class="col-md-8">
+                            <h5 class="fw-bold">CÔNG TY TNHH MATSUYA R&D (VIỆT NAM)</h5>
+                        </div>
+                        <div class="col-md-4 ">
+                            <div class="small">Người in: <strong>admin</strong></div>
+                            <div class="small">Ngày in: <strong>28/06/2025</strong></div>
+                        </div>
+                    </div>
+                    <h4 class="text-center fw-bold">ĐƠN XIN NGHỈ PHÉP <br><span class="fw-normal">勤怠届出申請書</span></h4>
+                   <div class="container-fluid py-3"> <div class="row">
+        <div class="col-md-6 col-custom-spacing">
+            <div class="form-group-horizontal">
+                <div class="form-label">Ngày 日付:</div>
+                <div class="value-underline">18/06/2025</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group-horizontal">
+                <div class="form-label">Người xin phép 申請者:</div>
+                <div class="value-underline">admin</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-custom-spacing">
+            <div class="form-group-horizontal">
+                <div class="form-label">Mã số nhân viên 従業員番号:</div>
+                <div class="value-underline">5931</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group-horizontal">
+                <div class="form-label">Bộ phận 部門:</div>
+                <div class="value-underline">Matsuya Innovation Center</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+                    <div class="mb-2">Tôi xin được nghỉ phép theo hình thức 次の通り申請する</div>
+                    <div class="mb-2 small">* Vui lòng đánh dấu (x) cho biết lý do nghỉ 次の1ら9でを (x) のマークで選んで下さい</div>
+                    <div class="row mb-3 ps-4 "  >
+                        <div class="col-md-6">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" checked disabled>
+                                <label class="form-check-label">1. Thường niên 有給</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">2. Nghỉ không hưởng lương 無給</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">03. Trễ giờ 遅刻</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">04. Rời công ty sớm hơn thường nhật 早退</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">05. Chúc mừng, chia buồn 慶弔見舞</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">06. Tai nạn lao động 労災</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">07. Thai sản 出産</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">8. Nghỉ bù 振替休日</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">9. Khác その他</label>
+                            </div>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" disabled>
+                                <label class="form-check-label">10. Thai sản ĐTVS 出産</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3 ps-5" >
+                        <div class="col-md-4">
+                            <div class="mb-3">Ngày 日 ... tháng 月 ... năm 年 ...</div>
+                            <div class="digit-input-container">
+                                <input type="text" value="2" maxlength="1" readonly>
+                                <input type="text" value="1" maxlength="1" readonly>
+                                <input type="text" value="0" maxlength="1" readonly>
+                                <input type="text" value="7" maxlength="1" readonly>
+                                <input type="text" value="2" maxlength="1" readonly>
+                                <input type="text" value="5" maxlength="1" readonly>
+                           </div>
+                            <div class="digit-input-container">
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                           </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">Giờ 時 ... phút 分 ...</div>
+                            <div class="digit-input-container">
+                                <input type="text" value="0" maxlength="1" readonly>
+                                <input type="text" value="7" maxlength="1" readonly>
+                                <input type="text" value="3" maxlength="1" readonly>
+                                <input type="text" value="0" maxlength="1" readonly>
+
+
+                           </div>
+                            <div class="digit-input-container">
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+
+                           </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">Giờ 時 ... phút 分 ...</div>
+                            <div class="digit-input-container">
+                                <input type="text" value="1" maxlength="1" readonly>
+                                <input type="text" value="6" maxlength="1" readonly>
+                                <input type="text" value="0" maxlength="1" readonly>
+                                <input type="text" value="0" maxlength="1" readonly>
+
+
+                           </div>
+                            <div class="digit-input-container">
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+                                <input type="text" value="" maxlength="1" readonly>
+
+                           </div>                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="me-2 text-nowrap">Lý do 理由:</div>
+                        <div class="value-underline" readonly>Bận việc riêng - Nghỉ phép theo kế hoạch</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="">Phần dành cho công ty sử dụng 会社記入</div>
+                            <div class="form-group-horizontal ">
+                                <div class="form-group-horizontal " style="margin-right: 120px">
+                                <div class="form-check-label me-2">Duyệt 承認</div>
+                                <input class="form-check-input" type="checkbox" checked disabled>
+                                </div>
+
+
+                                <div class="form-group-horizontal">
+                            <div class="form-check-label me-3">Không duyệt 無承認</div>
+                              <input class="form-check-input" type="checkbox" disabled>
+                                    </div>
+                                     </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Người làm đơn <br> 申請者</th>
+                                    <th>Chuyền trưởng  <br> 班長</th>
+                                    <th>Trưởng bộ phận  <br> 部門長</th>
+                                    <th>Ban giám đốc  <br> 社長・代理</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="height:60px"></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="sample-timesheet-form-section" class="container my-4">
+        <h2 class="mb-3 text-start">Form xác nhận công</h2>
+        <div class="card shadow-sm" style="width: 905px;">
+            <div class="card-body">
+                <form>
+                     <div class="row ">
+                        <div class="col-md-8">
+                            <h5 class="fw-bold">CÔNG TY TNHH MATSUYA R&D (VIỆT NAM)</h5>
+                        </div>
+                        <div class="col-md-4 ">
+                            <div class="small">Người in: <strong>HOÀNG VIẾT HƯNG</strong></div>
+                            <div class="small">Ngày in: <strong>28/06/2025 07:59:50</strong></div>
+                        </div>
+                    </div>
+
+
+                    <h4 class="text-center fw-bold">PHIẾU XÁC NHẬN <br><span class="fw-normal">出勤確認表</span></h4>
+
+
+                    <div class="form-group-horizontal">
+                    <div class=" col-md-6  ">
+                          <div >
+                        <p class=" fw-bold">V/v: Nhân viên có đến công ty làm việc <br>社員出勤有り </p>
+
+                    </div>
+                        <div class="form-group-horizontal ">
+                            <div class="me-2">Họ tên nhân viên: <br>申請者 </div>
+                            <div  class="fw-bold" >HOÀNG VIẾT HƯNG </div>
+                        </div>
+
+                    </div>
+                    <div class="table-responsive col-md-6">
+                        <table class="table table-bordered text-center align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Trưởng/Phó ban<br><span class="small">マネージャー</span></th>
+                                    <th>Chuyền trưởng<br><span class="small">班長</span></th>
+                                    <th>Nhân viên<br><span class="small">スタッフ</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="height:50px"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    </div>
+
+                    <div class="form-group-horizontal ">
+                            <div class="me-2">Mã số: <br> コード</div>
+                            <div  class="fw-bold me-5"  > 3939 </div>
+
+                            <div class="">Phòng ban: <br> 部門</div>
+                            <div class="fw-bold"  >Matsuya Innovation Center</div>
+                        </div>
+
+
+                    <div class="form-group-horizontal">
+                        <div class="me-3">Ngày không gạt dấu vân tay hoặc gạt thẻ chấm công:</div>
+                        <div class="fw bold" >31/10/2024 </div>
+        </div>
+                    <div class="form-group-horizontal">
+                        <div class="col-md-6">
+                            <div class="form-label">Không gạt dấu vân tay hoặc gạt thẻ chấm công tại thời điểm (vào):</div>
+                            <div  class="form-control" >....... giờ ...... (vào) </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="">Thời điểm ra:</div>
+                            <input type="text" class="form-control" value="16:00 giờ 0 (ra)" readonly>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="">Lý do:</label>
+                        <input type="text" class="form-control" value="Quên" readonly>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="leave-request-modal" class="leave-request-modal">
+        <div class="leave-request-modal-content">
+            <span class="leave-request-close-btn">&times;</span>
+
+            <h2>Đăng ký nghỉ phép</h2>
+            <form id="leave-request-form">
+                <div class="leave-info-header">
+                    <h3>Thông tin nghỉ phép</h3>
+                    <select id="leave-info-year-select">
+ <option value="2024">2024</option>
+  <option value="2025" selected>2025</option>
+  <option value="2026">2026</option>
+                    </select>
+                    <div class="field-group">
+                        <label for="leave-request-ticket-id">Mã phiếu 入出庫書類の番号 : </label>
+                        <input type="text" id="leave-request-ticket-id" value="0" readonly>
+                    </div>
+                </div>
+                <div class="company-header-section">
+                    <div class="company-info">
+                        CÔNG TY TNHH MATSUYA R&D (VIỆT NAM)
+                    </div>
+                    <div class="print-info">
+                        <div class="printer-name">Người in: <strong>admin </strong> </div>
+                        <div class="print-date">Ngày in: <strong> 28/06/2025 11:00:30</strong> </div>
+                    </div>
+                    <div class="document-title">
+                        ĐƠN XIN NGHỈ PHÉP
+                        <span class="japanese-title">勤怠届出申請書</span>
+                    </div>
+
+                </div>
+                <div class="horizontal-fields">
+
+                    <div class="field-group">
+                        <label for="leave-request-date">Ngày  日付:</label>
+                        <input type="text" id="leave-request-date" value="28/06/2025" readonly>
+                    </div>
+                    <div class="field-group">
+                        <label for="leave-request-applicant-name">Người xin phép 申請者:</label>
+                        <input type="text" id="leave-request-applicant-name" value="admin" readonly>
+                    </div>
+                    <div class="field-group">
+                        <label for="leave-request-employee-id">Mã số nhân viên 社員番号:</label>
+                        <input type="text" id="leave-request-employee-id" value="5931" readonly>
+                    </div>
+                    <div class="field-group">
+                        <label for="leave-request-department">Bộ phận 部門:</label>
+                        <input type="text" id="leave-request-department" value="Matsuya Innovation Center" readonly>
+                    </div>
+                </div>
+
+                <p class="checkbox-section-title">Tôi xin được nghỉ phép theo hình thức 次の通り申請する</p>
+                <p class="checkbox-section-subtitle">* Vui lòng đánh dấu (✓) cho biết lý do nghỉ 次の1から10までを (x)
+                    のマークで選んで下さい
+                </p>
+
+                <div class="leave-request-reasons">
+                    <div>
+                        <input type="radio" id="leave-request-reason1" name="leaveRequestReason"
+                            value="1. Thường niên Hữu">
+                        <label for="leave-request-reason1">01. Thường niên 有給</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason6" name="leaveRequestReason"
+                            value="6. Tai nạn lao động Lao tai">
+                        <label for="leave-request-reason6">06. Tai nạn lao động 労災</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason2" name="leaveRequestReason"
+                            value="2. Nghỉ không lương Vô lương">
+                        <label for="leave-request-reason2">02. Nghỉ không lương 無給</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason7" name="leaveRequestReason"
+                            value="7. Thai sản Sinh sản">
+                        <label for="leave-request-reason7">07. Thai sản 出産</label>
+                    </div>
+
+                    <div>
+                        <input type="radio" id="leave-request-reason3" name="leaveRequestReason"
+                            value="3. Trễ giờ Trễ khắc">
+                        <label for="leave-request-reason3">03. Trễ giờ 遅刻</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason8" name="leaveRequestReason"
+                            value="8. Nghỉ bù Chuyển bù ngày">
+                        <label for="leave-request-reason8">08. Nghỉ bù 振替休日</label>
+                    </div>
+
+                    <div>
+                        <input type="radio" id="leave-request-reason4" name="leaveRequestReason"
+                            value="4. Rời công ty sớm hơn thường nhật Sớm nhất">
+                        <label for="leave-request-reason4">04. Rời công ty sớm hơn thường nhật 早退</label>
+                    </div>
+
+
+
+
+
+
+
+                    <div>
+                        <input type="radio" id="leave-request-reason9" name="leaveRequestReason"
+                            value="09. Thai sản ĐTVS Sản xuất">
+                        <label for="leave-request-reason9">09. Thai sản ĐTVS 出産</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason5" name="leaveRequestReason" value="10. Khác Khác">
+                        <label for="leave-request-reason5">10. Khác その他</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="leave-request-reason10" name="leaveRequestReason" value="11. Nghỉ phép đặc biệt 特別休暇">
+                        <label for="leave-request-reason10">11. Nghỉ phép đặc biệt 特別休暇</label>
+                    </div>
+                </div>
+                <div class="combined-leave-details-grid">
+                    <div class="grid-item">
+                        <label for="leave-request-shift-type">Ca làm việc:</label>
+                        <select id="leave-request-shift-type">
+                            <option value="Ca HC">Ca HC</option>
+                            <option value="Ca 1">Ca 1</option>
+                            <option value="Ca 2">Ca 2</option>
+                            <option value="Ca 3">Ca 3</option>
+
+                        </select>
+                    </div>
+                    <div class="grid-item">
+                        <label for="leave-request-type-of-shift">Loại ca:</label>
+                        <select id="leave-request-type-of-shift">
+                            <option value="Cả ngày">Cả ngày</option>
+                            <option value="Đầu ca">Đầu ca</option>
+                            <option value="Cuối ca">Cuối ca</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="combined-leave-details-grid">
+
+                    <div class="grid-item">
+                        <label>Ngày 日... tháng 月... năm 年...</label>
+                        <input type="date" id="leave-request-start-date">
+                        <input type="date" id="leave-request-start-date">
+                    </div>
+
+
+
+
+<div class="standalone-time-part-group">
+    <div class="row1">
+        <div class="column1">
+<label>Giờ 時...</label>
+    <div class="time-input-container">
+
+        <input type="text" value="7" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+        <div class="column1">
+<label>Phút 分...</label>
+    <div class="time-input-container">
+
+        <input type="text" value="30" readonly class="time-part-display-standalone">
+    </div>
+        </div>
+
+    </div>
+    <div class="row1">
+        <div class="column1">
+    <div class="time-input-container">
+
+        <input type="text" value="" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+        <div class="column1">
+    <div class="time-input-container">
+
+        <input type="text" value="" readonly class="time-part-display-standalone">
+    </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+                    <div class="standalone-time-part-group">
+    <div class="row1">
+        <div class="column1">
+<label>Giờ 時...</label>
+    <div class="time-input-container">
+
+        <input type="text" value="16" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+        <div class="column1">
+<label>Phút 分...</label>
+    <div class="time-input-container">
+        <input type="text" value="00" readonly class="time-part-display-standalone">
+    </div>
+        </div>
+
+    </div>
+    <div class="row1">
+        <div class="column1">
+    <div class="time-input-container">
+        <input type="text" value="" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+        <div class="column1">
+    <div class="time-input-container">
+        <input type="text" value="" readonly class="time-part-display-standalone">
+    </div>
+        </div>
+
+    </div>
+
+</div>
+                </div>
+
+                <div class="reason-select-field">
+                    <label for="leave-request-reason-detail">Lý do 理由 :</label>
+                    <select id="leave-request-reason-detail">
+                        <option value="">-- Chọn lý do --</option>
+                        <option value="Bận việc gia đình">Bận việc gia đình</option>
+                        <option value="Bận việc riêng">Bận việc riêng</option>
+                        <option value="Con ốm">Con ốm</option>
+                        <option value="Đau, ốm">Đau, ốm</option>
+                        <option value="Nhà có tang gia">Nhà có tang gia</option>
+                        <option value="Nhà có hỉ sự">Nhà có hỉ sự</option>
+                        <option value="Lý do khác">Lý do khác</option>
+                    </select>
+                    <div class="remark-field">
+
+                    <textarea id="leave-request-remark" rows="3" placeholder="Ghi chú"></textarea>
+                </div>
+
+                </div>
+
+
+
+                <div class="file-upload-field">
+                    <label for="leave-request-file-upload" class="file-upload-label">Chọn tệp tin ファイルを選ぶ</label>
+                    <input type="file" id="leave-request-file-upload">
+                </div>
+                <button type="submit" class="timesheet-confirm-submit-btn"> <i class="material-icons">mail</i>
+                    Gửi yêu cầu 送信
+                </button>
+            </form>
+
+
+            <div id="leave-balance-form" class="leave-balance-form">
+                <div class="leave-balance-header">
+                    <h3>Thông tin phép tồn</h3>
+                </div>
+                <div class="balance-fields-grid">
+                    <div class="balance-field-item">
+                        <label for="phep-da-dung">Phép đã dùng</label>
+                        <input type="text" id="phep-da-dung" value="1" readonly>
+                    </div>
+                    <div class="balance-field-item">
+                        <label for="phep-ton">Phép tồn</label>
+                        <input type="text" id="phep-ton" value="2" readonly>
+                    </div>
+                    <div class="balance-field-item">
+                        <label for="phep-cho-duyet">Phép chờ duyệt</label>
+                        <input type="text" id="phep-cho-duyet" value="0" readonly>
+                    </div>
+                    <div class="balance-field-item">
+                        <label for="phep-duoc-dung">Phép được dùng</label>
+                        <input type="text" id="phep-duoc-dung" value="2" readonly>
+                    </div>
+
+                    <div class="balance-field-item">
+                        <label for="chuyen-can">Chuyên cần</label>
+                        <input type="text" id="chuyen-can" value="100" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="timesheet-confirm-modal" class="timesheet-confirm-modal leave-request-modal">
+        <div class="timesheet-confirm-modal-content leave-request-modal-content"> <span
+                class="timesheet-confirm-close-btn leave-request-close-btn">&times;</span>
+            <h2>Xác nhận công</h2>
+
+            <div class="modal-body-scrollable">
+                <form id="timesheet-confirm-form">
+                    <div class="timesheet-section-header">
+                        <h3>Nhập thông tin xác nhận</h3>
+                        <div class="timesheet-input-item2">
+                            <label for="timesheet-ticket-id">Mã phiếu 入出庫書類の番号 :</label>
+                            <input type="text" id="timesheet-ticket-id" value="0" readonly>
+                        </div>
+                    </div>
+
+                    <div class="company-header-section">
+                        <div class="company-info">
+                            CÔNG TY TNHH MATSUYA R&D (VIỆT NAM)
+                        </div>
+                        <div class="print-info">
+                            <div class="printer-name">Người in: <strong>admin </strong> </div>
+                            <div class="print-date">Ngày in: <strong> 28/06/2025 11:00:30</strong> </div>
+                        </div>
+                        <div class="document-title">
+                            PHIẾU XÁC NHẬN
+                            <span class="japanese-title">出勤確認表</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="topic-info">
+                        <p class="topic-title">V/v: Nhân viên có đến công ty làm việc</p>
+                        <span class="japanese-label">社員出勤有り</span>
+                    </div>
+
+
+
+
+                    <div class="timesheet-input-grid">
+
+                        <div class="timesheet-top-employee-info1">
+
+                            <label for="timesheet-employee-name">
+                                Họ tên nhân viên: </label>
+
+
+
+                            <select id="timesheet-employee-name">
+                                <option value="admin" selected>admin</option>
+                            </select>
+
+                        </div>
+                        <span class="japanese-label">申請者</span>
+
+
+
+
+
+                        <div class="timesheet-id-department-section grid-span-all-desktop">
+                            <div class="box">
+                                <div class="box2">
+                                <div class="label-and-value-cell">
+                                <label>Mã số:</label>
+                                </div>
+                                <div class="label-and-value-cell">
+                                <span class="info-value info-bold">3939</span>
+                                </div>
+                                </div>
+                               <div class="japanese-label-cell">
+                                <span class="japanese-label">コード:</span>
+                            </div>
+
+                            </div>
+                            <div class="box">
+                                <div class="box2">
+                                <div class="label-and-value-cell">
+                                <label>Phòng ban:</label>
+                                </div>
+                                <div class="label-and-value-cell">
+                                <span class="info-value info-bold">Matsuya Innovation Center</span>
+                                </div>
+                                </div>
+
+                                <div class="japanese-label-cell">
+                                <span class="japanese-label">部門</span>
+                            </div>
+                            </div>
+
+
+
+
+
+                        </div>
+
+                        <div class="timesheet-top-employee-info">
+                            <div class="box3">
+                            <label for="timesheet-confirm-date">Ngày không quẹt dấu vân tay hoặc gạt thẻ chấm công:
+
+                            </label>
+                             <span class="japanese-label">指紋登録無し日</span>
+                            </div>
+
+                            <input type="date" id="timesheet-confirm-date">
+
+                        </div>
+
+
+
+                        <div class="combined-leave-details-grid">
+                            <div class="timesheet-input-item">
+                                <label for="timesheet-shift-type">Ca làm việc :</label>
+                                <select class="hey" id="timesheet-shift-type">
+                                    <option value="Ca HC">Ca HC</option>
+                                    <option value="Ca 1">Ca 1</option>
+                                    <option value="Ca 2">Ca 2</option>
+                                    <option value="Ca 3">Ca 3</option>
+                                </select>
+                            </div>
+                            <div class="timesheet-input-item">
+                                <label for="timesheet-type-of-shift">Loại ca :</label>
+                                <select class="hey" id="timesheet-type-of-shift">
+                                    <option value="Cả ngày">Cả ngày</option>
+                                    <option value="Đầu ca">Đầu ca</option>
+                                    <option value="Cuối ca">Cuối ca</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="timesheet-input-item-hour-min">
+                            <label class="hour-min-label">Không quẹt dấu vân tay hoặc gạt thẻ chấm công tại thời
+                                điểm:</label>
+
+                            <div class="standalone-time-part-group">
+    <div class="row1">
+        <div class="column1">
+
+    <div class="time-input-container1">
+        <input type="text" value="7" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+                <label class="hour-min-label" style="margin-left: 5px;  font-weight: bold"> giờ </label>
+
+        <div class="column1">
+
+    <div class="time-input-container1">
+        <input type="text" value="30" readonly class="time-part-display-standalone">
+    </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+                            <label class="hour-min-label" style="margin-left: 5px;  font-weight: bold"> (vào),thời
+                                điểm</label>
+                            <div class="standalone-time-part-group">
+    <div class="row1">
+        <div class="column1">
+
+    <div class="time-input-container1">
+        <input type="text" value="0" readonly class="time-part-display-standalone">
+    </div>
+
+
+        </div>
+                                    <label class="hour-min-label" style="margin-left: 5px; font-weight: bold"> giờ</label>
+
+        <div class="column1">
+
+    <div class="time-input-container1">
+        <input type="text" value="0" readonly class="time-part-display-standalone">
+    </div>
+        </div>
+
+    </div>
+
+
+</div>
+                            <label class="hour-min-label" style="margin-left: 5px; font-weight: bold"> (ra)</label>
+                        </div>
+                        <div class="timesheet-input-item-hour-min">
+
+
+                        </div>
+                        <div class="timesheet-empty-col-desktop"></div>
+                        <div class="timesheet-input-item1 grid-span-all-desktop"> <label for="timesheet-reason">Lý
+                                do</label>
+                            <select class="hey" id="timesheet-reason">
+                                <option value="Quên">Quên</option>
+                                <option value="Sửa giờ công">Sửa giờ công</option>
+                                <option value="Lý do khác">Lý do khác</option>
+                            </select>
+
+                        </div>
+                        <span class="japanese-label">理由</span>
+                    </div>
+
+                   <button type="submit" class="timesheet-confirm-submit-btn"> <i class="material-icons">mail</i>
+                    Gửi yêu cầu 送信
+                </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // LEAVE REQUEST MODAL
+    const openLeaveRequestModalBtn = document.getElementById('leave-request-open-btn');
+    const leaveRequestModal = document.getElementById('leave-request-modal');
+    const closeLeaveRequestModalBtn = document.querySelector('.leave-request-close-btn');
+
+    function openLeaveRequestModal() {
+        leaveRequestModal.style.display = 'flex';
+    }
+
+    function closeLeaveRequestModal() {
+        leaveRequestModal.style.display = 'none';
+    }
+
+    if (openLeaveRequestModalBtn) {
+        openLeaveRequestModalBtn.addEventListener('click', openLeaveRequestModal);
+    }
+
+    if (closeLeaveRequestModalBtn) {
+        closeLeaveRequestModalBtn.addEventListener('click', closeLeaveRequestModal);
+    }
+
+    if (leaveRequestModal) {
+        leaveRequestModal.addEventListener('click', function (event) {
+            if (event.target === leaveRequestModal) {
+                closeLeaveRequestModal();
+            }
+        });
+    }
+
+    // TIMESHEET CONFIRM MODAL
+    const timesheetConfirmOpenBtn = document.getElementById('timesheet-confirm-open-btn');
+    const timesheetConfirmModal = document.getElementById('timesheet-confirm-modal');
+    const timesheetConfirmCloseBtn = document.querySelector('.timesheet-confirm-close-btn');
+    const timesheetConfirmForm = document.getElementById('timesheet-confirm-form');
+
+    if (timesheetConfirmOpenBtn) {
+        timesheetConfirmOpenBtn.addEventListener('click', function () {
+            timesheetConfirmModal.style.display = 'flex';
+        });
+    }
+
+    if (timesheetConfirmCloseBtn) {
+        timesheetConfirmCloseBtn.addEventListener('click', function () {
+            timesheetConfirmModal.style.display = 'none';
+        });
+    }
+
+    if (timesheetConfirmModal) {
+        timesheetConfirmModal.addEventListener('click', function (event) {
+            if (event.target === timesheetConfirmModal) {
+                timesheetConfirmModal.style.display = 'none';
+            }
+        });
+    }
+});
+
+
+
+
+
+
+
+
+
+
+// FORM MẪU XÁC NHẬN CÔNG
+function renderSampleTimesheetForm() {
+    const sampleTimesheetFormContent = document.getElementById('sample-timesheet-form-content');
+    const sampleDataTimesheet = {
+        companyName: 'CÔNG TY TNHH MATSUYA R&D (VIỆT NAM)',
+        printerName: 'HOÀNG VIẾT HƯNG',
+        printDate: '28/06/2025 07:59:50',
+        formDate: '31/10/2024',
+        employeeId: '3939',
+        applicantName: 'HOÀNG VIẾT HƯNG',
+        department: 'Matsuya Innovation Center',
+        manager: { name: 'IIZUKA YOICHIRO', signature: 'Ilzuka', img: '' },
+        teamLeader: { name: 'Nguyễn Thanh Tâm', signature: '', img: '' },
+        staff: { name: 'HOÀNG VIẾT HƯNG', signature: '', img: '' },
+        reason: 'Quên',
+        confirmTime: '16:00',
+        confirmType: 'ra',
+    };
+
+    const formHTML = `
+        <div class="timesheet-sample-form-container">
+            <div class="timesheet-sample-form-header">
+                <div class="timesheet-sample-form-company">${sampleDataTimesheet.companyName}</div>
+                <div class="timesheet-sample-form-print-info">
+                    <div>Người in: <strong>${sampleDataTimesheet.printerName}</strong></div>
+                    <div>Ngày in: <strong>${sampleDataTimesheet.printDate}</strong></div>
+                </div>
+            </div>
+            <div class="timesheet-sample-form-title">
+                PHIẾU XÁC NHẬN
+                <span class="timesheet-sample-form-japanese-title">出勤確認表</span>
+            </div>
+            <div class="main-content-grid">
+            <div class="info-column">
+            <div class="timesheet-sample-form-topic">
+                <span class="timesheet-sample-form-topic-title">V/v: Nhân viên có đến công ty làm việc</span><br>
+                <span class="timesheet-sample-form-japanese-label">社員出勤有り</span>
+            </div>
+             <div class="timesheet-sample-form-info-grid">
+                <div class="timesheet-sample-form-info-item">
+                    <span class="timesheet-sample-form-info-label">Họ tên nhân viên: <br>  <span class="japanese-label">申請者</span> </span>
+
+                    <span class="timesheet-sample-form-info-value">${sampleDataTimesheet.applicantName}</span>
+                </div>
+
+            </div>
+
+            </div>
+
+  <div class="timesheet-sample-form-signature-table-wrapper">
+                <table class="timesheet-sample-form-signature-table">
+                    <thead>
+                        <tr>
+                            <th>Trưởng/Phó ban<br><span class="timesheet-sample-form-japanese-label">マネージャー</span></th>
+                            <th>Chuyền trưởng<br><span class="timesheet-sample-form-japanese-label">班長</span></th>
+                            <th>Nhân viên<br><span class="timesheet-sample-form-japanese-label">スタッフ</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                </td>
+                            <td>
+                                </td>
+                            <td>
+                                 </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            </div>
+
+            <div class="timesheet-sample-form-info-grid">
+
+                <div class="timesheet-sample-form-info-item">
+                    <span class="timesheet-sample-form-info-label">Mã số: <br> コード</span>
+                    <span class="timesheet-sample-form-info-value">${sampleDataTimesheet.employeeId}</span>
+                </div>
+                <div class="timesheet-sample-form-info-item">
+                    <span class="timesheet-sample-form-info-label">Phòng ban: <br> 部門 </span>
+                    <span class="timesheet-sample-form-info-value">${sampleDataTimesheet.department}</span>
+                </div>
+            </div>
+
+            <div class="timesheet-sample-form-date-row">
+                <span>Ngày không gạt dấu vân tay hoặc gạt thẻ chấm công: <strong>${sampleDataTimesheet.formDate}</strong></span>
+            </div>
+            <div class="timesheet-sample-form-confirm-row">
+                Không gạt dấu vân tay hoặc gạt thẻ chấm công tại thời điểm: <span class="timesheet-sample-form-confirm-time">....... giờ ...... (vào), thời điểm: ${sampleDataTimesheet.confirmTime} giờ 0 (${sampleDataTimesheet.confirmType})</span>
+            </div>
+            <div class="timesheet-sample-form-reason-row">
+                <span class="timesheet-sample-form-info-label">Lý do:</span>
+                <span class="timesheet-sample-form-info-value">${sampleDataTimesheet.reason}</span>
+            </div>
+
+        </div>
+    `;
+    if (sampleTimesheetFormContent) {
+        sampleTimesheetFormContent.innerHTML = formHTML;
+    }
+}
+document.addEventListener('DOMContentLoaded', renderSampleTimesheetForm);
+</script>

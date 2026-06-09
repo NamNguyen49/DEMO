@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>Kế hoạch sản xuất</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/all.min.css" rel="stylesheet">
+    <link href="/css/bootstrap-select.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/fullcalendar.css?v=1.0.2" />
+    <style>
+        .main-content {
+            margin-top: 60px;
+            margin-left: 250px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+            padding: 5px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #002D58;
+            margin: 0;
+        }
+
+
+
+
+
+        .tabContainer {
+            margin-left: 30px !important;
+            padding-left: 15px;
+            padding-right: 4px;
+            margin-bottom: 20px !important;
+            border-bottom: 2px solid #d8d9db;
+            width: fit-content;
+        }
+
+        .tab {
+            margin-right: 12px;
+            color: #000;
+            font-size: 20px;
+        }
+
+        .tab:hover {
+            text-decoration: none;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        .tabContainer .tab.active {
+            margin-bottom: -2px;
+            border-bottom: 3px solid #007bff;
+            color: #007bff;
+            font-weight: 600;
+        }
+
+
+
+        .project-list-controls {
+            margin-bottom: 15px;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .project-list-controls .list-type-nav {
+            display: flex;
+            background-color: #EEEEEE;
+            border-radius: 8px;
+            padding: 4px;
+            gap: 15px;
+            width: fit-content;
+            overflow: hidden;
+        }
+
+        .project-list-controls .list-type-nav span {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-right: 0;
+            font-size: 16px;
+            font-weight: 500;
+
+            background-color: transparent;
+            color: #495057;
+            border: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .project-list-controls .list-type-nav span:hover:not(.active) {
+            background-color: #E0E0E0;
+            color: #212529;
+        }
+
+        .project-list-controls .list-type-nav span.active {
+            background-color: #343A40;
+            color: white;
+        }
+
+        .project-list-controls .list-type-nav span.active:hover {
+            background-color: #23272B;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-content {
+            display: block;
+        }
+
+        #fullcalendar-manufacturing,
+        #fullcalendar-operations {
+            max-width: 100%;
+            height: 600px;
+            overflow-y: auto;
+
+        }
+
+        @@media (max-width: 768px) {
+            body {
+                padding: 4px !important;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+
+            .page-header {
+                padding: 0 10px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem !important;
+            }
+
+
+
+            .tabContainer {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                margin-left: 0 !important;
+                padding-left: 19px !important;
+
+            }
+
+            .tabContainer::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tabContainer .row {
+                flex-wrap: nowrap !important;
+            }
+
+            .tabContainer .tab {
+                flex-shrink: 0;
+                white-space: nowrap;
+                text-decoration: none;
+                padding: 8px 12px;
+                font-size: 16px;
+            }
+
+
+            .fc-header-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .fc-toolbar-chunk:first-child {
+                display: flex;
+                flex-grow: 1;
+                justify-content: flex-start;
+                align-items: center;
+            }
+
+            .fc-toolbar-chunk:nth-child(2) {
+                flex-grow: 1;
+                text-align: center;
+                margin-left: 8px;
+            }
+
+            .fc-toolbar-chunk:last-child {
+                flex-basis: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 0.5rem;
+            }
+
+            .fc-toolbar-title {
+                font-size: 1.1rem;
+                margin: 0;
+            }
+
+            .fc-button-group .fc-button {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+
+            .fc-button-group {
+                gap: 4px;
+                justify-content: center;
+            }
+
+            .fc-daygrid-day-number {
+                font-size: 0.9rem;
+                padding: 2px;
+            }
+
+            .fc-daygrid-event-dot {
+                width: 6px;
+                height: 6px;
+                margin-right: 2px;
+            }
+
+            .fc-event-main-frame {
+                font-size: 0.7rem;
+            }
+
+            #fullcalendar-manufacturing,
+            #fullcalendar-operations {
+                height: 400px;
+                max-width: 100%;
+                overflow-y: auto;
+            }
+
+            .fc-col-header-cell-cushion {
+                font-size: 0.8rem;
+            }
+
+        }
+
+        @@media (min-width: 769px) and (max-width: 1200px) {
+
+            body {
+                padding: 4px !important;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+
+
+            .page-header {
+                padding: 0 10px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem !important;
+            }
+
+
+        }
+    </style>
+</head>
+
+<body>
+    @await Html.PartialAsync(partialViewName: "index")
+    <div class="main-content">
+        <div class="tabContainer">
+            <div class="row">
+                <a href="@Url.Action("PO", "Procurement")" class="tab ">Production Planning</a>
+                <a href="@Url.Action("Invoice", "Procurement")" class="tab active">Production schedule</a>
+            </div>
+        </div>
+        <div class="page-header">
+            <h1>Production Planning</h1>
+        </div>
+        <div class="project-list-controls">
+            <div class="list-type-nav">
+                <span class="active" id="tab-list">Manufacturing plan </span>
+                <span id="tab-calendar">Operations</span>
+            </div>
+        </div>
+
+        <div id="list-view" class="tab-content active-content">
+            <div id="fullcalendar-manufacturing"></div>
+        </div>
+
+        <div id="calendar-view" class="tab-content">
+            <div id="fullcalendar-operations"></div>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>
+
+<script src="/js/jquery.min.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/bootstrap-select.min.js"></script>
+<script src="~/fullcalendar-6.1.18/dist/index.global.js"></script>
+<script src="~/fullcalendar-6.1.18/packages/core/locales/vi.global.min.js"></script>
+<script>
+    const tabs = document.querySelectorAll('.list-type-nav span');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    const manufacturingEvents = [
+        {
+            title: 'Sản xuất sản phẩm A',
+            start: '2025-09-20'
+        },
+        {
+            title: 'Kiểm tra chất lượng',
+            start: '2025-09-23T10:00:00',
+            end: '2025-09-23T16:00:00'
+        },
+        {
+            title: 'Bảo trì máy',
+            start: '2025-09-28',
+            color: 'red'
+        }
+    ];
+
+    const operationsEvents = [
+        {
+            title: 'Công đoạn 1: Lắp ráp',
+            start: '2025-09-20T08:00:00',
+            end: '2025-09-20T12:00:00',
+            color: 'green'
+        },
+        {
+            title: 'Công đoạn 2: Sơn',
+            start: '2025-09-20T13:00:00',
+            end: '2025-09-20T17:00:00',
+            color: 'green'
+        },
+        {
+            title: 'Bảo trì máy số 3',
+            start: '2025-09-28T09:00:00',
+            end: '2025-09-28T11:00:00',
+            color: 'red'
+        }
+    ];
+
+    function initializeFullCalendar(containerId, eventsData) {
+        const calendarContainer = document.getElementById(containerId);
+        if (calendarContainer && !calendarContainer.hasAttribute('data-initialized')) {
+            const calendar = new FullCalendar.Calendar(calendarContainer, {
+                initialView: 'dayGridMonth',
+                locale: 'vi',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: eventsData
+            });
+            calendar.render();
+            calendarContainer.setAttribute('data-initialized', 'true');
+        }
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active-content'));
+
+            tab.classList.add('active');
+
+            const targetId = tab.id.replace('tab-', '') + '-view';
+            const activeContent = document.getElementById(targetId);
+            activeContent.classList.add('active-content');
+
+            if (tab.id === 'tab-list') {
+                initializeFullCalendar('fullcalendar-manufacturing', manufacturingEvents);
+            } else if (tab.id === 'tab-calendar') {
+                initializeFullCalendar('fullcalendar-operations', operationsEvents);
+            }
+        });
+    });
+
+    if (document.getElementById('tab-list').classList.contains('active')) {
+        initializeFullCalendar('fullcalendar-manufacturing', manufacturingEvents);
+    }
+</script>

@@ -1,0 +1,884 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sự Đóng Góp</title>
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="../js/auth.js"></script>
+    <style>
+
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .menu {
+            background-color: white;
+            padding: 10px 80px;
+            margin: 0;
+            margin-bottom: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+            .menu .container {
+                display: flex;
+                align-items: center;
+            }
+
+        d.flex {
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+        menu .navbar-brand img {
+            height: 50px;
+        }
+
+        /* Thanh điều hướng */
+        ul.nav {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            padding-left: 250px;
+        }
+
+            ul.nav li {
+                margin: 0 15px;
+                position: relative;
+            }
+
+                ul.nav li a {
+                    color: black;
+                    text-decoration: none;
+                    font-size: 16px;
+                    padding: 8px 12px;
+                    border-radius: 5px;
+                    transition: background 0.3s;
+                }
+
+                    ul.nav li a:hover {
+                        background-color: rgba(255, 255, 255, 0.2);
+                    }
+
+
+            ul.nav.d-md-flex {
+                display: none;
+            }
+
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            position: absolute;
+            right: 20px;
+        }
+
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+
+
+        /* Dropdown */
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none;
+        }
+
+
+        ul.nav li.dropdown:hover > a {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ul.nav li.dropdown ul {
+            display: none;
+            position: absolute;
+            background-color: white;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul.nav li.dropdown:hover ul {
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li {
+            display: block;
+            padding: 10px;
+        }
+
+            ul.nav li.dropdown ul li a {
+                color: black;
+                padding: 5px 10px;
+                display: block;
+            }
+
+                ul.nav li.dropdown ul li a:hover {
+                    background-color: #f1f1f1;
+                }
+
+        .dropdown-menu .dropdown-item i {
+            margin-right: 8px;
+            font-size: 18px;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar-collapse {
+            position: absolute;
+            top: 120px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+
+        .navbar-nav {
+            display: block;
+            width: 100%;
+            padding: 0;
+            margin-top: 0;
+        }
+
+            .navbar-nav li {
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+                text-align: center;
+            }
+
+                .navbar-nav li:last-child {
+                    border-bottom: none;
+                }
+
+                .navbar-nav li a {
+                    color: black;
+                    padding: 10px 0;
+                    font-size: 16px;
+                    display: block;
+                }
+
+                    .navbar-nav li a:hover {
+                        background-color: rgba(0, 0, 0, 0.1);
+                    }
+
+
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+            .nav-item:hover {
+                background-color: #18171780;
+                border-radius: 4px;
+            }
+
+
+        .breadcrumb {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+            .breadcrumb a {
+                text-decoration: none;
+                color: gray;
+                display: flex;
+                align-items: center;
+            }
+
+            .breadcrumb .separator {
+                margin: 0 8px;
+                color: #666;
+            }
+
+            .breadcrumb .icon {
+                font-size: 14px;
+                margin-right: 4px;
+                color: gray;
+            }
+
+            .breadcrumb .current {
+                color: black;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+            }
+
+                .breadcrumb .current .icon {
+                    color: black;
+                    font-weight: bold;
+                }
+
+
+        .custom-container {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .table th, .table td {
+            border-left: none !important;
+            border-right: none !important;
+            font-size:18px
+        }
+
+        .mota {
+         
+            width: 200px;
+            word-wrap: break-word;
+        }
+
+        .noidung {
+            width: 300px;
+            word-wrap: break-word;
+        }
+
+        .table-bordered tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table {
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+        }
+        /* Mobile Card Design */
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+
+/* Fade In hiệu ứng */
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hiệu ứng hover cho input */
+.form-control {
+    transition: all 0.3s ease-in-out;
+    border: 1px solid #ccc;
+}
+
+.form-control:hover,
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+
+.btn-primary {
+    transition: all 0.3s ease-in-out;
+   
+    border: none;
+  
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+.table-container {
+    animation: slideIn 0.8s ease-in-out;
+}
+
+
+@@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+#cardContainer {
+    animation: fadeInUp 0.8s ease-in-out;
+}
+
+
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        .btn-edit {
+            background: #28a745;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+            .btn-edit:hover {
+                background: #28a745;
+                color: white;
+                transform: scale(1.05);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            }
+
+
+
+
+
+        @@media (max-width: 767px) {
+            .table-container {
+                display: none;
+            }
+
+            .navbar-collapse {
+                position: absolute;
+                top: 120px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+
+            .navbar-nav {
+                display: block;
+                width: 100%;
+                padding: 0;
+                margin-top: 0;
+            }
+
+                .navbar-nav li {
+                    width: 100%;
+                    border-bottom: 1px solid #ddd;
+                    text-align: center;
+                }
+
+                    .navbar-nav li:last-child {
+                        border-bottom: none;
+                    }
+
+                    .navbar-nav li a {
+                        color: black;
+                        padding: 10px 0;
+                        font-size: 16px;
+                        display: block;
+                    }
+
+                        .navbar-nav li a:hover {
+                            background-color: rgba(0, 0, 0, 0.1);
+                        }
+
+            .custom-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+                .custom-container .row {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                }
+
+
+                .custom-container .col-md-3 {
+                    width: 90%;
+                    margin-bottom: 10px;
+                }
+
+
+                    .custom-container .col-md-3.d-flex {
+                        justify-content: center;
+                    }
+
+            .form-label1 {
+                margin-right: 30px
+            }
+
+            .form-label2 {
+                margin-right: 80px
+            }
+
+            .them {
+                margin-right: 30px
+            }
+        }
+    </style>
+</head>
+<body style="        background: url('@Url.Content("~/img/background5.jpg")') no-repeat center center;
+        background-size: 90%;
+        backdrop-filter: blur(5px);
+        opacity: 0.95;
+        background-size: cover;
+        background-attachment: fixed;
+
+ ">
+
+    <nav class="menu">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a href="../DGNS/Index"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px;"></a>
+
+            <!-- Thanh điều hướng -->
+            <ul class="nav d-none d-md-flex ">
+                <li class="nav-item">
+                    <a class="nav-link" href="../DGNS/Index">
+                        <i class="fas fa-file-signature"></i> Tổng quan
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cog"></i> Cài đặt
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown1">
+                        <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                        <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                        <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span id="user-info"></span>
+
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown3">
+                        <a class="dropdown-item" href="../DGNS/Thongtin">
+                            <i class="fas fa-address-card"></i>Thông tin người dùng
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                        <a class="dropdown-item" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+                        <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN -Tiếng Việt </a>
+                        <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                        <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- menu mobile -->
+
+            <button class="navbar-toggler d-md-none " type="button" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars ml-2"></i>
+            </button>
+
+
+
+            <!-- Menu mobile -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-md-none">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../DGNS/Index">
+                            <i class="fas fa-file-signature"></i> Tổng quan
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-cog"></i> Cài đặt
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobile">
+                            <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc </a>
+                            <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung đánh giá </a>
+                            <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm luồng đánh giá </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2Mobile" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="user-info-mobile"></span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdown3Mobile">
+                            <a class="dropdown-item" href="../DGNS/Thongtin">
+                                <i class="fas fa-address-card"></i>Thông tin người dùng
+                            </a>
+                            <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp </a>
+                            <a class="dropdown-item" href="#"> <i class="fas fa-sign-out-alt"></i>Đăng xuất </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobileLang" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobileLang">
+                            <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"> VN -Tiếng Việt </a>
+                            <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                            <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="#"><span class="icon">★</span> Trang chủ</a>
+            <span class="separator">/</span>
+            <a href="#"><span class="icon">★</span>  <span id="user-info"></span></a>
+            <span class="separator">/</span>
+            <span class="current"><span class="icon">★</span> Sự đóng góp</span>
+        </nav>
+
+
+
+        <div class="custom-container mt-3">
+            <div class="row mb-3">
+                <div class="col-md-3" style="margin-right: 70px">
+                    <label style="font-weight: bold ; margin-left: 30px" for="inputNoiDung" class="form-label search-input">
+                        Nội dung đóng góp
+
+                    </label>
+                    <input type="text" id="inputNoiDung" class="form-control" placeholder="">
+                </div>
+                <div class="" style="width: 100px ; margin-right: 50px">
+                    <label style="font-weight: bold ;margin-left: 30px" for="inputDiem" class="form-label1">Mô tả</label>
+                    <input style="width: 100px" type="number" id="inputDiem" class="form-control" placeholder="">
+                </div>
+                <div class="col-md-3" style="margin-right: 50px">
+                    <label style="font-weight: bold ;margin-left: 90px " for="inputFile" class="form-label2">Tên file</label>
+                    <input type="text" id="inputFile" class="form-control" placeholder="">
+                </div>
+                <div class="col-md-3 d-flex align-items-end them">
+
+                    <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"> <i class="fas fa-plus"></i> Thêm  </button>
+                </div>
+            </div>
+
+            <!-- Hiển thị BẢNG trên Desktop -->
+            <div class="table-container d-none d-md-block">
+                <table class="table table-bordered mt-3">
+
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Hiển thị CARD trên Mobile -->
+
+            <div id="cardContainer" class="d-md-none"></div>
+
+
+        </div>
+
+
+        <!--Modal button Them-->
+
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Thêm mới</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="rank-group" class="col-form-label">Nội dung :</label>
+                                <textarea class="form-control" id="noidung"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipient-name" class="col-form-label">Mô tả :</label>
+                                <textarea class="form-control" id="description"></textarea>
+                            </div>
+                            <div class="form-group">
+
+                                <input type="file" id="fileUpload">
+                            </div>
+
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-success" data-dismiss="modal"><i class="fas fa-check"></i> Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel1">Sửa</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="noidung" class="col-form-label">Nội dung:</label>
+                                <textarea class="form-control" id="noidung"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="description" class="col-form-label">Mô tả:</label>
+                                <textarea class="form-control" id="description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-form-label">File:</label>
+                                <p id="fileNameDisplay" class="font-weight-bold text-primary"></p>
+                                <input type="file" id="fileUpload">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" data-dismiss="modal"><i class="fas fa-check"></i> Lưu</button>
+                        <button type="button" class="btn btn-danger"> <i class="fas fa-times"></i> Xóa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <footer>
+            <p>&copy; Copyright MATSUYA R&D Corporation.</p>
+        </footer>
+    </div>
+</body>
+
+
+</html>
+<script src="../js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn !== "true") {
+            console.warn("Người dùng chưa đăng nhập! Chuyển về trang login...");
+            window.location.href = "../DGNS/login";
+        } else {
+            var userData = JSON.parse(localStorage.getItem("userData"));
+
+            if (userData) {
+                console.log("Dữ liệu user:", userData);
+
+                var userInfoElements = document.querySelectorAll("#user-info, #user-info-mobile");
+
+                if (userInfoElements.length > 0) {
+                    userInfoElements.forEach(function (element) {
+                        element.innerText = userData.name;
+                    });
+                } else {
+                    console.warn("Không tìm thấy phần tử #user-info hoặc #user-info-mobile trên trang.");
+                }
+            } else {
+                console.warn("Dữ liệu user không tồn tại trong localStorage. Đăng xuất...");
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("userData");
+                window.location.href = "../DGNS/login";
+            }
+        }
+    });
+
+    const x = [
+        { noidung: "Test", mota: "Test", tenfile: "b04e3388300a4da213132131.xlxx" },
+        { noidung: "Test_1", mota: "Test_1", tenfile: "234e333d4da213132222.xlxx" },
+        { noidung: "Test_2", mota: "Test_2", tenfile: "c05e3388300a4de2131.xlxx" },
+        { noidung: "Test_3", mota: "Test_3", tenfile: "b04dehhh333nf13090333.xlxx" }
+    ];
+
+    function renderTable() {
+        const tableBody = document.getElementById("tableBody");
+        tableBody.innerHTML = "";
+
+        x.forEach((item, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td class= "noidung">${item.noidung}</td>
+                    <td class= "mota">${item.mota}</td>
+                    <td>${item.tenfile}</td>
+
+                   <td>
+                    <button type="button" class="btn  btn-edit"
+                    data-toggle="modal"
+                    data-target="#exampleModal1"
+                    data-noidung="${item.noidung}"
+                    data-mota="${item.mota}"
+                    data-tenfile="${item.tenfile}">
+                    <i class="fas fa-edit"></i> Sửa
+                    </button>
+                    </td>
+
+                `;
+            tableBody.appendChild(row);
+        });
+    }
+    function renderCards() {
+        const cardContainer = document.getElementById("cardContainer");
+        cardContainer.innerHTML = "";
+
+        x.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "card mb-2";
+
+            card.innerHTML = `
+            <div class="card-body">
+                <h5 class="card-title">${item.noidung}</h5>
+                <p class="card-text"><strong>Mô tả:</strong> ${item.mota}</p>
+                <p class="card-text"><strong>File:</strong> ${item.tenfile}</p>
+                <button type="button" class="btn btn-primary btn-edit"
+                    data-toggle="modal"
+                    data-target="#exampleModal1"
+                    data-noidung="${item.noidung}"
+                    data-mota="${item.mota}"
+                    data-tenfile="${item.tenfile}">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+            </div>
+        `;
+
+            cardContainer.appendChild(card);
+        });
+    }
+
+    // Gọi hàm để hiển thị dữ liệu khi trang tải xong
+    document.addEventListener("DOMContentLoaded", function () {
+        renderTable();
+        renderCards();
+    });
+    $(document).ready(function () {
+        $(document).click(function (event) {
+            if (!$(event.target).closest('.dropdown').length) {
+                $('.dropdown-menu').removeClass('show');
+            }
+        });
+
+        $('.dropdown-toggle').click(function (event) {
+            event.stopPropagation();
+
+            $('.dropdown-menu').not($(this).next()).removeClass('show');
+
+            $(this).next('.dropdown-menu').toggleClass('show');
+        });
+    });
+    document.getElementById('menuToggle').addEventListener('click', function () {
+        var menu = document.getElementById('navbarNav');
+        if (menu.classList.contains('collapse')) {
+            menu.classList.remove('collapse');
+            menu.classList.add('show');
+        } else {
+            menu.classList.remove('show');
+            menu.classList.add('collapse');
+        }
+    });
+
+
+    $('.d-flex').click(function () {
+        $(this).next('.table').toggleClass('show');
+    });
+
+
+
+    // nut sua
+    $('#exampleModal1').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+
+        var noidung = button.data('noidung');
+        var mota = button.data('mota');
+        var tenfile = button.data('tenfile');
+
+        console.log("Nội dung:", noidung);
+        console.log("Mô tả:", mota);
+        console.log("Tên file:", tenfile);
+
+        var modal = $(this);
+        modal.find('.modal-title').text('Sửa ' + noidung);
+        modal.find('#noidung').val(noidung);
+        modal.find('#description').val(mota);
+
+
+        modal.find('#fileNameDisplay').text(tenfile);
+    });
+
+</script>

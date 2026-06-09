@@ -1,0 +1,1184 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Luồng đánh giá";
+}
+
+<div class="flow-container">
+    <div class="page-header">
+        <div class="page-title">
+            <h1> Luồng đánh giá</h1>
+            <p>Quản lý quy trình và luồng đánh giá nhân viên</p>
+        </div>
+        <div class="page-actions">
+            <button class="btn btn-primary" onclick="openAddFlowModal()">
+                <i class="fas fa-plus"></i> Tạo luồng mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Flow Overview -->
+    <div class="flow-overview">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>5</h3>
+                        <p>Luồng đánh giá</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>3</h3>
+                        <p>Đang hoạt động</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>12</h3>
+                        <p>Đang chờ xử lý</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>89</h3>
+                        <p>Đã hoàn thành</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flow Diagrams -->
+    <div class="flow-diagrams">
+        <div class="diagram-header">
+            <h3>Sơ đồ luồng đánh giá</h3>
+            <div class="diagram-actions">
+                <button class="btn btn-outline-primary" onclick="exportDiagram()">
+                    <i class="fas fa-download"></i> Xuất sơ đồ
+                </button>
+            </div>
+        </div>
+
+        <div class="flow-diagram">
+            <div class="flow-step active">
+                <div class="step-icon">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="step-content">
+                    <h5>Bắt đầu</h5>
+                    <p>Tạo đánh giá mới</p>
+                </div>
+            </div>
+
+            <div class="flow-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="step-content">
+                    <h5>Tự đánh giá</h5>
+                    <p>Nhân viên tự đánh giá</p>
+                </div>
+            </div>
+
+            <div class="flow-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="step-content">
+                    <h5>Đánh giá đồng cấp</h5>
+                    <p>Đồng nghiệp đánh giá</p>
+                </div>
+            </div>
+
+            <div class="flow-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="step-content">
+                    <h5>Đánh giá cấp trên</h5>
+                    <p>Quản lý trực tiếp đánh giá</p>
+                </div>
+            </div>
+
+            <div class="flow-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="step-content">
+                    <h5>Hoàn thành</h5>
+                    <p>Kết thúc đánh giá</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flow Management -->
+    <div class="flow-management">
+        <div class="management-header">
+            <h3>Quản lý luồng đánh giá</h3>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Tên luồng</th>
+                        <th>Mô tả</th>
+                        <th>Số bước</th>
+                        <th>Thời gian</th>
+                        <th>Trạng thái</th>
+                        <th>Người tham gia</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="flow-info">
+                                <span class="flow-name">Đánh giá định kỳ</span>
+                                <span class="flow-type">Chuẩn</span>
+                            </div>
+                        </td>
+                        <td>Đánh giá nhân viên định kỳ hàng quý</td>
+                        <td><span class="badge bg-primary">6 bước</span></td>
+                        <td>30 ngày</td>
+                        <td><span class="badge bg-success">Đang hoạt động</span></td>
+                        <td>Nhân viên, Quản lý, HR</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editFlow(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewFlow(1)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFlow(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flow-info">
+                                <span class="flow-name">Đánh giá thử việc</span>
+                                <span class="flow-type">Đặc biệt</span>
+                            </div>
+                        </td>
+                        <td>Đánh giá nhân viên thử việc</td>
+                        <td><span class="badge bg-primary">4 bước</span></td>
+                        <td>7 ngày</td>
+                        <td><span class="badge bg-success">Đang hoạt động</span></td>
+                        <td>Nhân viên, Quản lý</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editFlow(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewFlow(2)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFlow(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flow-info">
+                                <span class="flow-name">Đánh giá dự án</span>
+                                <span class="flow-type">Dự án</span>
+                            </div>
+                        </td>
+                        <td>Đánh giá hiệu quả dự án</td>
+                        <td><span class="badge bg-primary">5 bước</span></td>
+                        <td>14 ngày</td>
+                        <td><span class="badge bg-warning">Tạm dừng</span></td>
+                        <td>Team Lead, PM, Stakeholder</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editFlow(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewFlow(3)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteFlow(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Active Flows -->
+    <div class="active-flows">
+        <div class="flows-header">
+            <h3>Luồng đang hoạt động</h3>
+        </div>
+
+        <div class="flows-grid">
+            <div class="flow-card">
+                <div class="flow-header">
+                    <h4>Đánh giá Q4/2024</h4>
+                    <span class="flow-status active">Đang chạy</span>
+                </div>
+                <div class="flow-progress">
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 75%"></div>
+                    </div>
+                    <span class="progress-text">75% hoàn thành</span>
+                </div>
+                <div class="flow-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Bắt đầu:</span>
+                        <span class="detail-value">01/12/2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Kết thúc:</span>
+                        <span class="detail-value">31/12/2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Đã hoàn thành:</span>
+                        <span class="detail-value">117/156</span>
+                    </div>
+                </div>
+                <div class="flow-actions">
+                    <button class="btn btn-sm btn-outline-primary" onclick="viewFlowDetails(1)">
+                        <i class="fas fa-eye"></i> Xem chi tiết
+                    </button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="pauseFlow(1)">
+                        <i class="fas fa-pause"></i> Tạm dừng
+                    </button>
+                </div>
+            </div>
+
+            <div class="flow-card">
+                <div class="flow-header">
+                    <h4>Đánh giá thử việc</h4>
+                    <span class="flow-status active">Đang chạy</span>
+                </div>
+                <div class="flow-progress">
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 45%"></div>
+                    </div>
+                    <span class="progress-text">45% hoàn thành</span>
+                </div>
+                <div class="flow-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Bắt đầu:</span>
+                        <span class="detail-value">10/12/2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Kết thúc:</span>
+                        <span class="detail-value">17/12/2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Đã hoàn thành:</span>
+                        <span class="detail-value">9/20</span>
+                    </div>
+                </div>
+                <div class="flow-actions">
+                    <button class="btn btn-sm btn-outline-primary" onclick="viewFlowDetails(2)">
+                        <i class="fas fa-eye"></i> Xem chi tiết
+                    </button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="pauseFlow(2)">
+                        <i class="fas fa-pause"></i> Tạm dừng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Flow Modal -->
+<div class="modal fade" id="flowModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="flowModalTitle">Tạo luồng đánh giá mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="flowForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Tên luồng *</label>
+                                <input type="text" class="form-control" id="flowName" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Loại luồng</label>
+                                <select class="form-control" id="flowType">
+                                    <option value="standard">Chuẩn</option>
+                                    <option value="special">Đặc biệt</option>
+                                    <option value="project">Dự án</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mô tả</label>
+                        <textarea class="form-control" id="flowDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Thời gian thực hiện (ngày)</label>
+                                <input type="number" class="form-control" id="flowDuration" min="1" max="365">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Trạng thái</label>
+                                <select class="form-control" id="flowStatus">
+                                    <option value="active">Đang hoạt động</option>
+                                    <option value="inactive">Không hoạt động</option>
+                                    <option value="draft">Nháp</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Các bước trong luồng</label>
+                        <div class="flow-steps">
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <span class="step-number">1</span>
+                                    <input type="text" class="form-control" placeholder="Tên bước" value="Tự đánh giá">
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                        onclick="removeStep(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="step-details">
+                                    <select class="form-control">
+                                        <option value="self">Tự đánh giá</option>
+                                        <option value="manager">Đánh giá cấp trên</option>
+                                        <option value="peer">Đánh giá đồng cấp</option>
+                                        <option value="hr">Đánh giá HR</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <span class="step-number">2</span>
+                                    <input type="text" class="form-control" placeholder="Tên bước"
+                                        value="Đánh giá cấp trên">
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                        onclick="removeStep(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="step-details">
+                                    <select class="form-control">
+                                        <option value="self">Tự đánh giá</option>
+                                        <option value="manager" selected>Đánh giá cấp trên</option>
+                                        <option value="peer">Đánh giá đồng cấp</option>
+                                        <option value="hr">Đánh giá HR</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary" onclick="addStep()">
+                            <i class="fas fa-plus"></i> Thêm bước
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveFlow()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-color: #1a73e8;
+        --success-color: #34a853;
+        --bg-primary: #fff;
+        --bg-secondary: #f8f9fa;
+        --bg-tertiary: #e8eaed;
+        --border-color: #e0e0e0;
+        --radius-lg: 16px;
+        --radius-md: 8px;
+        --radius-sm: 4px;
+        --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.12);
+        --text-primary: #202124;
+        --text-secondary: #5f6368;
+        --text-muted: #9e9e9e;
+    }
+
+    .flow-container {
+        padding: 2rem 1.5rem;
+        /* Bỏ max-width và margin để nội dung sát sidebar */
+    }
+
+    .page-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .page-title h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .page-title p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .flow-overview {
+        margin-bottom: 2rem;
+    }
+
+    .overview-card {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .overview-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .overview-content h3 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 0.25rem 0;
+    }
+
+    .overview-content p {
+        color: var(--text-secondary);
+        margin: 0;
+        font-size: 0.875rem;
+    }
+
+    .flow-diagrams {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        margin-bottom: 2rem;
+    }
+
+    .diagram-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .diagram-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .flow-diagram {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .flow-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        min-width: 120px;
+        transition: all 0.3s ease;
+    }
+
+    .flow-step.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+
+    .step-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: var(--bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    .flow-step.active .step-icon {
+        background: white;
+        color: var(--primary-color);
+    }
+
+    .step-content h5 {
+        margin: 0 0 0.25rem 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .step-content p {
+        margin: 0;
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+
+    .flow-arrow {
+        color: var(--text-secondary);
+        font-size: 1.25rem;
+    }
+
+    .flow-management {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        margin-bottom: 2rem;
+    }
+
+    .management-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .management-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .table th {
+        background: var(--bg-secondary);
+        border-bottom: 2px solid var(--border-color);
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .flow-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .flow-name {
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .flow-type {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .active-flows {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .flows-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .flows-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .flows-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .flow-card {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .flow-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .flow-header h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .flow-status {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+    }
+
+    .flow-status.active {
+        background: var(--success-color);
+        color: white;
+    }
+
+    .flow-progress {
+        margin-bottom: 1rem;
+    }
+
+    .progress {
+        height: 8px;
+        background: var(--bg-tertiary);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--primary-color);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    .progress-text {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+    }
+
+    .flow-details {
+        margin-bottom: 1rem;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+
+    .detail-label {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .detail-value {
+        font-size: 0.875rem;
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+
+    .flow-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .flow-steps {
+        margin-bottom: 1rem;
+    }
+
+    .step-item {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .step-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .step-number {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* --- Responsive Material 3 cho mobile & tablet, không tràn viền, không vuốt ngang --- */
+    @@media (max-width: 900px) {
+
+        html,
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .flow-container,
+        .page-header,
+        .flow-diagrams,
+        .flow-management,
+        .active-flows {
+            max-width: 98vw;
+            margin: 0.5rem auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 1rem !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .row,
+        .flows-grid {
+            flex-direction: column !important;
+            display: flex !important;
+            gap: 5px !important;
+            max-width: 98vw !important;
+            margin: 0 auto !important;
+        }
+
+        .col-md-3,
+        .col-md-6,
+        .col-lg-8,
+        .col-lg-4 {
+            width: 100% !important;
+            max-width: 98vw !important;
+            padding: 0 !important;
+        }
+
+        .overview-card,
+        .flow-card,
+        .step-item {
+            border-radius: 18px !important;
+            margin-bottom: 1rem !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 1rem !important;
+            min-width: 0 !important;
+            max-width: 97vw !important;
+        }
+
+        .flow-diagram {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 0.5rem !important;
+            padding: 1rem 0.2rem !important;
+            max-width: 98vw !important;
+            margin: 0 auto !important;
+        }
+
+        .flow-step,
+        .flow-arrow {
+            min-width: 0 !important;
+            max-width: 97vw !important;
+            margin: 0 auto !important;
+        }
+
+        .table-responsive {
+            width: 100% !important;
+            max-width: 98vw !important;
+            overflow-x: auto !important;
+            border-radius: 16px !important;
+            margin: 0 auto !important;
+            display: block !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            min-width: 600px !important;
+            width: max-content !important;
+        }
+
+        .table th,
+        .table td {
+            font-size: 0.95rem !important;
+            padding: 0.5rem 0.3rem !important;
+            word-break: normal !important;
+            white-space: nowrap !important;
+        }
+
+        .action-buttons {
+            flex-direction: row !important;
+            gap: 0.5rem !important;
+            justify-content: flex-start !important;
+        }
+
+        .flow-header,
+        .management-header,
+        .flows-header,
+        .diagram-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
+            padding: 0.7rem 0.2rem !important;
+        }
+
+        .flow-header h4,
+        .page-title h1,
+        .management-header h3,
+        .flows-header h3,
+        .diagram-header h3 {
+            font-size: 1.1rem !important;
+        }
+
+        .progress {
+            height: 10px !important;
+        }
+
+        .modal-content {
+            border-radius: 20px !important;
+            padding: 0.5rem !important;
+        }
+
+        .form-group,
+        .step-item {
+            margin-bottom: 1rem !important;
+        }
+
+        .btn,
+        .btn-primary,
+        .btn-outline-primary,
+        .btn-outline-info,
+        .btn-outline-danger,
+        .btn-outline-warning {
+            border-radius: 16px !important;
+            font-size: 1rem !important;
+            padding: 0.7rem 1.2rem !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .overview-content h3 {
+            font-size: 20px;
+        }
+
+        .content-wrapper {
+            margin-left: -11px !important;
+
+        }
+
+        .flow-container,
+        .page-header,
+        .flow-diagrams,
+        .flow-management,
+        .active-flows {
+
+            border-radius: 24px !important;
+            margin: 0.2rem auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+
+        .overview-card,
+        .flow-card,
+        .step-item {
+            border-radius: 22px !important;
+            padding: 0.7rem !important;
+            margin-bottom: 0.7rem !important;
+            max-width: 98vw !important;
+        }
+
+        .flow-diagram {
+            gap: 0.2rem !important;
+            padding: 0.5rem 0.1rem !important;
+            max-width: 98vw !important;
+            margin: 0 auto !important;
+        }
+
+        .table-responsive,
+        .table {
+            max-width: 98vw !important;
+            margin: 0 auto !important;
+        }
+
+        .table th,
+        .table td {
+            font-size: 0.9rem !important;
+            padding: 0.3rem 0.1rem !important;
+        }
+
+        .btn,
+        .btn-primary,
+        .btn-outline-primary,
+        .btn-outline-info,
+        .btn-outline-danger,
+        .btn-outline-warning {
+            font-size: 0.95rem !important;
+            padding: 0.5rem 0.7rem !important;
+            border-radius: 18px !important;
+        }
+    }
+</style>
+
+<script>
+    let currentFlowId = null;
+    let stepCounter = 2;
+
+    function openAddFlowModal() {
+        currentFlowId = null;
+        document.getElementById('flowModalTitle').textContent = 'Tạo luồng đánh giá mới';
+        document.getElementById('flowForm').reset();
+        resetSteps();
+        new bootstrap.Modal(document.getElementById('flowModal')).show();
+    }
+
+    function editFlow(id) {
+        currentFlowId = id;
+        document.getElementById('flowModalTitle').textContent = 'Chỉnh sửa luồng đánh giá';
+
+        // Load flow data (simulated)
+        const flowData = {
+            1: { name: 'Đánh giá định kỳ', type: 'standard', description: 'Đánh giá nhân viên định kỳ hàng quý', duration: 30, status: 'active' },
+            2: { name: 'Đánh giá thử việc', type: 'special', description: 'Đánh giá nhân viên thử việc', duration: 7, status: 'active' },
+            3: { name: 'Đánh giá dự án', type: 'project', description: 'Đánh giá hiệu quả dự án', duration: 14, status: 'inactive' }
+        };
+
+        const data = flowData[id];
+        if (data) {
+            document.getElementById('flowName').value = data.name;
+            document.getElementById('flowType').value = data.type;
+            document.getElementById('flowDescription').value = data.description;
+            document.getElementById('flowDuration').value = data.duration;
+            document.getElementById('flowStatus').value = data.status;
+        }
+
+        new bootstrap.Modal(document.getElementById('flowModal')).show();
+    }
+
+    function saveFlow() {
+        const form = document.getElementById('flowForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const flowData = {
+            name: document.getElementById('flowName').value,
+            type: document.getElementById('flowType').value,
+            description: document.getElementById('flowDescription').value,
+            duration: document.getElementById('flowDuration').value,
+            status: document.getElementById('flowStatus').value
+        };
+
+        if (currentFlowId) {
+            MRDEvaluation.showToast('Đã cập nhật luồng đánh giá thành công', 'success');
+        } else {
+            MRDEvaluation.showToast('Đã tạo luồng đánh giá mới thành công', 'success');
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('flowModal')).hide();
+    }
+
+    function deleteFlow(id) {
+        if (confirm('Bạn có chắc muốn xóa luồng đánh giá này?')) {
+            MRDEvaluation.showToast('Đã xóa luồng đánh giá thành công', 'success');
+        }
+    }
+
+    function viewFlow(id) {
+        MRDEvaluation.showToast('Chức năng xem chi tiết luồng sẽ được phát triển', 'info');
+    }
+
+    function viewFlowDetails(id) {
+        MRDEvaluation.showToast('Chức năng xem chi tiết sẽ được phát triển', 'info');
+    }
+
+    function pauseFlow(id) {
+        if (confirm('Bạn có chắc muốn tạm dừng luồng này?')) {
+            MRDEvaluation.showToast('Đã tạm dừng luồng đánh giá', 'success');
+        }
+    }
+
+    function exportDiagram() {
+        MRDEvaluation.showToast('Đang xuất sơ đồ...', 'info');
+        setTimeout(() => {
+            MRDEvaluation.showToast('Đã xuất sơ đồ thành công', 'success');
+        }, 2000);
+    }
+
+    function addStep() {
+        const stepsContainer = document.querySelector('.flow-steps');
+        const stepItem = document.createElement('div');
+        stepItem.className = 'step-item';
+        stepItem.innerHTML = `
+        <div class="step-header">
+            <span class="step-number">${stepCounter}</span>
+            <input type="text" class="form-control" placeholder="Tên bước">
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeStep(this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+        <div class="step-details">
+            <select class="form-control">
+                <option value="self">Tự đánh giá</option>
+                <option value="manager">Đánh giá cấp trên</option>
+                <option value="peer">Đánh giá đồng cấp</option>
+                <option value="hr">Đánh giá HR</option>
+            </select>
+        </div>
+    `;
+        stepsContainer.appendChild(stepItem);
+        stepCounter++;
+    }
+
+    function removeStep(button) {
+        button.closest('.step-item').remove();
+        updateStepNumbers();
+    }
+
+    function resetSteps() {
+        const stepsContainer = document.querySelector('.flow-steps');
+        stepsContainer.innerHTML = `
+        <div class="step-item">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <input type="text" class="form-control" placeholder="Tên bước" value="Tự đánh giá">
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeStep(this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="step-details">
+                <select class="form-control">
+                    <option value="self" selected>Tự đánh giá</option>
+                    <option value="manager">Đánh giá cấp trên</option>
+                    <option value="peer">Đánh giá đồng cấp</option>
+                    <option value="hr">Đánh giá HR</option>
+                </select>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <input type="text" class="form-control" placeholder="Tên bước" value="Đánh giá cấp trên">
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeStep(this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="step-details">
+                <select class="form-control">
+                    <option value="self">Tự đánh giá</option>
+                    <option value="manager" selected>Đánh giá cấp trên</option>
+                    <option value="peer">Đánh giá đồng cấp</option>
+                    <option value="hr">Đánh giá HR</option>
+                </select>
+            </div>
+        </div>
+    `;
+        stepCounter = 3;
+    }
+
+    function updateStepNumbers() {
+        const stepNumbers = document.querySelectorAll('.step-number');
+        stepNumbers.forEach((number, index) => {
+            number.textContent = index + 1;
+        });
+        stepCounter = stepNumbers.length + 1;
+    }
+</script>

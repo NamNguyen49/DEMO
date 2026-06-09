@@ -1,0 +1,420 @@
+@{
+    ViewData["Title"] = "Approve Document";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/jquery.dataTables.css" rel="stylesheet">
+    <link href="~/css/dataTables.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("/img/backvtt.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .workflow-steps {
+            margin-top: 40px;
+        }
+
+        .workflow-steps {
+            border-bottom: solid 1px #e0e0e0;
+            padding: 0 0 10px 0;
+        }
+
+        .workflow-steps>.workflow-step {
+            padding: 0;
+            position: relative;
+            width: 15%;
+            min-width: 160px;
+        }
+
+        .workflow-steps>.workflow-step .workflow-step-num {
+            font-size: 17px;
+            margin-top: 80px;
+            margin-left: 0;
+            text-align: center;
+        }
+
+        .workflow-steps>.workflow-step>.workflow-step-icon {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #5CB85C;
+            top: 0;
+            left: 50%;
+            margin-top: 0;
+            margin-left: -35px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+        }
+
+        .workflow-steps>.workflow-step>.progress {
+            position: absolute;
+            border-radius: 0px;
+            height: 8px;
+            box-shadow: none;
+            margin-top: 35px;
+            left: 50%;
+            width: 50%;
+            background-color: #e9ecef;
+        }
+
+        .workflow-steps>.workflow-step>.progress>.progress-bar {
+            width: 0px;
+            box-shadow: none;
+            background: #428BCA;
+            height: 100%;
+        }
+
+        .workflow-steps>.workflow-step.success>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step.completed>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step.processing>.progress>.progress-bar {
+            width: 50%;
+        }
+
+        .workflow-steps>.workflow-step.rejected>.progress>.progress-bar {
+            width: 0%;
+        }
+
+        .workflow-steps>.workflow-step.cancel>.progress>.progress-bar {
+            width: 0%;
+        }
+
+        .workflow-steps>.workflow-step.success:last-child>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step.completed:last-child>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step.processing:last-child>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step.success>.workflow-step-icon {
+            background-color: #39ceae;
+        }
+
+        .workflow-steps>.workflow-step.completed>.workflow-step-icon {
+            background-color: #889bbd;
+        }
+
+        .workflow-steps>.workflow-step.processing>.workflow-step-icon {
+            background-color: #51a6f4;
+        }
+
+        .workflow-steps>.workflow-step.rejected>.workflow-step-icon {
+            background-color: lightcoral;
+        }
+
+        .workflow-steps>.workflow-step.cancel>.workflow-step-icon {
+            background-color: orange;
+        }
+
+        .workflow-steps>.workflow-step.disabled>.workflow-step-icon {
+            background-color: #f0f6ff;
+        }
+
+        .workflow-steps>.workflow-step:first-child>.progress {
+            left: 50%;
+            width: 50%;
+        }
+
+        .workflow-steps>.workflow-step.processing:first-child>.progress>.progress-bar {
+            width: 100%;
+        }
+
+        .workflow-steps>.workflow-step:last-child>.progress {
+            width: 50%;
+        }
+
+        .timeline,
+        .timeline .timeline-list {
+            position: relative;
+            border-color: #e5ebf8;
+        }
+
+        .timeline .timeline-list {
+            padding-bottom: 1px;
+        }
+
+        .timeline .timeline-list:before {
+            display: table;
+            content: " ";
+        }
+
+        .timeline .timeline-list:after {
+            display: table;
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            margin-left: -6px;
+            content: "";
+            border-width: 1px;
+            border-style: solid;
+            border-color: inherit;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px #e5ebf8 inset;
+        }
+
+        .timeline-secondary:after {
+            box-shadow: 0 0 0 3px #788db4 inset !important;
+        }
+
+        .timeline .timeline-list .timeline-info {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            margin-left: 20px;
+            font-size: 0.875rem;
+        }
+
+        .timeline-border {
+            border-left: 1px solid #e5ebf8;
+        }
+
+        .timeline-list.timeline-border {
+            margin-left: -1px;
+        }
+
+        .timeline-secondary {
+            border-color: #788db4 !important;
+        }
+
+        .timeline-success {
+            border-color: #2fbfa0 !important;
+        }
+
+        .timeline-success:after {
+            box-shadow: 0 0 0 3px #2fbfa0 inset !important;
+        }
+
+        .timeline-warning {
+            border-color: #FFCE67 !important;
+        }
+
+        .timeline-warning:after {
+            box-shadow: 0 0 0 3px #FFCE67 inset !important;
+        }
+
+        .timeline-info {
+            border-color: #399AF2 !important;
+        }
+
+        .timeline-info:after {
+            box-shadow: 0 0 0 3px #399AF2 inset !important;
+        }
+
+        .timeline-danger {
+            border-color: #ff5c75 !important;
+        }
+
+        .timeline-danger:after {
+            box-shadow: 0 0 0 3px #ff5c75 inset !important;
+        }
+
+        .badge-pill {
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white !important;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+
+        .text-dark {
+            color: #343a40 !important;
+        }
+
+        .text-danger {
+            color: #dc3545 !important;
+        }
+
+        .bg-info {
+            background-color: #17a2b8 !important;
+            color: white !important;
+        }
+
+        .bg-secondary {
+            background-color: #6c757d !important;
+            color: white !important;
+        }
+
+        .bg-primary {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+
+        .bg-danger {
+            background-color: #dc3545 !important;
+            color: white !important;
+        }
+
+        .bg-success {
+            background-color: #28a745 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="row p-2 m-0 mb-5">
+        <div class="col-xl-4 m-0 p-0">
+            <div id="divDocument" class="p-3 m-2 shadow"
+                style="border-radius: 20px; background-color: rgba(245, 245, 245, 0.9); background-image: linear-gradient(to right, rgb(255, 255, 255), rgb(251, 217, 211));">
+                <div class="overflow-auto">
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Document No.</label>
+                        <strong class="h4 text-primary ml-auto">ASM20250703131622</strong>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Attach file</label>
+                        <div class="ml-auto">
+                            <h4>
+                                <a href="#" class="badge badge-pill bg-light text-dark">
+                                    <i class="fas fa-file-pdf text-danger"></i> Supplier_20250620120017.pdf
+                                </a>
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Process</label>
+                        <div class="ml-auto">
+                            <h5><span class="badge badge-pill bg-info">MIC - TUNG TEST</span></h5>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Priority</label>
+                        <div class="ml-auto">
+                            <h5><span class="badge badge-pill bg-secondary">Normal</span></h5>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Date</label>
+                        <div class="ml-auto">
+                            <h5><span class="badge badge-pill bg-light text-dark">2025-07-03 13:16:48</span></h5>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">User</label>
+                        <div class="ml-auto">
+                            <h5><span class="badge badge-pill bg-primary">3671 - Nguyễn Thanh Phương Tùng</span></h5>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Name</label>
+                        <strong class="h5 ml-auto">IT TEST</strong>
+                    </div>
+                    <div class="d-flex flex-nowrap">
+                        <label class="text-nowrap">Description</label>
+                        <strong class="h5 ml-auto">sdfsdf</strong>
+                    </div>
+                    <div class="d-flex flex-nowrap justify-content-center">
+                        <button type="button" class="btn btn-success btn-lg shadow m-2"
+                            style="border-radius: 20px; display: none">
+                            <i class="fa fa-check"></i> Confirm
+                        </button>
+                        <button type="button" class="btn btn-danger btn-lg shadow m-2"
+                            style="border-radius: 20px; display: none">
+                            <i class="fa fa-times"></i> Reject
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-8 m-0 p-0">
+            <div class="p-3 m-2 shadow" style="border-radius: 20px; background-color: rgba(245,245,245,0.9);">
+                <div class="row workflow-steps m-0 p-0">
+                    <div class="workflow-step success" style="margin: 8px 0">
+                        <div class="progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="workflow-step-icon justify-content-center d-flex align-items-center">
+                            <i class="fas fa-check" style="font-size: 40px; color: black;"></i>
+                        </div>
+                        <div class="text-center workflow-step-num">
+                            <div><strong>Create</strong></div>
+                            <div>Nguyễn Thanh Phương Tùng</div>
+                            <small class="text-muted">2025-07-03 13:16:48</small>
+                        </div>
+                    </div>
+                    <div class="workflow-step rejected" style="margin: 8px 0">
+                        <div class="progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="workflow-step-icon justify-content-center d-flex align-items-center">
+                            <i class="fas fa-times" style="font-size: 40px; color: black;"></i>
+                        </div>
+                        <div class="text-center workflow-step-num">
+                            <div><strong>Kiểm tra</strong></div>
+                            <div>Nguyễn Thanh Phương Tùng</div>
+                            <small class="text-muted">2025-07-04 09:04:11</small>
+                        </div>
+                    </div>
+                    <div class="workflow-step disabled" style="margin: 8px 0">
+                        <div class="workflow-step-icon justify-content-center d-flex align-items-center">
+                            <i class="fas fa-hourglass-start" style="font-size: 40px; color: black;"></i>
+                        </div>
+                        <div class="text-center workflow-step-num">
+                            <div><strong>Phê duyệt</strong></div>
+                            <div>Đỗ Quang Hùng</div>
+                            <small class="text-muted"></small>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline p-4 overflow-auto">
+                    <div class="timeline-list timeline-border timeline-danger">
+                        <div class="timeline-info">
+                            <h5><span class="badge badge-pill bg-danger">3671 - Nguyễn Thanh Phương Tùng</span></h5>
+                            <h5>test</h5>
+                            <small class="text-muted">2025-07-04 09:04:11</small>
+                        </div>
+                    </div>
+                    <div class="timeline-list timeline-border timeline-success">
+                        <div class="timeline-info">
+                            <h5><span class="badge badge-pill bg-success">3671 - Nguyễn Thanh Phương Tùng</span></h5>
+                            <h5>sdfsdf</h5>
+                            <small class="text-muted">2025-07-03 13:16:48</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/popper.min.js"></script>
+</body>
+
+</html>

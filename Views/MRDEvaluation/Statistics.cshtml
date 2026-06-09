@@ -1,0 +1,720 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Sample data - in real application this would come from controller
+    var statisticsData = new
+    {
+        TotalEvaluations = 1250,
+        CompletedEvaluations = 1180,
+        PendingEvaluations = 70,
+        AverageScore = 3.2,
+        OutstandingCount = 315,
+        GoodCount = 420,
+        AverageCount = 295,
+        BelowAverageCount = 118,
+        PoorCount = 62
+    };
+
+    var departmentStats = new[] {
+new { Name = "Công nghệ thông tin", Score = 3.5, Count = 280 },
+new { Name = "Kinh doanh", Score = 3.1, Count = 220 },
+new { Name = "Nhân sự", Score = 3.0, Count = 180 },
+new { Name = "Tài chính", Score = 2.7, Count = 150 },
+new { Name = "Marketing", Score = 2.9, Count = 200 }
+};
+
+    var criteriaStats = new[] {
+new { Name = "Kiến thức chuyên môn", Score = 3.2, Weight = 25 },
+new { Name = "Kỹ năng thực hành", Score = 2.9, Weight = 20 },
+new { Name = "Chất lượng công việc", Score = 3.1, Weight = 20 },
+new { Name = "Năng suất làm việc", Score = 2.8, Weight = 15 },
+new { Name = "Tinh thần trách nhiệm", Score = 3.4, Weight = 10 },
+new { Name = "Kỹ năng giao tiếp", Score = 3.0, Weight = 10 }
+};
+
+    var monthlyTrends = new[] {
+new { Month = "T1", Score = 2.8 },
+new { Month = "T2", Score = 2.9 },
+new { Month = "T3", Score = 3.0 },
+new { Month = "T4", Score = 3.1 },
+new { Month = "T5", Score = 3.2 },
+new { Month = "T6", Score = 3.1 },
+new { Month = "T7", Score = 3.3 },
+new { Month = "T8", Score = 3.2 },
+new { Month = "T9", Score = 3.1 },
+new { Month = "T10", Score = 3.2 },
+new { Month = "T11", Score = 3.3 },
+new { Month = "T12", Score = 3.2 }
+};
+}
+
+<style>
+    .statisticsx-main {
+        padding: 2rem;
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+
+    .statisticsx-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .statisticsx-header-info h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .statisticsx-header-info p {
+        color: #64748b;
+        margin-bottom: 0;
+    }
+
+    .statisticsx-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .statisticsx-header-actions button,
+    .statisticsx-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 0.5rem 1.25rem;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        transition: background 0.18s, color 0.18s, border 0.18s;
+        background: #f1f5f9;
+        color: #2563eb;
+    }
+
+    .statisticsx-btn i {
+        font-size: 1.1em;
+        margin-right: 0.5em;
+    }
+
+    .statisticsx-btn-outline {
+        background: #fff;
+        color: #2563eb;
+        border: 1.5px solid #2563eb;
+    }
+
+    .statisticsx-btn-outline:hover {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+    }
+
+    .statisticsx-btn-primary {
+        background: #2563eb;
+        color: #fff;
+        border: 1.5px solid #2563eb;
+    }
+
+    .statisticsx-btn-primary:hover {
+        background: #1746a2;
+        color: #fff;
+        border-color: #1746a2;
+    }
+
+    .statisticsx-metrics-grid {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+    }
+
+    .statisticsx-metric-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 1.5rem 2rem;
+        min-width: 220px;
+        flex: 1 1 220px;
+        display: flex;
+        align-items: center;
+    }
+
+    .statisticsx-metric-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .statisticsx-metric-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+    }
+
+    .statisticsx-metric-icon.primary {
+        background: #2563eb;
+    }
+
+    .statisticsx-metric-icon.success {
+        background: #10b981;
+    }
+
+    .statisticsx-metric-icon.warning {
+        background: #f59e0b;
+    }
+
+    .statisticsx-metric-icon.danger {
+        background: #ef4444;
+    }
+
+    .statisticsx-metric-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .statisticsx-metric-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .statisticsx-charts-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .statisticsx-chart-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 1.5rem;
+        flex: 1 1 350px;
+        min-width: 320px;
+    }
+
+    .statisticsx-chart-header {
+        margin-bottom: 1rem;
+    }
+
+    .statisticsx-chart-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .statisticsx-chart-container {
+        height: 260px;
+    }
+
+    .statisticsx-criteria-analysis {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 1.5rem;
+    }
+
+    .statisticsx-analysis-header {
+        margin-bottom: 1rem;
+    }
+
+    .statisticsx-analysis-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .statisticsx-analysis-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    .statisticsx-criteria-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .statisticsx-criteria-name {
+        flex: 1;
+        font-weight: 600;
+        color: #2563eb;
+    }
+
+    .statisticsx-criteria-bar {
+        flex: 3;
+        background: #f1f5f9;
+        border-radius: 8px;
+        height: 12px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .statisticsx-bar-fill {
+        background: #10b981;
+        height: 100%;
+        border-radius: 8px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        transition: width 0.3s;
+    }
+
+    .statisticsx-criteria-score {
+        width: 40px;
+        text-align: right;
+        font-weight: 600;
+        color: #202124;
+    }
+
+    @@media (max-width: 900px) {
+
+        html,
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .statisticsx-main,
+        .statisticsx-header,
+        .statisticsx-metrics-grid,
+        .statisticsx-metric-card,
+        .statisticsx-charts-section,
+        .statisticsx-chart-card,
+        .statisticsx-criteria-analysis {
+            max-width: 98vw !important;
+            margin: 8px auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .statisticsx-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+
+        .statisticsx-header-info h1 {
+            font-size: 20px !important;
+        }
+
+        .statisticsx-metrics-grid {
+            flex-direction: column !important;
+            gap: 12px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .statisticsx-metric-card {
+            border-radius: 18px !important;
+            padding: 12px 16px !important;
+            min-width: 0 !important;
+            box-shadow: 0 2px 12px #0001 !important;
+        }
+
+        .statisticsx-charts-section {
+            flex-direction: column !important;
+            gap: 12px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .statisticsx-chart-card {
+            border-radius: 18px !important;
+            padding: 12px !important;
+            min-width: 0 !important;
+            min-height: 220px !important;
+        }
+
+        .statisticsx-criteria-analysis {
+            border-radius: 18px !important;
+            padding: 12px !important;
+        }
+
+        .statisticsx-btn {
+            border-radius: 16px !important;
+            font-size: 15px !important;
+            padding: 8px 14px !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+
+        .statisticsx-main,
+        .statisticsx-header,
+        .statisticsx-metrics-grid,
+        .statisticsx-metric-card,
+        .statisticsx-charts-section,
+        .statisticsx-chart-card,
+        .statisticsx-criteria-analysis {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+            border-radius: 24px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+
+        .statisticsx-header-info h1 {
+            font-size: 17px !important;
+        }
+
+        .statisticsx-metrics-grid {
+            gap: 6px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .statisticsx-metric-card {
+            border-radius: 22px !important;
+            padding: 8px 8px !important;
+            margin-bottom: 6px !important;
+            max-width: 98vw !important;
+            min-width: 90vw !important;
+        }
+
+        .statisticsx-charts-section {
+            gap: 6px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .statisticsx-chart-card {
+            border-radius: 22px !important;
+            padding: 8px !important;
+            min-height: 160px !important;
+        }
+
+        .statisticsx-criteria-analysis {
+            border-radius: 22px !important;
+            padding: 8px !important;
+        }
+
+        .statisticsx-btn {
+            font-size: 14px !important;
+            padding: 6px 10px !important;
+            border-radius: 18px !important;
+        }
+    }
+</style>
+
+<body>
+    <!-- Main Content -->
+    <main class="statisticsx-main">
+        <!-- Page Header -->
+        <div class="statisticsx-header">
+            <div class="statisticsx-header-info">
+                <h1>Thống kê đánh giá</h1>
+                <p>Phân tích và thống kê chi tiết về hệ thống đánh giá</p>
+            </div>
+
+            <div class="statisticsx-header-actions">
+                <button class="statisticsx-btn statisticsx-btn-outline" onclick="exportStatistics()">
+                    <i class="fas fa-download"></i>
+                    Xuất báo cáo
+                </button>
+                <button class="statisticsx-btn statisticsx-btn-primary" onclick="updateStatistics()">
+                    <i class="fas fa-sync-alt"></i>
+                    Cập nhật
+                </button>
+            </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="statisticsx-metrics-grid">
+            <div class="statisticsx-metric-card">
+                <div class="statisticsx-metric-header">
+                    <div class="statisticsx-metric-icon primary">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <h3 class="statisticsx-metric-title">Tổng đánh giá</h3>
+                        <p class="statisticsx-metric-value">@statisticsData.TotalEvaluations</p>
+                        <p>Tất cả đánh giá trong hệ thống</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="statisticsx-metric-card">
+                <div class="statisticsx-metric-header">
+                    <div class="statisticsx-metric-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="statisticsx-metric-title">Đã hoàn thành</h3>
+                        <p class="statisticsx-metric-value">@statisticsData.CompletedEvaluations</p>
+                        <p>@(((double)statisticsData.CompletedEvaluations / statisticsData.TotalEvaluations *
+                                                        100).ToString("F1"))% tỷ lệ hoàn thành</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="statisticsx-metric-card">
+                <div class="statisticsx-metric-header">
+                    <div class="statisticsx-metric-icon warning">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <h3 class="statisticsx-metric-title">Điểm trung bình</h3>
+                        <p class="statisticsx-metric-value">@statisticsData.AverageScore</p>
+                        <p>Điểm đánh giá trung bình toàn hệ thống</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="statisticsx-metric-card">
+                <div class="statisticsx-metric-header">
+                    <div class="statisticsx-metric-icon danger">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="statisticsx-metric-title">Xuất sắc</h3>
+                        <p class="statisticsx-metric-value">@statisticsData.OutstandingCount</p>
+                        <p>@(((double)statisticsData.OutstandingCount / statisticsData.TotalEvaluations *
+                                                        100).ToString("F1"))% tỷ lệ xuất sắc</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="statisticsx-charts-section">
+            <div class="statisticsx-chart-card">
+                <div class="statisticsx-chart-header">
+                    <h3 class="statisticsx-chart-title">Hiệu suất theo bộ phận</h3>
+                </div>
+                <div class="statisticsx-chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="statisticsx-chart-card">
+                <div class="statisticsx-chart-header">
+                    <h3 class="statisticsx-chart-title">Xu hướng theo tháng</h3>
+                </div>
+                <div class="statisticsx-chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="statisticsx-chart-card">
+                <div class="statisticsx-chart-header">
+                    <h3 class="statisticsx-chart-title">Phân bố xếp loại</h3>
+                </div>
+                <div class="statisticsx-chart-container">
+                    <canvas id="gradeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="statisticsx-chart-card">
+                <div class="statisticsx-chart-header">
+                    <h3 class="statisticsx-chart-title">Hiệu suất theo tiêu chí</h3>
+                </div>
+                <div class="statisticsx-chart-container">
+                    <canvas id="criteriaChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Criteria Analysis -->
+        <div class="statisticsx-criteria-analysis">
+            <div class="statisticsx-analysis-header">
+                <h3 class="statisticsx-analysis-title">Phân tích chi tiết theo tiêu chí</h3>
+                <p class="statisticsx-analysis-subtitle">Điểm trung bình và trọng số của từng tiêu chí đánh giá</p>
+            </div>
+
+            @foreach (var criteria in criteriaStats)
+            {
+                <div class="statisticsx-criteria-item">
+                    <div class="statisticsx-criteria-name">@criteria.Name</div>
+                    <div class="statisticsx-criteria-bar">
+                        <div class="statisticsx-bar-fill" style="width: @(criteria.Score / 4 * 100)%"></div>
+                    </div>
+                    <div class="statisticsx-criteria-score">@criteria.Score</div>
+                </div>
+            }
+        </div>
+    </main>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        initCharts();
+
+
+        function initCharts() {
+            // Department Performance Chart
+            const departmentCtx = document.getElementById('departmentChart').getContext('2d');
+            new Chart(departmentCtx, {
+                type: 'bar',
+                data: {
+                    labels: [@Html.Raw(string.Join(",", departmentStats.Select(d => $"'{d.Name}'")))],
+                    datasets: [{
+                        label: 'Điểm trung bình',
+                        data: [@string.Join(",", departmentStats.Select(d => d.Score))],
+                        backgroundColor: '#3b82f6',
+                        borderColor: '#2563eb',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 4
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Trend Chart
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: [@Html.Raw(string.Join(",", monthlyTrends.Select(m => $"'{m.Month}'")))],
+                    datasets: [{
+                        label: 'Điểm trung bình',
+                        data: [@string.Join(",", monthlyTrends.Select(m => m.Score))],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 4
+                        }
+                    }
+                }
+            });
+
+            // Criteria Performance Chart
+            const criteriaCtx = document.getElementById('criteriaChart').getContext('2d');
+            new Chart(criteriaCtx, {
+                type: 'radar',
+                data: {
+                    labels: [@Html.Raw(string.Join(",", criteriaStats.Select(c => $"'{c.Name.Split(' ')[0]}'")))],
+                    datasets: [{
+                        label: 'Điểm trung bình',
+                        data: [@string.Join(",", criteriaStats.Select(c => c.Score))],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                        pointBackgroundColor: '#f59e0b'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 4
+                        }
+                    }
+                }
+            });
+
+            // Grade Distribution Chart
+            const gradeCtx = document.getElementById('gradeChart').getContext('2d');
+            new Chart(gradeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Xuất sắc', 'Tốt', 'Khá', 'Trung bình', 'Yếu'],
+                    datasets: [{
+                        data: [@statisticsData.OutstandingCount, @statisticsData.GoodCount, @statisticsData.AverageCount, @statisticsData.BelowAverageCount, @statisticsData.PoorCount],
+                        backgroundColor: [
+                            '#10b981',
+                            '#3b82f6',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateStatistics() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Đang cập nhật...',
+                text: 'Vui lòng chờ trong giây lát',
+                showConfirmButton: false,
+                timer: 2000
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã cập nhật thống kê thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }, 2000);
+        }
+
+        function exportStatistics() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Đang xuất báo cáo...',
+                text: 'Vui lòng chờ trong giây lát',
+                showConfirmButton: false,
+                timer: 2000
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: 'Đã xuất báo cáo thành công',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }, 2000);
+        }
+    </script>
+</body>

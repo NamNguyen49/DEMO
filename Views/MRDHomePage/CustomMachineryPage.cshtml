@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/CustomMachineryPage.css" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/png" href="~/img/logo_mrd.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <title>MATSUYA R&D | CustomMachineryPage</title>
+
+</head>
+<style>
+    .btn-warning,
+    .btn-success {
+        display: none !important;
+    }
+
+    body {
+        position: relative;
+    }
+
+    .modal-body {
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .modal-content {
+        height: 100%;
+    }
+
+    .why-table-wrapper {
+        max-height: 600px;
+        overflow-y: auto;
+    }
+
+</style>
+
+<body>
+    @await Html.PartialAsync(partialViewName: "Navbar")
+
+    <div class="service-hero-section">
+        <button class="btn btn-warning btn-sm edit-btn-we" data-toggle="modal" data-target="#heroSectionEditModal"
+            style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <img id="serviceHeroImage" src="" alt="MRD Logo">
+
+        <div class="container" style="display: flex; justify-content: center; z-index: 2;">
+            <div class="row justify-content-center">
+                <h1 id="serviceHeroTitle"></h1>
+
+                <p id="serviceHeroDescription"></p>
+
+                <div id="serviceHeroBreadcrumb" class="breadcrumb">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="factory-section">
+        <div class="row ">
+
+            <div class="col-lg-6 col-md-12 factory-image-simple-wrapper desktop">
+                <img src="~/img/Tiếng Anh.jpg" alt="Industrial Factory" class="main-factory-image">
+            </div>
+
+            <div class="col-lg-6 col-md-12 factory-content-col">
+                <div class="content-inner-padding">
+                    <span class="about-us-badge">R&D Integrated with Manufacturing Expertise</span>
+                    <h2 class="content-title">Practical Automation Solutions for Machinery & Production Lines</h2>
+                    <p class="content-body">
+With over 40 years of experience in machine manufacturing and OEM production, Matsuya R&D Vietnam applies advanced
+technologies such as IoT, optical sensors, AI, image recognition, and QR Code systems to automation solutions refined through real
+operational data.</br> </br>Leveraging deep industry experience and a highly capable R&D team, we deliver customized Automated Machinery & Production Line systems aligned with diverse operational objectives, improving process efficiency and creating long-term competitive advantages for our clients.
+                    </p>
+
+                    <div class=" factory-image-simple-wrapper mobile mt-2 mb-2">
+                        <img src="~/img/Tiếng Anh.jpg" alt="Industrial Factory" class="main-factory-image">
+                    </div>
+
+
+                    <div class="row checkmark-list-row">
+                        <div class="col-sm-6">
+                            <ul class="feature-list2 ">
+                                <li><i class="fas fa-check-circle"></i> Advanced Technologies</li>
+                                <li><i class="fas fa-check-circle"></i> 40+ Years of Experience</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="feature-list2 ">
+                                <li><i class="fas fa-check-circle"></i> Practical R&D</li>
+                                <li><i class="fas fa-check-circle"></i> Tailored to Needs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="factory-cta-group mt-4">
+
+                    <a href="#" class="cta-button view-btn mr-4">
+                        GET INQUIRY <i class="fas fa-chevron-right ml-2"></i>
+                    </a>
+
+                    <a href="tel:02839990111" class="cta-button hotline-btn">
+                        <span class="hotline-icon-wrapper">
+                            <i class="fas fa-phone-alt"></i>
+                        </span>
+                        <div class="hotline-text-content">
+                            <span class="hotline-label">Hotline Support</span>
+                            <span class="hotline-number">0251 3936 861</span>
+                        </div>
+                    </a>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="custom-faq-wrapper">
+        <button class="btn btn-warning btn-sm edit-btn-we" data-toggle="modal" data-target="#faqSectionEditModal"
+            style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class="container ">
+
+
+
+            <div class="col-lg-12 col-md-12">
+                <div class="custom-faq-right-panel">
+                    <div class="custom-faq-header-content">
+                        <h1 class="custom-faq-title"></h1>
+                        <p class="custom-faq-subtitle"></p>
+                        <div class="custom-faq-header-line"></div>
+                    </div>
+                    <div> <img src="" alt="" class="img-faq" id="faqMainImage"> </div>
+
+                    <div id="customFaqAccordion">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+<div class="number-section ">
+    <div class="container">
+
+        <div class="row number-row-top align-items-stretch mb-4">
+
+            <div class="col-md-3 col-sm-6 number-col mb-4">
+                <div class="feature-card number-box h-100 text-center">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-chart-pie feature-icon"></i>
+                    </div>
+                    <h5 class="feature-title">40+ YEARS OF EXPERIENCE</h5>
+                    <p class="feature-text">Over 40 years of developing automation and machinery solutions for enterprises across global markets.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 number-col mb-4">
+                <div class="feature-card number-box h-100 text-center">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-gem feature-icon"></i>
+                    </div>
+                    <h5 class="feature-title">1,300+ GLOBAL EMPLOYEES</h5>
+                    <p class="feature-text">A large-scale workforce combining Japanese and Vietnamese experts to develop high-quality automation solutions.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 number-col mb-4">
+                <div class="feature-card number-box h-100 text-center">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                    </div>
+                    <h5 class="feature-title">35% GLOBAL PRODUCTION</h5>
+                    <p class="feature-text">35% of the world’s blood pressure cuffs are produced on manufacturing lines developed by Matsuya R&D.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 number-col mb-4">
+                <div class="feature-image-block h-100 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1520209759809-a9bcb6cb3241?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1nfGVufDB8fDB8fHww" alt="Quality Control Measurement" class="feature-main-image">
+                </div>
+            </div>
+        </div>
+
+        <div class="row number-row-bottom align-items-stretch">
+
+            <div class="col-md-6 col-sm-12 number-col mb-4">
+                <div class="feature-card number-box h-100 text-center d-flex flex-column justify-content-center">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-sun feature-icon"></i>
+                    </div>
+                    <h5 class="feature-title">CUSTOM SOLUTIONS</h5>
+                    <p class="feature-text">Providing customized machinery solutions engineered to fit each specific application and operational objective.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12 number-col mb-4">
+                <div class="feature-card number-box h-100 text-center d-flex flex-column justify-content-center">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-check-circle feature-icon"></i>
+                    </div>
+                    <h5 class="feature-title">TECHNICAL STANDARDS</h5>
+                    <p class="feature-text">Developed according to Japanese engineering standards, ensuring high precision and long-term operational stability.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+ <div class="why-section">
+    <div class="container">
+
+        <div class="row why-content-row">
+            <div class="col-lg-6 ">
+
+                <div class="why-header-left">
+                    <h2 class="why-section-title">Loading...</h2>
+                    <p>Loading description...</p>
+                </div>
+
+                <div class="why-image-info-block">
+                    <img src="~/img/Hình Vuông.jpg" alt="Matsuya R&D Vietnam building" class="why-main-img">
+
+                    <div class="why-info-overlay desktop">
+                        <div class="why-stats-group">
+                            <div class="why-stat-item">
+                                <span class="why-stat-number">40+</span>
+                                <p class="why-stat-text">Years of History & Growth</p>
+                            </div>
+                            <div class="why-stat-item">
+                                <span class="why-stat-number">30+</span>
+                                <p class="why-stat-text">Years of Experience in Automotive Components</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="why-info-overlay2 mobile" style="margin-bottom:25px;">
+                        <div class="why-stats-group">
+                            <div class="why-stat-item">
+                                <span class="why-stat-number">40+</span>
+                                <p class="why-stat-text">Years of History & Growth</p>
+                            </div>
+                            <div class="why-stat-item">
+                                <span class="why-stat-number">30+</span>
+                                <p class="why-stat-text">Years of Experience in Automotive Components</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 ">
+
+                <ul class="nav why-nav-tabs" id="whyChooseTabs" role="tablist">
+                    </ul>
+
+                <div class="tab-content why-tab-content" id="whyChooseTabsContent">
+                    </div>
+
+                <div class="mobile-dropdown">
+                    </div>
+
+            </div>
+        </div>
+
+        <div class="row why-content-row">
+            <div class="small-image-footer2 ">
+                <img src="/img/Factory Scale &amp; Workforce_Matsuya R&amp;D Việt Nam - hình vuông 2.jpg"
+                    alt="Worker inspecting" class="img-fluid2 footer-img2">
+                <img src="/img/Factory Scale &amp; Workforce_Matsuya R&amp;D Việt Nam - hình vuông 1.jpg"
+                    alt="Grinding metal" class="img-fluid2 footer-img2">
+                <img src="/img/Factory Scale &amp; Workforce_Matsuya R&amp;D Việt Nam - hình vuông 3.jpg"
+                    alt="Worker grinding" class="img-fluid2 footer-img2">
+                <img src="/img/Factory Scale &amp; Workforce_Matsuya R&amp;D Việt Nam - hình vuông 3.jpg"
+                    alt="Worker grinding" class="img-fluid2 footer-img2">
+                <img src="/img/Factory Scale &amp; Workforce_Matsuya R&amp;D Việt Nam - hình vuông 3.jpg"
+                    alt="Worker grinding" class="img-fluid2 footer-img2">
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="process-section">
+        <div class="container">
+            <h5 class="why-section-sub-title">Service Process</h5>
+            <div class="header">
+
+                <h2 class="section-title" id="creativeFeaturesTitle"></h2>
+               <a href="tel:02513936861"
+                    class="view-all-solutions-btn" id="viewAllSolutionsLink">
+                    <i class="fas fa-phone-alt"></i>
+                    CALL 0251 3936 861
+                </a>
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-3 desktop">
+                    <div class="nav process-nav-list" id="v-pills-tab-desktop" role="tablist"      
+                        aria-orientation="vertical">
+                    </div>
+                </div>
+                @* <div class="col-lg-1 desktop"></div> *@
+
+                <div class="col-12 col-lg-9">
+
+                    <div class="tab-content desktop" id="v-pills-tabContent">
+                    </div>
+
+
+                    <div class="mobile-accordion mobile" id="mobileCreativeAccordion">              
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tech-section-split">
+        <div class="container">
+            <div class="row align-items-center ">
+
+                <div class="col-lg-6 col-md-12 tech-left-content">
+                    <h5 class="tech-subtitle">Why Choose Us</h5>
+                    <h2 class="tech-title">The Values That Set Matsuya R&D Vietnam Apart</h2>
+                    <p class="tech-description">
+                        With more than four decades of experience in automation and machine manufacturing, Matsuya R&D Vietnam has developed exceptional R&D capabilities built on real operational data from our own OEM production lines.
+</br>Our machines and production lines are engineered to high technical standards, deliver stable performance, and are trusted by many businesses in Vietnam and around the world.
+                    </p>
+                    <a href="javascript:void(0)" class=" tech-button">GET INQUIRY </a>
+                </div>
+
+                <div class="col-lg-6 col-md-12 tech-right-slider">
+                    <div id="techCarousel" class="owl-carousel tech-carousel owl-theme">
+                    </div>
+
+                    @* <div class="custom-nav">
+                        <button type="button" role="presentation" class="owl-prev">❮</button>
+                        <button type="button" role="presentation" class="owl-next">❯</button>
+                    </div> *@
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="certificate-section">
+        <h2 class="cert-section-title">Achievements & Certifications</h2>
+        <p class="cert-section-subtitle">
+           Built on a long-standing engineering heritage and a broad global network, we continuously elevate our manufacturing standards, achieve international certifications, and earn the trust of leading brands worldwide.
+        </p>
+
+
+        <div class="certificate-carousel-wrapper">
+
+            <div id="certificateOwl" class="owl-carousel certificate-owl">
+
+                <div class="certificate-item" data-index="1">
+                    <img src="~/img/全自动模切机_img_.png.webp" class="certificate-img">
+                </div>
+
+                <div class="certificate-item" data-index="2">
+                    <img src="~/img/分切机 (2)_img_.png.webp" class="certificate-img">
+                </div>
+
+                <div class="certificate-item" data-index="3">
+                    <img src="~/img/2 (4).webp" class="certificate-img">
+                </div>
+
+                <div class="certificate-item" data-index="4">
+                    <img src="~/img/4 (4).webp" class="certificate-img">
+                </div>
+
+                <div class="certificate-item" data-index="5">
+                    <img src="~/img/6 (4).webp" class="certificate-img">
+                </div>
+
+            </div>
+
+            <button class="slider-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+
+        </div>
+
+    </div>
+    <div class="case-studies">
+        <div class="case-header">
+            <div class="row flex-column" id="case-header-title">
+                <h2>Lastest Projects</h2>
+                <p>
+                    Featured projects highlighting Matsuya R&D Vietnam’s pioneering capabilities in automation, OEM
+                    manufacturing, and technology solutions.
+                </p>
+            </div>
+            <div class="case-nav">
+                <button id="case-prev">&#10094;</button>
+                <button id="case-next">&#10095;</button>
+            </div>
+        </div>
+
+
+        <div class="case-carousel">
+            <div class="case-track" id="case-track"></div>
+        </div>
+        <div class="d-flex justify-content-center mt-4">
+            <a href="" class="btn-view-all-projects">
+                VIEW ALL PROJECTS
+            </a>
+        </div>
+    </div>
+    <div class="gallery-section">
+        <div class="gallery-header">
+            <div class="row flex-column" id="gallery-header-title">
+                <h2>Factory & Production Gallery</h2>
+                <p>
+                    Discover images that reflect the quality and dedication behind every production step at Matsuya R&D
+                    Vietnam.
+                </p>
+            </div>
+            <div class="gallery-nav">
+                <button id="gallery-prev">&#10094;</button>
+                <button id="gallery-next">&#10095;</button>
+            </div>
+        </div>
+
+
+        <div class="gallery-carousel">
+            <div class="gallery-track" id="gallery-track"></div>
+        </div>
+
+    </div>
+    <div id="fullGalleryModal" class="full-gallery-modal">
+        <span class="close-modal-btn">&times;</span>
+
+        <a class="modal-prev">&#10094;</a>
+
+        <a class="modal-next">&#10095;</a>
+
+        <img class="modal-content-img" id="modalImage">
+
+        <div id="caption" class="modal-caption"></div>
+    </div>
+
+
+<div class="contact-section">
+        <div class="container-fluid p-0">
+            <div class="row no-gutters">
+
+                <div class="col-lg-6 col-md-12 contact-qna-col-left">
+                    <div class="contact-qna-inner">
+                        <div class="contact-qna-header">
+                            <h1 class="contact-qna-title">FAQ – Frequently Asked Questions</h1>
+                            <p class="contact-qna-subtitle">
+                             Explore automated machine manufacturing, production line automation, and system integration at Matsuya R&D Vietnam.</span>
+                            </p>
+                            <div class="contact-header-underline"></div>
+                        </div>
+
+                        <div class="contact-accordion" id="contactQnaAccordion">
+
+                            <div class="accordion-item contact-qna-item active">
+                                <div class="accordion-header">
+                                    <button class="contact-qna-toggle" type="button" data-target="#collapseOne"
+                                        aria-expanded="true" aria-controls="collapseOne">
+                                        <span class="contact-qna-link">What types of automated machines or production lines can Matsuya R&D Vietnam develop?</span>
+                                        <span class="contact-qna-icon-box"><i class="fas fa-minus"></i></span>
+                                    </button>
+                                </div>
+                                <div id="collapseOne" class="contact-qna-content show">
+                                    <div class="contact-qna-body">
+                                      We design and manufacture custom automated machines, smart production lines, and integrated systems using PLC/SCADA, IoT, robots, and vision technology. All solutions are tailored to the product, layout, and operational goals of each business.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item contact-qna-item">
+                                <div class="accordion-header">
+                                    <button class="contact-qna-toggle" type="button" data-target="#collapseTwo"
+                                        aria-expanded="false" aria-controls="collapseTwo">
+                                        <span class="contact-qna-link">What information does a business need to provide before starting an automation or machine manufacturing project?</span>
+                                        <span class="contact-qna-icon-box"><i class="fas fa-plus"></i></span>
+                                    </button>
+                                </div>
+                                <div id="collapseTwo" class="contact-qna-content">
+                                    <div class="contact-qna-body">
+                                     You only need to provide production goals, required capacity, technical standards, current layout, and existing issues. Matsuya R&D Vietnam will consult directly, conduct on-site surveys, and analyze the workflow to develop a suitable solution.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item contact-qna-item">
+                                <div class="accordion-header">
+                                    <button class="contact-qna-toggle" type="button" data-target="#collapseThree"
+                                        aria-expanded="false" aria-controls="collapseThree">
+                                        <span class="contact-qna-link">How long does it take to complete a machine manufacturing or production line automation project?</span>
+                                        <span class="contact-qna-icon-box"><i class="fas fa-plus"></i></span>
+                                    </button>
+                                </div>
+                                <div id="collapseThree" class="contact-qna-content">
+                                    <div class="contact-qna-body">
+                                      The timeline depends on the complexity of the machine or production line. The process includes surveying, solution research, design, manufacturing, programming, testing, and installation. Matsuya R&D Vietnam provides a clear schedule from the proposal stage.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item contact-qna-item">
+                                <div class="accordion-header">
+                                    <button class="contact-qna-toggle" type="button" data-target="#collapseFour"
+                                        aria-expanded="false" aria-controls="collapseFour">
+                                        <span class="contact-qna-link">Can Matsuya R&D’s solutions integrate with the existing systems in our factory?</span>
+                                        <span class="contact-qna-icon-box"><i class="fas fa-plus"></i></span>
+                                    </button>
+                                </div>
+                                <div id="collapseFour" class="contact-qna-content">
+                                    <div class="contact-qna-body">
+                                       Yes. We integrate seamlessly with PLC, SCADA, MES, IoT Gateway, robots, sensors, and existing traceability systems. Our solutions are built on open architecture for easy expansion and full synchronization across the factory.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item contact-qna-item">
+                                <div class="accordion-header">
+                                    <button class="contact-qna-toggle" type="button" data-target="#collapseFour"
+                                        aria-expanded="false" aria-controls="collapseFive">
+                                        <span class="contact-qna-link">How does Matsuya R&D ensure that machines and production lines operate stably after handover?</span>
+                                        <span class="contact-qna-icon-box"><i class="fas fa-plus"></i></span>
+                                    </button>
+                                </div>
+                                <div id="collapseFive" class="contact-qna-content">
+                                    <div class="contact-qna-body">
+                                     Each system undergoes thorough testing under various conditions before installation. After commissioning, we offer technical support upon request and provide suitable maintenance service packages to ensure long-term stable operation.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12 contact-form-col-right">
+                    <div class="contact-form-inner">
+                        <h2 class="contact-form-title">Submit Quote</h2>
+                        <p class="contact-form-subtitle">Please submit your request, and the Matsuya R&D Vietnam team will respond as soon as possible.</p>
+                        <div class="contact-header-underline"></div>
+
+                        <form class="contact-form mt-4">
+                            <div class="row ">
+                                <div class="col-sm-6 mb-3">
+                                    <select class="form-select form-control" required>
+                                        <option value="" disabled selected>INQUIRY TYPE *</option>
+                                        <option value="OEM">OEM Manufacturing</option>
+                                        <option value="Software">Software Solutions</option>
+                                        <option value="Machinery">Machinery & Production Line Engineering</option>
+                                        <option value="Automated">Automated Machinery Products</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <input type="text" class="form-control contact-form-control"
+                                        placeholder="COMPANY NAME *" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <input type="text" class="form-control contact-form-control"
+                                        placeholder="YOUR NAME *" required>
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <input type="email" class="form-control contact-form-control"
+                                        placeholder="CONTACT EMAIL *" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <input type="tel" class="form-control contact-form-control"
+                                        placeholder="CONTACT PHONE NUMBER *" required>
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <input type="file" class="form-control contact-form-control" id="formAttachment">
+                                </div>
+                            </div>
+
+                            <div class="">
+                                <textarea class="form-control contact-form-control" rows="5"
+                                    placeholder="INQUIRY DETAILS *" required></textarea>
+                            </div>
+
+                            <div class=" mt-4">
+                                <div class="form-check  mb-4">
+                                    <input class="form-check-input contact-form-checkbox" type="checkbox" value=""
+                                        id="termCheckbox" required>
+                                    <label class="form-check-label contact-terms-text" for="termCheckbox">
+                                        Agree to our terms and conditions.
+                                    </label>
+                                </div>
+                                <button type="submit" class="contact-submit-btn mr-3">SUBMIT QUOTE </button>
+
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+ <div class="order-section">
+        <div class="container">
+            <h2 class="section-title">Other Services</h2>
+            <p class="section-subtitle">
+                A collection of additional services offered by Matsuya R&D Vietnam, designed to meet diverse customer
+                needs.
+            </p>
+
+            <div class="owl-carousel owl-theme order-slider" id="order-owl-carousel">
+            </div>
+
+            <a href="#" class=" order-product-btn">
+                ALL OUR SERVICES
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row footer-content">
+                <div class="col-md-3 footer-col">
+                    <div class="footer-logo">
+                        <img src="~/img/fig-logo_footer.png" alt="MRD Logo">
+                    </div>
+                    <p class="footer-about">
+                        A pioneer in research, design, and manufacturing of automated machinery, aiming toward smart and
+                        sustainable production.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Contact Information</h5>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-phone-alt"></i> 0251 3306 861</li>
+                        <li><i class="fas fa-envelope"></i> matsuya@vnmatsuya.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Lot E1, Street No.6, Ho Nai Industrial Park - Phase 2,
+                            Dong Nai</li>
+                        <li><i class="fas fa-globe"></i> www.matsuyard.vn</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="quick-links-list">
+                        <li><a href="#"> Home</a></li>
+                        <li><a href="#"> About Us</a></li>
+                        <li><a href="#"> Services</a></li>
+                        <li><a href="#"> Products</a></li>
+                        <li><a href="#"> News</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Media</h5>
+                    <p>Subscribe to our newsletter to receive the latest updates & news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="EMAIL*">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <p class="footer-question">
+                        Have a question? <a href="#" class="text-primary">Click here</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-title2">
+                    <p class="copyright-text">© Copyright MATSUYA R&D Co., Ltd. All Rights Reserved.</p>
+                    <div class="footer-utility-links">
+                        <a href="#">Sitemap</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @* modal edit hero section *@
+    <div class="modal fade" id="heroSectionEditModal" tabindex="-1" role="dialog"        
+        aria-labelledby="heroSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="heroSectionEditModalLabel">Chỉnh sửa Hero Section Dịch vụ</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="heroSectionAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingHeroContent">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                        data-target="#collapseHeroContent" aria-expanded="true"                        
+                                        aria-controls="collapseHeroContent">
+                                        1. Tiêu đề và Mô tả
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseHeroContent" class="collapse show" aria-labelledby="headingHeroContent"    
+                                data-parent="#heroSectionAccordion">
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label for="heroTitleInput">Tiêu đề chính (H1):</label>
+                                        <input type="text" class="form-control" id="heroTitleInput">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="heroDescriptionInput">Mô tả:</label>
+                                        <textarea class="form-control" id="heroDescriptionInput" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingHeroImage">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"            
+                                        data-target="#collapseHeroImage" aria-expanded="false"            
+                                        aria-controls="collapseHeroImage">
+                                        2. Ảnh nền
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseHeroImage" class="collapse" aria-labelledby="headingHeroImage"            
+                                data-parent="#heroSectionAccordion">
+                                <div class="card-body">
+
+                                    <div class="current-image-preview mb-3 text-center">
+                                        <img id="heroImagePreview" src="" alt="Ảnh nền xem trước" class="img-thumbnail"
+                                            style="max-width: 250px; max-height: 150px; cursor: pointer;">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Ảnh nền hiện tại:</label>
+                                        <p class="text-muted small" id="currentHeroImagePath">Loading...</p>
+                                    </div>
+
+                                    <div class="form-group custom-file">
+                                        <input type="file" class="custom-file-input" id="heroImageFileInput"
+                                            accept="image/*">
+                                        <label class="custom-file-label" for="heroImageFileInput"
+                                            data-browse="Browse">Chọn ảnh nền mới</label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingHeroBreadcrumb">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"            
+                                        data-target="#collapseHeroBreadcrumb" aria-expanded="false"      
+                                        aria-controls="collapseHeroBreadcrumb">
+                                        3. Cấu hình Breadcrumb
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseHeroBreadcrumb" class="collapse" aria-labelledby="headingHeroBreadcrumb"  
+                                data-parent="#heroSectionAccordion">
+                                <div class="card-body">
+                                    <p class="alert alert-info small py-2">Chỉ chỉnh sửa Text và URL cho Link HOME. Tên
+                                        trang hiện tại được cố định dựa trên trang bạn đang chỉnh sửa.</p>
+                                    <div class="form-group">
+                                        <label for="breadcrumbHomeText">Text Link HOME:</label>
+                                        <input type="text" class="form-control" id="breadcrumbHomeText">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="breadcrumbHomeUrl">URL Link HOME:</label>
+                                        <input type="text" class="form-control" id="breadcrumbHomeUrl">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="btnSaveHeroSection">Lưu </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+    let _heroData = [];
+    let _list_faq = [];
+    let _list_why_choose = [];
+    let _processData = [];
+    let _techSolutionsData = [];
+    let _list_caseStudies = [];
+    // case-studi
+    let track;
+    let prev;
+    let next;
+
+    let index = 0;
+    let autoSlideInterval;
+    const AUTO_SLIDE_DURATION = 5000;
+    const ITEM_MARGIN = 30;
+    const CLONE_COUNT = 10;
+    let _list_gallery = [];
+    //gallery
+    let galleryIndex = 0;
+    const galleryTrack = document.getElementById("gallery-track");
+    const galleryPrev = document.getElementById("gallery-prev");
+    const galleryNext = document.getElementById("gallery-next");
+    let currentModalIndex = -1;
+
+    const modalPrevBtn = document.querySelector(".modal-prev");
+    const modalNextBtn = document.querySelector(".modal-next");
+
+     let _list_order = [];
+
+    $(document).ready(function () {
+        fnGetData();
+        initTechSolutionsCarousel();
+        // certificate section
+        initCertificateOwl()
+         //contact-section
+        initContactFaqAccordion();
+
+        $('.process-accordion-item .process-accordion-toggle').on('click', function () {
+            var $parentItem = $(this).closest('.process-accordion-item');
+            var $content = $parentItem.find('.process-accordion-content');
+
+            // Đóng tất cả các nội dung accordion khác
+            $('.process-accordion-item').not($parentItem).removeClass('active');
+            $('.process-accordion-content').not($content).slideUp(300).removeClass('active');
+
+            // Mở/đóng nội dung hiện tại
+            $content.slideToggle(300, function () {
+                $parentItem.toggleClass('active', $content.is(':visible'));
+                $content.toggleClass('active', $content.is(':visible'));
+            });
+        });
+
+        // Đảm bảo nội dung mặc định của Accordion đầu tiên được hiển thị khi tải trang
+        $('.process-accordion-item.active .process-accordion-content').show();
+        // GẮN EVENT LISTENERS CAROUSEL Lastest Projects
+        track = document.getElementById("case-track");
+        prev = document.getElementById("case-prev");
+        next = document.getElementById("case-next");
+        if (next && prev && track) {
+            next.addEventListener("click", () => {
+                stopAutoSlide();
+                index++;
+                updateCaseStudiesCarousel();
+                startAutoSlide();
+            });
+            prev.addEventListener("click", () => {
+                stopAutoSlide();
+                index--;
+                updateCaseStudiesCarousel();
+                startAutoSlide();
+            });
+
+            window.addEventListener("resize", updateCaseStudiesCarousel);
+        }
+
+        // -------- MOBILE CLICK + OVERLAY CONTROL --------
+        document.addEventListener("click", function (event) {
+            const isMobile = window.innerWidth <= 768;
+            if (!isMobile) return;
+
+            const items = document.querySelectorAll(".case-item");
+            let isClickedInside = false;
+
+            items.forEach(item => {
+                if (item.contains(event.target)) {
+                    isClickedInside = true;
+
+                    const overlay = item.querySelector(".overlay");
+                    const info = item.querySelector(".info");
+                    const plus = item.querySelector(".plus-icon");
+
+                    if (!overlay || !info || !plus) return;
+
+                    const isActive = overlay.style.opacity === "1";
+
+                    hideAllOverlay();
+
+                    if (!isActive) {
+                        overlay.style.opacity = 1;
+                        info.style.opacity = 1;
+                        plus.style.opacity = 1;
+                        plus.classList.add("active-mobile");
+                    }
+                }
+            });
+
+            if (!isClickedInside) hideAllOverlay();
+        });
+
+
+        //modal gallery
+        const modal = document.getElementById("fullGalleryModal");
+        const closeBtn = document.querySelector(".close-modal-btn");
+
+        $(document).on('click', '.gallery-item', function () {
+            const item = $(this);
+
+            // Tìm index của item được click
+            const allGalleryItems = document.querySelectorAll('#gallery-track .gallery-item');
+            let clickedIndex = -1;
+            allGalleryItems.forEach((gItem, index) => {
+                if (gItem === this) {
+                    clickedIndex = index;
+                }
+            });
+
+            if (modal && clickedIndex !== -1) {
+                modal.style.display = "block";
+                $('body').css('overflow', 'hidden');
+
+                showModalImage(clickedIndex);
+            }
+        });
+
+        if (modalPrevBtn && modalNextBtn) {
+            modalNextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (currentModalIndex < _list_gallery.length - 1) {
+                    showModalImage(currentModalIndex + 1);
+                }
+            });
+
+            modalPrevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (currentModalIndex > 0) {
+                    showModalImage(currentModalIndex - 1);
+                }
+            });
+        }
+
+
+        if (closeBtn && modal) {
+            closeBtn.onclick = function () {
+                modal.style.display = "none";
+                $('body').css('overflow', 'auto');
+            }
+
+            modal.onclick = function (event) {
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                    $('body').css('overflow', 'auto');
+                }
+            }
+
+            $(document).on('keydown', function (event) {
+                if (event.key === "Escape" && modal.style.display === "block") {
+                    modal.style.display = "none";
+                    $('body').css('overflow', 'auto');
+                }
+                if (modal.style.display === "block") {
+                    if (event.key === "ArrowRight") {
+                        modalNextBtn.click();
+                    } else if (event.key === "ArrowLeft") {
+                        modalPrevBtn.click();
+                    }
+                }
+            });
+        }
+    });
+
+    function fnGetData() {
+        var heroData = {
+            hero: {
+                image: '../img/Matsuya R&D Việt Nam - OEM Hàng May Mặc.jpg',
+                title: 'Custom Machinery & Production Line Automation',
+                description: 'With over 40 years of experience, Matsuya R&D Vietnam develops automated machines and smart production lines tailored to each customer’s unique technical requirements.',
+                breadcrumb: {
+                    home: { text: 'HOME', url: '#' },
+                    current: 'AUTOMATED MACHINE MANUFACTURING'
+                }
+            }
+        };
+        var list_faq = {
+            header: {
+                title: "Our Automated Machinery Solutions",
+                subtitle: "Matsuya R&D Vietnam delivers automated machinery solutions built on real manufacturing experience and strong R&D expertise. We offer a full range of services, including production line automation, custom machine manufacturing, and system integration (PLC, SCADA, Robot, IoT, MES)."
+            },
+            mainImage: {
+                url: "../img/Matsuya R&D Việt Nam - OEM Hàng May Mặc.jpg",
+                alt: "Main Process Image"
+            },
+            steps: [
+                {
+                    title: "Custom Automated Machine Manufacturing",
+                    process_summary: "Matsuya R&D Vietnam provides consulting, design, and custom automated machine manufacturing services, addressing a wide range of technical requirements - from standard production lines to highly complex and specialized machinery.</br>With capabilities proven over more than four decades in automation, we develop high-precision machines and systems that operate reliably and are tailored to the specific needs of each production process.</br>Matsuya R&D Vietnam applies advanced technologies and modern control modules throughout the design and development of automated machines, ensuring each solution aligns with real production requirements. Leveraging OEM manufacturing experience and the ability to refine systems through operational data, we deliver specialized automated machines that operate reliably, optimize costs, and help businesses build sustainable production systems with long-term competitive advantages.",
+                    summary_title: "Automated Machinery Solutions We Provide:",
+                    checks_title: "Consulting & Manufacturing Checkpoints:",
+                    required_checks: [
+                        "Custom Automated Machine Manufacturing",
+                        "Special-Purpose Machine Development",
+                        " Automatic Sewing Machine Manufacturing",
+                        "OEM Custom Machine Manufacturing",
+                        "Automated Inspection & QC Machine Development",
+                        "Material Handling Machine Manufacturing",
+                        " Finishing Automation Machine Manufacturing",
+                        " Jig, Fixture & Tooling Design and Manufacturing",
+                        "Machine Retrofit, Upgrades & Existing System Enhancement",
+                    ],
+                    contact_link: "#contact",
+                    id: "collapseOne",
+                    active: true
+                },
+                {
+                    title: "Production Line Automation",
+                    summary_title: " Comprehensive Production Line Automation Solutions",
+                    checks_title: "Production Line Automation Services We Provide",
+                    process_summary: "Matsuya R&D Vietnam designs, enhances, and implements production line automation solutions, from optimizing individual workstations to fully automating entire manufacturing lines. We apply the latest technologies such as optical sensors, IoT, process tracking, QR Code based Poka Yoke systems, and PLC/SCADA control platforms to synchronize operations, reduce manual labor dependency, and improve overall accuracy and efficiency.</br>Leveraging hands-on operational experience at our own factories and more than 40 years of delivering automation projects in Japan and Vietnam, Matsuya R&D Vietnam develops automation systems with high reliability, flexible scalability, and optimized performance under all operating conditions. Each solution is customized to the factory layout, product characteristics, and production objectives, helping businesses increase productivity, reduce costs, and build sustainable competitive advantages.",
+                    required_checks: [
+                            "Full production line automation",
+                            "Automation of individual stations within the production line",
+                            "Optimization, improvement, and automation of existing production lines",
+                            "Production line layout design and optimization",
+                            "Integration of PLC/SCADA control systems",
+                            "Integration of IoT/MES and production data traceability",
+                            "Integration of optical sensors and image recognition systems",
+                            "Integration of QR Code–based process tracking and Poka-Yoke error-proofing systems",
+                            "Automated material feeding and material handling solutions",
+                            "Automation of internal logistics systems: conveyors, pallet systems, transfers, and automated transport modules",
+                            "Automation of sorting and product distribution lines",
+                            "Automation of QC and product inspection processes",
+                            "Automated packaging systems",
+                            "Automated component assembly systems"
+                        ],
+                    contact_link: "#contact",
+                    id: "collapseTwo",
+                    active: false
+                },
+                {
+                    title: "System Integration & Factory Digital Transformation",
+                    summary_title: "System Integration & Factory Digital Transformation Solutions",
+                    checks_title: "List of System Integration & Factory Digital Transformation Services",
+                    process_summary: "Matsuya R&D Vietnam provides System Integration & Factory Digital Transformation solutions that unify the entire operational architecture, enabling machines, production lines, sensors, and software platforms to exchange data seamlessly. We implement industrial control and production management systems such as PLC, SCADA, IoT Gateway, MES, and QR Code based identification to create a digitalized manufacturing environment with transparent monitoring and minimized errors.</br>Leveraging extensive experience from projects in Japan and Vietnam, Matsuya R&D Vietnam develops integration solutions based on an open, scalable architecture. These systems synchronize control, data, and workflows, allowing enterprises to upgrade individual modules or the entire system without production disruption while building a solid foundation for Smart Factories and comprehensive Digital Transformation.",
+                    required_checks: [
+                        "PLC and SCADA system integration",
+                        "HMI interface integration",
+                        "Upgrading and retrofitting existing control and production management systems",
+                        "Integration of IoT, IoT Gateway, and industrial IoT platforms",
+                        "Machine - line - server connectivity through industrial communication protocols",
+                        "Collection, standardization, and synchronization of production data",
+                        "MES integration and connection with production management platforms",
+                        "Integration of process traceability and production data via QR Code",
+                        "Integration between production execution systems and ERP / WMS / Cloud platforms",
+                        "Standardization of machine signals and communication for unified connectivity and data flow",
+                        "Integration of real-time monitoring systems for machine status, alerts, reporting, and OEE tracking"
+                    ],
+                    contact_link: "#contact",
+                    id: "collapseThree",
+                    active: false
+                },
+
+            ]
+        };
+        var list_why_choose = {
+            header: {
+                title: "Automatic Machines - Manufacturing Industries - Production Line Systems",
+                subtitle: "A comprehensive directory of the automatic machinery, production lines, and industry-specific solutions that we currently provide."
+            },
+            tabs: [
+                {
+                    id: "machines",
+                    title: "Automatic Machines",
+                    active: true,
+                    data: [
+                    { col1: "#01", col2: "Liquid Filling Machine", col3: "Accurate liquid dosing for chemical, cosmetic, and food products." },
+                    { col1: "#02", col2: "Viscous Filling Machine", col3: "High-precision filling for cream, gel, and lotion." },
+                    { col1: "#03", col2: "Powder Filling Machine", col3: "Powder dosing using screw feeder or load cell." },
+                    { col1: "#04", col2: "Granule Filling Machine", col3: "Filling granules by weight or volume." },
+                    { col1: "#05", col2: "Sachet Packaging Machine", col3: "Small pouch packaging for powder, gel, or liquid." },
+                    { col1: "#06", col2: "Stick Pack Packaging Machine", col3: "Stick pack packaging for supplements and pharmaceuticals." },
+                    { col1: "#07", col2: "Cup Filling Machine", col3: "Filling, sealing, and capping cups." },
+                    { col1: "#08", col2: "Vacuum Packaging Machine", col3: "Air removal and sealing for product preservation." },
+                    { col1: "#09", col2: "Bottle Packaging Line", col3: "Bottle washing, filling, capping, labeling, and inspection." },
+                    { col1: "#10", col2: "Induction Sealing Machine", col3: "Aluminum foil sealing using induction heating." },
+                    { col1: "#11", col2: "Vertical Mixer", col3: "Uniform mixing for powder materials." },
+                    { col1: "#12", col2: "Horizontal Mixer", col3: "Large-volume powder or granule mixing." },
+                    { col1: "#13", col2: "High-Speed Stirring Machine", col3: "Emulsifying and stirring for cosmetics and chemicals." },
+                    { col1: "#14", col2: "Emulsifying Machine", col3: "Producing stable emulsions." },
+                    { col1: "#15", col2: "Homogenizer", col3: "Particle size homogenization in liquid systems." },
+                    { col1: "#16", col2: "Industrial Drying Machine", col3: "Drying materials using hot air or vacuum." },
+                    { col1: "#17", col2: "Grinding Machine", col3: "Grinding powder, grains, or raw materials." },
+                    { col1: "#18", col2: "Automatic Carton Packing Machine", col3: "Product arrangement and carton sealing." },
+                    { col1: "#19", col2: "Carton Sealing Machine", col3: "Tape sealing for cartons." },
+                    { col1: "#20", col2: "Shrink Wrapping Machine", col3: "Shrink-film wrapping for boxes, bottles, or bundles." },
+                    { col1: "#21", col2: "Strapping Machine", col3: "Plastic strap binding for packages." },
+                    { col1: "#22", col2: "Automatic Assembly Machine", col3: "Automated component assembly." },
+                    { col1: "#23", col2: "Pick And Place Machine", col3: "Feeding, picking, and placing using robot or XY system." },
+                    { col1: "#24", col2: "Stamping and Forming Machine", col3: "Metal or plastic forming processes." },
+                    { col1: "#25", col2: "Ultrasonic Welding Machine", col3: "Ultrasonic welding for plastic components." },
+                    { col1: "#26", col2: "Laser Cutting Machine", col3: "Precision cutting for metal, plastic, or fabric." },
+                    { col1: "#27", col2: "Digital Cutting Machine", col3: "Cutting PU, foam, leather, and soft materials." },
+                    { col1: "#28", col2: "CNC Cutting Machine", col3: "Milling, drilling, and metal cutting." },
+                    { col1: "#29", col2: "Laser Marking Machine", col3: "Marking codes, characters, or logos." },
+                    { col1: "#30", col2: "AI Vision Inspection Machine", col3: "Visual inspection using AI camera." },
+                    { col1: "#31", col2: "Dimensional Inspection Machine", col3: "Measuring dimensional deviations from 0.01 mm to 0.1 mm." },
+                    { col1: "#32", col2: "Leak And Pressure Testing Machine", col3: "Testing air-tightness or water-tightness." },
+                    { col1: "#33", col2: "Metal Detector Machine", col3: "Detecting metal contamination in products." },
+                    { col1: "#34", col2: "Checkweigher Machine", col3: "Checking underweight or overweight products." },
+                    { col1: "#35", col2: "Labeling Machine", col3: "Labeling bottles, jars, or boxes." },
+                    { col1: "#36", col2: "Date And Batch Printer", col3: "Printing production date, expiry date, and batch codes." },
+                    { col1: "#37", col2: "QR And Barcode Printer", col3: "Encoding traceability information." },
+                    { col1: "#38", col2: "Conveyor System", col3: "Continuous product transfer along production lines." },
+                    { col1: "#39", col2: "Sorting Machine", col3: "Sorting by weight, size, or color." },
+                    { col1: "#40", col2: "Palletizing Robot", col3: "High-speed automatic palletizing." },
+                    { col1: "#41", col2: "Airbag Sewing Machine", col3: "Automatic sewing for automotive airbag components." },
+                    { col1: "#42", col2: "3D Silicone Dispensing Machine", col3: "3D silicone application and forming." },
+                    { col1: "#43", col2: "Electronic Component Mounting Machine", col3: "Electronic pick and place assembly." },
+                    { col1: "#44", col2: "Product Washing Machine", col3: "Automatic washing for bottles, jars, or trays." },
+                    { col1: "#45", col2: "Packaging Film Blowing Machine", col3: "Producing bags or film from plastic rolls." },
+                    { col1: "#46", col2: "Material Grinding Machine", col3: "Grinding biomass, food, or agricultural materials." },
+                    { col1: "#47", col2: "Capping Machine", col3: "Automatic screw or snap capping." },
+                    { col1: "#48", col2: "Feeding Machine", col3: "Dosing powder, pellets, or granules." },
+                    { col1: "#49", col2: "Film Feeding And Cutting Machine", col3: "Feeding and cutting film for packaging." },
+                    { col1: "#50", col2: "Other Custom Machines", col3: "Fully customized according to specific factory requirements." }
+                ],
+                    headers: ["#", "Machine Type", "Description"]
+                },
+                {
+                    id: "industries",
+                    title: "Industrial Sectors",
+                    active: false,
+                    data: [
+                { col1: "#01", col2: "Automotive Industry", col3: "Manufacturing interior components, airbags, seat covers, and technical parts." },
+                { col1: "#02", col2: "Electronics Industry", col3: "Assembly of circuit boards, electronic components, and consumer tech devices." },
+                { col1: "#03", col2: "Packaging Industry", col3: "Production, packaging, and processing of paper, plastic, and film materials." },
+                { col1: "#04", col2: "Food Industry", col3: "Processing, packaging, and handling of food products." },
+                { col1: "#05", col2: "Pharmaceutical Industry", col3: "Manufacturing medicine, supplements, and GMP-compliant packaging." },
+                { col1: "#06", col2: "Cosmetics Industry", col3: "Producing cream, serum, lotion, and personal care products." },
+                { col1: "#07", col2: "Chemical Industry", col3: "Mixing, filling, and processing industrial chemical materials." },
+                { col1: "#08", col2: "Textile Industry", col3: "Cutting, sewing, and shaping fabric, leather, and soft materials." },
+                { col1: "#09", col2: "Furniture Industry", col3: "Processing, cutting, bonding, and shaping foam, PU, wood, and leather." },
+                { col1: "#10", col2: "Plastics Industry", col3: "Producing plastic parts, injection molding, and technical plastic processing." },
+                { col1: "#11", col2: "Rubber Industry", col3: "Processing, forming, and manufacturing technical rubber components." },
+                { col1: "#12", col2: "Consumer Goods Industry", col3: "Production and packaging of fast-moving consumer goods." },
+                { col1: "#13", col2: "Printing Industry", col3: "Label printing, packaging printing, and post-print processing." },
+                { col1: "#14", col2: "Logistics Industry", col3: "Sorting, packing, feeding, and handling goods." },
+                { col1: "#15", col2: "Agriculture Industry", col3: "Processing, grinding, mixing, and packaging agricultural products." },
+                { col1: "#16", col2: "Seafood Industry", col3: "Processing, sorting, and packaging seafood products." },
+                { col1: "#17", col2: "Medical Device Industry", col3: "Assembly and production of medical device components." },
+                { col1: "#18", col2: "Construction Materials Industry", col3: "Cutting, sorting, and packaging construction materials." },
+                { col1: "#19", col2: "Home Appliances Industry", col3: "Manufacturing and assembling household appliances." },
+                { col1: "#20", col2: "Metal Processing Industry", col3: "Stamping, bending, machining, and metal treatment." },
+                { col1: "#21", col2: "Other Industries", col3: "Covers additional industrial sectors based on specific requirements." }
+            ],
+                    headers: ["#", "Industry Sector", "Key Solutions"]
+                },
+                {
+                    id: "lines",
+                    title: "Production Lines",
+                    active: false,
+                   data: [
+                    { col1: "#01", col2: "Automated Assembly Line", col3: "Automated assembly of components and sub-assemblies with high precision." },
+                    { col1: "#02", col2: "Automated Sewing Line", col3: "System for cutting, sewing and inspection of fabric, leather and soft materials." },
+                    { col1: "#03", col2: "Automated Packaging Line", col3: "Packaging for sachets, bottles, cups and finished product handling." },
+                    { col1: "#04", col2: "Automated Filling Line", col3: "Precise filling of liquid, viscous, powder and granular products." },
+                    { col1: "#05", col2: "Automated Quality Inspection Line", col3: "Visual, dimensional and defect inspection using camera vision." },
+                    { col1: "#06", col2: "Material Processing Line", col3: "Material classification and feeding across production stages." },
+                    { col1: "#07", col2: "Intralogistics Conveyor Line", col3: "Conveyor, pallet and internal transport solutions for factories." },
+                    { col1: "#08", col2: "Mixing and Material Processing Line", col3: "Mixing and processing of materials for food, chemical and cosmetic industries." },
+                    { col1: "#09", col2: "Electronics Assembly Line", col3: "Assembly of PCB, modules and electronic components." },
+                    { col1: "#10", col2: "Industrial Packaging Production Line", col3: "Cutting, printing, laminating and finishing of industrial packaging." },
+                    { col1: "#11", col2: "Metal Processing Line", col3: "Stamping, bending, laser cutting and metal surface treatment." },
+                    { col1: "#12", col2: "Automated Plastic Molding Line", col3: "Injection molding, part extraction and automated inspection." },
+                    { col1: "#13", col2: "Rubber Processing Line", col3: "Shaping, curing and inspection of technical rubber components." },
+                    { col1: "#14", col2: "Food Packaging Line", col3: "Filling, sorting and packaging under food safety standards." },
+                    { col1: "#15", col2: "GMP Pharmaceutical Line", col3: "Filling, capping and packaging under GMP compliance." },
+                    { col1: "#16", col2: "Furniture Production Line", col3: "Cutting, bonding and forming foam, PU, wood and leather." },
+                    { col1: "#17", col2: "Medical Device Assembly Line", col3: "Precision assembly of medical device components." },
+                    { col1: "#18", col2: "Agro-Processing Line", col3: "Sorting, cleaning and packaging of agricultural products." },
+                    { col1: "#19", col2: "High-Speed Sorting Line", col3: "High-speed sorting using cameras and sensors." },
+                    { col1: "#20", col2: "Flexible Production Line", col3: "Flexible line for multiple product types and rapid changeover." },
+                    { col1: "#21", col2: "Custom Production Lines", col3: "Design and development of production lines based on specific requirements." }
+                ],
+                    headers: ["#", "Line Type", "Application Focus"]
+                }
+            ]
+        };
+
+        var processData = {
+            title: "Process For Custom Machinery & Production Line Automation",
+            viewAllLink: "link/to/all/solutions",
+            items: [
+                {
+                    id: "industrial",
+                    title: "Step 1: Survey",
+                    contentTitle: "Requirement Collection and Factory Assessment",
+                    description: "After receiving the customer’s request, Matsuya R&D Vietnam clarifies the production objectives, required capacity, and technical standards to be achieved. Our engineering team conducts direct discussions to understand the current workflow and identify areas that need improvement.</br>We then schedule an on-site assessment at the factory or production facility to evaluate each process, related equipment, and operating conditions. The results of this assessment provide a critical foundation for defining the optimization scope and developing an automation solution tailored to each business.",
+                    imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/industrial",
+                    active: true
+                },
+                {
+                    id: "highreg",
+                    title: "Step 2: Solution Study",
+                    contentTitle: "Developing Ideas and Proposing Solutions",
+                    description: "Based on the assessment results, our R&D team analyzes operational data and the project’s technical requirements to develop an appropriate solution idea.</br>We evaluate mechanical configurations, control methods, and automation technologies to determine the optimal setup for the customer’s production objectives.</br>From this analysis, we propose a technical solution that includes a preliminary layout, selected technologies, and the implementation scope. Customers are provided with an overall conceptual model to clearly understand how the machine, production line, and integrated technologies will operate before moving into the detailed design stage.",
+                    imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/highreg",
+                    active: false
+                },
+                {
+                    id: "bridge",
+                    title: "Step 3: Design",
+                    contentTitle: "Technical Design and 3D Drafting",
+                    description: "The engineering team at Matsuya R&D Vietnam develops detailed technical designs based on the approved solution. We create 3D models, mechanical drawings, and electrical control schematics to ensure the automated machines and production lines meet all operational and safety requirements.</br>We define key parameters, select components, and plan system integration such as PLC, sensors, robots, or QR Code tracking. The completed design provides a clear visualization for customers and serves as the foundation for the manufacturing phase.",
+                 imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/bridge",
+                    active: false
+                },
+                {
+                    id: "oilgas",
+                    title: "Step 4: Manufacturing",
+                    contentTitle: "Machining, Assembly, and Module Completion",
+                    description: "After the design is approved, we begin machining mechanical components, main parts, and jigs or fixtures according to the technical drawings. All components are manufactured with high precision to ensure stability and durability during operation.</br>Our engineering team then assembles mechanical modules, electrical modules, and the required jigs or fixtures to form the machine or individual sections of the production line. Each module is independently tested to ensure stability before moving on to the programming and system integration stage.",
+                   imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/oilgas",
+                    active: false
+                },
+                {
+                    id: "mech",
+                    title: "Step 5: Programming",
+                    contentTitle: "Automation Control Programming and System Integration",
+                    description: "At this stage, the R&D team programs the control system for the machines and production lines based on the completed technical design. All operating functions are developed according to the required process sequence and the technical specifications of each project.</br>We also integrate automation components such as PLC, HMI, sensors, robots, vision cameras, IoT devices, and QR Code tracking systems to ensure that the entire machine or production line operates cohesively. All control functions undergo initial verification before moving on to the testing phase.",
+                 imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/mech",
+                    active: false
+                },
+                {
+                    id: "auto",
+                    title: "Step 6: Test Run",
+                    contentTitle: "Inspection, Trial Operation and System Adjustment",
+                    description: "At this stage, we verify the functionality of each module and the entire system to ensure that the machine or production line operates according to the design. Technical parameters are recorded and evaluated to identify any inaccuracies or areas requiring optimization.</br>We perform test runs under various conditions and fine-tune the control parameters to achieve the stability, speed, and accuracy required by the customer’s production needs. Once the system meets all operational standards, the machine or production line proceeds to the handover and on-site installation phase.",
+                   imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/auto",
+                    active: false
+                },
+                 {
+                    id: "installation",
+                    title: "Step 7: Installation",
+                    contentTitle: "On-Site Installation and Operational Handover",
+                    description: "At this stage, we transport and install the machine or production line at the customer’s factory according to the approved technical standards and layout. Our engineering team performs electrical, control, and sensor connections, recalibrates reference points, and synchronizes signals with the factory’s existing systems.</br>After installation is completed, we carry out on-site commissioning, evaluate the system’s actual operating performance, and optimize key parameters to meet the required production output. Once the machine or production line reaches stable operation, we proceed with handover and provide operation training for the customer’s team.",
+                   imageUrl: "../img/Hình Vuông.jpg",
+                    features: [],
+                    readMoreLink: "link/to/auto",
+                    active: false
+                }
+            ]
+        };
+
+        const techSolutionsData = [
+            {
+                icon: "fas fa-car",
+                title: "Integrated R&D and OEM",
+                text: "We integrate R&D with OEM operations to create a unique advantage. Our solutions are always developed and optimized based on real production data.",
+                backgroundImage: "../img/Factory Scale & Workforce_Matsuya R&D Việt Nam - hình vuông 2.jpg"
+            },
+            {
+                icon: "fas fa-briefcase-medical",
+                title: "Decades of Experience",
+                text: "With a long history in machine manufacturing and automation, we have built a solid foundation of experience and earned the trust of many businesses.",
+                backgroundImage: "../img/Factory Scale & Workforce_Matsuya R&D Việt Nam - hình vuông 2.jpg"
+            },
+            {
+                icon: "fas fa-industry",
+                title: "Advanced Technologies",
+                text: "We apply advanced technologies such as AI, IoT, sensors, robots, and vision systems to develop modern and more efficient automation solutions.",
+                backgroundImage: "../img/Factory Scale & Workforce_Matsuya R&D Việt Nam - hình vuông 2.jpg"
+            },
+            {
+                icon: "fas fa-plane",
+                title: "35% Global Output",
+                text: "Our production lines contribute over 35% of global blood pressure cuff output, demonstrating our international-scale production line R&D capability.",
+                backgroundImage: "../img/Factory Scale & Workforce_Matsuya R&D Việt Nam - hình vuông 2.jpg"
+            }
+        ];
+
+        var list_caseStudies = [
+            {
+                image: "/img/Blood Pressure Cuff Manufacturing.jpg",
+                title: "Blood Pressure Cuff Manufacturing",
+                desc: "Optimizing blood pressure cuff manufacturing with strict inspection processes to ensure durability and accuracy."
+            },
+            {
+                image: "/img/Airbag Cushion Manufacturing.jpg",
+                title: "Airbag Cushion Manufacturing",
+                desc: "Integrating traceability and step-by-step control in airbag production to ensure consistency and automotive safety standards."
+            },
+            {
+                image: "/img/Car Seat Cover Manufacturing.jpg",
+                title: "Car Seat Cover Manufacturing",
+                desc: "Applying automation and multi-stage inspection to increase speed and precision in car seat cover manufacturing."
+            },
+            {
+                image: "/img/Blood Pressure Cuff Manufacturing.jpg",
+                title: "Blood Pressure Cuff Manufacturing",
+                desc: "Optimizing blood pressure cuff manufacturing with strict inspection processes to ensure durability and accuracy."
+            },
+            {
+                image: "/img/Airbag Cushion Manufacturing.jpg",
+                title: "Airbag Cushion Manufacturing",
+                desc: "Integrating traceability and step-by-step control in airbag production to ensure consistency and automotive safety standards."
+            },
+
+        ];
+
+        var list_gallery = [
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (1).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (2).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (3).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (4).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (5).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (6).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (7).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (8).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (9).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (10).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (11).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (12).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (13).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (14).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (15).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (16).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (17).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (18).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (19).jpg",
+            },
+            {
+                image: "/img/Matsuya R&D Việt Nam - gallery (20).jpg",
+            },
+        ];
+
+
+          var list_order = [
+            {
+                image: "/img/OEM Textile Manufacturing.jpg",
+                title: "OEM Textile Manufacturing",
+                sub_title: "We manufacture OEM technical textile products, from fabric components to specialized apparel, integrating automation and smart technologies to enhance overall performance.",
+                icon: "fas fa-industry"
+            },
+            {
+                image: "/img/Automated Machinery Engineering.jpg",
+                title: "Automated Machinery Engineering",
+                sub_title: "We design and build automated machines and production lines integrating machine vision, smart robotics, IoT & AI solutions to create a unified and efficient production system.",
+                icon: "fas fa-robot"
+            },
+            {
+                image: "/img/Smart Factory & Management Software.png",
+                title: "Smart Factory & Management Software",
+                sub_title: "We provide software solutions for enterprises and production systems, using IoT, AI, and data traceability to connect, monitor in real time, and optimize operations.",
+                icon: "fas fa-chart-line"
+            },
+            {
+                image: "/img/OEM Car Seat Cover Manufacturing.jpg",
+                title: "OEM Car Seat Cover Manufacturing",
+                sub_title: "We provide OEM car seat cover manufacturing using technical textiles and modern automation, meeting global standards for precision, durability, and consistent quality.",
+                icon: "fas fa-industry"
+            },
+            {
+                image: "/img/OEM Airbag Cushion Manufacturing.jpg",
+                title: "OEM Airbag Cushion Manufacturing",
+                sub_title: "OEM airbag cushions manufactured on multi-layer quality control lines, ensuring safety, stability, and reliable finishing that comply with international safety standards.",
+                icon: "fas fa-robot"
+            },
+            {
+                image: "/img/OEM Blood Pressure Cuff Manufacturing.jpg",
+                title: "OEM Blood Pressure Cuff Manufacturing",
+                sub_title: "OEM blood pressure cuffs manufactured through strict inspection processes, ensuring reliability, durability, and accurate measurements that meet global medical quality standards.",
+                icon: "fas fa-chart-line"
+            },
+            {
+                image: "/img/Comprehensive OEM Manufacturing Services.jpg",
+                title: "Comprehensive OEM Manufacturing Services",
+                sub_title: "We provide comprehensive multi-industry OEM manufacturing, from components to finished products, supporting business needs in processing, assembly, and packaging.",
+                icon: "fas fa-chart-line"
+            },
+        ];
+        _heroData = heroData;
+        fnUpdateHero();
+        fnSetupHeroEditModal();
+
+
+        _list_faq = list_faq;
+        fnUpdateFaq();
+        fnSetupFaqEditModal();
+
+        _list_why_choose = list_why_choose;
+        fnUpdateWhyChoose();
+
+        _processData = processData;
+        fnUpdateProcess();
+
+        _techSolutionsData = techSolutionsData;
+
+
+        _list_caseStudies = list_caseStudies;
+        fnUpdateCaseStudies();
+
+
+        _list_gallery = list_gallery;
+        fnUpdateGallery();
+        updateGalleryCarousel();
+        initGalleryCarousel();
+
+          _list_order = list_order;
+        fnUpdateOrderProduct();
+
+    }
+    // hero-section
+    function fnUpdateHero() {
+        const heroData = _heroData.hero;
+        if (!heroData) {
+            return;
+        }
+
+        let imagePath = heroData.image || '';
+
+        if (imagePath && !imagePath.startsWith('blob:')) {
+            imagePath = imagePath.split('?')[0];
+            imagePath += '?v=' + new Date().getTime();
+        }
+
+        $('#serviceHeroImage').attr('src', imagePath);
+        $('#serviceHeroTitle').text(heroData.title);
+        $('#serviceHeroDescription').text(heroData.description);
+
+        const breadcrumbContainer = $('#serviceHeroBreadcrumb');
+        breadcrumbContainer.empty();
+
+        const homeLink = `<a href="${heroData.breadcrumb.home.url}">${heroData.breadcrumb.home.text}</a>`;
+        const separator = '<i class="fas fa-long-arrow-alt-right" style="color:white"></i>';
+        const currentPage = heroData.breadcrumb.current || '';
+
+        breadcrumbContainer.append(homeLink);
+        breadcrumbContainer.append(separator);
+        breadcrumbContainer.append(currentPage);
+    }
+    function fnSetupHeroEditModal() {
+
+        $('#heroImageFileInput').on('change', function () {
+            const fileInput = this;
+            var fileName = $(this).val().split('\\').pop();
+            $(this).next('.custom-file-label').html(fileName || 'Chọn ảnh nền mới');
+
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#heroImagePreview').attr('src', e.target.result);
+
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        $('#heroSectionEditModal').on('hidden.bs.modal', function () {
+            $('.modal-backdrop').remove();
+            $('body').removeClass('modal-open');
+        });
+
+        $('#heroSectionEditModal').on('show.bs.modal', function () {
+
+            if (typeof _heroData === 'undefined' || !_heroData || !_heroData.hero) {
+                return;
+            }
+
+            const data = _heroData.hero;
+
+            $('#collapseHeroContent').collapse('show');
+            $('#collapseHeroImage, #collapseHeroBreadcrumb').collapse('hide');
+
+            $('#heroTitleInput').val(data.title || '');
+            $('#heroDescriptionInput').val(data.description || '');
+
+            $('#heroImagePreview').attr('src', data.image || '');
+            $('#currentHeroImagePath').text(data.image || 'Chưa có ảnh nền');
+            $('#heroImageFileInput').val('');
+            $('#heroImageFileInput').next('.custom-file-label').html('Chọn ảnh nền mới');
+
+            if (!data.breadcrumb || !data.breadcrumb.home) {
+                data.breadcrumb = { home: { text: 'HOME', url: '#' }, current: '' };
+            }
+            $('#breadcrumbHomeText').val(data.breadcrumb.home.text || 'HOME');
+            $('#breadcrumbHomeUrl').val(data.breadcrumb.home.url || '#');
+
+        });
+
+        $('#btnSaveHeroSection').on('click', function () {
+
+            if (typeof _heroData === 'undefined' || !_heroData || !_heroData.hero) {
+                console.error("[LỖI] Không thể lưu vì biến _heroData.hero chưa được định nghĩa.");
+                return;
+            }
+
+            _heroData.hero.title = $('#heroTitleInput').val();
+            _heroData.hero.description = $('#heroDescriptionInput').val();
+
+            const fileInput = $('#heroImageFileInput')[0];
+            const uploadedFile = $(fileInput).data('file-to-upload');
+
+            if (uploadedFile) {
+                if (_heroData.hero.image && _heroData.hero.image.startsWith('blob:')) {
+                    URL.revokeObjectURL(_heroData.hero.image);
+                }
+
+                _heroData.hero.image = URL.createObjectURL(uploadedFile);
+
+                $(fileInput).removeData('file-to-upload');
+            }
+
+            if (!_heroData.hero.breadcrumb) {
+                _heroData.hero.breadcrumb = { home: { text: '', url: '' }, current: '' };
+            }
+            if (!_heroData.hero.breadcrumb.home) {
+                _heroData.hero.breadcrumb.home = {};
+            }
+
+            _heroData.hero.breadcrumb.home.text = $('#breadcrumbHomeText').val();
+            _heroData.hero.breadcrumb.home.url = $('#breadcrumbHomeUrl').val();
+
+            if (typeof fnUpdateHero === 'function') {
+                fnUpdateHero();
+            }
+
+            $('#heroSectionEditModal').modal('hide');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Hero Section đã được cập nhật.',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+
+        $('#heroSectionAccordion').on('click', '.card-body', function (e) {
+            e.stopPropagation();
+        });
+    }
+
+    // faq-section
+  function fnUpdateFaq() {
+    if ($.isEmptyObject(_list_faq) || !(_list_faq.steps && _list_faq.header)) return;
+
+    const headerContainer = $('.custom-faq-header-content');
+    const titleElement = headerContainer.find('.custom-faq-title');
+    const subtitleElement = headerContainer.find('.custom-faq-subtitle');
+    const imageElement = $('#faqMainImage');
+    const accordionContainer = document.getElementById('customFaqAccordion');
+
+    if (!accordionContainer || !titleElement.length) return;
+
+    titleElement.text(_list_faq.header.title || '');
+    subtitleElement.text(_list_faq.header.subtitle || '');
+
+    if (_list_faq.mainImage && imageElement.length) {
+        imageElement.attr('src', _list_faq.mainImage.url || '');
+        imageElement.attr('alt', _list_faq.mainImage.alt || 'Process Image');
+    }
+
+
+    const stepsData = _list_faq.steps || [];
+    accordionContainer.innerHTML = '';
+
+    stepsData.forEach(faq => {
+        const activeClass = faq.active ? ' active' : '';
+        const showClass = faq.active ? ' show' : '';
+        const iconClass = faq.active ? 'fa-chevron-down' : 'fa-chevron-up';
+        const expandedAttr = faq.active ? 'true' : 'false';
+
+        const summaryTitle = faq.summary_title || "Process Summary:";
+        const checksTitle = faq.checks_title || "Process Checkpoints:";
+
+        let checklistHTML = '';
+        if (faq.required_checks && faq.required_checks.length > 0) {
+
+            const totalItems = faq.required_checks.length;
+            const splitPoint = Math.ceil(totalItems / 2);
+
+            const col1 = faq.required_checks.slice(0, splitPoint);
+            const col2 = faq.required_checks.slice(splitPoint);
+
+            const createListItems = (items) => {
+                return items.map(item => `
+                <div class="col-6 fat">
+                    <i class="fas fa-check-circle check-primary mr-2"></i> ${item}
+                </div>
+                `).join('');
+            };
+
+            checklistHTML = `
+            <h5 class="mt-4 text-dark">${checksTitle}</h5>
+            <div class="row custom-checklist-row">
+                ${createListItems(col1)}
+                ${createListItems(col2)}
+            </div>
+            `;
+        }
+
+        const bodyContentHTML = `
+        <div class="process-summary-section">
+            <h5 class="text-dark">${summaryTitle}</h5>
+            <p>${faq.process_summary}</p>
+        </div>
+
+        ${checklistHTML}
+
+        <a href="${faq.contact_link || '#contact'}" class=" contact-btn mt-4 contact-us-btn">
+            GET INQUIRY <i class="fas fa-arrow-right"></i>
+        </a>
+        `;
+
+        const itemHtml = `
+        <div class="custom-faq-item${activeClass} mb-3">
+            <button class="custom-faq-toggle" data-target="#${faq.id}" aria-expanded="${expandedAttr}"
+                aria-controls="${faq.id}">
+                <span class="custom-faq-icon-box"><i class="fas ${iconClass}"></i></span>
+                <span class="custom-faq-link">${faq.title}</span>
+            </button>
+
+            <div id="${faq.id}" class="collapse-content${showClass}" style="display: ${faq.active ? 'block' : 'none'};">
+                <div class="custom-faq-body ">
+                    ${bodyContentHTML}
+                </div>
+            </div>
+        </div>
+        `;
+        accordionContainer.innerHTML += itemHtml;
+    });
+
+    attachCustomFaqEvents();
+}
+    function attachCustomFaqEvents() {
+        $('.custom-faq-item .custom-faq-toggle').off('click').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $this = $(this);
+            const $item = $this.closest('.custom-faq-item');
+            const $content = $item.find('.collapse-content');
+            const $icon = $item.find('.custom-faq-icon-box i');
+
+            if ($item.hasClass('active')) {
+                $content.slideUp(300, function () {
+                    $item.removeClass('active');
+                    $content.removeClass('show');
+                    $icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                });
+            } else {
+                const $activeItem = $('.custom-faq-item.active');
+                if ($activeItem.length) {
+                    $activeItem.find('.collapse-content').slideUp(300, function () {
+                        $activeItem.removeClass('active');
+                        $activeItem.find('.collapse-content').removeClass('show');
+                        $activeItem.find('.custom-faq-icon-box i').removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                    });
+                }
+
+                $item.addClass('active');
+                $content.slideDown(300, function () {
+                    $content.addClass('show');
+                    $icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+                });
+            }
+        });
+    }
+
+    function fnSetupFaqEditModal() {
+
+        const MODAL_ID = '#faqSectionEditModal';
+        const CAROUSEL_CONTAINER = '#faqCarouselContainer';
+        const STEPS_CONTAINER = '#faqStepsAccordion';
+        let _temp_faq_data = null;
+        const renderFaqCarouselCards = () => {
+            const $container = $(CAROUSEL_CONTAINER);
+            $container.empty();
+            const carouselData = _temp_faq_data.carousel || [];
+
+            if (carouselData.length === 0) {
+                $container.html('<p class="alert alert-info">Hiện tại không có ảnh Carousel nào để chỉnh sửa.</p>');
+                attachFaqCarouselEvents();
+                return;
+            }
+
+            let html = '';
+            carouselData.forEach((item, index) => {
+                const previewId = `faqImgPreview-${index}`;
+                const fileInputId = `faqFileInput-${index}`;
+
+                html += `
+                <div class="card faq-carousel-item mb-2" data-index="${index}">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center" id="carouselHeading${index}">
+                        <h5 class="mb-0 w-100">
+                            <button class="btn btn-link btn-block text-left collapsed text-dark p-0" data-toggle="collapse" data-target="#carouselCollapse${index}" aria-expanded="false" aria-controls="carouselCollapse${index}">
+                                Ảnh Carousel #${index + 1}
+                            </button>
+                        </h5>
+                        </div>
+
+                    <div id="carouselCollapse${index}" class="collapse" aria-labelledby="carouselHeading${index}" data-parent="${CAROUSEL_CONTAINER}">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Đường dẫn ảnh (Path)</label>
+                                <input type="text" class="form-control faq-image-path" value="${item.image || ''}">
+                            </div>
+                            <div class="form-group">
+                                <label>Mô tả Alt Text</label>
+                                <input type="text" class="form-control faq-image-alt" value="${item.alt || ''}">
+                            </div>
+                            <div class="form-group">
+                                <div class="mt-2 text-center mb-2">
+                                    <img id="${previewId}" src="${item.image || ''}" class="img-thumbnail" style="max-width: 200px; max-height: 150px; display: ${item.image ? 'block' : 'none'}; margin: 0 auto;">
+                                </div>
+                                <label for="${fileInputId}" class="d-block">Tải ảnh lên</label>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input faq-image-file" id="${fileInputId}" accept="image/*" data-index="${index}">
+                                        <label class="custom-file-label" for="${fileInputId}">${item.image.split('/').pop() || 'Chọn file'}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+
+            $container.html(html);
+            attachFaqCarouselEvents();
+        };
+
+        const renderFaqStepsCards = () => {
+            const $container = $(STEPS_CONTAINER);
+            $container.empty();
+            const stepsData = _temp_faq_data.steps || [];
+
+            if (stepsData.length === 0) {
+                $container.html('<p class="alert alert-info">Hiện tại không có câu hỏi FAQ nào để chỉnh sửa.</p>');
+                attachFaqStepsEvents();
+                return;
+            }
+
+            let html = '';
+            stepsData.forEach((item, index) => {
+                const isActive = item.active;
+
+                html += `
+                <div class="card faq-step-item mb-2" data-index="${index}">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center" id="stepHeading${index}">
+                        <h5 class="mb-0 w-100">
+                            <button class="btn btn-link btn-block text-left collapsed p-0" data-toggle="collapse" data-target="#stepCollapse${index}" aria-expanded="false" aria-controls="stepCollapse${index}">
+                                Bước/Hỏi #${index + 1}: <span class="step-title-display font-weight-bold">${item.title || 'Bước mới'}</span>
+                            </button>
+                        </h5>
+                        <div class="d-flex align-items-center">
+                            <div class="custom-control custom-checkbox mr-2">
+                                <input type="checkbox" class="custom-control-input faq-step-active" id="stepActiveCheck${index}" ${isActive ? 'checked' : ''}>
+                                <label class="custom-control-label small" for="stepActiveCheck${index}">Active</label>
+                            </div>
+                            </div>
+                    </div>
+
+                    <div id="stepCollapse${index}" class="collapse" aria-labelledby="stepHeading${index}" data-parent="${STEPS_CONTAINER}">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Tiêu đề</label>
+                                <input type="text" class="form-control faq-step-title" value="${item.title || ''}" data-index="${index}">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label>Nội dung</label>
+                                <textarea class="form-control faq-step-body" rows="3">${item.body || ''}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+
+            $container.html(html);
+            attachFaqStepsEvents();
+        };
+
+
+        const attachFaqCarouselEvents = () => {
+            $(CAROUSEL_CONTAINER).off('keyup', '.faq-image-path').on('keyup', '.faq-image-path', function () {
+                const index = $(this).closest('.faq-carousel-item').data('index');
+                _temp_faq_data.carousel[index].image = $(this).val();
+                $(`#faqImgPreview-${index}`).attr('src', $(this).val());
+            });
+            $(CAROUSEL_CONTAINER).off('keyup', '.faq-image-alt').on('keyup', '.faq-image-alt', function () {
+                const index = $(this).closest('.faq-carousel-item').data('index');
+                _temp_faq_data.carousel[index].alt = $(this).val();
+            });
+            $(CAROUSEL_CONTAINER).off('change', '.faq-image-file').on('change', '.faq-image-file', function () {
+                const file = this.files[0];
+                const $label = $(this).next('.custom-file-label');
+                const index = $(this).data('index');
+                const $preview = $(`#faqImgPreview-${index}`);
+                const $pathInput = $(this).closest('.card-body').find('.faq-image-path');
+
+                if (file) {
+                    $label.text(file.name);
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        $preview.attr('src', e.target.result).show();
+                        $pathInput.val(e.target.result).trigger('keyup');
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    $label.text('Chọn file');
+                }
+            });
+        };
+
+        const attachFaqStepsEvents = () => {
+            $(STEPS_CONTAINER).off('keyup', '.faq-step-title').on('keyup', '.faq-step-title', function () {
+                const index = $(this).closest('.faq-step-item').data('index');
+                const newTitle = $(this).val();
+                _temp_faq_data.steps[index].title = newTitle;
+                $(this).closest('.faq-step-item').find('.step-title-display').text(newTitle || 'Bước mới');
+            });
+
+            $(STEPS_CONTAINER).off('keyup', '.faq-step-body').on('keyup', '.faq-step-body', function () {
+                const index = $(this).closest('.faq-step-item').data('index');
+                _temp_faq_data.steps[index].body = $(this).val();
+            });
+
+            $(STEPS_CONTAINER).off('change', '.faq-step-active').on('change', '.faq-step-active', function () {
+                const index = $(this).closest('.faq-step-item').data('index');
+                _temp_faq_data.steps[index].active = $(this).is(':checked');
+
+                if ($(this).is(':checked')) {
+                    _temp_faq_data.steps.forEach((step, i) => {
+                        if (i !== index) {
+                            step.active = false;
+                            $(`#stepActiveCheck${i}`).prop('checked', false);
+                        }
+                    });
+                }
+            });
+        };
+
+
+
+
+        $(MODAL_ID).off('show.bs.modal').on('show.bs.modal', function () {
+
+            _temp_faq_data = {};
+
+            if (_list_faq.header) {
+                _temp_faq_data.header = { ..._list_faq.header };
+            } else {
+                _temp_faq_data.header = {};
+            }
+
+            if (_list_faq.carousel) {
+                _temp_faq_data.carousel = _list_faq.carousel.map(item => ({ ...item }));
+            } else {
+                _temp_faq_data.carousel = [];
+            }
+
+            if (_list_faq.steps) {
+                _temp_faq_data.steps = _list_faq.steps.map(item => ({ ...item }));
+            } else {
+                _temp_faq_data.steps = [];
+            }
+
+            $('#faq-header-title').val(_temp_faq_data.header.title || '');
+            $('#faq-header-subtitle').val(_temp_faq_data.header.subtitle || '');
+
+            renderFaqCarouselCards();
+            renderFaqStepsCards();
+        });
+
+        $(MODAL_ID).off('hidden.bs.modal').on('hidden.bs.modal', function () {
+            _temp_faq_data = null;
+        });
+
+
+        $('#btnSaveFaqSection').off('click').on('click', function () {
+            if (!(_temp_faq_data && _temp_faq_data.header)) return;
+
+            _temp_faq_data.header.title = $('#faq-header-title').val();
+            _temp_faq_data.header.subtitle = $('#faq-header-subtitle').val();
+
+            Object.assign(_list_faq, _temp_faq_data);
+
+            fnUpdateFaq();
+
+            $(MODAL_ID).modal('hide');
+
+            _temp_faq_data = null;
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Hoàn tất!',
+                text: 'Đã lưu FAQ Section.',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+    }
+
+
+
+    //why-choose
+    function fnUpdateWhyChoose() {
+
+    if (typeof _list_why_choose === 'undefined' || $.isEmptyObject(_list_why_choose) || !(_list_why_choose.tabs && _list_why_choose.header)) return;
+
+    const titleElement = $('.why-section-title');
+    const subtitleElement = $('.why-section-title').next('p');
+
+    const tabsData = _list_why_choose.tabs || [];
+    const desktopTabsContainer = $('#whyChooseTabs');
+    const desktopContentContainer = $('#whyChooseTabsContent');
+    const mobileDropdownContainer = $('.mobile-dropdown');
+
+    titleElement.text(_list_why_choose.header.title || '');
+    subtitleElement.text(_list_why_choose.header.subtitle || '');
+
+    desktopTabsContainer.empty();
+    desktopContentContainer.empty();
+    mobileDropdownContainer.empty();
+
+
+    tabsData.forEach(tab => {
+        const activeClass = tab.active ? ' active' : '';
+        const showClass = tab.active ? ' show' : '';
+        const expandedAttr = tab.active ? 'true' : 'false';
+
+
+        const tableHeaderHTML = `
+            <thead>
+                <tr>
+                    <th>${tab.headers[0]}</th>
+                    <th>${tab.headers[1]}</th>
+                    <th>${tab.headers[2]}</th>
+                </tr>
+            </thead>
+        `;
+
+        const tableBodyHTML = tab.data.map(row => `
+            <tr>
+                <td>${row.col1}</td>
+                <td>${row.col2}</td>
+                <td>${row.col3}</td>
+            </tr>
+        `).join('');
+
+        const tableHTML = `
+            <div class="table-responsive why-table-wrapper">
+                <table class="table why-tab-table">
+                    ${tableHeaderHTML}
+                    <tbody>
+                        ${tableBodyHTML}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+
+        const tabButtonHTML = `
+            <li class="nav-item${activeClass}" role="presentation">
+                <button class="nav-link${activeClass} why-nav-link" id="why-${tab.id}-tab" data-toggle="tab"
+                    data-target="#why-${tab.id}-content" type="button" role="tab" aria-controls="why-${tab.id}-content"
+                    aria-selected="${expandedAttr}">${tab.title}</button>
+            </li>
+        `;
+        desktopTabsContainer.append(tabButtonHTML);
+
+
+        const tabContentHTML = `
+            <div class="tab-pane fade${showClass}${activeClass}" id="why-${tab.id}-content" role="tabpanel"
+                aria-labelledby="why-${tab.id}-tab">
+                ${tableHTML}
+            </div>
+        `;
+        desktopContentContainer.append(tabContentHTML);
+        const mobileDropdownHTML = `
+            <div class="dropdown-item">
+                <button class="dropdown-toggle-btn">${tab.title}</button>
+                <div class="dropdown-content" id="mobile-${tab.id}">
+                    ${tableHTML}
+                </div>
+            </div>
+        `;
+        mobileDropdownContainer.append(mobileDropdownHTML);
+    });
+
+    attachWhySectionEvents();
+}
+
+function attachWhySectionEvents() {
+    $('.mobile-dropdown .dropdown-toggle-btn').off('click').on('click', function() {
+        const content = $(this).next('.dropdown-content');
+        $('.mobile-dropdown .dropdown-content').not(content).slideUp(300);
+
+        content.slideToggle(300);
+    });
+    $('#whyChooseTabs .why-nav-link').off('click').on('click', function() {
+        $('#whyChooseTabs .nav-item').removeClass('active');
+        $(this).closest('.nav-item').addClass('active');
+    });
+
+
+}
+
+
+    function fnUpdateProcess() {
+        const data = _processData;
+        if (!data || !data.items) return;
+
+        $('#creativeFeaturesTitle').text(data.title);
+        $('#viewAllSolutionsLink').attr('href', data.viewAllLink);
+
+        const navContainer = $('#v-pills-tab-desktop');
+        const tabContentContainer = $('#v-pills-tabContent');
+        const mobileAccordionContainer = $('#mobileCreativeAccordion');
+
+        navContainer.empty();
+        tabContentContainer.empty();
+        mobileAccordionContainer.empty();
+
+        data.items.forEach(function (item) {
+            const isActive = item.active ? 'active' : '';
+            const isShow = item.active ? 'show active' : '';
+            const ariaSelected = item.active ? 'true' : 'false';
+            const accordionContentDisplay = item.active ? 'style="display: block;"' : '';
+
+            const navItem = `
+                <button class="process-nav-item ${isActive}" id="v-pills-${item.id}-tab" data-toggle="pill"
+                    data-target="#v-pills-${item.id}" type="button" role="tab"
+                    aria-controls="v-pills-${item.id}" aria-selected="${ariaSelected}">${item.title}</button>
+            `;
+            navContainer.append(navItem);
+
+            let featuresList = item.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('');
+            featuresList = featuresList ? `<ul class="checkmark-list-right">${featuresList}</ul>` : '';
+
+            const tabContent = `
+                <div class="tab-pane fade ${isShow}" id="v-pills-${item.id}" role="tabpanel"
+                    aria-labelledby="v-pills-${item.id}-tab">
+                    <div class="process-content-wrapper">
+                        ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title} Image" class="process-image img-fluid mb-4">` : ''}
+                        <div class="process-text-block">
+                            <h3 class="process-content-title">${item.contentTitle}</h3>
+                            <p class="process-description">${item.description}</p>
+                            ${featuresList}
+                            <a href="${item.readMoreLink}" class="read-more-process-link">Contact →</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            tabContentContainer.append(tabContent);
+
+            const mobileAccordionItem = `
+                <div class="process-accordion-item ${isActive}">
+                    <button class="process-accordion-toggle">${item.title} <i class="fas fa-chevron-down"></i></button>
+                    <div class="process-accordion-content ${isActive}" ${accordionContentDisplay}>
+                        <div class="process-content-wrapper">
+                            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title} Image" class="process-image img-fluid mb-4">` : ''}
+                            <div class="process-text-block">
+                                <h3 class="process-content-title">${item.contentTitle}</h3>
+                                <p class="process-description">${item.description}</p>
+                                ${featuresList}
+                                <a href="${item.readMoreLink}" class="read-more-process-link">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            mobileAccordionContainer.append(mobileAccordionItem);
+        });
+    }
+
+    // tech-section
+    function initTechSolutionsCarousel() {
+        const data = _techSolutionsData;
+        const $carouselContainer = $('#techCarousel');
+
+        if ($carouselContainer.hasClass('owl-loaded')) {
+            $carouselContainer.owlCarousel('destroy');
+        }
+
+        $carouselContainer.empty();
+
+        let slidesHTML = '';
+
+        data.forEach(slide => {
+            const inlineStyle = `background-image: url('${slide.backgroundImage}');`;
+            const itemHTML = `
+            <div class="item tech-slide-item" style="${inlineStyle}">
+                <div class="tech-slide-overlay">
+                    <div class="tech-slide-icon">
+                        <i class="${slide.icon}"></i>
+                    </div>
+                    <h4 class="tech-slide-title">${slide.title}</h4>
+                    <p class="tech-slide-text">
+                        ${slide.text}
+                    </p>
+                </div>
+            </div>
+        `;
+            slidesHTML += itemHTML;
+        });
+
+        $carouselContainer.html(slidesHTML);
+
+
+        $carouselContainer.owlCarousel({
+            loop: true,
+            margin: 0,
+            nav: true,
+            dots: false,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            responsive: {
+                0: {
+                    items: 1,
+                },
+                768: {
+                    items: 1,
+                },
+                992: {
+                    items: 1,
+                }
+            },
+            onInitialized: function (event) {
+                setupTechCarouselCustomNav(this);
+            }
+        });
+    }
+
+
+    function setupTechCarouselCustomNav(owl) {
+        const $owlElement = $(owl.element);
+
+        const $prevBtn = $owlElement.closest('.tech-right-slider').find('.owl-prev');
+        const $nextBtn = $owlElement.closest('.tech-right-slider').find('.owl-next');
+
+        $prevBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            owl.prev();
+        });
+
+        $nextBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            owl.next();
+        });
+    }
+
+    //certi-section
+    function initCertificateOwl() {
+        const $owl = $("#certificateOwl");
+
+        $owl.owlCarousel({
+            items: 5,
+            loop: true,
+            center: true,
+            autoplay: true,
+            autoplayTimeout: 10000,
+            smartSpeed: 800,
+            nav: false,
+            dots: false,
+            margin: 20,
+            responsive: {
+                0: {
+                    items: 2,
+                    center: false,
+                    stagePadding: 0,
+                    dots: true,
+                    margin: 10
+                },
+                768: {
+                    items: 5,
+                    center: true,
+                    stagePadding: 0,
+                    dots: false
+                }
+            }
+        });
+
+
+        function updateScaleClasses() {
+            if ($owl.data('owl.carousel').options.center) {
+                $(".certificate-item").removeClass("active-slide level-1 level-2");
+
+                const $center = $(".owl-item.center .certificate-item");
+                $center.addClass("active-slide");
+
+                const $prev = $(".owl-item.center").prev().find(".certificate-item");
+                const $next = $(".owl-item.center").next().find(".certificate-item");
+
+                $prev.addClass("level-1");
+                $next.addClass("level-1");
+
+                $prev.prev().find(".certificate-item").addClass("level-2");
+                $next.next().find(".certificate-item").addClass("level-2");
+            } else {
+                $(".certificate-item").removeClass("active-slide level-1 level-2");
+            }
+        }
+
+        $owl.on("changed.owl.carousel", function () {
+            setTimeout(updateScaleClasses, 50);
+        });
+
+        setTimeout(updateScaleClasses, 100);
+
+        $(".next-btn").click(() => $owl.trigger("next.owl.carousel"));
+        $(".prev-btn").click(() => $owl.trigger("prev.owl.carousel"));
+    }
+
+
+    function hideAllOverlay() {
+        document.querySelectorAll(".case-item").forEach(item => {
+            const overlay = item.querySelector(".overlay");
+            const info = item.querySelector(".info");
+            const plus = item.querySelector(".plus-icon");
+
+            if (overlay) overlay.style.opacity = 0;
+            if (info) info.style.opacity = 0;
+            if (plus) {
+                plus.style.opacity = 0;
+                plus.classList.remove("active-mobile");
+            }
+        });
+    }
+
+
+    // --- HÀM DỪNG CHẠY TỰ ĐỘNG  ---
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+
+    // --- HÀM KHỞI ĐỘNG CHẠY TỰ ĐỘNG  ---
+    function startAutoSlide() {
+        clearInterval(autoSlideInterval);
+
+        autoSlideInterval = setInterval(() => {
+            index++;
+            updateCaseStudiesCarousel();
+        }, AUTO_SLIDE_DURATION);
+    }
+
+
+    function updateCaseStudiesCarousel() {
+        const currentTrack = document.getElementById("case-track");
+        const items = document.querySelectorAll(".case-item");
+
+        if (!currentTrack || !items || items.length === 0) return;
+
+        const itemWidth = items[0].offsetWidth + ITEM_MARGIN;
+        const itemsCount = _list_caseStudies.length;
+
+        currentTrack.style.transition = '';
+
+        if (index >= itemsCount) {
+
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+
+            setTimeout(() => {
+                stopAutoSlide();
+                currentTrack.style.transition = 'none';
+                index = 0;
+                currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+                currentTrack.offsetWidth;
+
+                currentTrack.style.transition = '';
+
+                setTimeout(startAutoSlide, 50);
+            }, 550);
+
+            return;
+        }
+
+        if (index < 0) {
+            stopAutoSlide();
+            currentTrack.style.transition = 'none';
+            index = itemsCount + CLONE_COUNT - 1;
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+            currentTrack.offsetWidth;
+
+            index = itemsCount - 1;
+            currentTrack.style.transition = '';
+
+            setTimeout(startAutoSlide, 50);
+        }
+
+        if (currentTrack.style.transition !== 'none') {
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+        }
+
+        // Xử lý mobile overlay
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile && typeof hideAllOverlay === 'function') {
+            hideAllOverlay();
+        }
+    }
+
+
+    // ---  CASE STUDIES  ---
+    function fnUpdateCaseStudies() {
+        const currentTrack = document.getElementById('case-track');
+        if (!currentTrack || typeof _list_caseStudies === 'undefined') return;
+
+        currentTrack.innerHTML = '';
+
+        let displayList = [..._list_caseStudies];
+        if (_list_caseStudies.length > 0) {
+            displayList = displayList.concat(_list_caseStudies.slice(0, CLONE_COUNT));
+        }
+
+        displayList.forEach((item, i) => {
+            const div = document.createElement('div');
+            const isClone = i >= _list_caseStudies.length;
+            div.className = "case-item" + (isClone ? " clone" : "");
+
+            div.innerHTML = `
+                <img src="${item.image}">
+                <div class="overlay"></div>
+
+                <div class="plus-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="info">
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                </div>
+            `;
+            currentTrack.appendChild(div);
+        });
+
+        updateCaseStudiesCarousel();
+        startAutoSlide();
+    }
+
+
+    //gallery
+    function fnUpdateGallery() {
+        const track = document.getElementById('gallery-track');
+        if (!track) return;
+
+        track.innerHTML = '';
+
+        _list_gallery.forEach(item => {
+            const div = document.createElement('div');
+            div.className = "gallery-item";
+
+            div.setAttribute('data-src', item.image);
+
+            div.innerHTML = `
+            <img src="${item.image}">
+            <div class="overlay"></div>
+            `;
+
+            track.appendChild(div);
+        });
+        updateGalleryCarousel();
+    }
+    function updateGalleryCarousel() {
+        if (!galleryTrack) return;
+
+        const items = document.querySelectorAll("#gallery-track .gallery-item");
+        if (items.length === 0) return;
+
+        const itemWidth = items[0].offsetWidth + 30;
+
+        const screenWidth = window.innerWidth;
+        let visibleCount = 4;
+
+        if (screenWidth <= 768) {
+            visibleCount = 1;
+        } else if (screenWidth <= 1200) {
+            visibleCount = 4;
+        }
+
+        const maxIndex = items.length > visibleCount ? items.length - visibleCount : 0;
+
+        if (galleryIndex < 0) galleryIndex = 0;
+        if (galleryIndex > maxIndex) galleryIndex = maxIndex;
+
+        galleryTrack.style.transform = `translateX(-${galleryIndex * itemWidth}px)`;
+
+        galleryPrev.disabled = galleryIndex === 0;
+        galleryNext.disabled = galleryIndex === maxIndex;
+    }
+
+    function initGalleryCarousel() {
+        if (galleryPrev && galleryNext) {
+            galleryNext.addEventListener("click", () => {
+                galleryIndex++;
+                updateGalleryCarousel();
+            });
+
+            galleryPrev.addEventListener("click", () => {
+                galleryIndex--;
+                updateGalleryCarousel();
+            });
+
+            updateGalleryCarousel();
+        }
+    }
+    function showModalImage(index) {
+        const modal = document.getElementById("fullGalleryModal");
+        const modalImg = document.getElementById("modalImage");
+
+        if (index >= 0 && index < _list_gallery.length) {
+            currentModalIndex = index;
+            const item = _list_gallery[index];
+
+            modalImg.src = item.image;
+
+            modalPrevBtn.style.display = currentModalIndex === 0 ? "none" : "block";
+            modalNextBtn.style.display = currentModalIndex === _list_gallery.length - 1 ? "none" : "block";
+
+        }
+    }
+
+
+ //contact-section
+    function initContactFaqAccordion() {
+        const $accordion = $('#contactQnaAccordion');
+        if ($accordion.length === 0) return;
+
+        $accordion.on('click', '.contact-qna-toggle', function (e) {
+            e.preventDefault();
+
+            const $toggle = $(this);
+            const $item = $toggle.closest('.contact-qna-item');
+            const $content = $item.find('.contact-qna-content');
+
+            const isExpanded = $content.hasClass('show');
+
+            $accordion.find('.contact-qna-item.active').each(function () {
+                const $activeItem = $(this);
+                const $activeContent = $activeItem.find('.contact-qna-content');
+                const $activeToggle = $activeItem.find('.contact-qna-toggle');
+
+                if (!$activeItem.is($item)) {
+                    $activeContent.slideUp(300, function () {
+                        $(this).removeClass('show');
+                    });
+                    $activeItem.removeClass('active');
+                    $activeToggle.find('.contact-qna-icon-box i').removeClass('fa-minus').addClass('fa-plus');
+                    $activeToggle.attr('aria-expanded', 'false');
+                }
+            });
+
+            if (!isExpanded) {
+                $content.slideDown(300, function () {
+                    $(this).addClass('show');
+                });
+                $item.addClass('active');
+                $toggle.find('.contact-qna-icon-box i').removeClass('fa-plus').addClass('fa-minus');
+                $toggle.attr('aria-expanded', 'true');
+            } else {
+                $content.slideUp(300, function () {
+                    $(this).removeClass('show');
+                });
+                $item.removeClass('active');
+                $toggle.find('.contact-qna-icon-box i').removeClass('fa-minus').addClass('fa-plus');
+                $toggle.attr('aria-expanded', 'false');
+            }
+        });
+
+        $('.contact-qna-item.active .contact-qna-toggle').attr('aria-expanded', 'true');
+        $('.contact-qna-item:not(.active) .contact-qna-toggle').attr('aria-expanded', 'false');
+        $('.contact-qna-item.active .contact-qna-content').show();
+    }
+
+
+       function fnUpdateOrderProduct() {
+        const container = document.getElementById('order-owl-carousel');
+        if (!container) return;
+
+        container.innerHTML = '';
+
+        let orderSlidesHTML = '';
+        _list_order.forEach(order => {
+            orderSlidesHTML += `
+            <div class="item">
+                <div class="order-card">
+                    <div class="card-image-container">
+                        <img src="${order.image}" alt="${order.title}" class="card-image">
+                        <div class="card-icon-overlay">
+                            <i class="${order.icon}"></i>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title2">${order.title}</h3>
+                        <p class="card-text">${order.sub_title}</p>
+                        <a href="#" class="read-more-link2">
+                            READ MORE <i class="fas fa-plus icon-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+        });
+
+        container.innerHTML = orderSlidesHTML;
+        initOrderOwl();
+
+    }
+    function initOrderOwl() {
+        if (typeof jQuery === 'undefined' || typeof jQuery.fn.owlCarousel === 'undefined') {
+            console.error("jQuery hoặc Owl Carousel chưa được tải.");
+            return;
+        }
+
+        const owlElement = $('#order-owl-carousel');
+        if (owlElement.hasClass('owl-loaded')) {
+            owlElement.trigger('destroy.owl.carousel').removeClass('owl-carousel owl-loaded');
+            owlElement.find('.owl-stage-outer').children().unwrap();
+        }
+
+        owlElement.owlCarousel({
+            loop: true,
+            margin: 30,
+            nav: false,
+            dots: true,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            smartSpeed: 1000,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                768: {
+                    items: 2
+                },
+                1200: {
+                    items: 3
+                }
+            }
+        });
+    }
+</script>

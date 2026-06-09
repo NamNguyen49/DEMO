@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/homepage.css" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link href="~/css/owl.css" rel="stylesheet">
+    <link href="~/css/owldefault.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/png" href="~/img/logo_mrd.png">
+
+    <!--META TITLE AND DESCRIPTION-->
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="@ViewData["Description"]" />
+
+    <!--META CANONICAL TAG-->
+    @if (!string.IsNullOrEmpty(ViewData["CanonicalTag"]?.ToString()))
+    {
+        <link rel="canonical" href="@ViewData["CanonicalTag"]" />
+    }
+
+    <!--META INDEX/NOINDEX-->
+    @if (!string.IsNullOrEmpty(ViewData["Robots"]?.ToString()))
+    {
+        <meta name="robots" content="@ViewData["Robots"]" />
+    }
+
+
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:description" content="@ViewData["Description"]" />
+
+    <!--META OG IMAGE-->
+    @if (!string.IsNullOrEmpty(ViewData["OGImage"]?.ToString()))
+    {
+        <meta property="og:image" content="@Url.Content("../img/MRDHomePage/HomePage/" + ViewData["OGImage"])" />
+    }
+
+    <meta property="og:url" content="http://192.168.11.99:447/mrdhomepage" />
+    <meta property="og:type" content="website" />
+
+    <style>
+        body {
+            position: relative;
+        }
+
+        .modal-body {
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    @{ await Html.RenderPartialAsync("Navbar"); }
+
+    <!--HTML HERO SECTION-->
+    <div class="hero-section">
+        <button class="btn btn-warning btn-sm edit-btn-hero" id="btnEditHero"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-ride="carousel" data-interval="5000">
+            <div class="carousel-inner"></div>
+            <ol class="carousel-indicators"></ol>
+            <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#heroCarousel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+
+        <div class="info-panel-wrapper desktop">
+            <div class="info-panel" id="info-panel-desktop">
+                <div class="info-panel-title" id="info-desktop-title"></div>
+                <div class="info-panel-description" id="info-desktop-description"></div>
+                <a href="#" class="info-panel-button" id="info-desktop-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="recruitment-section">
+        <div class="recruitment-content">
+            <span class="recruitment-text" id="recruitment-text-content">
+            </span>
+        </div>
+    </div>
+    <div class="info-panel mobile">
+        <div class="info-panel" id="info-panel-mobile">
+            <div class="info-panel-title" id="info-mobile-title"></div>
+            <div class="info-panel-description" id="info-mobile-description"></div>
+            <a href="#" class="info-panel2-button" id="info-mobile-link">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="wrapper"></div>
+
+    <!--HTML WE SECTION-->
+    <div class="we-section">
+        <button class="btn btn-warning btn-sm" id="edit-btn-we"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-md-12 main-left" id="main-content-container">
+                </div>
+
+                <div class="col-lg-4 col-md-12" id="stats-content-container">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML SERVICE SECTION-->
+    <div class="service-section">
+        <button class="btn btn-warning btn-sm" id="btnEditService"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class="container">
+            <h2 class="section-title" id="service-section-title"></h2>
+            <p class="section-subtitle" id="service-section-subtitle"></p>
+
+            <div class="owl-carousel owl-theme service-slider" id="service-owl-carousel">
+            </div>
+
+            <a href="#" class="our-service-btn" id="service-main-button">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!--HTML PRODUCT SECTION-->
+    <div class="product-section">
+        <button class="btn btn-warning btn-sm" id="btnEditProduct"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class="product-container">
+            <div class="product-header">
+                <h2 class="section-title" id="product-section-title"></h2>
+                <p class="section-subtitle" id="product-section-subtitle"></p>
+            </div>
+            <div class="owl-carousel owl-theme" id="product-owl-carousel">
+            </div>
+            <div class="text-center mt-4">
+                <a href="" class="btn-view-all-projects" id="product-view-all-button"></a>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML WHY CHOOSE SECTION-->
+    <div class="why-section">
+        <button class="btn btn-warning btn-sm" id="btnEditWhyChoose"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class="container">
+            <div class="row why-content-row">
+                <div class="col-lg-6 ">
+                    <div class="why-header-left">
+                        <h5 class="why-section-sub-title" id="why-sub-title"></h5>
+                        <h2 class="why-section-title" id="why-title"></h2>
+                    </div>
+                    <div class="why-image-info-block">
+                        <img src="" alt="" class="why-main-img" id="why-main-img">
+                        <div class="why-info-overlay desktop" id="why-stats-desktop"></div>
+                        <div class="why-info-overlay2 mobile" id="why-stats-mobile" style="margin-bottom:25px;"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 ">
+                    <img src="" alt="" class="why-secondary-img-top" id="why-secondary-img">
+                    <ul class="nav why-nav-tabs " id="why-nav-tabs-container" role="tablist"></ul>
+                    <div class="tab-content why-tab-content" id="whyChooseTabsContent"></div>
+                    <div class="mobile-dropdown" id="why-mobile-dropdown-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML STRATEGIC SECTION-->
+    <div class="strategic-section">
+        <button class="btn btn-warning btn-sm" id="btnEditStrategic"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <div class=" strategic-wrapper">
+            <div class="strategic-row">
+                <div class="strategic-content-col">
+                    <div class="strategic-content-block">
+                        <h2 class="strategic-title" id="strategic-title"></h2>
+                        <p class="strategic-description" id="strategic-description-1"></p>
+                        <p class="strategic-description" id="strategic-description-2"></p>
+                        <div class="strategic-buttons" id="strategic-buttons-container"></div>
+                        <img src="" alt="" class="strategic-bg-logo" id="strategic-bg-logo">
+                    </div>
+
+                    <div class="strategic-image-wrapper">
+                        <img src="" alt="" class="strategic-img" id="strategic-main-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML CERTIFICATE SECTION-->
+    <div class="certificate-section">
+        <button class="btn btn-warning btn-sm" id="btnEditCertificate"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Section
+        </button>
+        <h2 class="cert-section-title" id="cert-section-title"></h2>
+        <p class="cert-section-subtitle" id="cert-section-subtitle"></p>
+
+        <div class="certificate-carousel-wrapper">
+            <div id="certificateOwl" class="owl-carousel certificate-owl"></div>
+            <button class="slider-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!--HTML NEWS SECTION-->
+    <div class="news-section">
+        <button class="btn btn-warning btn-sm" id="btnEditNews"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-plus"></i> Add News
+        </button>
+        <div class="container ">
+            <div class="news-header">
+                <h2 class="section-title" id="news-section-title"></h2>
+                <p class="section-subtitle" id="news-section-subtitle"></p>
+            </div>
+            <div class="news-carousel-wrapper">
+                <div class="owl-carousel owl-theme news-slider" id="news-owl-carousel"></div>
+                <button id="customPrevBtn" class="custom-owl-nav custom-owl-prev" aria-label="Previous">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="customNextBtn" class="custom-owl-nav custom-owl-next" aria-label="Next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--HTML FOOTER-->
+    <footer class="main-footer">
+        <button class="btn btn-warning btn-sm" id="btnEditFooter"
+                style="position: absolute; top: 10px; left: 10px; z-index: 1000;">
+            <i class="fas fa-edit"></i> Edit Footer
+        </button>
+        <div class="container">
+            <div class="row footer-content">
+                <div class="col-md-3 footer-col" id="footer-col-about">
+                    <div class="footer-logo">
+                        <img src="~/img/fig-logo_footer.png" alt="MRD Logo">
+                    </div>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Contact Information</h5>
+                    <ul class="contact-info-list" id="footer-contact-list"></ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="quick-links-list" id="footer-quicklinks-list"></ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Media</h5>
+                    <p>Subscribe to our newsletter to receive the latest updates & news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="EMAIL*">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <p class="footer-question" id="footer-question-link"></p>
+                </div>
+
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-title2">
+                    <p class="copyright-text" id="footer-copyright"></p>
+                    <div class="footer-utility-links" id="footer-utility-links"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @* GoAHead Button *@
+    <a href="#" id="scrollToTopBtn" class="scroll-to-top-btn" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    @* modal edit hero-section *@
+    <div class="modal fade" id="heroEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="heroEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="heroEditModalLabel">Edit Hero-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="editAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingHero">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse" data-target="#collapseHero"
+                                            aria-expanded="true" aria-controls="collapseHero">
+                                        1. Hero Carousel Slides
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseHero" class="collapse show" aria-labelledby="headingHero"
+                                 data-parent="#editAccordion">
+                                <div class="card-body">
+                                    <div id="hero-slide-forms">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingRecruitment">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseRecruitment" aria-expanded="false"
+                                            aria-controls="collapseRecruitment">
+                                        2. Recruitment Text
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseRecruitment" class="collapse" aria-labelledby="headingRecruitment"
+                                 data-parent="#editAccordion">
+                                <div class="card-body" id="recruitment-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingInfoPanel">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseInfoPanel" aria-expanded="false"
+                                            aria-controls="collapseInfoPanel">
+                                        3. Info Panel (Desktop/Mobile)
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseInfoPanel" class="collapse" aria-labelledby="headingInfoPanel"
+                                 data-parent="#editAccordion">
+                                <div class="card-body" id="info-panel-form">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveHeroSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit we-section *@
+    <div class="modal fade" id="weSectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="weSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="weSectionEditModalLabel">Edit We-Section </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="weSectionAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingWeMain">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse" data-target="#collapseWeMain"
+                                            aria-expanded="true" aria-controls="collapseWeMain">
+                                        1. Main Content & Button
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseWeMain" class="collapse show" aria-labelledby="headingWeMain"
+                                 data-parent="#weSectionAccordion">
+                                <div class="card-body" id="we-main-content-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingWeStats">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseWeStats" aria-expanded="false"
+                                            aria-controls="collapseWeStats">
+                                        2. Stats Carousel Items
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseWeStats" class="collapse" aria-labelledby="headingWeStats"
+                                 data-parent="#weSectionAccordion">
+                                <div class="card-body">
+                                    <div id="we-stats-forms">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveWeSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit service-section *@
+    <div class="modal fade" id="serviceSectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="serviceSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="serviceSectionEditModalLabel">Edit Services-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="serviceSectionAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingServiceMain">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                            data-target="#collapseServiceMain" aria-expanded="true"
+                                            aria-controls="collapseServiceMain">
+                                        1. Section Title & Button
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseServiceMain" class="collapse show" aria-labelledby="headingServiceMain"
+                                 data-parent="#serviceSectionAccordion">
+                                <div class="card-body" id="service-main-content-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingServiceItems">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseServiceItems" aria-expanded="false"
+                                            aria-controls="collapseServiceItems">
+                                        2. Service Items (Carousel)
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseServiceItems" class="collapse" aria-labelledby="headingServiceItems"
+                                 data-parent="#serviceSectionAccordion">
+                                <div class="card-body">
+                                    <div id="service-items-forms">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveServiceSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit product-section *@
+    <div class="modal fade" id="productSectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="productSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productSectionEditModalLabel">Edit Product-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="productSectionAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingProductMain">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                            data-target="#collapseProductMain" aria-expanded="true"
+                                            aria-controls="collapseProductMain">
+                                        1. Section Title & Button
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseProductMain" class="collapse show" aria-labelledby="headingProductMain"
+                                 data-parent="#productSectionAccordion">
+                                <div class="card-body" id="product-main-content-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingProductItems">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseProductItems" aria-expanded="false"
+                                            aria-controls="collapseProductItems">
+                                        2. Product Items (Carousel)
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseProductItems" class="collapse" aria-labelledby="headingProductItems"
+                                 data-parent="#productSectionAccordion">
+                                <div class="card-body">
+                                    <div id="product-items-forms">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveProductSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit whychoose-section *@
+    <div class="modal fade" id="whySectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="whySectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="whySectionEditModalLabel">Edit Why-Choose-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="whySectionAccordion">
+
+                        <div class="card">
+                            <div class="card-header" id="headingWhyHeader">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse" data-target="#collapseWhyHeader"
+                                            aria-expanded="true" aria-controls="collapseWhyHeader">
+                                       1. Title & Main Image
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseWhyHeader" class="collapse show" aria-labelledby="headingWhyHeader"
+                                 data-parent="#whySectionAccordion">
+                                <div class="card-body" id="why-header-image-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingWhyStats">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseWhyStats" aria-expanded="false"
+                                            aria-controls="collapseWhyStats">
+                                       2. Statistics
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseWhyStats" class="collapse" aria-labelledby="headingWhyStats"
+                                 data-parent="#whySectionAccordion">
+                                <div class="card-body" id="why-stats-form">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingWhyTabs">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseWhyTabs" aria-expanded="false"
+                                            aria-controls="collapseWhyTabs">
+                                     3. Tabs/Dropdown Content
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseWhyTabs" class="collapse" aria-labelledby="headingWhyTabs"
+                                 data-parent="#whySectionAccordion">
+                                <div class="card-body" id="why-tabs-form">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveWhyChooseSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit strategic-section *@
+    <div class="modal fade" id="strategicSectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="strategicSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="strategicSectionEditModalLabel">Edit Strategic-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="strategicSectionAccordion">
+                        <div class="card">
+                            <div class="card-header" id="headingStrategicContent">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                            data-target="#collapseStrategicContent" aria-expanded="true"
+                                            aria-controls="collapseStrategicContent">
+                        1. Content, Main Image & Background Image
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseStrategicContent" class="collapse show" aria-labelledby="headingStrategicContent"
+                                 data-parent="#strategicSectionAccordion">
+                                <div class="card-body" id="strategic-content-image-form"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingStrategicButtons">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseStrategicButtons" aria-expanded="false"
+                                            aria-controls="collapseStrategicButtons">
+                                     2. List of Link Buttons
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseStrategicButtons" class="collapse" aria-labelledby="headingStrategicButtons"
+                                 data-parent="#strategicSectionAccordion">
+                                <div class="card-body" id="strategic-buttons-form">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveStrategicSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit certificate-section *@
+    <div class="modal fade" id="certificateSectionEditModal" tabindex="-1" role="dialog"
+         aria-labelledby="certificateSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certificateSectionEditModalLabel">Edit Certificate-Section</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="certificateSectionAccordion">
+                        <div class="card">
+                            <div class="card-header" id="headingCertHeader">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                            data-target="#collapseCertHeader" aria-expanded="true"
+                                            aria-controls="collapseCertHeader">
+                                       1. Title and Description
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseCertHeader" class="collapse show" aria-labelledby="headingCertHeader"
+                                 data-parent="#certificateSectionAccordion">
+                                <div class="card-body" id="certificate-header-form"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingCertificates">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseCertificates" aria-expanded="false"
+                                            aria-controls="collapseCertificates">
+                                       2. Carousel Items
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseCertificates" class="collapse" aria-labelledby="headingCertificates"
+                                 data-parent="#certificateSectionAccordion">
+                                <div class="card-body" id="certificate-items-form"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveCertificateSectionEdit()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   @* modal add news-section *@
+    <div class="modal fade" id="newSectionEditModal" tabindex="-1" role="dialog"
+        aria-labelledby="newSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newSectionEditModalLabel">Add News</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="card">
+                        <div class="card-body" id="news-items-form"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveNewNewsItem()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal edit footer *@
+    <div class="modal fade" id="footerSectionEditModal" tabindex="-1" role="dialog"
+        aria-labelledby="footerSectionEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="footerSectionEditModalLabel">Edit Footer Content</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="footerSectionAccordion">
+                        <div class="card">
+                            <div class="card-header" id="headingAbout">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left" data-toggle="collapse"
+                                            data-target="#collapseAbout" aria-expanded="true"
+                                            aria-controls="collapseAbout">
+                                        1. About Content & Social Links
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseAbout" class="collapse show" aria-labelledby="headingAbout"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <h6>About Content</h6>
+                                        <textarea class="form-control" id="aboutText" rows="3"></textarea>
+                                    </div>
+                                    <h6 class="mt-4">Social Links</h6>
+                                    <div id="socialLinksContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingContact">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseContact" aria-expanded="false"
+                                            aria-controls="collapseContact">
+                                        2. Contact Information
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseContact" class="collapse" aria-labelledby="headingContact"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <form id="contactInfoForm">
+                                        <div class="form-group">
+                                            <label for="contact0">Phone Number</label>
+                                            <input type="text" class="form-control" id="contact0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="contact1">Email</label>
+                                            <input type="email" class="form-control" id="contact1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="contact2">Address</label>
+                                            <textarea class="form-control" id="contact2" rows="2"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="contact3">Website</label>
+                                            <input type="text" class="form-control" id="contact3">
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingQuickLinks">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseQuickLinks" aria-expanded="false"
+                                            aria-controls="collapseQuickLinks">
+                                        3. Quick Links
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseQuickLinks" class="collapse" aria-labelledby="headingQuickLinks"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <div id="quickLinksContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingBottom">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseBottom" aria-expanded="false"
+                                            aria-controls="collapseBottom">
+                                        4. Copyright Text
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseBottom" class="collapse" aria-labelledby="headingBottom"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label for="copyrightText">Content</label>
+                                        <input type="text" class="form-control" id="copyrightText">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingQuestionLink">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseQuestionLink" aria-expanded="false"
+                                            aria-controls="collapseQuestionLink">
+                                        5. Question
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseQuestionLink" class="collapse" aria-labelledby="headingQuestionLink"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label for="questionLinkUrl">'CLICK HERE' Link:</label>
+                                        <input type="url" class="form-control" id="questionLinkUrl">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingUtilityLinks">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-block text-left collapsed" data-toggle="collapse"
+                                            data-target="#collapseUtilityLinks" aria-expanded="false"
+                                            aria-controls="collapseUtilityLinks">
+                                        6. Utility Links
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseUtilityLinks" class="collapse" aria-labelledby="headingUtilityLinks"
+                                 data-parent="#footerSectionAccordion">
+                                <div class="card-body">
+                                    <div id="utilityLinksContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="fnSaveFooterEdit()">Save </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="pageWidgetInput"></div>
+</body>
+
+</html>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+<script src="~/js/owl.min.js"></script>
+
+<script>
+    let _heroSlidesData = [];
+    let _infoPanelData = {};
+    let _recruitmentData = {};
+    let _weSectionData = {};
+    let _serviceSectionData = [];
+    let _productSectionData = [];
+    let _whyChooseSectionData = [];
+    let _strategicSectionData=[];
+    let _certificateSectionData=[];
+    let _newsSectionData = [];
+    let _imagePath = "../img/MRDHomePage/HomePage"
+    let _footerData = [];
+    let _widgetContent = [];
+
+    $(document).ready(function () {
+        fnGetHomePageData();
+
+        $('.nav-link').not('.dropdown-toggle').on('click', function (e) {
+            $('.nav-item').removeClass('active');
+            $(this).closest('.nav-item').addClass('active');
+        });
+
+        $('#heroCarousel').carousel({
+            interval: 5000,
+            pause: 'hover',
+            wrap: true
+        });
+
+        $('head').append('<style>.disable-scroll { overflow: hidden !important; }</style>');
+
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#scrollToTopBtn').fadeIn();
+            } else {
+                $('#scrollToTopBtn').fadeOut();
+            }
+        });
+
+        $('#scrollToTopBtn').click(function (e) {
+            e.preventDefault();
+            $('html, body').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+
+        $(window).scroll(function () {
+            if ($(window).scrollTop() > 50) {
+                $('.main-navbar').addClass('shadow');
+            } else {
+                $('.main-navbar').removeClass('shadow');
+            }
+        });
+
+        const btn = document.getElementById("scrollToTopBtn");
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 100) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        });
+
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+        $('a[href^="#"]').on('click', function (event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 150
+                }, 1000);
+            }
+        });
+
+        function animateCount($element, target) {
+            let current = 0;
+            let increment = Math.ceil(target / 100);
+            let interval = setInterval(function () {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(interval);
+                }
+                $element.text(current + '+');
+            }, 50);
+        }
+        let counted = false;
+        $(window).on('scroll', function () {
+            let $section = $('.why-section');
+            if (!counted && $(window).scrollTop() + $(window).height() > $section.offset().top + 100) {
+                counted = true;
+
+                // Desktop
+                $('.why-info-overlay .why-stat-number').each(function () {
+                    let target = parseInt($(this).text());
+                    $(this).text('0+');
+                    animateCount($(this), target);
+                });
+
+                // Mobile
+                $('.why-info-overlay2 .why-stat-number').each(function () {
+                    let target = parseInt($(this).text());
+                    $(this).text('0+');
+                    animateCount($(this), target);
+                });
+            }
+        });
+
+        //  Event-open HeroSection Edit Modal
+        $('#btnEditHero').on('click', function() {
+            loadHeroCarouselForm();
+            loadRecruitmentForm();
+            loadInfoPanelForm();
+            $('#heroEditModal').modal('show');
+        });
+
+        // Event-open WeSection Edit Modal
+        $('#edit-btn-we').on('click', function () {
+            loadWeMainContentForm();
+            loadWeStatsForm();
+            $('#weSectionEditModal').modal('show');
+        });
+
+        // Event-open ServiceSection Edit Modal
+        $('#btnEditService').on('click', function () {
+            loadServiceMainContentForm();
+            loadServiceItemsForm();
+            $('#serviceSectionEditModal').modal('show');
+        });
+
+        // Event-open ProductSection Edit Modal
+        $('#btnEditProduct').on('click', function () {
+            loadProductMainContentForm();
+            loadProductItemsForm();
+            $('#productSectionEditModal').modal('show');
+        });
+
+        // Event-open WhyChooseSection Edit Modal
+        $('#btnEditWhyChoose').on('click', function () {
+            loadWhyHeaderImageForm();
+            loadWhyStatsForm();
+            loadWhyTabsForm();
+            $('#whySectionEditModal').modal('show');
+        });
+
+        // Event-open StrategicSection Edit Modal
+        $('#btnEditStrategic').on('click', function () {
+            loadStrategicContentImageForm();
+            loadStrategicButtonsForm();
+            $('#strategicSectionEditModal').modal('show');
+        });
+
+        // Event-open CertificateSection Edit Modal
+        initCertificateOwl()
+        $('#btnEditCertificate').on('click', function () {
+            loadCertificateHeaderForm();
+            loadCertificateItemsForm();
+            $('#certificateSectionEditModal').modal('show');
+        });
+
+        // Event-open NewsSection Add Modal
+        $('#btnEditNews').off('click').on('click', function () {
+            loadNewNewsItemForm();
+            $('#newSectionEditModalLabel').text('Add News Article');
+            $('#newSectionEditModal').find('.btn-primary').attr('onclick', 'fnSaveNewNewsItem()');
+            $('#newSectionEditModal').modal('show');
+        });
+
+        // Event-open Footer Edit Modal
+        $('#btnEditFooter').on('click', function () {
+            setupFooterModalEvents();
+            $('#footerSectionEditModal').modal('show');
+        });
+    });
+
+    // ---------------------------------------------------------------GET HOME PAGE DATA-----------------------------------------------------------------
+    function fnGetHomePageData(){
+        var model = {
+            "STATUS_ID": "ACTIVE",
+            "PAGE": "edithome"
+        }
+        $.ajax({
+            url: '@Url.Action("fnGetHomePageData", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(model),
+            success: function(msg){
+                if (msg["ErrCode"] == "1"){
+                    _heroSlidesData = msg["DataList"]["heroSlidesData"];
+                    _infoPanelData = msg["DataList"]["infoPanelData"];
+                    _recruitmentData = msg["DataList"]["recruitmentData"];
+                    _weSectionData = msg["DataList"]["weSectionData"];
+                    _serviceSectionData = msg["DataList"]["serviceSectionData"];
+                    _productSectionData = msg["DataList"]["productSectionData"];
+                    _whyChooseSectionData = msg["DataList"]["whyChooseSectionData"];
+                    _strategicSectionData = msg["DataList"]["strategicSectionData"];
+                    _certificateSectionData= msg["DataList"]["certificateSectionData"];
+                    _newsSectionData = msg["DataList"]["newsSectionData"];
+                    _footerData=msg["DataList"]["footerData"];
+
+                    fnUpdateHeroCarousel();
+                    fnUpdateInfoPanel();
+                    fnUpdateRecruitment();
+                    fnUpdateweSection();
+                    fnUpdateService();
+                    fnUpdateProduct();
+                    fnUpdateWhyChoose();
+                    fnUpdateStrategicSection();
+                    fnUpdateCertificateSection();
+                    fnUpdateNews();
+                    fnUpdateFooter();
+
+                    var widgetScripts = '';
+                    var widgetData = msg["DataList"]["WidgetsData"];
+                    widgetData.forEach((item, index) => {
+                        widgetScripts += item.desc;
+                    })
+                    _widgetContent = widgetScripts;
+                    fnHandleWidget()
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: msg["ErrMsg"]
+                    });
+                }
+            }
+        })
+    }
+
+
+    // ------------------------------------------------------------------HERO SECTION--------------------------------------------------------------------
+    function fnUpdateHeroCarousel() {
+        let innerHtml = '';
+        let indicatorsHtml = '';
+
+        _heroSlidesData.forEach((slide, index) => {
+            const isActive = index === 0 ? 'active' : '';
+
+            innerHtml += `
+            <div class="carousel-item ${isActive}" data-slide-index="${index}">
+                    <img src="${_imagePath}/${slide.image}"
+                        class="d-block w-100"
+                        id="hero-image-${index}">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 id="hero-title-${index}">
+                        ${slide.title}
+                        </h1>
+                    <p id="hero-description-${index}">
+                        ${slide.description}
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="${slide.learnMoreLink || '#'}" class="btn-learn-more" id="hero-learn-more-link-${index}">
+                            LEARN MORE
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" class="btn-our-services" id="hero-services-link-${index}">
+                            OUR SERVICES
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+
+            indicatorsHtml += `
+            <li data-target="#heroCarousel" data-slide-to="${index}" class="${isActive}"></li>
+        `;
+        });
+
+        $('#heroCarousel .carousel-inner').html(innerHtml);
+        $('#heroCarousel .carousel-indicators').html(indicatorsHtml);
+
+        $('#heroCarousel').carousel();
+    }
+    function fnUpdateInfoPanel() {
+        const data = _infoPanelData;
+        const link = data.link || '#';
+
+        $('#info-desktop-title').html(data.title);
+        $('#info-desktop-description').html(data.description);
+        $('#info-desktop-link').attr('href', link);
+
+        $('#info-mobile-title').html(data.title);
+        $('#info-mobile-description').html(data.description);
+        $('#info-mobile-link').attr('href', link);
+
+    }
+    function fnUpdateRecruitment() {
+        const data = _recruitmentData;
+
+
+        let finalContent = data.textTemplate;
+
+        finalContent = finalContent.replace(`[LINK1]`, `"${data.link1}"`);
+        finalContent = finalContent.replace(`[LINK2]`, `"${data.link2}"`);
+        finalContent = finalContent.replace(`[LINK3]`, `"${data.link3}"`);
+
+        $('#recruitment-text-content').html(finalContent);
+
+    }
+    function loadHeroCarouselForm() {
+        const addButtonHtml = `<button type="button" class="btn btn-success btn-sm mb-3" id="btnAddHeroSlide"><i class="fas fa-plus"></i> Add New Carousel</button>`;
+
+        let itemsHtml = '';
+
+        _heroSlidesData.forEach((slide, index) => {
+            itemsHtml += `
+                <div class=" p-3 mb-3 slide-item-form" data-slide-index="${index}">
+                    <h6>Slide ${index + 1}: ${slide.title.substring(0, 100)}...</h6>
+                    <button type="button" class="close text-danger btnRemoveHeroSlide" data-index="${index}" aria-label="Xóa">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="text-center mb-2">
+                            <img src="${_imagePath}/${slide.image}" class="img-thumbnail" style="max-height: 150px;" id="slide-preview-${index}" alt="Slide Image Preview">
+                        </div>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input slide-file-upload"
+                                    id="slide-file-upload-${index}"
+                                    data-slide-index="${index}"
+                                    accept="image/*">
+                            <label class="custom-file-label" for="slide-file-upload-${index}">Select image</label>
+                        </div>
+                        <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                        <input type="hidden" id="slide-image-path-${index}" value="${slide.image}">
+                    </div>
+                    <div class="form-group">
+                        <label for="slide-title-modal-${index}">Main title</label>
+                        <textarea class="form-control" id="slide-title-modal-${index}" rows="2">${slide.title}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="slide-description-modal-${index}">Description</label>
+                        <textarea class="form-control" id="slide-description-modal-${index}" rows="3">${slide.description}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="slide-learn-more-link-${index}">'LEARN MORE' Link</label>
+                        <input type="text" class="form-control" id="slide-learn-more-link-${index}"
+                            value="${slide.learnMoreLink || '#'}">
+                    </div>
+                </div>
+            `;
+        });
+
+    $('#hero-slide-forms').html(itemsHtml + addButtonHtml);
+
+    $('.slide-file-upload').off('change').on('change', function (e) {
+        const index = $(this).data('slide-index');
+        if (typeof handleSlideFileUpload === 'function') {
+            handleSlideFileUpload(e.target, index);
+        }
+    });
+    $('#btnAddHeroSlide').off('click').on('click', function () {
+            const newSlide = {
+                id: generateGuidNoDash(),
+                image: 'placeholder.svg',
+                title: '',
+                description: '',
+                learnMoreLink: '#'
+            };
+            _heroSlidesData.push(newSlide);
+
+            loadHeroCarouselForm();
+        });
+    $('.btnRemoveHeroSlide').off('click').on('click', function () {
+        const indexToRemove = $(this).data('index');
+        _heroSlidesData.splice(indexToRemove, 1);
+        loadHeroCarouselForm();
+    });
+}
+    function handleSlideFileUpload(fileInput, index) {
+        const file = fileInput.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const base64DataUrl = e.target.result;
+                $(`#slide-preview-${index}`).attr('src', base64DataUrl);
+                $(`#slide-image-path-${index}`).val(base64DataUrl);
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+    function loadRecruitmentForm() {
+        const data = _recruitmentData;
+
+        let formsHtml = `
+            <div class="form-group">
+                <label for="recruitment-link-1">Link  "Medical"</label>
+                <input type="text" class="form-control" id="recruitment-link-1" value="${data.link1}">
+            </div>
+
+            <div class="form-group">
+                <label for="recruitment-link-2">Link "Mobility"</label>
+                <input type="text" class="form-control" id="recruitment-link-2" value="${data.link2}">
+            </div>
+
+            <div class="form-group">
+                <label for="recruitment-link-3">Link "Environmental"</label>
+                <input type="text" class="form-control" id="recruitment-link-3" value="${data.link3}">
+            </div>
+        `;
+        $('#recruitment-form').html(formsHtml);
+    }
+    function loadInfoPanelForm() {
+        const data = _infoPanelData;
+
+        let formsHtml = `
+            <div class="form-group">
+                <label for="info-panel-title-modal">Title Info Panel</label>
+                <input type="text" class="form-control" id="info-panel-title-modal" value="${data.title}">
+            </div>
+            <div class="form-group">
+                <label for="info-panel-description-modal">Description Info Panel</label>
+                <textarea class="form-control" id="info-panel-description-modal" rows="3">${data.description}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="info-panel-link-modal">Button's Link</label>
+                <input type="text" class="form-control" id="info-panel-link-modal" value="${data.link}">
+                <small class="form-text text-muted">Ví dụ: /about-us hoặc #service-section.</small>
+            </div>
+        `;
+        $('#info-panel-form').html(formsHtml);
+    }
+    // Edit HeroSection
+    function fnSaveHeroSectionEdit(){
+        var formData = new FormData();
+        var heroSectionSlide = [];
+
+        $('.slide-item-form').each(function (index) {
+
+            const title = $(`#slide-title-modal-${index}`).val();
+            const description = $(`#slide-description-modal-${index}`).val();
+            const learnMoreLink = $(`#slide-learn-more-link-${index}`).val();
+
+            const fileInput = $(`#slide-file-upload-${index}`)[0];
+            const oldImageName = $(`#slide-image-path-${index}`).val()?.trim() || "";;
+
+            if ((!oldImageName || oldImageName.trim() === "") && (!fileInput || fileInput.files.length === 0)) {
+                Swal.fire({
+                    icon: "error",
+                    title: "No image",
+                });
+                return false;
+            }
+
+            let finalImageName = oldImageName;
+
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                const newFileName = `${generateGuidNoDash()}${extension}`;
+
+                finalImageName = newFileName;
+                formData.append("images", file, newFileName);
+            }
+
+            heroSectionSlide.push({
+                title,
+                description,
+                learnMoreLink,
+                image: finalImageName
+            });
+        });
+
+        var heroSectionData = {
+            heroSlidesData: heroSectionSlide,
+            infoPanelData: {
+                title: $('#info-panel-title-modal').val(),
+                description: $('#info-panel-description-modal').val(),
+                link: $('#info-panel-link-modal').val(),
+            },
+            recruitmentData: {
+                textTemplate: `Expanding innovation in <a href=\"[LINK1]\"><u>Medical</u></a>, <a href=\"[LINK2]\"><u>Mobility</u></a> and <a href=\"[LINK3]\"><u>Environmental</u></a> fields to build sustainable growth for the future.`,
+                link1: $('#recruitment-link-1').val(),
+                link2: $('#recruitment-link-2').val(),
+                link3: $('#recruitment-link-3').val(),
+            }
+        };
+
+        formData.append("heroStr", JSON.stringify(heroSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageHeroSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#heroEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //-------------------------------------------------------------------WE SECTION----------------------------------------------------------------------
+    function fnUpdateweSection() {
+        const data = _weSectionData;
+        const $mainContentElements = [
+            $('<h1>').text(data.title),
+            $('<p>').addClass('sub-text').text(data.subtitle),
+            $('<p>').text(data.mainContent),
+            $('<a>')
+                .attr('href', data.linkUrl)
+                .addClass('read-more-btn')
+                .html(`${data.linkText} <i class="fas fa-arrow-right"></i>`)
+        ];
+        $('#main-content-container').empty().append($mainContentElements);
+        const $infoOwl = $('<div>').attr('id', 'infoOwl').addClass('owl-carousel');
+
+        data.stats.forEach((stat) => {
+            const $item = $('<div>').addClass('item').html(`
+            <div class="global-share">
+                <div class="icon-container">
+                    <i class="${stat.iconClass}"></i>
+                </div>
+                <div>
+                    <span class="percentage-text d-block">
+                        <span class="percentage-title mr-1">${stat.value}</span>${stat.title}
+                    </span>
+                </div>
+            </div>
+            <p>${stat.description}</p>
+        `);
+            $infoOwl.append($item);
+        });
+
+        const $statsWrapper = $('<div>')
+            .addClass('info-panel2-wrapper')
+            .append(
+                $('<div>').addClass('info-panel2').append($infoOwl)
+            );
+        $('#stats-content-container').empty().append($statsWrapper);
+
+        if ($.fn.owlCarousel) {
+            $infoOwl.owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: false,
+                dots: true,
+                items: 1
+            });
+        }
+    }
+    function loadWeMainContentForm() {
+        const data = _weSectionData;
+        let formsHtml = `
+            <div class="form-group">
+                <label for="we-title-modal">Main title</label>
+                <input type="text" class="form-control" id="we-title-modal" value="${data.title}">
+            </div>
+            <div class="form-group">
+                <label for="we-subtitle-modal">Subtitle</label>
+                <textarea class="form-control" id="we-subtitle-modal" rows="2">${data.subtitle}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="we-main-content-modal">Content</label>
+                <textarea class="form-control" id="we-main-content-modal" rows="3">${data.mainContent}</textarea>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label for="we-link-text-modal">Button Text</label>
+                <input type="text" class="form-control" id="we-link-text-modal" value="${data.linkText}">
+            </div>
+            <div class="form-group">
+                <label for="we-link-url-modal">Button Link</label>
+                <input type="text" class="form-control" id="we-link-url-modal" value="${data.linkUrl}">
+            </div>
+        `;
+        $('#we-main-content-form').html(formsHtml);
+    }
+    function loadWeStatsForm() {
+        let itemsHtml = '';
+        _weSectionData.stats.forEach((stat, index) => {
+            itemsHtml += `
+                <div class=" p-3 mb-3 stat-item-form" data-stat-index="${index}">
+                    <h6>Stat ${index + 1}: ${stat.value} ${stat.title || ''}</h6>
+
+                    <input type="hidden" id="stat-icon-class-modal-${index}" value="${stat.iconClass}">
+
+                    <div class="form-group">
+                        <label for="stat-value-modal-${index}">Key specs</label>
+                        <input type="text" class="form-control" id="stat-value-modal-${index}" value="${stat.value}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stat-title-modal-${index}">Subtitle</label>
+                        <input type="text" class="form-control" id="stat-title-modal-${index}" value="${stat.title}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stat-description-modal-${index}">Description</label>
+                        <textarea class="form-control" id="stat-description-modal-${index}" rows="3">${stat.description}</textarea>
+                    </div>
+                </div>
+            `;
+        });
+        $('#we-stats-forms').html(itemsHtml);
+    }
+    // Edit WeSection
+    function fnSaveWeSectionEdit() {
+        let listStats = [];
+        $('.stat-item-form').each(function (index) {
+            listStats.push({
+                iconClass: $(`#stat-icon-class-modal-${index}`).val(),
+                value: $(`#stat-value-modal-${index}`).val(),
+                title: $(`#stat-title-modal-${index}`).val(),
+                description: $(`#stat-description-modal-${index}`).val()
+            });
+        });
+        var weSectionData = {
+                title: $('#we-title-modal').val(),
+                subtitle: $('#we-subtitle-modal').val(),
+                mainContent: $('#we-main-content-modal').val(),
+                linkText: $('#we-link-text-modal').val(),
+                linkUrl: $('#we-link-url-modal').val(),
+                stats: listStats
+        }
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageWeSection", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(weSectionData),
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#weSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //----------------------------------------------------------------SERVICE SECTION--------------------------------------------------------------------
+    function fnUpdateService() {
+        const data = _serviceSectionData;
+        const listService = data.services;
+
+        const $container = $('#service-owl-carousel');
+        if ($container.length === 0) return;
+
+        $('#service-section-title').text(data.sectionTitle);
+        $('#service-section-subtitle').text(data.sectionSubtitle);
+        const $mainButton = $('#service-main-button');
+        $mainButton.attr('href', data.buttonLink);
+        $mainButton.html(`${data.buttonText} <i class="fas fa-arrow-right"></i>`);
+
+
+        if ($container.hasClass('owl-loaded')) {
+            $container.owlCarousel('destroy');
+        }
+
+        $container.empty();
+
+        let serviceSlidesHTML = '';
+        listService.forEach(service => {
+            serviceSlidesHTML += `
+                <div class="item">
+                    <div class="service-card">
+                        <div class="card-image-container">
+                            <img src="${_imagePath}/${service.image}" alt="${service.title}" class="card-image">
+                            <div class="card-icon-overlay">
+                                <i class="${service.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                        <div>
+                            <h3 class="card-title">${service.title}</h3>
+                                <p class="card-text">${service.sub_title}</p>
+                        </div>
+
+                            <a href="${service.readMoreLink || '#'}" class="read-more-link">
+                                READ MORE <i class="fas fa-plus icon-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        $container.html(serviceSlidesHTML);
+
+        initServiceOwl();
+    }
+    function initServiceOwl() {
+        $('#service-owl-carousel').owlCarousel({
+            loop: false,
+            margin: 30,
+            nav: false,
+            dots: true,
+            autoplay: false,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                768: {
+                    items: 2
+                },
+                992: {
+                    items: 3
+                }
+            }
+        });
+    }
+    function loadServiceMainContentForm() {
+        const data = _serviceSectionData;
+
+        let formsHtml = `
+            <div class="form-group">
+                <label for="service-section-title-modal">Main Title</label>
+                <input type="text" class="form-control" id="service-section-title-modal" value="${data.sectionTitle}">
+            </div>
+            <div class="form-group">
+                <label for="service-section-subtitle-modal">Subtitle</label>
+                <textarea class="form-control" id="service-section-subtitle-modal" rows="3">${data.sectionSubtitle}</textarea>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label for="service-button-text-modal">Button Text</label>
+                <input type="text" class="form-control" id="service-button-text-modal" value="${data.buttonText}">
+            </div>
+            <div class="form-group">
+                <label for="service-button-link-modal">Button Link</label>
+                <input type="text" class="form-control" id="service-button-link-modal" value="${data.buttonLink}">
+            </div>
+        `;
+        $('#service-main-content-form').html(formsHtml);
+    }
+    function loadServiceItemsForm() {
+        let formsHtml = '';
+        _serviceSectionData.services.forEach((item, index) => {
+            formsHtml += `
+                <div class=" p-3 mb-3 service-item-form" data-item-index="${index}">
+                    <h6>Service Item ${index + 1}: ${item.title}</h6>
+
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="current-image-preview mb-2 text-center">
+                            <img src="${_imagePath}/${item.image}" alt="Current Image" class="img-thumbnail" style="max-width: 150px; max-height: 100px; cursor: pointer;" id="service-preview-${index}">
+                        </div>
+
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input service-image-upload" id="service-image-file-${index}"
+                                accept="image/*" data-index="${index}">
+                            <label class="custom-file-label" for="service-image-file-${index}">Select image</label>
+                        </div>
+                        <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                        <input type="hidden" id="service-image-modal-${index}" value="${item.image}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" class="form-control" id="service-title-modal-${index}" value="${item.title}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-control" id="service-subtitle-modal-${index}" rows="3">${item.sub_title}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Icon Class</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend disable">
+                                <span class="input-group-text"><i class="${item.icon}"></i></span>
+                            </div>
+                            <input type="text" class="form-control" id="service-icon-modal-${index}" value="${item.icon} " disabled >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>'Read More' Link</label>
+                        <input type="text" class="form-control" id="service-link-modal-${index}" value="${item.readMoreLink || ''}">
+                    </div>
+                </div>
+            `;
+        });
+
+        $('#service-items-forms').html(formsHtml);
+
+        $('.service-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const index = $(this).data('index');
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            $(this).next('.custom-file-label').text(file.name);
+
+            reader.onload = function (e) {
+                $(`#service-preview-${index}`).attr('src', e.target.result);
+                $(fileInput).data('file-to-upload', file);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+    // Edit ServiceSection
+    function fnSaveServiceSectionEdit() {
+        var formData = new FormData();
+        var serviceSectionSlide = [];
+
+        $('.service-item-form').each(function (index) {
+
+            const title = $(`#service-title-modal-${index}`).val();
+            const sub_title = $(`#service-subtitle-modal-${index}`).val();
+            const icon = $(`#service-icon-modal-${index}`).val();
+            const readMoreLink = $(`#service-link-modal-${index}`).val();
+
+            const fileInput = $(`#service-image-file-${index}`)[0];
+            const oldImageName = $(`#service-image-modal-${index}`).val();
+
+            if ((!oldImageName || oldImageName.trim() === "") && (!fileInput || fileInput.files.length === 0)) {
+                Swal.fire({
+                    icon: "error",
+                    title: "No image",
+                });
+                return false;
+            }
+
+            let finalImageName = oldImageName;
+
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                const newFileName = `${generateGuidNoDash()}${extension}`;
+
+                finalImageName = newFileName;
+                formData.append("images", file, newFileName);
+            }
+
+            serviceSectionSlide.push({
+                image: finalImageName,
+                title,
+                sub_title,
+                icon,
+                readMoreLink
+            });
+        });
+
+        var serviceSectionData = {
+            sectionTitle: $('#service-section-title-modal').val(),
+            sectionSubtitle: $('#service-section-subtitle-modal').val(),
+            buttonText:  $('#service-button-text-modal').val(),
+            buttonLink: $('#service-button-link-modal').val(),
+            services: serviceSectionSlide
+        };
+
+        formData.append("serviceStr", JSON.stringify(serviceSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageServiceSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#serviceSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //--------------------------------------------------------------PRODUCTION SECTION-------------------------------------------------------------------
+    function fnUpdateProduct() {
+        const data = _productSectionData;
+        const listProduct = data.products;
+
+        const $container = $('#product-owl-carousel');
+        if ($container.length === 0) return;
+
+        $('#product-section-title').text(data.sectionTitle);
+        $('#product-section-subtitle').text(data.sectionSubtitle);
+        const $viewAllButton = $('#product-view-all-button');
+        $viewAllButton.attr('href', data.buttonLink);
+        $viewAllButton.html(data.buttonText);
+
+        if ($container.hasClass('owl-loaded')) {
+            $container.owlCarousel('destroy');
+        }
+        $container.empty();
+
+        let productSlidesHTML = '';
+        listProduct.forEach(product => {
+            productSlidesHTML += `
+                <div class="item">
+                    <div class="product-card">
+                        <img src="${_imagePath}/${product.image}" alt="${product.alt}" class="product-image">
+                        <div class="product-info-wrapper ">
+                            <div class="product-info-content">
+                                <h3 class="product-name">${product.name}</h3>
+                                <p class="product-specs">${product.specs}</p>
+                            </div>
+                            <a href="#" class="product-link">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        $container.html(productSlidesHTML);
+        initProductOwl();
+    }
+    function initProductOwl() {
+        $('#product-owl-carousel').owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: false,
+            dots: true,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            responsive: {
+                0: {
+                    items: 1,
+                    margin: 10
+                },
+                768: {
+                    items: 3,
+                    margin: 15
+                },
+                992: {
+                    items: 4
+                },
+                1200: {
+                    items: 5,
+                    dots: true,
+                }
+            }
+        });
+    }
+    function loadProductMainContentForm() {
+        const data = _productSectionData;
+        let formsHtml = `
+            <div class="form-group">
+                <label for="product-section-title-modal">Main Title</label>
+                <input type="text" class="form-control" id="product-section-title-modal" value="${data.sectionTitle}">
+            </div>
+            <div class="form-group">
+                <label for="product-section-subtitle-modal">Subtitle/Description</label>
+                <textarea class="form-control" id="product-section-subtitle-modal" rows="3">${data.sectionSubtitle}</textarea>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label for="product-button-text-modal">Button Text</label>
+                <input type="text" class="form-control" id="product-button-text-modal" value="${data.buttonText}">
+            </div>
+            <div class="form-group">
+                <label for="product-button-link-modal">Button Link</label>
+                <input type="text" class="form-control" id="product-button-link-modal" value="${data.buttonLink}">
+            </div>
+        `;
+        $('#product-main-content-form').html(formsHtml);
+    }
+    function loadProductItemsForm() {
+        let itemsHtml = '';
+        _productSectionData.products.forEach((item, index) => {
+            itemsHtml += `
+                <div class=" p-3 mb-3 product-item-form" data-item-index="${index}">
+                    <h6>Product ${index + 1}: ${item.name}</h6>
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="current-image-preview mb-2 text-center">
+                            <img src="${_imagePath}/${item.image}" alt="Current Image" class="img-thumbnail" style="max-width: 150px; max-height: 100px; cursor: pointer;" id="product-preview-${index}">
+                        </div>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input product-image-upload" id="product-image-file-${index}" accept="image/*" data-index="${index}">
+                            <label class="custom-file-label" for="product-image-file-${index}">Select image</label>
+                        </div>
+                        <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                        <input type="hidden" id="product-image-modal-${index}" value="${item.image}">
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" class="form-control" id="product-name-modal-${index}" value="${item.name}">
+                    </div>
+                    <div class="form-group">
+                        <label>Specifications</label>
+                        <input type="text" class="form-control" id="product-specs-modal-${index}" value="${item.specs}">
+                    </div>
+                </div>
+            `;
+        });
+
+        $('#product-items-forms').html(itemsHtml);
+
+        $('.product-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const index = $(this).data('index');
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            if (file) {
+                $(this).next('.custom-file-label').text(file.name);
+
+                reader.onload = function (e) {
+                    $(`#product-preview-${index}`).attr('src', e.target.result);
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+    // Edit ProductSection
+    function fnSaveProductSectionEdit() {
+        var formData = new FormData();
+        var productSectionSlide = [];
+
+        $('.product-item-form').each(function (index) {
+            const name = $(`#product-name-modal-${index}`).val();
+            const specs = $(`#product-specs-modal-${index}`).val();
+
+            const fileInput = $(`#product-image-file-${index}`)[0];
+            const oldImageName = $(`#product-image-modal-${index}`).val();
+
+            if ((!oldImageName || oldImageName.trim() === "") && (!fileInput || fileInput.files.length === 0)) {
+                Swal.fire({
+                    icon: "error",
+                    title: "No image",
+                });
+                return false;
+            }
+
+            let finalImageName = oldImageName;
+
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                const newFileName = `${generateGuidNoDash()}${extension}`;
+
+                finalImageName = newFileName;
+                formData.append("images", file, newFileName);
+            }
+
+            productSectionSlide.push({
+                image: finalImageName,
+                name,
+                specs
+            });
+        });
+
+        var productSectionData = {
+            sectionTitle: $('#product-section-title-modal').val(),
+            sectionSubtitle: $('#product-section-subtitle-modal').val(),
+            buttonText:  $('#product-button-text-modal').val(),
+            buttonLink: $('#product-button-link-modal').val(),
+            products: productSectionSlide
+        };
+
+        formData.append("productStr", JSON.stringify(productSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageProductSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#productSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //-----------------------------------------------------------------WHY SECTION-----------------------------------------------------------------------
+    function fnUpdateWhyChoose() {
+        const data = _whyChooseSectionData;
+        $('#why-sub-title').text(data.header.subTitle);
+        $('#why-title').html(data.header.title);
+
+        $('#why-main-img').attr('src', `${_imagePath}/${data.images.mainImage}`);
+        $('#why-secondary-img').attr('src', `${_imagePath}/${data.images.secondaryImage}`);
+
+        let statsHTML = '<div class="why-stats-group">';
+        data.stats.forEach(stat => {
+            statsHTML += `
+                <div class="why-stat-item">
+                    <span class="why-stat-number">${stat.number}</span>
+                    <p class="why-stat-text">${stat.text}</p>
+                </div>
+            `;
+        });
+        statsHTML += '</div>';
+
+        $('#why-stats-desktop').html(statsHTML);
+        $('#why-stats-mobile').html(statsHTML);
+
+        let navTabsHTML = '';
+        let tabContentHTML = '';
+        let mobileDropdownHTML = '';
+
+        data.tabs.forEach((item, index) => {
+            const isActive = index === 0 ? 'active' : '';
+            const isShow = index === 0 ? 'show active' : '';
+
+            let contentHTML = '';
+            if (item.description) {
+                const paragraphs = item.description.split('</br></br>').map(p => p.trim());
+
+                paragraphs.forEach((text, pIndex) => {
+                    if (text) {
+                        const className = pIndex === 0 ? 'why-tab-subtitle' : 'why-tab-subtitle-detail';
+                        contentHTML += `<p class="${className}">${text}</p>`;
+                    }
+                });
+                contentHTML += `
+                    <a href="${item.link}" class="why-btn-learn-more">
+                        ${item.button_text} <i class="fas fa-arrow-right"></i>
+                    </a>
+                `;
+            }
+
+            navTabsHTML += `
+                <li class="nav-item ${isActive}" role="presentation">
+                    <button class="nav-link why-nav-link ${isActive}" id="why-tab-${item.id}" data-toggle="tab"
+                        data-target="#${item.id}" type="button" role="tab" aria-controls="${item.id}"
+                        aria-selected="${isActive ? 'true' : 'false'}">${item.title}</button>
+                </li>
+            `;
+
+            tabContentHTML += `
+                <div class="tab-pane fade ${isShow}" id="${item.id}" role="tabpanel" aria-labelledby="why-tab-${item.id}">
+                    ${contentHTML}
+                </div>
+            `;
+
+            mobileDropdownHTML += `
+                <div class="dropdown-item ${isActive ? 'open' : ''}">
+                    <button class="dropdown-toggle-btn">${item.title}</button>
+                    <div class="dropdown-content" id="${item.mobileId}" style="${isActive ? 'display: block;' : 'display: none;'}">
+                        ${contentHTML}
+                    </div>
+                </div>
+            `;
+        });
+
+        $('#why-nav-tabs-container').html(navTabsHTML);
+        $('#whyChooseTabsContent').html(tabContentHTML);
+        $('#why-mobile-dropdown-container').html(mobileDropdownHTML);
+
+
+        $('#why-nav-tabs-container').off('click', '.nav-link').on('click', '.nav-link', function (e) {
+            e.preventDefault();
+
+            const $clickedButton = $(this);
+            const $currentItemLi = $clickedButton.closest('.nav-item');
+            const targetId = $clickedButton.data('target');
+
+            $('#why-nav-tabs-container .nav-item').removeClass('active');
+            $('#why-nav-tabs-container .nav-link').removeClass('active').attr('aria-selected', 'false');
+            $('#whyChooseTabsContent .tab-pane').removeClass('show active');
+
+            $currentItemLi.addClass('active');
+            $clickedButton.addClass('active').attr('aria-selected', 'true');
+
+            $(targetId).addClass('show active');
+        });
+
+        if ($('#why-nav-tabs-container .nav-item.active').length > 0) {
+            $('#why-nav-tabs-container .nav-link.active:first').trigger('click');
+        } else if ($('#why-nav-tabs-container .nav-link:first').length > 0) {
+            $('#why-nav-tabs-container .nav-link:first').trigger('click');
+        }
+
+
+        const $dropdownItems = $('.mobile-dropdown .dropdown-item');
+
+        $dropdownItems.find('.dropdown-toggle-btn').off('click').on('click', function () {
+            const $currentItem = $(this).closest('.dropdown-item');
+            const $currentContent = $currentItem.find('.dropdown-content');
+            const isCurrentlyOpen = $currentContent.is(':visible');
+
+            $dropdownItems.each(function () {
+                if ($(this).get(0) !== $currentItem.get(0)) {
+                    $(this).removeClass('open');
+                    $(this).find('.dropdown-content').slideUp(300);
+                }
+            });
+
+            if (!isCurrentlyOpen) {
+                $currentItem.addClass('open');
+                $currentContent.slideDown(300);
+            } else {
+                $currentItem.removeClass('open');
+                $currentContent.slideUp(300);
+            }
+        });
+    }
+    function loadWhyHeaderImageForm() {
+        const data = _whyChooseSectionData;
+        let formsHtml = `
+            <div class="form-group">
+                <label for="why-sub-title-modal">Main Title</label>
+                <input type="text" class="form-control" id="why-sub-title-modal" value="${data.header.subTitle}">
+            </div>
+
+            <div class="form-group">
+                <label for="why-title-modal">Subtitle</label>
+                <textarea class="form-control" id="why-title-modal" rows="2">${data.header.title}</textarea>
+            </div>
+            <hr>
+
+            <div class="form-group">
+                <label>Main Image</label>
+                <div class="current-image-preview mb-2 text-center">
+                    <img src="${_imagePath}/${data.images.mainImage}" alt="Main Image" class="img-thumbnail" style="max-width: 150px;" id="why-main-img-preview">
+                </div>
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input why-image-upload" id="why-main-img-file"
+                            accept="image/*" data-target-id="why-main-img" data-preview-id="why-main-img-preview">
+                    <label class="custom-file-label" for="why-main-img-file">Select 'square' image</label>
+                </div>
+                <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                <input type="hidden" id="why-main-img-url" value="${data.images.mainImage}">
+            </div>
+
+            <div class="form-group">
+                <label>Sub Image</label>
+                <div class="current-image-preview mb-2 text-center">
+                    <img src="${_imagePath}/${data.images.secondaryImage}" alt="Image " class="img-thumbnail" style="max-width: 150px;" id="why-secondary-img-preview">
+                </div>
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input why-image-upload" id="why-secondary-img-file"
+                            accept="image/*" data-target-id="why-secondary-img" data-preview-id="why-secondary-img-preview">
+                    <label class="custom-file-label" for="why-secondary-img-file">Select 'rectangle' image</label>
+                </div>
+                <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                <input type="hidden" id="why-secondary-img-url" value="${data.images.secondaryImage}">
+            </div>
+        `;
+        $('#why-header-image-form').html(formsHtml);
+        setupImageUploadHandlers();
+    }
+    function setupImageUploadHandlers() {
+        $('.why-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const file = fileInput.files[0];
+            const previewId = $(this).data('preview-id');
+            const reader = new FileReader();
+
+            if (file) {
+                $(this).next('.custom-file-label').text(file.name);
+
+                reader.onload = function(e) {
+                    $(`#${previewId}`).attr('src', e.target.result);
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                    $(this).next('.custom-file-label').text('Select new image file (Skip if not changed)');
+                    $(fileInput).removeData('file-to-upload');
+            }
+        });
+    }
+    function loadWhyStatsForm() {
+        const stats = _whyChooseSectionData.stats;
+        let formsHtml = ``;
+        stats.forEach((stat, index) => {
+            formsHtml += `
+                <div class=" p-3 mb-3 why-stat-item-form" data-stat-index="${index}">
+                    <h6>Item ${index + 1}</h6>
+                    <div class="form-group">
+                        <label>Key specs</label>
+                        <input type="text" class="form-control" id="why-stat-number-${index}" value="${stat.number}">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-control" id="why-stat-text-${index}" rows="2">${stat.text}</textarea>
+                    </div>
+                </div>
+            `;
+        });
+        $('#why-stats-form').html(formsHtml);
+    }
+    function loadWhyTabsForm() {
+        const tabs = _whyChooseSectionData.tabs;
+        let formsHtml = ``;
+
+        tabs.forEach((tab, index) => {
+            formsHtml += `
+                <div class="p-3 mb-3 why-tab-item-form" data-tab-index="${index}">
+                    <h6>Tab ${index + 1}: ${tab.title}</h6>
+                    <div class="form-group">
+                        <label> Tab Name </label>
+                        <input type="text" class="form-control" id="why-tab-title-${index}" value="${tab.title}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea class="form-control" id="why-tab-description-${index}" rows="5">${tab.description}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Button Text</label>
+                        <input type="text" class="form-control" id="why-tab-button-text-${index}" value="${tab.button_text}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Button Link</label>
+                        <input type="text" class="form-control" id="why-tab-link-${index}" value="${tab.link}">
+                    </div>
+                </div>
+            `;
+        });
+        $('#why-tabs-form').html(formsHtml);
+    }
+    // Edit WhyChooseSection
+    function fnSaveWhyChooseSectionEdit() {
+        var formData = new FormData();
+        var whyChooseSectionHeader = {
+            subTitle: $('#why-sub-title-modal').val(),
+            title: $('#why-title-modal').val()
+        };
+
+        // Image 1
+        const fileInput1 = $(`#why-main-img-file`)[0];
+        const oldImageName1 = $(`#why-main-img-url`).val();
+        if ((!oldImageName1 || oldImageName1.trim() === "") && (!fileInput1 || fileInput1.files.length === 0)) {
+            Swal.fire({
+                icon: "error",
+                title: "No image",
+            });
+            return false;
+        }
+        let finalImageName1 = oldImageName1;
+
+        if (fileInput1 && fileInput1.files.length > 0) {
+            const file1 = fileInput1.files[0];
+            const extension1 = file1.name.substring(file1.name.lastIndexOf('.')).toLowerCase();
+            const newFileName1 = `${generateGuidNoDash()}${extension1}`;
+            finalImageName1 = newFileName1;
+            formData.append("images", file1, newFileName1);
+        }
+
+        // Image 2
+        const fileInput2 = $(`#why-secondary-img-file`)[0];
+        const oldImageName2 = $(`#why-secondary-img-url`).val();
+        if ((!oldImageName2 || oldImageName2.trim() === "") && (!fileInput2 || fileInput2.files.length === 0)) {
+            Swal.fire({
+                icon: "error",
+                title: "No image",
+            });
+            return false;
+        }
+
+        let finalImageName2 = oldImageName2;
+
+        if (fileInput2 && fileInput2.files.length > 0) {
+            const file2 = fileInput2.files[0];
+            const extension2 = file2.name.substring(file2.name.lastIndexOf('.')).toLowerCase();
+            const newFileName2 = `${generateGuidNoDash()}${extension2}`;
+
+            finalImageName2 = newFileName2;
+            formData.append("images", file2, newFileName2);
+        }
+        var whyChooseSectionImages = {
+            mainImage: finalImageName1,
+            secondaryImage: finalImageName2
+        };
+
+        var whyChooseSectionStats = [];
+        $('.why-stat-item-form').each(function (index) {
+            const number = $(`#why-stat-number-${index}`).val();
+            const text = $(`#why-stat-text-${index}`).val();
+
+            whyChooseSectionStats.push({
+                number,
+                text
+            });
+        });
+
+        var whyChooseSectionTabs = [];
+        $('.why-tab-item-form').each(function (index) {
+            const currentTab = _whyChooseSectionData.tabs[index];
+            const id = currentTab.id;
+            const mobileId = currentTab.mobileId;
+            const title = currentTab.title;
+            const description = $(`#why-tab-description-${index}`).val();
+            const button_text = $(`#why-tab-button-text-${index}`).val();
+            const link = $(`#why-tab-link-${index}`).val();
+
+            whyChooseSectionTabs.push({
+                id,
+                title,
+                mobileId,
+                description,
+                button_text,
+                link
+            });
+        });
+
+        var whyChooseSectionData = {
+            header: whyChooseSectionHeader,
+            images: whyChooseSectionImages,
+            stats:  whyChooseSectionImages,
+            tabs: whyChooseSectionTabs
+        };
+
+        formData.append("whyChooseStr", JSON.stringify(whyChooseSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageWhyChooseSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#whySectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //--------------------------------------------------------------STRATEGIC SECTION--------------------------------------------------------------------
+    function fnUpdateStrategicSection() {
+        const data = _strategicSectionData;
+
+        $('#strategic-title').text(data.header.title);
+        $('#strategic-description-1').html(data.header.description1);
+        $('#strategic-description-2').html(data.header.description2);
+
+        $('#strategic-main-img').attr('src', `${_imagePath}/${data.images.mainImage}`);
+        $('#strategic-bg-logo').attr('src', `${_imagePath}/${data.images.bgLogo}`);
+
+        let buttonsHTML = '';
+        data.buttons.forEach(btn => {
+            buttonsHTML += `
+                <a href="${btn.link}" class="btn-strategic">
+                    ${btn.text} <i class="fas fa-arrow-right"></i>
+                </a>
+            `;
+        });
+        $('#strategic-buttons-container').html(buttonsHTML);
+    }
+    function loadStrategicContentImageForm() {
+        const data = _strategicSectionData;
+        let formsHtml = `
+            <div class="form-group">
+                <label for="strategic-title-modal">Main Title</label>
+                <input type="text" class="form-control" id="strategic-title-modal" value="${data.header.title}">
+            </div>
+            <div class="form-group">
+                <label for="strategic-description-1-modal">Description 1</label>
+                <textarea class="form-control" id="strategic-description-1-modal" rows="3">${data.header.description1}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="strategic-description-2-modal">Description 2</label>
+                <textarea class="form-control" id="strategic-description-2-modal" rows="3">${data.header.description2}</textarea>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label>Image</label>
+                <div class="current-image-preview mb-2 text-center">
+                    <img src="${_imagePath}/${data.images.mainImage}" alt="Main Image" class="img-thumbnail" style="max-width: 150px;" id="strategic-main-img-preview">
+                </div>
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input strategic-image-upload" id="strategic-main-img-file"
+                            accept="image/*" data-target-id="strategic-main-img" data-preview-id="strategic-main-img-preview">
+                    <label class="custom-file-label" for="strategic-main-img-file">Select image</label>
+                </div>
+                <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                <input type="hidden" id="strategic-main-img-url" value="${data.images.mainImage}">
+            </div>
+            <div class="form-group">
+                <label>Logo</label>
+                <div class="current-image-preview mb-2 text-center">
+                    <img src="${_imagePath}/${data.images.bgLogo}" alt="Background Logo" class="img-thumbnail" style="max-width: 150px; background: #eee;" id="strategic-bg-logo-preview">
+                </div>
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input strategic-image-upload" id="strategic-bg-logo-file"
+                            accept="image/*" data-target-id="strategic-bg-logo" data-preview-id="strategic-bg-logo-preview">
+                    <label class="custom-file-label" for="strategic-bg-logo-file">Select image</label>
+                </div>
+                <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                <input type="hidden" id="strategic-bg-logo-url" value="${data.images.bgLogo}">
+            </div>
+        `;
+        $('#strategic-content-image-form').html(formsHtml);
+        setupStrategicImageUploadHandlers();
+    }
+    function setupStrategicImageUploadHandlers() {
+        $('.strategic-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const file = fileInput.files[0];
+            const previewId = $(this).data('preview-id');
+            const reader = new FileReader();
+
+            if (file) {
+                $(this).next('.custom-file-label').text(file.name);
+
+                reader.onload = function(e) {
+                    $(`#${previewId}`).attr('src', e.target.result);
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                    $(this).next('.custom-file-label').text('Select new image file (Skip if not changed)');
+                    $(fileInput).removeData('file-to-upload');
+            }
+        });
+    }
+    function loadStrategicButtonsForm() {
+        const buttons = _strategicSectionData.buttons;
+        let formsHtml = '';
+        buttons.forEach((btn, index) => {
+            formsHtml += `
+                <div class=" p-3 mb-3 strategic-button-item-form" data-button-index="${index}">
+                    <h6>Button ${index + 1}</h6>
+
+                    <div class="form-group">
+                        <label>Button Text</label>
+                        <input type="text" class="form-control" id="strategic-button-text-${index}" value="${btn.text}">
+                    </div>
+                    <div class="form-group">
+                        <label>Button Link</label>
+                        <input type="text" class="form-control" id="strategic-button-link-${index}" value="${btn.link}">
+                    </div>
+                </div>
+            `;
+        });
+        $('#strategic-buttons-form').html(formsHtml);
+    }
+    // Edit StrategicSection
+    function fnSaveStrategicSectionEdit() {
+        var formData = new FormData();
+        var strategicSectionHeader = {
+            title: $('#strategic-title-modal').val(),
+            description1: $('#strategic-description-1-modal').val(),
+            description2: $('#strategic-description-2-modal').val(),
+        };
+
+        // Image 1
+        const fileInput1 = $(`#strategic-main-img-file`)[0];
+        const oldImageName1 = $(`#strategic-main-img-url`).val();
+        if ((!oldImageName1 || oldImageName1.trim() === "") && (!fileInput1 || fileInput1.files.length === 0)) {
+            Swal.fire({
+                icon: "error",
+                title: "No image",
+            });
+            return false;
+        }
+        let finalImageName1 = oldImageName1;
+
+        if (fileInput1 && fileInput1.files.length > 0) {
+            const file1 = fileInput1.files[0];
+            const extension1 = file1.name.substring(file1.name.lastIndexOf('.')).toLowerCase();
+            const newFileName1 = `${generateGuidNoDash()}${extension1}`;
+            finalImageName1 = newFileName1;
+            formData.append("images", file1, newFileName1);
+        }
+
+        // Image 2
+        const fileInput2 = $(`#strategic-bg-logo-file`)[0];
+        const oldImageName2 = $(`#strategic-bg-logo-url`).val();
+        if ((!oldImageName2 || oldImageName2.trim() === "") && (!fileInput2 || fileInput2.files.length === 0)) {
+            Swal.fire({
+                icon: "error",
+                title: "No image",
+            });
+            return false;
+        }
+
+        let finalImageName2 = oldImageName2;
+
+        if (fileInput2 && fileInput2.files.length > 0) {
+            const file2 = fileInput2.files[0];
+            const extension2 = file2.name.substring(file2.name.lastIndexOf('.')).toLowerCase();
+            const newFileName2 = `${generateGuidNoDash()}${extension2}`;
+
+            finalImageName2 = newFileName2;
+            formData.append("images", file2, newFileName2);
+        }
+        var strategicSectionImages = {
+            mainImage: finalImageName1,
+            bgLogo: finalImageName2
+        };
+
+        var strategicSectionButton = [];
+        $('.strategic-button-item-form').each(function (index) {
+            const link = $(`#strategic-button-link-${index}`).val();
+            const text = $(`#strategic-button-text-${index}`).val();
+
+            strategicSectionButton.push({
+                text,
+                link
+            });
+        });
+
+        var strategicSectionData = {
+            header: strategicSectionHeader,
+            images: strategicSectionImages,
+            buttons: strategicSectionButton
+        };
+
+        formData.append("strategicStr", JSON.stringify(strategicSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageStrategicSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#strategicSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //-------------------------------------------------------------CERTIFICATE SECTION-------------------------------------------------------------------
+    function fnUpdateCertificateSection() {
+        const data = _certificateSectionData;
+
+        $('#cert-section-title').text(data.header.title);
+        $('#cert-section-subtitle').text(data.header.subtitle);
+
+        let itemsHTML = '';
+        data.certificates.forEach((cert, index) => {
+            itemsHTML += `
+                <div class="certificate-item" data-index="${index + 1}">
+                    <img src="${_imagePath}/${cert.imgUrl}" class="certificate-img">
+                </div>
+            `;
+        });
+
+        const $owl = $("#certificateOwl");
+        $owl.html(itemsHTML);
+
+        if ($owl.hasClass('owl-loaded')) {
+            $owl.trigger('destroy.owl.carousel');
+        }
+        initCertificateOwl();
+    }
+    function initCertificateOwl() {
+        const $owl = $("#certificateOwl");
+
+        $owl.owlCarousel({
+            items: 5,
+            loop: true,
+            center: true,
+            autoplay: true,
+            autoplayTimeout: 10000,
+            smartSpeed: 800,
+            nav: false,
+            dots: false,
+            margin: 20,
+            responsive: {
+                0: {
+                    items: 2,
+                    center: false,
+                    stagePadding: 0,
+                    dots: true,
+                    margin: 10
+                },
+                768: {
+                    items: 5,
+                    center: true,
+                    stagePadding: 0,
+                    dots: false
+                }
+            }
+        });
+
+
+    function updateScaleClasses() {
+        if ($owl.data('owl.carousel').options.center) {
+            $(".certificate-item").removeClass("active-slide level-1 level-2");
+
+            const $center = $(".owl-item.center .certificate-item");
+            $center.addClass("active-slide");
+
+            const $prev = $(".owl-item.center").prev().find(".certificate-item");
+            const $next = $(".owl-item.center").next().find(".certificate-item");
+
+            $prev.addClass("level-1");
+            $next.addClass("level-1");
+
+            $prev.prev().find(".certificate-item").addClass("level-2");
+            $next.next().find(".certificate-item").addClass("level-2");
+        } else {
+            $(".certificate-item").removeClass("active-slide level-1 level-2");
+        }
+    }
+
+    $owl.on("changed.owl.carousel", function () {
+        setTimeout(updateScaleClasses, 50);
+        });
+
+        setTimeout(updateScaleClasses, 100);
+
+        $(".next-btn").click(() => $owl.trigger("next.owl.carousel"));
+        $(".prev-btn").click(() => $owl.trigger("prev.owl.carousel"));
+    }
+    function loadCertificateItemsForm() {
+        const certificates = _certificateSectionData.certificates;
+        let itemsHtml = '';
+        certificates.forEach((cert, index) => {
+            itemsHtml += `
+                <div class="p-3 mb-3 certificate-item-form" data-cert-index="${index}">
+                    <h6>Certification ${index + 1}</h6>
+                    <button type="button" class="close text-danger btnRemoveCertificate" data-index="${index}" aria-label="Xóa">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="current-image-preview mb-2 text-center">
+                            <img src="${_imagePath}/${cert.imgUrl}" class="img-thumbnail" style="max-width: 150px;" id="cert-img-preview-${index}">
+                        </div>
+
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input certificate-image-upload" id="cert-img-file-${index}"
+                                    accept="image/*" data-target-id="cert-img-${index}" data-preview-id="cert-img-preview-${index}">
+                            <label class="custom-file-label" for="cert-img-file-${index}">Select image</label>
+                        </div>
+                        <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                        <input type="hidden" id="cert-img-url-${index}" value="${cert.imgUrl}">
+                    </div>
+                </div>
+            `;
+        });
+
+        let formsHtml = `
+            ${itemsHtml}
+            <button type="button" class="btn btn-success btn-sm mt-3" id="btnAddCertificate"><i class="fas fa-plus"></i> Add Certification </button>
+        `;
+
+        $('#certificate-items-form').html(formsHtml);
+
+        setupCertificateImageUploadHandlers();
+
+        $('.btnRemoveCertificate').off('click').on('click', function () {
+            const indexToRemove = $(this).data('index');
+            _certificateSectionData.certificates.splice(indexToRemove, 1);
+            loadCertificateItemsForm();
+        });
+        $('#btnAddCertificate').off('click').on('click', function () {
+            const newCertificate = {
+                imgUrl: "placeholder.svg",
+            };
+            _certificateSectionData.certificates.push(newCertificate);
+            loadCertificateItemsForm();
+});
+    }
+    function setupCertificateImageUploadHandlers() {
+        $('.certificate-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const file = fileInput.files[0];
+            const previewId = $(this).data('preview-id');
+            const reader = new FileReader();
+
+            if (file) {
+                $(this).next('.custom-file-label').text(file.name);
+
+                reader.onload = function(e) {
+                    $(`#${previewId}`).attr('src', e.target.result);
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                    $(this).next('.custom-file-label').text('Select new image file (Skip if not changed)');
+                    $(fileInput).removeData('file-to-upload');
+            }
+        });
+    }
+    function loadCertificateHeaderForm() {
+        const data = _certificateSectionData.header;
+        let formsHtml = `
+            <div class="form-group">
+                <label for="cert-title-modal">Main Title</label>
+                <input type="text" class="form-control" id="cert-title-modal" value="${data.title}">
+            </div>
+            <div class="form-group">
+                <label for="cert-subtitle-modal">Description</label>
+                <textarea class="form-control" id="cert-subtitle-modal" rows="3">${data.subtitle}</textarea>
+            </div>
+        `;
+        $('#certificate-header-form').html(formsHtml);
+    }
+    // Edit CertificateSection
+    function fnSaveCertificateSectionEdit() {
+        var formData = new FormData();
+        var certificateSectionHeader = {
+            title: $('#cert-title-modal').val(),
+            subtitle: $('#cert-subtitle-modal').val()
+        };
+
+        var certificateSectionCertificates = [];
+        $('.certificate-item-form').each(function (index) {
+            const currentCert = _certificateSectionData.certificates[index];
+            const fileInput = $(`#cert-img-file-${index}`)[0];
+            const oldImageName = $(`#cert-img-url-${index}`).val();
+
+            if ((!oldImageName || oldImageName.trim() === "") && (!fileInput || fileInput.files.length === 0)) {
+                Swal.fire({
+                    icon: "error",
+                    title: "No image",
+                });
+                return false;
+            }
+
+            let finalImageName = oldImageName;
+
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                const newFileName = `${generateGuidNoDash()}${extension}`;
+
+                finalImageName = newFileName;
+                formData.append("images", file, newFileName);
+            }
+
+            certificateSectionCertificates.push({
+                id: currentCert.id,
+                imgUrl: finalImageName
+            });
+        });
+
+        var certificateSectionData = {
+            header: certificateSectionHeader,
+            certificates: certificateSectionCertificates,
+        };
+
+        formData.append("certificateStr", JSON.stringify(certificateSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageCertificateSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#certificateSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //----------------------------------------------------------------NEW SECTION------------------------------------------------------------------------
+    function fnUpdateNews() {
+        const data = _newsSectionData;
+
+        $('.news-header .section-title').text(data.header.title);
+        $('.news-header .section-subtitle').text(data.header.subtitle);
+
+        const newsContainer = $('#news-owl-carousel');
+        if (!newsContainer.length) return;
+
+        if (newsContainer.hasClass('owl-loaded')) {
+            newsContainer.trigger('destroy.owl.carousel');
+        }
+
+        newsContainer.empty();
+
+        let slideHTML = '';
+        data.articles.forEach(news => {
+            slideHTML += `
+                <div class="item">
+                    <div class="news-card" data-id="${news.id}">
+                        <div class="news-card-image-wrapper">
+                            <img src="${_imagePath}/${news.image}" alt="${news.title}" class="news-card-img" onerror="this.onerror=null; this.src='https://placehold.co/400x300/CCCCCC/333333?text=Image+Not+Found';">
+                            <div class="news-date-box">
+                                <div class="date-day">${news.day}</div>
+                                <div class="date-month">${news.month}</div>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <div>
+                            <span class="news-category">
+                                <i class="fas fa-newspaper"></i> ${news.category}
+                            </span>
+                            <h5 class="news-title">${news.title}</h5>
+                            </div>
+                            <p class="news-excerpt">${news.excerpt}</p>
+                            <a href="${news.link || '#'}" class="read-more-link">
+                                READ MORE <i class="fas fa-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        newsContainer.html(slideHTML);
+        initNewsOwl();
+    }
+    function initNewsOwl() {
+        const owl = $('#news-owl-carousel').owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: false,
+            dots: false,
+            responsive: {
+                0: { items: 1, slideBy: 1, dots: true },
+                768: { items: 2, slideBy: 1 },
+                992: { items: 3, slideBy: 1 }
+            }
+        });
+
+        $('#customNextBtn').off('click').on('click', () => owl.trigger('next.owl.carousel'));
+        $('#customPrevBtn').off('click').on('click', () => owl.trigger('prev.owl.carousel'));
+    }
+    function loadNewNewsItemForm() {
+        const news = {
+            id: generateGuidNoDash(),
+            image: '',
+            day: '',
+            month: '',
+            category: '',
+            title: '',
+            excerpt: '',
+            link: ''
+        };
+        const index = 0;
+        let formsHtml = `
+            <div data-news-index="${index}">
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="current-image-preview mb-2 text-center">
+                        <img src="https://placehold.co/150x150/CCCCCC/333333?text=New+Image"
+                        class="img-thumbnail" style="max-width: 150px;" id="news-img-preview-${index}">
+                    </div>
+                    <div class="custom-file">
+                        <input type="file" class="custom-file-input news-image-upload" id="news-img-file-${index}"
+                            accept="image/*" data-target-id="news-img-${index}" data-preview-id="news-img-preview-${index}" required>
+                        <label class="custom-file-label" for="news-img-file-${index}">Select image</label>
+                    </div>
+                    <small class="form-text text-muted">Select file to change image (JPG, PNG)</small>
+                    <input type="hidden" id="news-img-url-${index}" value="">
+                    <input type="hidden" id="news-temp-id-${index}" value="${news.id}">
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="news-day-modal-${index}">Date</label>
+                            <input type="text" class="form-control" id="news-day-modal-${index}" required>
+                            <small class="form-text text-muted">Example: 10, 20, ...</small>
+                        </div>
+                    </div>
+                    <div class="col-8">
+                        <div class="form-group">
+                            <label for="news-month-modal-${index}">Month/Year</label>
+                            <input type="text" class="form-control" id="news-month-modal-${index}" required>
+                            <small class="form-text text-muted">Example: Dec 20, Oct 10, ...</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="news-category-modal-${index}">Category</label>
+                    <input type="text" class="form-control" id="news-category-modal-${index}" required>
+                    <small class="form-text text-muted">Example: News, ...</small>
+                </div>
+                <div class="form-group">
+                    <label for="news-title-item-modal-${index}">Title</label>
+                    <textarea class="form-control" id="news-title-item-modal-${index}" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="news-excerpt-modal-${index}">Description</label>
+                    <textarea class="form-control" id="news-excerpt-modal-${index}" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="news-link-modal-${index}">'READ MORE' Link</label>
+                    <input type="text" class="form-control" id="news-link-modal-${index}" value="#" required>
+                </div>
+            </div>
+        `;
+        $('#news-items-form').html(formsHtml);
+        setupNewsImageUploadHandlers();
+    }
+    function setupNewsImageUploadHandlers() {
+        $('.news-image-upload').off('change').on('change', function () {
+            const fileInput = this;
+            const file = fileInput.files[0];
+            const previewId = $(this).data('preview-id');
+            const reader = new FileReader();
+
+            if (file) {
+                $(this).next('.custom-file-label').text(file.name);
+                reader.onload = function(e) {
+                    $(`#${previewId}`).attr('src', e.target.result);
+                    $(fileInput).data('file-to-upload', file);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $(this).next('.custom-file-label').text('Select file Image *');
+                $(fileInput).removeData('file-to-upload');
+            }
+        });
+    }
+    // Edit NewsSection
+    function fnSaveNewNewsItem() {
+        var formData = new FormData();
+        var newsSectionArticles = [];
+        const index = 0;
+
+        const fileInput = $(`#news-img-file-${index}`)[0];
+        const $itemForm = $(`div[data-news-index="${index}"]`);
+
+        if (!fileInput || fileInput.files.length === 0) {
+            Swal.fire({
+                icon: "error",
+                title: "No image selected",
+                text: "Please select image for news!"
+            });
+            return false;
+        }
+
+        const file = fileInput.files[0];
+        const extension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+        const newFileName = `${generateGuidNoDash()}${extension}`;
+
+        formData.append("images", file, newFileName);
+
+        newsSectionArticles.push({
+            id: generateGuidNoDash(),
+            image: newFileName,
+            day: $itemForm.find(`#news-day-modal-${index}`).val(),
+            month: $itemForm.find(`#news-month-modal-${index}`).val(),
+            category: $itemForm.find(`#news-category-modal-${index}`).val(),
+            title: $itemForm.find(`#news-title-item-modal-${index}`).val(),
+            excerpt: $itemForm.find(`#news-excerpt-modal-${index}`).val(),
+            link: $itemForm.find(`#news-link-modal-${index}`).val()
+        });
+
+        var newsSectionHeader = _newsSectionData.header || { title: "", subtitle: "" };
+        var allArticles = [...(_newsSectionData.articles || []), ...newsSectionArticles];
+
+        var newsSectionData = {
+            header: newsSectionHeader,
+            articles: allArticles,
+        };
+
+        formData.append("newsStr", JSON.stringify(newsSectionData));
+
+        $.ajax({
+            url: '@Url.Action("fnEditHomePageNewsSection", "MRDHomePage")',
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (msg) {
+                $('#newSectionEditModal').modal('hide');
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'Thêm bài viết thành công!',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+            }
+        });
+        return true;
+    }
+
+
+    //-----------------------------------------------------------------FOOTER----------------------------------------------------------------------------
+    function fnUpdateFooter() {
+        const data = _footerData;
+        const socialIconList = ["fab fa-facebook-f", "fab fa-instagram", "fab fa-youtube", "fab fa-linkedin-in", "fab fa-tiktok"];
+        const contactIconList = ["fas fa-phone-alt", "fas fa-envelope", "fas fa-map-marker-alt", "fas fa-globe"];
+        const $aboutCol = $('#footer-col-about');
+        $aboutCol.find('.footer-about, .social-links').remove();
+
+        $aboutCol.append($('<p>').addClass('footer-about').text(data.about.text));
+
+        const $socialLinks = $('<div>').addClass('social-links');
+        data.about.socials.forEach((link, index) => {
+            $socialLinks.append($('<a>').attr('href', link.url).append($('<i>').addClass(socialIconList[index])));
+        });
+        $aboutCol.append($socialLinks);
+
+        const $contactList = $('#footer-contact-list');
+        $contactList.empty();
+        data.contactInfo.forEach((info, index) => {
+            $contactList.append($('<li>').append($('<i>').addClass(contactIconList[index])).append(` ${info.value}`));
+        });
+
+        const $quickLinksList = $('#footer-quicklinks-list');
+        $quickLinksList.empty();
+        data.quickLinks.forEach(link => {
+            $quickLinksList.append($('<li>').append($('<a>').attr('href', link.url).text(` ${link.text}`)));
+        });
+
+        $('#footer-question-link').html(data.question.text);
+
+        $('#footer-copyright').text(data.bottom.copyright);
+
+        const $utilityLinks = $('#footer-utility-links');
+        $utilityLinks.empty();
+        data.bottom.utilityLinks.forEach(link => {
+            $utilityLinks.append($('<a>').attr('href', link.url).text(link.text));
+        });
+    }
+    function renderQuickLinksForm(quickLinks) {
+        let html = '';
+        quickLinks.forEach((link, index) => {
+            const encodedText = (link.text || '').replace(/"/g, '&quot;');
+            const encodedUrl = (link.url || '').replace(/"/g, '&quot;');
+            html += `
+                <div class="card bg-light mb-2">
+                    <div class="card py-2">
+                        <div class="form-group mb-2">
+                            <label for="quickText${index}" class="mb-0">Text ${index + 1}</label>
+                            <input type="text" class="form-control  quicklink-text-input" id="quickText${index}" data-index="${index}" value="${encodedText}">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="quickUrl${index}" class="mb-0">Link ${index + 1}</label>
+                            <input type="text" class="form-control quicklink-url-input" id="quickUrl${index}" data-index="${index}" value="${encodedUrl}">
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        $('#quickLinksContainer').html(html);
+    }
+    function renderSocialLinksForm(socials) {
+        let html = '';
+        const socialIconList = ["fab fa-facebook-f", "fab fa-instagram", "fab fa-youtube", "fab fa-linkedin-in", "fab fa-tiktok"];
+        socials.forEach((link, index) => {
+            const platformMatch = socialIconList[index].match(/fa-([a-z0-9]+)/g);
+            let socialName = platformMatch ? platformMatch[platformMatch.length - 1].replace('fa-', '') : `Link ${index + 1}`;
+            socialName = socialName.charAt(0).toUpperCase() + socialName.slice(1);
+            const encodedUrl = (link.url || '').replace(/"/g, '&quot;');
+
+            html += `
+                <div class="form-group">
+                    <label for="socialUrl${index}"><i class="${socialIconList[index]}"></i> ${socialName} URL</label>
+                    <input type="url" class="form-control social-input" id="socialUrl${index}" data-index="${index}" value="${encodedUrl}">
+                </div>
+            `;
+        });
+        $('#socialLinksContainer').html(html);
+    }
+    function renderUtilityLinksForm(utilityLinks) {
+        let html = '';
+        utilityLinks.forEach((link, index) => {
+            const encodedText = (link.text || '').replace(/"/g, '&quot;');
+            const encodedUrl = (link.url || '').replace(/"/g, '&quot;');
+            html += `
+                <div class="card bg-light mb-2">
+                    <div class="card py-2">
+                        <div class="form-group mb-2">
+                            <label for="utilityText${index}" class="mb-0">Text ${index + 1}</label>
+                            <input type="text" class="form-control utilitylink-text-input" id="utilityText${index}" data-index="${index}" value="${encodedText}" readonly />
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="utilityUrl${index}" class="mb-0">Link ${index + 1}</label>
+                        <input type="text" class="form-control  utilitylink-url-input" id="utilityUrl${index}" data-index="${index}" value="${encodedUrl}">
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        $('#utilityLinksContainer').html(html);
+    }
+    function loadFooterDataIntoModal(data) {
+        $('#collapseAbout').collapse('show');
+        $('#collapseContact, #collapseQuickLinks, #collapseBottom, #collapseQuestionLink, #collapseUtilityLinks').collapse('hide');
+
+        $('#aboutText').val(data.about.text || '');
+        $('#contact0').val((data.contactInfo[0] && data.contactInfo[0].value) || '');
+        $('#contact1').val((data.contactInfo[1] && data.contactInfo[1].value) || '');
+        $('#contact2').val((data.contactInfo[2] && data.contactInfo[2].value) || '');
+        $('#contact3').val((data.contactInfo[3] && data.contactInfo[3].value) || '');
+        $('#copyrightText').val(data.bottom.copyright || '');
+
+        const questionLinkMatch = data.question.text.match(/href=["']([^"']+)["']/);
+        const questionUrl = questionLinkMatch ? questionLinkMatch[1] : '';
+        $('#questionLinkUrl').val(questionUrl);
+
+        renderSocialLinksForm(data.about.socials);
+        renderQuickLinksForm(data.quickLinks);
+        renderUtilityLinksForm(data.bottom.utilityLinks);
+    }
+    function setupFooterModalEvents() {
+        if (typeof _footerData === 'undefined' || !_footerData) {
+            console.error("[LỖI] Biến _footerData chưa được định nghĩa hoặc rỗng.");
+            return;
+        }
+        loadFooterDataIntoModal(_footerData);
+    }
+    // Edit Footer
+    function fnSaveFooterEdit() {
+        var footerSocials = [];
+        _footerData.about.socials.forEach((link, index) => {
+            footerSocials.push({
+                url: $(`#socialUrl${index}`).val()
+            })
+        });
+        var footerAbout = {
+            text: $('#aboutText').val(),
+            socials: footerSocials,
+        }
+        var footerContactInfo = [
+            {value: $('#contact0').val()},
+            {value: $('#contact1').val()},
+            {value: $('#contact2').val()},
+            {value: $('#contact3').val()}
+        ];
+        var footerQuickLinks = [];
+        _footerData.quickLinks.forEach((link, index) => {
+            footerQuickLinks.push({
+                text: $(`#quickText${index}`).val(),
+                url: $(`#quickUrl${index}`).val()
+            })
+        });
+        const newQuestionUrl = $('#questionLinkUrl').val();
+        var footerQuestion = {
+            text: "Have a question? <a href=\"${newQuestionUrl}\" class=\"text-primary\">Click here</a>"
+        }
+        footerQuestion.text = footerQuestion.text.replace("${newQuestionUrl}", newQuestionUrl);
+        var footerUtilityLinks = [];
+        _footerData.bottom.utilityLinks.forEach((link, index) => {
+            footerUtilityLinks.push({
+                text: $(`#utilityText${index}`).val(),
+                url: $(`#utilityUrl${index}`).val()
+            })
+        });
+        var footerBottom = {
+            copyright: $('#copyrightText').val(),
+            utilityLinks: footerUtilityLinks
+        }
+        var footerData = {
+            about: footerAbout,
+            contactInfo: footerContactInfo,
+            quickLinks: footerQuickLinks,
+            question: footerQuestion,
+            bottom: footerBottom
+        };
+        $.ajax({
+            url: '@Url.Action("fnEditFooter", "MRDHomePage")',
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(footerData),
+            success: function (msg) {
+                if (msg.ErrCode == "1") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'SUCCESS',
+                        text: 'UPDATE SUCCESS',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    }).then(() => {
+                        fnGetHomePageData();
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ERROR',
+                        text: msg.ErrMsg,
+                    });
+                }
+                $('#footerSectionEditModal').modal('hide');
+            }
+        })
+    }
+
+
+    //-----------------------------------------------------------------TOOLS-----------------------------------------------------------------------------
+    function generateGuidNoDash() {
+        return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }
+
+
+    // ------------------------------------------------------------------WIDGET--------------------------------------------------------------------------
+    function fnHandleWidget() {
+        var rawContent = _widgetContent;
+        const wrapper = document.getElementById("pageWidgetInput");
+        wrapper.innerHTML = rawContent;
+
+        activateScripts(wrapper);
+    }
+    function activateScripts(root) {
+        const scripts = root.querySelectorAll("script");
+
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement("script");
+            [...oldScript.attributes].forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            if (!newScript.src) {
+                newScript.textContent = oldScript.textContent;
+            }
+            oldScript.replaceWith(newScript);
+        });
+    }
+</script>

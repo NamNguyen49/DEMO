@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/servicepage.css" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-select.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/png" href="~/img/logo_mrd.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <title>MATSUYA R&D | Services page</title>
+    <style>
+        .btn-warning,
+        .btn-success {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    @{
+        await Html.RenderPartialAsync("Navbar");
+    }
+
+    <div class="service-hero-section">
+        <img src="~/img/MRDHomePage/ServicePage/hero_section.jpg" alt="MRD Logo">
+        <div class="container" style="display: flex; justify-content: center; z-index: 2;">
+            <div class="row justify-content-center">
+                <h1>Our Services</h1>
+                <p>Matsuya R&D Vietnam offers OEM manufacturing, automated machinery engineering, and smart management
+                    software solutions to help businesses optimize operations and enhance quality.</p>
+                <div class="breadcrumb">
+                    <a href="#">HOME</a><i class="fas fa-long-arrow-alt-right"></i>OUR SERVICES
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="services-section">
+        <div class="container">
+            <div class="row service-cards-row" id="service-cards-container"></div>
+        </div>
+    </div>
+
+    <div class="case-studies">
+        <div class="case-header">
+            <div class="row flex-column" id="case-header-title">
+                <h2>Lastest Projects</h2>
+                <p>
+                    Featured projects highlighting Matsuya R&D Vietnam’s pioneering capabilities in automation, OEM
+                    manufacturing, and technology solutions.
+                </p>
+            </div>
+            <div class="case-nav">
+                <button id="case-prev">&#10094;</button>
+                <button id="case-next">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="case-carousel">
+            <div class="case-track" id="case-track"></div>
+        </div>
+        <div class="d-flex justify-content-center mt-4">
+            <a href="" class="case-studies-all-projects">
+                VIEW ALL PROJECTS
+            </a>
+        </div>
+    </div>
+
+    <div class="ctr-section">
+        <div class="ctr-image">
+            <img src="/img/MRDHomePage/ServicePage/Matsuya R&D Việt Nam_CTR - Ver Dark.jpg" alt="Background">
+            <div class="overlay"></div>
+        </div>
+        <div class="ctr-content">
+            <div class="ctr-text">
+                <span class="subtitle">NEXT-GEN MANUFACTURING</span>
+                <h1>GET STARTED <span>TODAY</span></h1>
+                <p>Connect with Matsuya R&D Vietnam’s experts to begin the right manufacturing, automation, and
+                    technology solutions for your business.</p>
+            </div>
+            <div class="ctr-button">
+                <a href="#">CONTACT US TODAY <i class="fas fa-long-arrow-alt-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row footer-content">
+                <div class="col-md-3 footer-col">
+                    <div class="footer-logo">
+                        <img src="~/img/fig-logo_footer.png" alt="MRD Logo">
+                    </div>
+                    <p class="footer-about">
+                        A pioneer in research, design, and manufacturing of automated machinery, aiming toward smart and
+                        sustainable production.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Contact Information</h5>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-phone-alt"></i> 0251 3306 861</li>
+                        <li><i class="fas fa-envelope"></i> matsuya@vnmatsuya.com</li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i> Lot E1, Street No.6, Ho Nai Industrial Park - Phase 2,
+                            Dong Nai
+                        </li>
+                        <li><i class="fas fa-globe"></i> www.matsuyard.vn</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="quick-links-list">
+                        <li><a href="#"> Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#"> Services</a></li>
+                        <li><a href="#"> Products</a></li>
+                        <li><a href="#"> News</a></li>
+                        <li><a href="#"> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 footer-col">
+                    <h5 class="footer-title">Media</h5>
+                    <p>Subscribe to our newsletter to receive the latest updates & news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="EMAIL*">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <p class="footer-question">
+                        Have a question? <a href="#" class="text-primary">Click here</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-title2">
+                    <p class="copyright-text">© Copyright MATSUYA R&D Co., Ltd. All Rights Reserved.</p>
+                    <div class="footer-utility-links">
+                        <a href="#">Sitemap</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTopBtn" class="scroll-to-top-btn" title="Back to Top" style="border: unset">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+
+
+</html>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/sweetalert2.js"></script>
+<script>
+    let _list_service = [];
+    let _list_caseStudies = [];
+
+    let track;
+    let prev;
+    let next;
+
+    let index = 0;
+    let autoSlideInterval;
+    const AUTO_SLIDE_DURATION = 5000;
+    const ITEM_MARGIN = 30;
+    const CLONE_COUNT = 10;
+    $(document).ready(function () {
+
+
+        fnGetData();
+
+        //Scroll to top
+        $('head').append('<style>.disable-scroll { overflow: hidden !important; }</style>');
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#scrollToTopBtn').fadeIn();
+            } else {
+                $('#scrollToTopBtn').fadeOut();
+            }
+        });
+
+        $('#scrollToTopBtn').click(function (e) {
+            e.preventDefault();
+            $('html, body').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+
+        $(window).scroll(function () {
+            if ($(window).scrollTop() > 50) {
+                $('.main-navbar').addClass('shadow');
+            } else {
+                $('.main-navbar').removeClass('shadow');
+            }
+        });
+
+        const btn = document.getElementById("scrollToTopBtn");
+        if (btn) {
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 100) {
+                    btn.style.display = "block";
+                } else {
+                    btn.style.display = "none";
+                }
+            });
+
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+        }
+
+        // Navbar Active Class
+        document.querySelectorAll('.navbar-nav .nav-item').forEach(item => item.classList.remove('active'));
+        const servicesNavDesktop = document.getElementById('services-nav-desktop');
+        if (servicesNavDesktop) servicesNavDesktop.classList.add('active');
+
+        document.querySelectorAll('.mobile-nav-list .mobile-nav-item').forEach(item => item.classList.remove('active'));
+        const servicesNavMobile = document.getElementById('services-nav-mobile');
+        if (servicesNavMobile) servicesNavMobile.classList.add('active');
+
+
+        // GẮN EVENT LISTENERS CAROUSEL Lastest Projects
+        track = document.getElementById("case-track");
+        prev = document.getElementById("case-prev");
+        next = document.getElementById("case-next");
+        if (next && prev && track) {
+            next.addEventListener("click", () => {
+                stopAutoSlide();
+                index++;
+                updateCaseStudiesCarousel();
+                startAutoSlide();
+            });
+            prev.addEventListener("click", () => {
+                stopAutoSlide();
+                index--;
+                updateCaseStudiesCarousel();
+                startAutoSlide();
+            });
+
+            window.addEventListener("resize", updateCaseStudiesCarousel);
+        }
+
+        // -------- MOBILE CLICK + OVERLAY CONTROL --------
+        document.addEventListener("click", function (event) {
+            const isMobile = window.innerWidth <= 768;
+            if (!isMobile) return;
+
+            const items = document.querySelectorAll(".case-item");
+            let isClickedInside = false;
+
+            items.forEach(item => {
+                if (item.contains(event.target)) {
+                    isClickedInside = true;
+
+                    const overlay = item.querySelector(".overlay");
+                    const info = item.querySelector(".info");
+                    const plus = item.querySelector(".plus-icon");
+
+                    if (!overlay || !info || !plus) return;
+
+                    const isActive = overlay.style.opacity === "1";
+
+                    hideAllOverlay();
+
+                    if (!isActive) {
+                        overlay.style.opacity = 1;
+                        info.style.opacity = 1;
+                        plus.style.opacity = 1;
+                        plus.classList.add("active-mobile");
+                    }
+                }
+            });
+
+            if (!isClickedInside) hideAllOverlay();
+        });
+    });
+
+
+    function fnGetData() {
+        const item = { STATUS_ID: 'ACTIVE' };
+        fetch("/MRDHomePage/fnGetDataService", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify(item)
+        }).then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const result = data.data;
+
+                    _list_service = result.listService;
+                    fnUpdateServiceDesktop();
+
+                    _list_caseStudies = result.listCaseStudies;
+                    fnUpdateCaseStudiesDesktop();
+                }
+                else {
+                    console.log(data.message || "Đăng nhập thất bại");
+                }
+            })
+            .catch(err => alert("Lỗi kết nối server"));
+    }
+
+    function hideAllOverlay() {
+        document.querySelectorAll(".case-item").forEach(item => {
+            const overlay = item.querySelector(".overlay");
+            const info = item.querySelector(".info");
+            const plus = item.querySelector(".plus-icon");
+
+            if (overlay) overlay.style.opacity = 0;
+            if (info) info.style.opacity = 0;
+            if (plus) {
+                plus.style.opacity = 0;
+                plus.classList.remove("active-mobile");
+            }
+        });
+    }
+
+
+    // --- HÀM DỪNG CHẠY TỰ ĐỘNG  ---
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+
+    // --- HÀM KHỞI ĐỘNG CHẠY TỰ ĐỘNG  ---
+    function startAutoSlide() {
+        clearInterval(autoSlideInterval);
+
+        autoSlideInterval = setInterval(() => {
+            index++;
+            updateCaseStudiesCarousel();
+        }, AUTO_SLIDE_DURATION);
+    }
+
+
+    function updateCaseStudiesCarousel() {
+        const currentTrack = document.getElementById("case-track");
+        const items = document.querySelectorAll(".case-item");
+
+        if (!currentTrack || !items || items.length === 0) return;
+
+        const itemWidth = items[0].offsetWidth + ITEM_MARGIN;
+        const itemsCount = _list_caseStudies.length;
+
+        currentTrack.style.transition = '';
+
+        if (index >= itemsCount) {
+
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+
+            setTimeout(() => {
+                stopAutoSlide();
+                currentTrack.style.transition = 'none';
+                index = 0;
+                currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+                currentTrack.offsetWidth;
+
+                currentTrack.style.transition = '';
+
+                setTimeout(startAutoSlide, 50);
+            }, 550);
+
+            return;
+        }
+
+        if (index < 0) {
+            stopAutoSlide();
+            currentTrack.style.transition = 'none';
+            index = itemsCount + CLONE_COUNT - 1;
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+
+            currentTrack.offsetWidth;
+
+            index = itemsCount - 1;
+            currentTrack.style.transition = '';
+
+            setTimeout(startAutoSlide, 50);
+        }
+
+        if (currentTrack.style.transition !== 'none') {
+            currentTrack.style.transform = `translateX(-${index * itemWidth}px)`;
+        }
+
+        // Xử lý mobile overlay
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile && typeof hideAllOverlay === 'function') {
+            hideAllOverlay();
+        }
+    }
+
+
+    // ---  CASE STUDIES  ---
+    function fnUpdateCaseStudiesDesktop() {
+        const currentTrack = document.getElementById('case-track');
+        if (!currentTrack || typeof _list_caseStudies === 'undefined') return;
+
+        currentTrack.innerHTML = '';
+
+        let displayList = [..._list_caseStudies];
+        if (_list_caseStudies.length > 0) {
+            displayList = displayList.concat(_list_caseStudies.slice(0, CLONE_COUNT));
+        }
+
+        displayList.forEach((item, i) => {
+            const div = document.createElement('div');
+            const isClone = i >= _list_caseStudies.length;
+            div.className = "case-item" + (isClone ? " clone" : "");
+
+            div.innerHTML = `
+                <img src="${item.image}">
+                <div class="overlay"></div>
+
+                <div class="plus-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="info">
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                </div>
+            `;
+            currentTrack.appendChild(div);
+        });
+
+        updateCaseStudiesCarousel();
+        startAutoSlide();
+    }
+
+
+    // ---  SERVICE ---
+    function fnUpdateServiceDesktop() {
+        const container = document.getElementById('service-cards-container');
+        if (!container) return;
+        container.innerHTML = '';
+
+        _list_service.forEach(service => {
+            const col = document.createElement('div');
+            col.className = 'col-lg-4 col-md-6 mb-5';
+
+            col.innerHTML = `
+                <div class="service-card">
+                    <div class="card-image-container">
+                        <img src="${service.image}" alt="${service.title}" class="card-image">
+                        <div class="card-icon-overlay">
+                            <i class="${service.icon} service-icon"></i>
+                        </div>
+                    </div>
+                    <div class="card-body service-card2">
+                        <h3 class="card-title">${service.title}</h3>
+                        <p class="card-text">${service.sub_title}</p>
+                        <a href="#" class="read-more-link">
+                            READ MORE <i class="fas fa-plus icon-plus"></i> <i class="fas fa-arrow-right icon-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            container.appendChild(col);
+        });
+    }
+
+
+
+
+
+
+
+</script>

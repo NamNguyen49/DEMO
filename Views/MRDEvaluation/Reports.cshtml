@@ -1,0 +1,988 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Báo cáo đánh giá";
+    // Dữ liệu bộ phận đồng bộ tiếng Việt
+    var departments = new[] {
+new { Value = "all", Name = "Tất cả bộ phận" },
+new { Value = "Công nghệ thông tin", Name = "Công nghệ thông tin" },
+new { Value = "Nhân sự", Name = "Nhân sự" },
+new { Value = "Tài chính", Name = "Tài chính" },
+new { Value = "Marketing", Name = "Marketing" },
+new { Value = "Kinh doanh", Name = "Kinh doanh" },
+new { Value = "Vận hành", Name = "Vận hành" }
+};
+
+    // Dữ liệu báo cáo đồng bộ tên bộ phận
+    var reportData = new[] {
+new { Id = 1, Name = "Hoàng Minh Trung", Department = "Công nghệ thông tin", Level = "G1 - Nhân viên", Score = 3.2,
+Grade = "Tốt", Status = "Hoàn thành", Date = "15/03/2025" },
+new { Id = 2, Name = "Nguyễn Văn A", Department = "Nhân sự", Level = "G2 - Quản lý", Score = 3.8, Grade = "Xuất sắc",
+Status = "Hoàn thành", Date = "12/03/2025" },
+new { Id = 3, Name = "Nguyễn Văn B", Department = "Tài chính", Level = "G2 - Quản lý", Score = 2.7, Grade = "Khá",
+Status = "Hoàn thành", Date = "10/03/2025" },
+new { Id = 4, Name = "Phuong Tung", Department = "Marketing", Level = "G1 - Trưởng nhóm", Score = 2.2, Grade = "Khá",
+Status = "Hoàn thành", Date = "08/03/2025" },
+new { Id = 5, Name = "Admin", Department = "Công nghệ thông tin", Level = "G1 - Trưởng nhóm", Score = 3.5, Grade =
+"Xuất sắc", Status = "Hoàn thành", Date = "05/03/2025" }
+};
+
+    var summaryStats = new
+    {
+        TotalEvaluations = reportData.Length,
+        CompletedEvaluations = reportData.Count(r => r.Status == "Hoàn thành"),
+        AverageScore = reportData.Average(r => r.Score).ToString("F1"),
+        OutstandingCount = reportData.Count(r => r.Grade == "Xuất sắc")
+    };
+}
+
+<body>
+    <style>
+        .reportsx-main {
+            padding: 2rem;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .reportsx-header {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reportsx-header-info h1 {
+            font-size: 1.5rem;
+            color: #202124;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .reportsx-header-info p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .reportsx-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reportsx-btn {
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: #f1f5f9;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .reportsx-btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .reportsx-btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .reportsx-btn-success {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .reportsx-btn-success:hover {
+            background: #059669;
+        }
+
+        .reportsx-btn-outline {
+            background: #fff;
+            color: #2563eb;
+            border: 1.5px solid #2563eb;
+        }
+
+        .reportsx-btn-outline:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .reportsx-summary-cards {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .reportsx-summary-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem 2rem;
+            min-width: 220px;
+            flex: 1 1 220px;
+            display: flex;
+            align-items: center;
+        }
+
+        .reportsx-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .reportsx-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .reportsx-card-icon-primary {
+            background: #2563eb;
+        }
+
+        .reportsx-card-icon-success {
+            background: #10b981;
+        }
+
+        .reportsx-card-icon-warning {
+            background: #f59e0b;
+        }
+
+        .reportsx-card-icon-danger {
+            background: #ef4444;
+        }
+
+        .reportsx-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .reportsx-card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .reportsx-card-change {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .reportsx-charts-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .reportsx-section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .reportsx-charts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .reportsx-chart-container {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            flex: 1 1 350px;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+        }
+
+        .reportsx-chart-header {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reportsx-chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .reportsx-chart-toggle {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 6px;
+            padding: 0.4rem 0.7rem;
+            cursor: pointer;
+            color: #2563eb;
+            font-size: 1.1rem;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .reportsx-chart-toggle:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .reportsx-chart-canvas {
+            width: 100% !important;
+            min-height: 320px !important;
+            height: 320px !important;
+            max-height: 400px !important;
+            display: block;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .reportsx-table-section {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reportsx-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .reportsx-table-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .reportsx-table-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reportsx-form-control {
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: #202124;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .reportsx-form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
+        }
+
+        .reportsx-table-content {
+            overflow-x: auto;
+        }
+
+        .reportsx-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .reportsx-table th,
+        .reportsx-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .reportsx-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .reportsx-score-badge {
+            display: inline-block;
+            padding: 0.35em 0.85em;
+            border-radius: 1em;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .reportsx-score-excellent {
+            background: #10b981;
+        }
+
+        .reportsx-score-good {
+            background: #2563eb;
+        }
+
+        .reportsx-score-average {
+            background: #f59e0b;
+        }
+
+        .reportsx-score-poor {
+            background: #ef4444;
+        }
+
+        .reportsx-status-badge {
+            display: inline-block;
+            padding: 0.35em 0.85em;
+            border-radius: 1em;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #fff;
+            background: #2563eb;
+        }
+
+        .reportsx-pagination-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .reportsx-pagination {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        .reportsx-page-item {}
+
+        .reportsx-page-link {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .reportsx-page-item-active .reportsx-page-link {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .reportsx-page-item-disabled .reportsx-page-link {
+            background: #e5e7eb;
+            color: #a1a1aa;
+            pointer-events: none;
+        }
+
+        @@media (max-width: 900px) {
+
+            html,
+            body {
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+
+            .reportsx-main,
+            .reportsx-header,
+            .reportsx-summary-cards,
+            .reportsx-summary-card,
+            .reportsx-charts-section,
+            .reportsx-charts-grid,
+            .reportsx-chart-container,
+            .reportsx-table-section {
+                max-width: 98vw !important;
+                margin: 8px auto !important;
+                border-radius: 20px !important;
+                box-shadow: 0 2px 12px #0001 !important;
+                padding: 16px !important;
+                background: #fff !important;
+                overflow-x: hidden;
+            }
+
+            .reportsx-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+                padding: 16px !important;
+            }
+
+            .reportsx-header-info h1 {
+                font-size: 20px !important;
+            }
+
+            .reportsx-summary-cards {
+                flex-direction: column !important;
+                gap: 12px !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reportsx-summary-card {
+                border-radius: 18px !important;
+                padding: 12px 16px !important;
+                min-width: 0 !important;
+                box-shadow: 0 2px 12px #0001 !important;
+            }
+
+            .reportsx-charts-section {
+                margin-bottom: 16px !important;
+            }
+
+            .reportsx-charts-grid {
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+
+            .reportsx-chart-container {
+                border-radius: 18px !important;
+                padding: 12px !important;
+                min-width: 0 !important;
+                min-height: 220px !important;
+            }
+
+            .reportsx-table-section {
+                border-radius: 20px !important;
+                padding: 12px !important;
+            }
+
+            .reportsx-table-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+                margin-bottom: 12px !important;
+            }
+
+            .reportsx-table-content {
+                width: 100% !important;
+                max-width: 98vw !important;
+                overflow-x: auto !important;
+                border-radius: 16px !important;
+                margin: 0 auto !important;
+                display: block !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .reportsx-table {
+                min-width: 600px !important;
+                width: max-content !important;
+            }
+
+            .reportsx-table th,
+            .reportsx-table td {
+                font-size: 15px !important;
+                padding: 8px 6px !important;
+                word-break: normal !important;
+                white-space: nowrap !important;
+            }
+
+            .reportsx-btn {
+                border-radius: 16px !important;
+                font-size: 15px !important;
+                padding: 8px 14px !important;
+            }
+        }
+
+        @@media (max-width: 600px) {
+
+            .reportsx-main,
+            .reportsx-header,
+            .reportsx-summary-cards,
+            .reportsx-summary-card,
+            .reportsx-charts-section,
+            .reportsx-charts-grid,
+            .reportsx-chart-container,
+            .reportsx-table-section {
+                padding: 8px 2px !important;
+                border-radius: 24px !important;
+                margin: 4px auto !important;
+                box-shadow: 0 4px 24px #0002 !important;
+                max-width: 99vw !important;
+            }
+
+            .reportsx-header-info h1 {
+                font-size: 17px !important;
+            }
+
+            .reportsx-summary-cards {
+                gap: 6px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .reportsx-summary-card {
+                border-radius: 22px !important;
+                padding: 8px 8px !important;
+                margin-bottom: 6px !important;
+                width: 100% !important;
+                min-width: unset !important;
+                max-width: unset !important;
+                max-height: 150px !important;
+            }
+
+            .reportsx-charts-section {
+                margin-bottom: 8px !important;
+            }
+
+            .reportsx-charts-grid {
+                gap: 6px !important;
+            }
+
+            .reportsx-chart-container {
+                border-radius: 22px !important;
+                padding: 8px !important;
+                min-height: 160px !important;
+                width: 100% !important;
+                min-width: unset !important;
+                max-width: unset !important;
+                overflow: hidden !important;
+            }
+
+            .reportsx-table-section {
+                border-radius: 24px !important;
+                padding: 8px !important;
+            }
+
+            .reportsx-table-header {
+                gap: 4px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .reportsx-table th,
+            .reportsx-table td {
+                font-size: 14px !important;
+                padding: 6px 3px !important;
+            }
+
+            .reportsx-btn {
+                font-size: 14px !important;
+                padding: 6px 10px !important;
+                border-radius: 18px !important;
+            }
+
+            .reportsx-table-actions {
+                display: none !important;
+            }
+        }
+    </style>
+    <main class="reportsx-main">
+        <div class="reportsx-header">
+            <div class="reportsx-header-info">
+                <h1>Báo cáo đánh giá</h1>
+                <p>Tổng quan kết quả đánh giá nhân sự</p>
+            </div>
+            <div class="reportsx-header-actions">
+                <button class="reportsx-btn reportsx-btn-outline" onclick="generateReport()">
+                    <i class="fas fa-file-alt"></i>
+                    Tạo báo cáo
+                </button>
+                <button class="reportsx-btn reportsx-btn-success" onclick="exportReport()">
+                    <i class="fas fa-download"></i>
+                    Xuất Excel
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="reportsx-summary-cards">
+            <div class="reportsx-summary-card">
+                <div class="reportsx-card-header">
+                    <div class="reportsx-card-icon reportsx-card-icon-primary">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h3 class="reportsx-card-title">Tổng đánh giá</h3>
+                        <p class="reportsx-card-value">@summaryStats.TotalEvaluations</p>
+                        <p class="reportsx-card-change">+5% so với tháng trước</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reportsx-summary-card">
+                <div class="reportsx-card-header">
+                    <div class="reportsx-card-icon reportsx-card-icon-success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="reportsx-card-title">Đã hoàn thành</h3>
+                        <p class="reportsx-card-value">@summaryStats.CompletedEvaluations</p>
+                        <p class="reportsx-card-change">@(((double)summaryStats.CompletedEvaluations /
+                                                        summaryStats.TotalEvaluations * 100).ToString("F0"))% tỷ lệ hoàn thành</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reportsx-summary-card">
+                <div class="reportsx-card-header">
+                    <div class="reportsx-card-icon reportsx-card-icon-warning">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <h3 class="reportsx-card-title">Điểm trung bình</h3>
+                        <p class="reportsx-card-value">@summaryStats.AverageScore</p>
+                        <p class="reportsx-card-change">+0.2 so với tháng trước</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reportsx-summary-card">
+                <div class="reportsx-card-header">
+                    <div class="reportsx-card-icon reportsx-card-icon-danger">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="reportsx-card-title">Xuất sắc</h3>
+                        <p class="reportsx-card-value">@summaryStats.OutstandingCount</p>
+                        <p class="reportsx-card-change">@(((double)summaryStats.OutstandingCount /
+                                                        summaryStats.TotalEvaluations
+                                                        * 100).ToString("F0"))% tỷ lệ xuất sắc</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="reportsx-charts-section">
+            <h2 class="reportsx-section-title">Biểu đồ phân tích</h2>
+            <div class="reportsx-charts-grid">
+                <div class="reportsx-chart-container">
+                    <div class="reportsx-chart-header">
+                        <h3 class="reportsx-chart-title">Phân bố điểm đánh giá</h3>
+                        <button class="reportsx-chart-toggle" onclick="toggleChart('ratingChart')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <canvas id="ratingChart" class="reportsx-chart-canvas" height="320"></canvas>
+                </div>
+
+                <div class="reportsx-chart-container">
+                    <div class="reportsx-chart-header">
+                        <h3 class="reportsx-chart-title">Hiệu suất theo bộ phận</h3>
+                        <button class="reportsx-chart-toggle" onclick="toggleChart('departmentChart')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <canvas id="departmentChart" class="reportsx-chart-canvas" height="320"></canvas>
+                </div>
+
+                <div class="reportsx-chart-container">
+                    <div class="reportsx-chart-header">
+                        <h3 class="reportsx-chart-title">Xu hướng theo tháng</h3>
+                        <button class="reportsx-chart-toggle" onclick="toggleChart('trendChart')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <canvas id="trendChart" class="reportsx-chart-canvas" height="320"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="reportsx-table-section">
+            <div class="reportsx-table-header">
+                <h3 class="reportsx-table-title">Chi tiết đánh giá</h3>
+                <div class="reportsx-table-actions">
+                    <input type="text" class="reportsx-form-control" id="searchTable"
+                        placeholder="Tìm kiếm nhân viên..." style="width: 200px;">
+                    <select class="reportsx-form-control" id="filterDepartment">
+                        @foreach (var dept in departments)
+                        {
+                            <option value="@dept.Value">@dept.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="reportsx-table-content">
+                <table class="reportsx-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên nhân viên</th>
+                            <th>Bộ phận</th>
+                            <th>Cấp bậc</th>
+                            <th>Điểm</th>
+                            <th>Xếp loại</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày đánh giá</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in reportData)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>@item.Department</td>
+                                <td>@item.Level</td>
+                                <td>
+                                    <span
+                                        class="reportsx-score-badge @(item.Score >= 3.5 ? "reportsx-score-excellent" : item.Score >= 3.0 ? "reportsx-score-good" : item.Score >= 2.0 ? "reportsx-score-average" : item.Score >= 1.0 ? "reportsx-score-poor" : "reportsx-score-very-poor")">
+                                        @item.Score
+                                    </span>
+                                </td>
+                                <td>@item.Grade</td>
+                                <td>
+                                    <span class="reportsx-status-badge reportsx-status-completed">@item.Status</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>
+                                    <button class="reportsx-btn reportsx-btn-outline" onclick="viewDetail(@item.Id)"
+                                        style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                                        <i class="fas fa-eye"></i>
+                                        Xem chi tiết
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="reportsx-pagination-wrapper">
+                <nav>
+                    <ul class="reportsx-pagination">
+                        <li class="reportsx-page-item reportsx-page-item-disabled">
+                            <a class="reportsx-page-link" href="#" tabindex="-1">Trước</a>
+                        </li>
+                        <li class="reportsx-page-item reportsx-page-item-active">
+                            <a class="reportsx-page-link" href="#">1</a>
+                        </li>
+                        <li class="reportsx-page-item">
+                            <a class="reportsx-page-link" href="#">2</a>
+                        </li>
+                        <li class="reportsx-page-item">
+                            <a class="reportsx-page-link" href="#">3</a>
+                        </li>
+                        <li class="reportsx-page-item">
+                            <a class="reportsx-page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+
+</body>
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    initCharts();
+    initTableSearch();
+
+    function initCharts() {
+        console.log('initCharts called');
+        // Biểu đồ phân bố điểm đánh giá
+        try {
+            const ratingCanvas = document.getElementById('ratingChart');
+            if (!ratingCanvas) {
+                console.error('Không tìm thấy canvas cho ratingChart');
+            } else {
+                const ratingCtx = ratingCanvas.getContext('2d');
+                new Chart(ratingCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Xuất sắc (3.5-4.0)', 'Tốt (3.0-3.4)', 'Khá (2.0-2.9)', 'Trung bình (1.0-1.9)', 'Yếu (0-0.9)'],
+                        datasets: [{
+                            data: [20, 30, 25, 15, 10],
+                            backgroundColor: [
+                                '#10b981',
+                                '#22c55e',
+                                '#f59e0b',
+                                '#ef4444',
+                                '#6b7280'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('Lỗi ratingChart:', e);
+        }
+
+        // Biểu đồ hiệu suất theo bộ phận (đồng bộ tên bộ phận)
+        try {
+            const departmentCanvas = document.getElementById('departmentChart');
+            if (!departmentCanvas) {
+                console.error('Không tìm thấy canvas cho departmentChart');
+            } else {
+                const departmentCtx = departmentCanvas.getContext('2d');
+                new Chart(departmentCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Công nghệ thông tin', 'Kinh doanh', 'Nhân sự', 'Tài chính', 'Marketing'],
+                        datasets: [{
+                            label: 'Điểm trung bình',
+                            data: [3.5, 3.1, 3.0, 2.7, 2.9],
+                            backgroundColor: '#10b981',
+                            borderColor: '#22c55e',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 4
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('Lỗi departmentChart:', e);
+        }
+
+        // Biểu đồ xu hướng theo tháng
+        try {
+            const trendCanvas = document.getElementById('trendChart');
+            console.log('trendCanvas:', trendCanvas);
+            if (!trendCanvas) {
+                console.error('Không tìm thấy canvas cho trendChart');
+                // ĐÃ XÓA: return;
+            } else {
+                const trendCtx = trendCanvas.getContext('2d');
+                console.log('trendCtx:', trendCtx);
+                new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'],
+                        datasets: [{
+                            label: 'Điểm trung bình',
+                            data: [2.8, 2.9, 3.0, 3.1, 3.2, 3.1, 3.3, 3.2, 3.1, 3.2, 3.3, 3.2],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 4
+                            }
+                        }
+                    }
+                });
+                console.log('trendChart đã được tạo');
+            }
+        } catch (e) {
+            console.error('Lỗi trendChart:', e);
+        }
+    }
+
+    function initTableSearch() {
+        const searchInput = document.getElementById('searchTable');
+        const filterSelect = document.getElementById('filterDepartment');
+
+        searchInput.addEventListener('input', filterTable);
+        filterSelect.addEventListener('change', filterTable);
+    }
+
+    function filterTable() {
+        const searchTerm = document.getElementById('searchTable').value.toLowerCase();
+        const filterValue = document.getElementById('filterDepartment').value;
+        const tableRows = document.querySelectorAll('tbody tr');
+
+        tableRows.forEach(row => {
+            const name = row.cells[1].textContent.toLowerCase();
+            const department = row.cells[2].textContent;
+
+            const matchesSearch = name.includes(searchTerm);
+            const matchesFilter = filterValue === 'all' || department === filterValue;
+
+            row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+        });
+    }
+
+    function generateReport() {
+        Swal.fire({
+            icon: 'info',
+            title: 'Đang tạo báo cáo...',
+            text: 'Vui lòng chờ trong giây lát',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        setTimeout(() => {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Báo cáo đã được tạo thành công',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }, 2000);
+    }
+
+    function exportReport() {
+        Swal.fire({
+            icon: 'info',
+            title: 'Đang xuất báo cáo...',
+            text: 'Vui lòng chờ trong giây lát',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        setTimeout(() => {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Báo cáo đã được xuất thành công',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }, 2000);
+    }
+
+    function viewDetail(id) {
+        // Navigate to detail page
+        window.location.href = `../MRDEvaluation/Evaluate?id=${id}`;
+    }
+
+    function toggleChart(chartId) {
+        const chartContainer = document.getElementById(chartId).parentElement;
+        chartContainer.classList.toggle('expanded');
+    }
+</script>

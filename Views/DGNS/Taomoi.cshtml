@@ -1,0 +1,1324 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Tạo mới đánh giá</title>
+
+    <link rel="stylesheet" href="~/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="../js/auth.js"></script>
+
+    <style>
+        .menu {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            background-color: white;
+            padding: 10px 80px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .menu .container {
+            display: flex;
+            align-items: center;
+        }
+
+        d.flex {
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+        menu .navbar-brand img {
+            height: 50px;
+        }
+
+        /* Thanh điều hướng */
+        ul.nav {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            padding-left: 250px;
+        }
+
+        ul.nav li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        ul.nav li a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        ul.nav li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+
+        ul.nav.d-md-flex {
+            display: none;
+        }
+
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            position: absolute;
+            right: 20px;
+        }
+
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .nav-item:hover {
+            background-color: #18171780;
+            border-radius: 4px;
+        }
+
+
+        /* Dropdown */
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none;
+        }
+
+
+        ul.nav li.dropdown:hover>a {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ul.nav li.dropdown ul {
+            display: none;
+            position: absolute;
+            background-color: white;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        ul.nav li.dropdown:hover ul {
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li {
+            display: block;
+            padding: 10px;
+        }
+
+        ul.nav li.dropdown ul li a {
+            color: black;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        ul.nav li.dropdown ul li a:hover {
+            background-color: #f1f1f1;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease-in-out forwards;
+        }
+
+
+
+        /* animation */
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+            transform: scale(1.01);
+            transition: all 0.2s ease-in-out;
+        }
+
+
+
+
+
+        .ani:hover {
+            background-color: #eef;
+            transform: scale(1.05);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0.5;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button,
+        .search-btn {
+            transition: all 0.3s ease-in-out;
+            transform: scale(1);
+        }
+
+        button:hover,
+        .search-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .category {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #eef7ff;
+        }
+
+        h3 {
+            color: #007bff;
+        }
+
+        .badge {
+            background-color: green;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        .evaluation-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .rating span {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .score-buttons button {
+            margin: 5px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .reward {
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+        }
+
+        .rating-container {
+            display: flex;
+            gap: 5px;
+        }
+
+        .rating-button {
+            background-color: white;
+            color: black;
+            border: 1px solid black;
+            padding: 6px 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            outline: none;
+            border-radius: 8px;
+        }
+
+        .rating-button.active {
+            background-color: #007bff !important;
+            color: white !important;
+            border-color: white !important;
+        }
+
+
+
+        .dropdown-menu .dropdown-item i {
+            margin-right: 8px;
+            font-size: 18px;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #userInfo {
+            border: 1px solid rgba(131, 124, 124, 0.767);
+            border-radius: 20px;
+            padding: 10px;
+            height: 300px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-right: 100px;
+            margin-left: 30px;
+        }
+
+        .table {
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+
+        .table.show {
+            display: table;
+        }
+
+        .nav-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .nav-item:hover {
+            background-color: #18171780;
+            border-radius: 4px;
+        }
+
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+        }
+
+        .breadcrumb {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: gray;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb .separator {
+            margin: 0 8px;
+            color: #666;
+        }
+
+        .breadcrumb .icon {
+            font-size: 14px;
+            margin-right: 4px;
+            color: gray;
+        }
+
+        .breadcrumb .current {
+            color: black;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb .current .icon {
+            color: black;
+            font-weight: bold;
+        }
+
+
+        .reviewer-name {
+            color: #000;
+            font-size: 20px;
+        }
+
+        .review-container {
+            display: block;
+            width: fit-content;
+            max-width: 80%;
+            background: #f9f9f9;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow-wrap: break-word;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .review-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background: #f1f1f1;
+        }
+
+        .comment-text {
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #777 !important;
+        }
+
+
+
+        /* Menu mobile */
+        @@media (max-width: 767px) {
+            .navbar-collapse {
+                position: absolute;
+                top: 120px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+
+            .navbar-nav {
+                display: block;
+                width: 100%;
+                padding: 0;
+                margin-top: 0;
+            }
+
+            .navbar-nav li {
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+                text-align: center;
+            }
+
+            .navbar-nav li:last-child {
+                border-bottom: none;
+            }
+
+            .navbar-nav li a {
+                color: black;
+                padding: 10px 0;
+                font-size: 16px;
+                display: block;
+            }
+
+            .navbar-nav li a:hover {
+                background-color: rgba(0, 0, 0, 0.1);
+            }
+
+            .d-flex {
+                margin-top: 15px;
+                margin-left: 7px;
+            }
+
+            #evaluation-list {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: hidden;
+            }
+
+            section {
+                display: block;
+                width: 100%;
+            }
+
+
+            .row>*,
+            .col>* {
+                max-width: 100% !important;
+                flex: 1 1 100%;
+            }
+
+            table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .category {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+
+            .score-container {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+
+            .category {
+                flex-direction: column !important;
+            }
+
+            .item-container {
+                flex-wrap: wrap !important;
+                display: block !important;
+            }
+
+
+            .review-container {
+                width: 100%;
+            }
+
+            .rating-container {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            .rating-button {
+                width: 50%;
+            }
+
+            .button-group {
+                flex-direction: column;
+                width: 100%;
+                align-items: center;
+            }
+
+            .comment-text {
+                text-align: center;
+            }
+
+            textarea {
+                width: 100%;
+            }
+
+            .d-flex.align-items-center {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                /* Căn trái cho đẹp */
+            }
+
+            .d-flex.gap-1 {
+                flex-direction: column !important;
+                gap: 5px;
+                /* Tạo khoảng cách giữa các badge */
+            }
+        }
+    </style>
+</head>
+
+<body style="        background: url('@Url.Content("~/img/background5.jpg")') no-repeat center center;
+        background-size: 90%;
+        backdrop-filter: blur(5px);
+        opacity: 0.95;
+        background-size: cover;
+        background-attachment: fixed;
+ ">
+    <nav class="menu">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a href="../DGNS/Index"><img src="~/img/logo_mrd1.png" alt="Logo" style="height: 50px;"></a>
+
+            <!-- Thanh điều hướng -->
+            <ul class="nav d-none d-md-flex ">
+                <li class="nav-item">
+                    <a class="nav-link" href="../DGNS/Index">
+                        <i class="fas fa-file-signature"></i> Tổng quan
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cog"></i> Cài đặt
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown1">
+                        <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp bậc
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung
+                            đánh giá </a>
+                        <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i> Nhóm
+                            luồng đánh giá </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span id="user-info"></span>
+
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown3">
+                        <a class="dropdown-item" href="../DGNS/Thongtin">
+                            <i class="fas fa-address-card"></i>Thông tin người dùng
+                        </a>
+                        <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp
+                        </a>
+                        <a class="dropdown-item" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+                        <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"
+                                style="width: 25px;height: 25px;"> VN -Tiếng Việt </a>
+                        <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                        <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- menu mobile -->
+
+            <button class="navbar-toggler d-md-none " type="button" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars ml-2"></i>
+            </button>
+
+
+
+            <!-- Menu mobile -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-md-none">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../DGNS/Index">
+                            <i class="fas fa-file-signature"></i> Tổng quan
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobile" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-cog"></i> Cài đặt
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobile">
+                            <a class="dropdown-item" href="../DGNS/Capbac"> <i class="fas fa-project-diagram"></i>Cấp
+                                bậc </a>
+                            <a class="dropdown-item" href="../DGNS/Noidung"> <i class="fas fa-book-reader"></i> Nội dung
+                                đánh giá </a>
+                            <a class="dropdown-item" href="../DGNS/Nhomluongdanhgia"> <i class="fas fa-sitemap"></i>
+                                Nhóm luồng đánh giá </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown2Mobile" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="user-info-mobile"></span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdown3Mobile">
+                            <a class="dropdown-item" href="../DGNS/Thongtin">
+                                <i class="fas fa-address-card"></i>Thông tin người dùng
+                            </a>
+                            <a class="dropdown-item" href="../DGNS/Sudonggop"> <i class="fas fa-walking"></i>Sự đóng góp
+                            </a>
+                            <a class="dropdown-item" href="#"> <i class="fas fa-sign-out-alt"></i>Đăng xuất </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdownMobileLang" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/img/vietnam.png" style="width: 25px;height: 25px;"> VN
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="settingsDropdownMobileLang">
+                            <a class="dropdown-item" href="#"> <img src="~/img/vietnam.png"> VN -Tiếng Việt </a>
+                            <a class="dropdown-item" href="#"><img src="~/img/en.png"> EN - English </a>
+                            <a class="dropdown-item" href="#"> <img src="~/img/jp.png"> JP - 日本語 </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <nav class="breadcrumb">
+            <a href="#"><span class="icon">★</span> Trang chủ</a>
+            <span class="separator">/</span>
+
+            <span class="current"><span class="icon">★</span> Tạo đánh giá mới</span>
+        </nav>
+        <div class="row" style="margin-top:20px;">
+            <div id="userInfo" style=" border-radius: 20px; padding: 10px; border: 1px solid #ccc;
+
+            padding: 10px;
+            background-color: #f5f5f5f8;
+        ">
+
+            </div>
+
+
+
+            <div class="col d-flex flex-column   ">
+
+                <div class="d-flex align-items-center justify-content-between ani"
+                    style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; width: 100%; max-width: 300px; box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1); ">
+                    <h5 class="mb-0"> Tiêu chí đánh giá </h5>
+
+
+
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Điểm</th>
+                            <th>Mô tả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="criteriaTableBody"></tbody>
+                </table>
+
+                <div class="d-flex align-items-center justify-content-between ani "
+                    style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; width: 100%; max-width: 300px; margin-top: 10px;box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);">
+                    <h5 class="mb-0"> Tổng hợp đánh giá </h5>
+
+                </div>
+
+                <table class="table" style="width: 100%;">
+
+                    <thead>
+                        <tr>
+                            <th>Điểm</th>
+                            <th>Mô tả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div>
+            <div class="row justify-content-md-center"
+                style="border: 1px solid #ccc; border-radius: 4px; margin-top: 20px; padding: 10px; box-shadow: inset 0 0 10px #F5F5F5;">
+                <section id="evaluation-list">
+                </section>
+
+            </div>
+        </div>
+    </div>
+    <footer>
+        © Copyright MATSUYA R&D Corporation.
+    </footer>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <script>
+
+
+        $(document).ready(function () {
+            $(document).click(function (event) {
+                if (!$(event.target).closest('.dropdown').length) {
+                    $('.dropdown-menu').removeClass('show');
+                }
+            });
+
+            $('.dropdown-toggle').click(function (event) {
+                event.stopPropagation();
+
+                $('.dropdown-menu').not($(this).next()).removeClass('show');
+
+                $(this).next('.dropdown-menu').toggleClass('show');
+            });
+        });
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            var menu = document.getElementById('navbarNav');
+            if (menu.classList.contains('collapse')) {
+                menu.classList.remove('collapse');
+                menu.classList.add('show');
+            } else {
+                menu.classList.remove('show');
+                menu.classList.add('collapse');
+            }
+        });
+
+
+        $('.d-flex').click(function () {
+            $(this).next('.table').toggleClass('show');
+        });
+
+
+
+
+
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+
+            var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+            if (isLoggedIn !== "true") {
+                console.warn("Người dùng chưa đăng nhập! Chuyển về trang login...");
+                window.location.href = "../DGNS/login";
+                return;
+            }
+
+            var userData = JSON.parse(localStorage.getItem("userData"));
+
+            if (!userData) {
+                console.warn("Dữ liệu user không tồn tại trong localStorage. Đăng xuất...");
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("userData");
+                window.location.href = "../DGNS/login";
+                return;
+            }
+
+            console.log("Dữ liệu user:", userData);
+
+
+
+
+
+            fetch("../data/data.json")
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Dữ liệu từ data.json:", data);
+
+                    const container = document.getElementById("evaluation-list");
+                    if (!container) {
+                        console.warn("Không tìm thấy phần tử để hiển thị dữ liệu!");
+                        return;
+                    }
+
+                    Object.keys(data).forEach(category => {
+                        if (category !== 'user') {
+                            const categoryDiv = document.createElement("div");
+                            categoryDiv.classList.add("category", "p-3", "mb-4", "border", "rounded");
+
+                            // tiêu đề và điểm
+                            const titleRow = document.createElement("div");
+                            titleRow.classList.add("d-flex", "justify-content-center", "align-items-center", "mb-2", "gap-3");
+
+                            const title = document.createElement("h3");
+                            title.textContent = category;
+                            title.classList.add("font-weight-bold", "mb-0");
+
+                            const scoreContainer = document.createElement("div");
+                            scoreContainer.classList.add("d-flex", "gap-3");
+
+                            const salaryBadge = document.createElement("span");
+                            salaryBadge.textContent = `Tăng lương: ${data[category]["Tăng lương"] || "0"}`;
+                            salaryBadge.classList.add("badge", "badge-success", "p-2");
+
+                            const bonusBadge = document.createElement("span");
+                            bonusBadge.textContent = `Thưởng: ${data[category]["Thưởng"] || "0"}`;
+                            bonusBadge.classList.add("badge", "badge-success", "p-2");
+
+                            scoreContainer.appendChild(salaryBadge);
+                            scoreContainer.appendChild(bonusBadge);
+
+
+                            titleRow.appendChild(title);
+                            titleRow.appendChild(scoreContainer);
+                            categoryDiv.appendChild(titleRow);
+
+                            const itemContainer = document.createElement("div");
+                            itemContainer.classList.add("row", "mt-3");
+
+                            if (Array.isArray(data[category]["Hạng mục"])) {
+                                data[category]["Hạng mục"].forEach(item => {
+                                    const itemDiv = document.createElement("div");
+                                    itemDiv.classList.add("col-md-6", "mb-3");
+
+                                    const card = document.createElement("div");
+                                    card.classList.add("card", "p-3", "shadow-sm");
+
+                                    const itemTitleRow = document.createElement("div");
+                                    itemTitleRow.classList.add("d-flex", "align-items-center");
+
+                                    const itemTitle = document.createElement("h5");
+                                    itemTitle.textContent = item.name;
+                                    itemTitle.classList.add("font-weight-bold", "mb-0", "me-2");
+
+
+
+                                    const reviewDisplay = document.createElement("div");
+                                    reviewDisplay.classList.add("review-display", "mb-2", "d-flex", "align-items-center");
+
+
+                                    const commentDisplay = document.createElement("p");
+                                    commentDisplay.classList.add("comment-text", "fw-bold", "mt-2");
+                                    commentDisplay.style.fontSize = "14px";
+                                    commentDisplay.style.textTransform = "capitalize";
+
+                                    if (item.comment) {
+                                        commentDisplay.textContent = ` ${item.comment}`;
+                                    }
+
+
+
+                                    const itemScoreContainer = document.createElement("div");
+                                    itemScoreContainer.classList.add("d-flex", "gap-1");
+
+                                    const itemSalaryBadge = document.createElement("span");
+                                    itemSalaryBadge.textContent = `Tăng Lương: ${item.salary}`;
+                                    itemSalaryBadge.classList.add("badge", "badge-secondary", "p-2");
+
+                                    const itemBonusBadge = document.createElement("span");
+                                    itemBonusBadge.textContent = `Thưởng: ${item.bonus}`;
+                                    itemBonusBadge.classList.add("badge", "badge-secondary", "p-2");
+
+
+
+                                    itemScoreContainer.appendChild(itemSalaryBadge);
+                                    itemScoreContainer.appendChild(itemBonusBadge);
+
+
+                                    itemTitleRow.appendChild(itemTitle);
+                                    itemTitleRow.appendChild(itemScoreContainer);
+
+                                    const itemContent = document.createElement("p");
+                                    itemContent.textContent = item.content;
+
+                                    const ratingContainer = document.createElement("div");
+                                    ratingContainer.classList.add("mt-2", "d-flex", "gap-2", "rating-container");
+
+                                    for (let i = 0; i <= 4; i++) {
+                                        const ratingButton = document.createElement("button");
+                                        const starIcon = document.createElement("i");
+
+
+                                        starIcon.classList.add("far", "fa-star");
+                                        ratingButton.classList.add("rating-button");
+                                        ratingButton.dataset.value = i;
+
+
+                                        const numberSpan = document.createElement("span");
+                                        numberSpan.textContent = `${i}`;
+                                        numberSpan.style.marginRight = "5px";
+                                        numberSpan.style.fontWeight = "bold";
+
+
+                                        ratingButton.appendChild(numberSpan);
+
+
+                                        ratingButton.appendChild(starIcon);
+
+                                        ratingButton.style.backgroundColor = "white";
+                                        ratingButton.style.color = "#ffbc18";
+                                        ratingButton.style.border = "1px solid #007AFF";
+                                        ratingButton.style.padding = "8px 12px";
+                                        ratingButton.style.fontSize = "16px";
+                                        ratingButton.style.cursor = "pointer";
+                                        ratingButton.style.transition = "0.3s";
+
+                                        ratingContainer.appendChild(ratingButton);
+                                    }
+
+
+                                    const buttonGroup = document.createElement("div");
+                                    buttonGroup.classList.add("mt-2", "d-flex", "gap-4");
+                                    card.dataset.salary = item.salary;
+                                    card.dataset.bonus = item.bonus;
+
+
+                                    let x = 0;
+                                    let y = 0;
+
+                                    const increaseSalaryBtn = document.createElement("button");
+                                    increaseSalaryBtn.textContent = "Tăng Lương:";
+                                    increaseSalaryBtn.classList.add("btn", "btn-primary", "btn-sm");
+
+                                    const bonusBtn = document.createElement("button");
+                                    bonusBtn.textContent = "Thưởng: ";
+                                    bonusBtn.classList.add("btn", "btn-primary", "btn-sm");
+                                    increaseSalaryBtn.style.marginRight = "8px";
+
+                                    const commentBox = document.createElement("textarea");
+                                    commentBox.classList.add("form-control", "mt-2");
+                                    commentBox.placeholder = "Ghi chú...";
+
+                                    buttonGroup.appendChild(increaseSalaryBtn);
+                                    buttonGroup.appendChild(bonusBtn);
+
+                                    card.appendChild(itemTitleRow);
+                                    card.appendChild(itemContent);
+
+
+                                    card.appendChild(ratingContainer);
+                                    card.appendChild(buttonGroup);
+                                    card.appendChild(commentBox);
+
+                                    itemDiv.appendChild(card);
+                                    itemContainer.appendChild(itemDiv);
+                                });
+                            } else {
+                                console.warn(`Không tìm thấy 'Hạng mục' hợp lệ trong danh mục ${category}`);
+                            }
+
+                            categoryDiv.appendChild(itemContainer);
+                            container.appendChild(categoryDiv);
+                        }
+                    });
+
+                    setupRatingSystem();
+
+
+                    const confirmButtonDiv = document.createElement("div");
+                    confirmButtonDiv.classList.add("d-flex", "justify-content-center", "mt-4");
+
+
+                    const confirmButton = document.createElement("button");
+                    confirmButton.textContent = "Xác nhận";
+                    confirmButton.classList.add("btn", "btn-success", "btn-lg");
+                    confirmButton.style.backgroundColor = " #007BFF";
+                    confirmButton.style.border = "none";
+
+                    confirmButton.style.color = "white ";
+                    confirmButton.style.padding = "10px 20px";
+                    confirmButton.style.fontSize = "16px";
+                    confirmButton.style.cursor = "pointer";
+
+
+                    // nut xac nhan
+                    confirmButton.addEventListener("click", function () {
+                        let unselectedCategories = [];
+
+                        document.querySelectorAll(".card").forEach(card => {
+                            const ratingButtons = card.querySelectorAll(".rating-button");
+                            let isRated = false;
+
+                            ratingButtons.forEach(button => {
+                                if (button.classList.contains("selected")) {
+                                    isRated = true;
+                                }
+                            });
+
+                            if (!isRated) {
+                                unselectedCategories.push(card.querySelector("h5").textContent);
+                            }
+                        });
+
+                        if (unselectedCategories.length > 0) {
+                            Swal.fire({
+                                icon: "warning",
+                                title: "Hạng mục chưa được đánh giá!",
+                                html: `<b>Vui lòng chọn sao cho các hạng mục sau:</b><br>${unselectedCategories.map(name => `- ${name}`).join("<br>")}`,
+                                confirmButtonText: "OK"
+                            });
+                            return;
+                        }
+
+
+                        calculateTotalScores();
+
+                        Swal.fire({
+                            icon: "success",
+                            title: "Xác nhận thành công!",
+                            text: "Đánh giá đã được xác nhận!",
+                            confirmButtonText: "OK"
+                        }).then(() => {
+                            window.location.href = "../DGNS/Index";
+                        });
+
+
+                        document.querySelectorAll(".card").forEach(card => {
+                            const salaryBtn = card.querySelector(".btn-primary:nth-child(1)");
+                            const bonusBtn = card.querySelector(".btn-primary:nth-child(2)");
+
+                            const salaryText = salaryBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+                            const bonusText = bonusBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+
+                            const salaryValue = salaryText ? parseFloat(salaryText[0]) : 0;
+                            const bonusValue = bonusText ? parseFloat(bonusText[0]) : 0;
+
+                            console.log(`Hạng mục: ${card.querySelector("h5").textContent}`);
+                            console.log(`Tổng Tăng Lương cho hạng mục: ${salaryValue.toFixed(2)}`);
+                            console.log(`Tổng Thưởng cho hạng mục: ${bonusValue.toFixed(2)}`);
+                        });
+
+
+                        let totalSalary = 0;
+                        let totalBonus = 0;
+
+                        document.querySelectorAll(".card").forEach(card => {
+                            const salaryBtn = card.querySelector(".btn-primary:nth-child(1)");
+                            const bonusBtn = card.querySelector(".btn-primary:nth-child(2)");
+
+                            const salaryText = salaryBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+                            const bonusText = bonusBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+
+                            const salaryValue = salaryText ? parseFloat(salaryText[0]) : 0;
+                            const bonusValue = bonusText ? parseFloat(bonusText[0]) : 0;
+
+                            totalSalary += salaryValue;
+                            totalBonus += bonusValue;
+                        });
+
+                        document.getElementById("userInfo").querySelectorAll("h6")[5].innerHTML = `Điểm tăng lương: <span style="color: red;">${totalSalary.toFixed(2)}</span>`;
+                        document.getElementById("userInfo").querySelectorAll("h6")[6].innerHTML = `Điểm thưởng: <span style="color: red;">${totalBonus.toFixed(2)}</span>`;
+
+                        // Sổ log tổng lương và thưởng của tất cả các hạng mục
+                        console.log(`Tổng Tăng Lương cho tất cả các hạng mục: ${totalSalary.toFixed(2)}`);
+                        console.log(`Tổng Thưởng cho tất cả các hạng mục: ${totalBonus.toFixed(2)}`);
+
+
+                        // Tạo đối tượng dữ liệu JSON để lưu
+                        const resultData = {
+                            user: {
+                                name: document.getElementById("userInfo").querySelector("span").textContent,
+                                totalSalary: totalSalary.toFixed(2),
+                                totalBonus: totalBonus.toFixed(2),
+                            },
+                            categories: []
+                        };
+
+                        document.querySelectorAll(".card").forEach(card => {
+                            const categoryName = card.querySelector("h5").textContent;
+                            const salaryBtn = card.querySelector(".btn-primary:nth-child(1)");
+                            const bonusBtn = card.querySelector(".btn-primary:nth-child(2)");
+
+                            const salaryText = salaryBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+                            const bonusText = bonusBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+
+                            const salaryValue = salaryText ? parseFloat(salaryText[0]) : 0;
+                            const bonusValue = bonusText ? parseFloat(bonusText[0]) : 0;
+
+                            resultData.categories.push({
+                                name: categoryName,
+                                result_bonus: salaryValue.toFixed(2),
+                                result_salary: bonusValue.toFixed(2)
+                            });
+                        });
+
+
+                        function updateResults(data) {
+                            if (Array.isArray(data.categories)) {
+                                data.categories.forEach(category => {
+
+                                    console.log(`Cập nhật kết quả cho hạng mục: ${category.name}`);
+                                    console.log(`Điểm Thưởng: ${category.result_bonus}`);
+                                    console.log(`Điểm Tăng Lương: ${category.result_salary}`);
+
+
+                                    category.result_bonus = category.result_bonus;
+                                    category.result_salary = category.result_salary;
+                                });
+                            } else {
+                                console.error("Danh sách hạng mục (categories) không hợp lệ hoặc không tồn tại!");
+                            }
+                            return data;
+                        }
+
+
+
+
+                        const updatedData = updateResults(resultData);
+
+
+                        console.log("Dữ liệu sau khi cập nhật:", updatedData);
+
+
+
+
+                    });
+
+                    confirmButtonDiv.appendChild(confirmButton);
+                    container.appendChild(confirmButtonDiv);
+
+                })
+                .catch(error => console.error("Lỗi khi tải JSON:", error));
+
+
+            var userInfoElements = document.querySelectorAll("#user-info, #user-info-mobile");
+            if (userInfoElements.length > 0) {
+                userInfoElements.forEach(function (element) {
+                    element.innerText = userData.name;
+                });
+            } else {
+                console.warn("Không tìm thấy phần tử #user-info hoặc #user-info-mobile trên trang.");
+            }
+
+
+            const userInfoDiv = document.getElementById('userInfo');
+            if (userInfoDiv) {
+                userInfoDiv.innerHTML = `
+            <h6>Người dùng: <span style="color: #007bff; font-size: 1.2em; font-weight: bold;">${userData.name}</span></h6>
+           <h6>Thời gian: ${new Date().toLocaleDateString()}</h6>
+
+            <h6>Trạng thái: ${userData.status || "Đang xử lý"}</h6>
+            <h6>Bộ phận: ${userData.department || "Chưa cập nhật"}</h6>
+            <h6>Cấp bậc: ${userData.level || "Chưa cập nhật"}</h6>
+            <h6>Điểm tăng lương: <span id="totalSalary" style="color: red;">${userData.salaryPoints || 0}</span></h6>
+            <h6>Điểm thưởng: <span id="totalBonus" style="color: red;">${userData.bonusPoints || 0}</span></h6>
+        `;
+            }
+
+
+
+
+            fetch("../data/score.json")
+                .then(response => response.json())
+                .then(scoreData => {
+                    console.log("Dữ liệu từ score.json:", scoreData);
+
+                    const criteriaTableBody = document.getElementById("criteriaTableBody");
+                    const summaryTableBody = document.getElementById("summaryTableBody");
+
+                    if (!criteriaTableBody || !summaryTableBody) {
+                        console.warn("Không tìm thấy phần tử bảng để hiển thị dữ liệu!");
+                        return;
+                    }
+
+
+                    criteriaTableBody.innerHTML = scoreData["Tiêu chí đánh giá"].map(item =>
+                        `<tr><td>${item["Điểm"]}</td><td>${item["Mô tả"]}</td></tr>`
+                    ).join("");
+
+
+                    summaryTableBody.innerHTML = scoreData["Tổng hợp đánh giá"].map(item =>
+                        `<tr><td>${item["Điểm"]}</td><td>${item["Mô tả"]}</td></tr>`
+                    ).join("");
+                })
+                .catch(error => console.error("Lỗi khi tải JSON:", error));
+
+
+
+
+
+
+        });
+
+        function setupRatingSystem() {
+            document.querySelectorAll(".rating-container").forEach(container => {
+                const buttons = container.querySelectorAll(".rating-button");
+                const itemCard = container.closest(".card");
+                const increaseSalaryBtn = itemCard.querySelector(".btn-primary:nth-child(1)");
+                const bonusBtn = itemCard.querySelector(".btn-primary:nth-child(2)");
+
+                buttons.forEach(button => {
+                    button.addEventListener("click", function () {
+                        const ratingValue = parseInt(this.dataset.value);
+
+                        const salary = parseFloat(itemCard.dataset.salary) || 0;
+                        const bonus = parseFloat(itemCard.dataset.bonus) || 0;
+
+                        let x = (salary * ratingValue) / 4;
+                        let y = (bonus * ratingValue) / 4;
+
+                        increaseSalaryBtn.textContent = `Tăng Lương: ${x.toFixed(2)}`;
+                        bonusBtn.textContent = `Thưởng: ${y.toFixed(2)}`;
+
+                        // Xóa class "selected" khỏi tất cả nút trong nhóm
+                        buttons.forEach(btn => btn.classList.remove("selected"));
+
+                        // Thêm class "selected" cho nút được chọn
+                        this.classList.add("selected");
+
+                        buttons.forEach((btn, i) => {
+                            const starIcon = btn.querySelector("i");
+                            const numberSpan = btn.querySelector("span");
+
+                            if (i <= ratingValue) {
+                                starIcon.classList.remove("far");
+                                starIcon.classList.add("fas");
+                                numberSpan.style.color = "white";
+                                btn.style.backgroundColor = "#007bff";
+                            } else {
+                                starIcon.classList.remove("fas");
+                                starIcon.classList.add("far");
+                                numberSpan.style.color = "#ffbc18";
+                                btn.style.backgroundColor = "white";
+                            }
+                        });
+
+                        console.log(`Đánh giá: ${ratingValue} sao - Tăng Lương: ${x} - Thưởng: ${y}`);
+                        calculateTotalScores();
+                    });
+                });
+            });
+        }
+
+
+        // tinh tong diem
+        function calculateTotalScores() {
+            let totalSalary = 0;
+            let totalBonus = 0;
+
+            document.querySelectorAll(".card").forEach(card => {
+                const salaryBtn = card.querySelector(".btn-primary:nth-child(1)");
+                const bonusBtn = card.querySelector(".btn-primary:nth-child(2)");
+
+                const salaryText = salaryBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+                const bonusText = bonusBtn.textContent.match(/[-+]?[0-9]*\.?[0-9]+/);
+
+                const salaryValue = salaryText ? parseFloat(salaryText[0]) : 0;
+                const bonusValue = bonusText ? parseFloat(bonusText[0]) : 0;
+
+                totalSalary += salaryValue;
+                totalBonus += bonusValue;
+            });
+
+            document.getElementById("userInfo").querySelectorAll("h6")[5].innerHTML = `Điểm tăng lương: <span style="color: red;">${totalSalary.toFixed(2)}</span>`;
+            document.getElementById("userInfo").querySelectorAll("h6")[6].innerHTML = `Điểm thưởng: <span style="color: red;">${totalBonus.toFixed(2)}</span>`;
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>

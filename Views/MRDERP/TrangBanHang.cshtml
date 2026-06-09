@@ -1,0 +1,705 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>CO</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/all.min.css" rel="stylesheet">
+    <link href="/css/bootstrap-select.min.css" rel="stylesheet">
+    <style>
+        .main-content {
+            margin-top: 60px;
+            margin-left: 250px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+            padding: 5px;
+        }
+
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 0;
+            font-family: 'Roboto', sans-serif;
+            margin-top: 15px;
+        }
+
+        .pagination-bar .label {
+            font-size: 16px;
+            color: #2C2C2C;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #1A73E8;
+            cursor: pointer;
+        }
+
+        .arrow:hover {
+            color: #0b57d0;
+            transform: scale(1.2);
+        }
+
+        .page-current {
+            background-color: #CCE5FF;
+            color: #0b57d0;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            font-size: 16px;
+        }
+
+        .select-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding-top: 6px;
+        }
+
+        .select-value {
+            font-size: 16px;
+            color: #2C2C2C;
+        }
+
+        .arrow-down {
+            font-size: 20px;
+            color: #1A73E8;
+        }
+
+        .select-wrapper .underline {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            background-color: #1A73E8;
+        }
+
+        .pagination-bar .load-more-btn {
+            display: none;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 5px 3px;
+            width: 96%;
+            margin: auto;
+        }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-bar input,
+        .filter-bar select,
+        .filter-bar button {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            background-color: #f9fafb;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .filter-bar input[type="text"],
+        .filter-bar input[type="date"] {
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 999px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .filter-bar input[type="text"]::placeholder {
+            color: #1976d2;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+        }
+
+        thead th {
+            padding: 14px 12px;
+            text-align: left;
+            background-color: #f6fafd;
+            font-size: 15px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        thead th .header-text {
+            font-weight: bold;
+            color: #002D58;
+            vertical-align: middle;
+        }
+
+        thead th .sort-icon {
+            font-size: 12px;
+            color: #666;
+            margin-left: 6px;
+            vertical-align: middle;
+            display: inline-block;
+            transform: translateY(-1px);
+        }
+
+        tbody tr {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        tbody td {
+            padding: 12px 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        tbody tr+tr {
+            margin-top: 10px;
+        }
+
+        td {
+            padding: 12px;
+            color: #333;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F5F5F5;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #FFFFFF;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            border: none;
+        }
+
+        .po-list-btn {
+            background-color: transparent !important;
+            border: none !important;
+            color: #1565C0 !important;
+            padding: 0 !important;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .po-list-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .fa-icon {
+            font-size: 16px;
+            vertical-align: middle;
+        }
+
+        .fa-info-circle,
+        .fa-edit {
+            font-size: 24px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #002D58;
+            margin: 0;
+        }
+
+        .btn {
+            border-radius: 20px !important;
+            font-weight: 500 !important;
+            padding: 8px 16px !important;
+            display: flex !important;
+            gap: 8px !important;
+        }
+
+        .btn-outline-primary {
+            border-radius: 20px !important;
+            font-weight: 500 !important;
+            padding: 8px 16px !important;
+            display: flex !important;
+            gap: 8px !important;
+        }
+
+        .modal-dialog {
+            max-width: 94% !important;
+        }
+
+        .modal-content {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 0;
+        }
+
+        .form-section {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+
+        .item-list-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .item-list-table th,
+        .item-list-table td {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+
+        .item-list-table th {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+
+        .form-row {
+            margin-bottom: 15px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .item-row .form-control {
+            flex-grow: 1;
+            min-width: 120px;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .add-item-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    @await Html.PartialAsync(partialViewName: "index")
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Purchase orders</h1>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#createOrderModal">
+                <i class="fas fa-plus fa-icon"></i> Create
+            </button>
+        </div>
+        <div class="card">
+            <div class="filter-bar">
+                <input type="text" placeholder="Hóa đơn" />
+                <input type="text" placeholder="Nhà cung cấp" />
+                <input type="date" value="2024-03-03" />
+                <i class="fas fa-arrow-right fa-icon"></i>
+                <input type="date" value="2025-04-09" />
+                <input type="text" placeholder="Trạng thái " />
+                <button class="btn btn-outline-primary">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="header-text">Đơn mua hàng</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Độ ưu tiên </span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Ngày </span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Nhà cung cấp</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Thành tiền</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Tiền tệ</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Mô tả</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Mô tả nội bộ</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Phê duyệt</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text">Trạng thái</span><span class="sort-icon">⬍</span></th>
+                        <th><span class="header-text"></span></th>
+                    </tr>
+                </thead>
+                <tbody id="purchase-order-list">
+                </tbody>
+            </table>
+            <div class="pagination-bar">
+                <span class="label">Trang</span>
+                <i class="fas fa-chevron-left arrow"></i>
+                <span class="page-current">1</span>
+                <i class="fas fa-chevron-right arrow"></i>
+                <div class="select-wrapper">
+                    <span class="select-value">30</span>
+                    <i class="fas fa-angle-down arrow-down"></i>
+                    <div class="underline"></div>
+                </div>
+                <button class="load-more-btn">Xem thêm</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal fade" id="createOrderModal" tabindex="-1" role="dialog" aria-labelledby="createOrderModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="createOrderModalLabel">Create a purchase order</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-section">
+                        <form>
+                            <div class="form-row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="vendor">Vendor</label>
+                                    <select id="vendor" class="form-control">
+                                        <option>Vendor *</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="orderId">Order Id</label>
+                                    <input type="text" id="orderId" class="form-control" placeholder="Order ID" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="orderDate">Order date</label>
+                                    <input type="date" id="orderDate" class="form-control" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="expectedDate">Expected date</label>
+                                    <input type="date" id="expectedDate" class="form-control" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="status">Status</label>
+                                    <select id="status" class="form-control">
+                                        <option>New PO</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="currency">Currency</label>
+                                    <select id="currency" class="form-control">
+                                        <option>RFQ</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="invoiceId">Invoice ID</label>
+                                    <input type="text" id="invoiceId" class="form-control" placeholder="Invoice ID" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="invoiceDate">Invoice date</label>
+                                    <input type="date" id="invoiceDate" class="form-control" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="dueDate">Due date</label>
+                                    <input type="date" id="dueDate" class="form-control" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="shippedOn">Shipped on</label>
+                                    <input type="date" id="shippedOn" class="form-control" />
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="arrivalDate">Arrival date</label>
+                                    <input type="date" id="arrivalDate" class="form-control" />
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label for="freeText">Free text</label>
+                                    <textarea id="freeText" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Product List</h4>
+
+                        <div id="productContainer">
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-outline-primary" onclick="addProduct()">
+                                <i class="fas fa-plus mr-1"></i> Add Product
+                            </button>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer ">
+                    <button type="button" class="btn btn-danger">
+                        <i class="fas fa-trash-alt"></i> Xóa
+                    </button>
+
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu
+                    </button>
+                </div>
+
+
+</body>
+
+</html>
+
+<script src="/js/jquery.min.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/bootstrap-select.min.js"></script>
+<script>
+    const purchaseOrders = [
+        {
+            id: 'PO20250227084853',
+            priority: 'Không gấp',
+            date: '25-03-2025',
+            supplier: 'ncc1',
+            amount: '2,540,000',
+            currency: 'VND',
+            description: 'Hoàn thành rồi',
+            internalDescription: 'Đã thanh toán',
+            approval: 'CLOSE',
+            status: 'CLOSE'
+        },
+        {
+            id: 'PO20250227084854',
+            priority: 'Gấp',
+            date: '26-03-2025',
+            supplier: 'ncc2',
+            amount: '5,100,000',
+            currency: 'VND',
+            description: 'Đang xử lý',
+            internalDescription: 'Chờ phê duyệt',
+            approval: 'WAITING',
+            status: 'NEW'
+        },
+        {
+            id: 'PO20250227084855',
+            priority: 'Không gấp',
+            date: '27-03-2025',
+            supplier: 'ncc3',
+            amount: '1,250,000',
+            currency: 'VND',
+            description: 'Đã gửi',
+            internalDescription: 'Đã gửi đến nhà cung cấp',
+            approval: 'CLOSE',
+            status: 'NEW'
+        },
+        {
+            id: 'PO20250227084856',
+            priority: 'Rất gấp',
+            date: '28-03-2025',
+            supplier: 'ncc4',
+            amount: '10,000,000',
+            currency: 'VND',
+            description: 'Đã nhận hàng',
+            internalDescription: 'Đang kiểm tra',
+            approval: 'WAITING',
+            status: 'CLOSE'
+        },
+    ];
+
+    function renderPurchaseOrders() {
+        const tableBody = document.getElementById('purchase-order-list');
+        tableBody.innerHTML = '';
+
+        purchaseOrders.forEach(order => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                    <td data-label="Đơn mua hàng"><a href="#" style="color: #005eff; text-decoration: none;">${order.id}</a></td>
+                    <td data-label="Độ ưu tiên">${order.priority}</td>
+                    <td data-label="Ngày">${order.date}</td>
+                    <td data-label="Nhà cung cấp">${order.supplier}</td>
+                    <td data-label="Thành tiền">${order.amount}</td>
+                    <td data-label="Tiền tệ">${order.currency}</td>
+                    <td data-label="Mô tả">${order.description}</td>
+                    <td data-label="Mô tả nội bộ">${order.internalDescription}</td>
+                    <td data-label="Phê duyệt">${order.approval}</td>
+                    <td data-label="Trạng thái">${order.status}</td>
+                    <td data-label="">
+                        <div class="btn-row">
+
+                            <button class="btn po-list-btn">
+                               <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPurchaseOrders);
+
+
+
+    let productCount = 0;
+
+    function calculateAmount(index) {
+        const quantity = parseFloat($(`#quantity_${index}`).val()) || 0;
+        const price = parseFloat($(`#price_${index}`).val()) || 0;
+        const tax = parseFloat($(`#tax_${index}`).val()) || 0;
+
+        const total = (quantity * price) * (1 + tax / 100);
+        $(`#amount_${index}`).val(total.toFixed(2));
+    }
+
+    function addProduct() {
+        productCount++;
+        const newProductCard = `
+            <div class="card product-card mb-4" data-index="${productCount}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="card-subtitle mb-0 text-muted">Item #${productCount}</h6>
+                        <button type="button" class="btn btn-sm btn-outline-danger remove-product-btn">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="code_${productCount}">Mã</label>
+                            <select class="form-control selectpicker" id="code_${productCount}" data-live-search="true" data-size="5" required>
+                                <option value="">Chọn mã</option>
+                                <option value="SP001">SP001 - Bàn phím cơ</option>
+                                <option value="SP002">SP002 - Chuột gaming</option>
+                                <option value="SP003">SP003 - Màn hình 24"</option>
+                                <option value="SP004">SP004 - Tai nghe Bluetooth</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="name_${productCount}">Tên</label>
+                            <input type="text" class="form-control" id="name_${productCount}" placeholder="Tên sản phẩm">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="quantity_${productCount}">Số lượng</label>
+                            <input type="number" class="form-control product-input" id="quantity_${productCount}" placeholder="SL">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="unit_${productCount}">Đơn vị</label>
+                            <input type="text" class="form-control" id="unit_${productCount}" placeholder="Đơn vị">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="price_${productCount}">Đơn giá</label>
+                            <input type="number" class="form-control product-input" id="price_${productCount}" placeholder="Đơn giá">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="tax_${productCount}">Thuế</label>
+                            <input type="number" class="form-control product-input" id="tax_${productCount}" placeholder="Thuế (%)">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="status_${productCount}">Trạng thái</label>
+                            <input type="text" class="form-control" id="status_${productCount}" placeholder="Trạng thái">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="amount_${productCount}">Thành tiền</label>
+                            <input type="text" class="form-control" id="amount_${productCount}" placeholder="Thành tiền" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        $('#productContainer').append(newProductCard);
+        $('.selectpicker').selectpicker('refresh');
+    }
+
+    function updateProductNumbers() {
+        $('.product-card').each(function (index, card) {
+            const newIndex = index + 1;
+            const $card = $(card);
+            $card.data('index', newIndex);
+            $card.find('.card-subtitle').text(`Sản phẩm #${newIndex}`);
+
+            $card.find('select').attr('id', `code_${newIndex}`);
+            $card.find('input[placeholder="Tên sản phẩm"]').attr('id', `name_${newIndex}`);
+            $card.find('input[placeholder="SL"]').attr('id', `quantity_${newIndex}`);
+            $card.find('input[placeholder="Đơn vị"]').attr('id', `unit_${newIndex}`);
+            $card.find('input[placeholder="Đơn giá"]').attr('id', `price_${newIndex}`);
+            $card.find('input[placeholder="Thuế (%)"]').attr('id', `tax_${newIndex}`);
+            $card.find('input[placeholder="Trạng thái"]').attr('id', `status_${newIndex}`);
+            $card.find('input[placeholder="Thành tiền"]').attr('id', `amount_${newIndex}`);
+        });
+        productCount = $('.product-card').length;
+    }
+
+    $(document).ready(function () {
+        if ($('#productContainer').children().length === 0) {
+            addProduct();
+        }
+
+        $('#productContainer').on('click', '.remove-product-btn', function () {
+            $(this).closest('.product-card').remove();
+            updateProductNumbers();
+        });
+
+        $('#productContainer').on('input', '.product-input', function () {
+            const index = $(this).closest('.product-card').data('index');
+            calculateAmount(index);
+        });
+
+        $('#addProductBtn').on('click', function () {
+            addProduct();
+        });
+    });
+</script>

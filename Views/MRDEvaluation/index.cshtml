@@ -1,0 +1,1048 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bảng điều khiển";
+    // Sample data - in real application this would come from controller
+    var totalEvaluations = 156;
+    var completedEvaluations = 142;
+    var pendingEvaluations = 14;
+    var averageScore = 4.2;
+    var departments = new[] { "IT", "HR", "Sales", "Marketing", "Finance", "Operations" };
+    var recentEvaluations = new[] {
+new { EmployeeName = "Nguyễn Văn A", Department = "IT", Score = 4.5, Date = "2025-01-15" },
+new { EmployeeName = "Trần Thị B", Department = "HR", Score = 4.2, Date = "2025-01-14" },
+new { EmployeeName = "Lê Văn C", Department = "Sales", Score = 3.8, Date = "2025-01-13" },
+new { EmployeeName = "Phạm Thị D", Department = "Marketing", Score = 4.7, Date = "2025-01-12" }
+};
+    var upcomingEvaluations = new[] {
+new { EmployeeName = "Hoàng Văn E", Department = "IT", DueDate = "2025-01-20" },
+new { EmployeeName = "Vũ Thị F", Department = "Finance", DueDate = "2025-01-22" },
+new { EmployeeName = "Đặng Văn G", Department = "Operations", DueDate = "2025-01-25" }
+};
+}
+
+<style>
+    .dashboard-container {
+        padding: 2rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: white;
+    }
+
+    .stat-icon.primary {
+        background: #2563eb;
+    }
+
+    .stat-icon.success {
+        background: #3b82f6;
+    }
+
+    .stat-icon.warning {
+        background: #f59e0b;
+    }
+
+    .stat-icon.info {
+        background: #1e40af;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #202124;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+        color: #5f6368;
+        font-size: 0.875rem;
+    }
+
+    .stat-change {
+        font-size: 0.75rem;
+        color: #22c55e;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    .content-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e8eaed;
+    }
+
+    .card-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #202124;
+    }
+
+    .card-action {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .card-action:hover {
+        text-decoration: underline;
+    }
+
+    .department-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .department-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+    }
+
+    .department-item:hover {
+        background: #e8eaed;
+    }
+
+    .department-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .department-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .department-name {
+        font-weight: 500;
+        color: #202124;
+    }
+
+    .department-count {
+        color: #5f6368;
+        font-size: 0.875rem;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .action-card {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .action-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        color: white;
+    }
+
+    .action-icon {
+        font-size: 2rem;
+        opacity: 0.9;
+    }
+
+    .action-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .action-description {
+        font-size: 0.875rem;
+        opacity: 0.9;
+    }
+
+    .progress-ring {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1rem;
+    }
+
+    .progress-ring circle {
+        fill: none;
+        stroke-width: 8;
+    }
+
+    .progress-ring .bg {
+        stroke: #e8eaed;
+    }
+
+    .progress-ring .progress {
+        stroke: #2563eb;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dasharray 0.3s ease;
+    }
+
+    /* Table Styles */
+    .table-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        /* Changed to 4 columns */
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .table-header div {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .table-header label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #202124;
+        font-size: 0.875rem;
+    }
+
+    .table-header input {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #e8eaed;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .table-header input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .table-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        /* Changed to 4 columns */
+        gap: 1rem;
+        align-items: center;
+        background: #f8f9fa;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .table-row:hover {
+        transform: scale(1.02);
+        background-color: #f0f0f0;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .table-row::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: skewX(-30deg);
+    }
+
+    .table-row:hover::after {
+        left: 100%;
+        animation: shine 0.5s ease-out;
+    }
+
+    .table-row span {
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .table-row:hover span {
+        transform: translateX(10px);
+        opacity: 1;
+    }
+
+    @@keyframes shine {
+        0% {
+            left: -100%;
+        }
+
+        100% {
+            left: 100%;
+        }
+    }
+
+    .table-row .ten {
+        min-width: 200px;
+        font-weight: 500;
+        color: #202124;
+    }
+
+    .table-row .thoigian {
+        min-width: 120px;
+        color: #5f6368;
+    }
+
+    .table-row .capbac {
+        min-width: 150px;
+        color: #5f6368;
+    }
+
+    .status {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s ease;
+    }
+
+    .status.processing {
+        background: linear-gradient(to right, #fbbf24 90%, #f59e0b 30%);
+        color: white;
+    }
+
+    .status.processing1 {
+        color: #dc2626;
+        background: #2563eb;
+    }
+
+    .status.complete {
+        background: #22c55e;
+        color: white;
+    }
+
+    .status.complete1 {
+        color: #22c55e !important;
+    }
+
+    .status a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .status:hover {
+        transform: scale(1.05);
+    }
+
+    .tables-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .table-card h3 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #202124;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .filter-bar {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: flex-end;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .filter-bar select,
+    .filter-bar input[type="month"],
+    .filter-bar input[type="text"] {
+        min-width: 140px;
+        margin-right: 1.5rem;
+        border: 1.5px solid #d1d5db;
+        border-radius: 8px;
+        padding: 0.55rem 1rem;
+        font-size: 1rem;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+        box-shadow: none;
+    }
+
+    .filter-bar select:focus,
+    .filter-bar input[type="month"]:focus,
+    .filter-bar input[type="text"]:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+    }
+
+    .filter-bar select:hover,
+    .filter-bar input[type="month"]:hover,
+    .filter-bar input[type="text"]:hover {
+        border-color: #3b82f6;
+    }
+
+    .filter-bar label {
+        color: #2563eb;
+        font-weight: 500;
+        margin-right: 0.5rem;
+    }
+
+    .filter-bar .btn {
+        min-width: 90px;
+        font-weight: 500;
+        border-radius: 8px;
+        font-size: 1rem;
+        padding: 0.55rem 1.5rem;
+    }
+
+
+    .tables-2col {
+        display: flex;
+        gap: 2rem;
+    }
+
+
+
+
+
+    .main-container {
+        padding: 0px 1.5rem;
+    }
+
+    @@media (max-width: 1024px) {
+        .dashboard-container {
+            padding: 1rem !important;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+
+        .content-grid {
+            gap: 1rem !important;
+        }
+
+        .main-content {
+            gap: 1rem !important;
+        }
+
+        .content-card,
+        .table-card {
+            padding: 1rem !important;
+            border-radius: 16px !important;
+            box-shadow: 0 2px 8px rgba(60, 60, 60, 0.08) !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .card-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+
+        .card-title {
+            font-size: 1.1rem !important;
+        }
+
+        .quick-actions {
+            grid-template-columns: 1fr !important;
+            gap: 0.5rem !important;
+        }
+
+        .action-card {
+            padding: 1rem !important;
+            border-radius: 16px !important;
+            font-size: 1rem !important;
+            min-width: 0 !important;
+        }
+
+        .action-title {
+            font-size: 1rem !important;
+        }
+
+        .action-icon {
+            font-size: 1.5rem !important;
+        }
+
+        .department-list {
+            gap: 0.5rem !important;
+        }
+
+        .department-item {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.3rem !important;
+            padding: 0.7rem !important;
+            border-radius: 12px !important;
+        }
+
+        .department-icon {
+            width: 28px !important;
+            height: 28px !important;
+            font-size: 1rem !important;
+            border-radius: 8px !important;
+        }
+
+        .tables-container,
+        .tables-2col {
+            display: block !important;
+            gap: 0 !important;
+        }
+
+        .table-card {
+            margin-bottom: 1rem !important;
+        }
+
+
+        .table-row {
+            grid-template-columns: 1fr !important;
+            gap: 0.5rem !important;
+            padding: 0.7rem !important;
+        }
+
+        .table-header {
+            display: none;
+        }
+
+        .table-header label,
+        .table-header input,
+        .table-header select {
+            font-size: 0.95rem !important;
+        }
+
+        .table-row {
+            font-size: 0.95rem !important;
+            padding: 0.7rem !important;
+            border-radius: 10px !important;
+        }
+
+        .status {
+            font-size: 0.9rem !important;
+            padding: 0.3rem 0.7rem !important;
+            border-radius: 8px !important;
+        }
+
+        .main-container {
+            padding: 0.5rem !important;
+        }
+
+        .progress-ring {
+            width: 80px !important;
+            height: 80px !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .dashboard-container {
+            padding: 0.5rem !important;
+        }
+
+        .content-card,
+        .table-card {
+            padding: 0.7rem !important;
+            border-radius: 12px !important;
+        }
+
+        .card-title {
+            font-size: 1rem !important;
+        }
+
+        .main-container {
+            padding: 0.2rem !important;
+        }
+
+        .progress-ring {
+            width: 60px !important;
+            height: 60px !important;
+        }
+    }
+</style>
+
+<!-- Navigation Bar -->
+
+
+<main class="main-container">
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon primary">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="stat-change">
+                    <i class="fas fa-arrow-up"></i>
+                    +12%
+                </div>
+            </div>
+            <div class="stat-value">@totalEvaluations</div>
+            <div class="stat-label">Tổng số đánh giá</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-change">
+                    <i class="fas fa-arrow-up"></i>
+                    +8%
+                </div>
+            </div>
+            <div class="stat-value">@completedEvaluations</div>
+            <div class="stat-label">Đã hoàn thành</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon warning">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-change">
+                    <i class="fas fa-arrow-down"></i>
+                    -5%
+                </div>
+            </div>
+            <div class="stat-value">@pendingEvaluations</div>
+            <div class="stat-label">Đang chờ</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon info">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-change">
+                    <i class="fas fa-arrow-up"></i>
+                    +0.3
+                </div>
+            </div>
+            <div class="stat-value">@averageScore</div>
+            <div class="stat-label">Điểm trung bình</div>
+        </div>
+    </div>
+    <!-- Thao tác nhanh giữ nguyên -->
+    <div class="content-grid">
+        <div class="main-content">
+            <!-- Quick Actions -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Thao tác nhanh</h3>
+                </div>
+                <div class="quick-actions">
+                    <a href="@Url.Action("Create", "MRDEvaluation")" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="action-title">Tạo đánh giá mới</div>
+                        <div class="action-description">Tạo một đánh giá mới cho nhân viên</div>
+                    </a>
+                    <a href="@Url.Action("Evaluate", "MRDEvaluation")" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="action-title">Thực hiện đánh giá</div>
+                        <div class="action-description">Đánh giá nhân viên theo tiêu chí</div>
+                    </a>
+                    <a href="@Url.Action("Reports", "MRDEvaluation")" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="action-title">Xem báo cáo</div>
+                        <div class="action-description">Xem báo cáo tổng hợp và thống kê</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Form ĐÁNH GIÁ (tìm kiếm) nằm ngang phía trên 2 bảng -->
+        <form class="filter-bar" id="search-form" onsubmit="return false;">
+            <label for="department">Bộ phận:</label>
+            <select id="department">
+                <option value="">Tất cả</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Sales</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>Operations</option>
+            </select>
+            <label for="group">Nhóm:</label>
+            <select id="group">
+                <option value="">Tất cả</option>
+                <option>Nhóm 1</option>
+                <option>Nhóm 2</option>
+                <option>Nhóm 3</option>
+            </select>
+            <label for="time1">Thời gian:</label>
+            <input type="month" id="time1">
+            <button class="btn btn-primary" id="btn-search"><i class="fas fa-search"></i> Tìm</button>
+        </form>
+
+        <div class="tables-2col">
+            <!-- Table 1: Danh sách đang xử lý -->
+            <div class="table-card">
+                <h3>DANH SÁCH ĐANG XỬ LÝ</h3>
+                <div class="table-header">
+                    <div>
+                        <label for="name-processing">Tên:</label>
+                        <input type="text" id="name-processing" placeholder="Nhập tên..." style="display:none;">
+                    </div>
+                    <div>
+                        <label for="time-processing">Thời gian:</label>
+                        <input type="month" id="time-processing" style="display:none;">
+                    </div>
+                    <div>
+                        <label for="rank-processing">Cấp bậc:</label>
+                        <input type="text" id="rank-processing" placeholder="Nhập cấp bậc..." style="display:none;">
+                    </div>
+                    <div>
+                        <label>Trạng thái/tiến độ:</label>
+                    </div>
+                </div>
+                <div class="table-body" id="processing-table">
+                    <!-- Table rows will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Table 2: Tất cả danh sách -->
+            <div class="table-card">
+                <h3>TẤT CẢ DANH SÁCH</h3>
+                <div class="table-header">
+                    <div>
+                        <label for="name-all">Tên:</label>
+                        <input type="text" id="name-all" placeholder="Nhập tên..." style="display:none;">
+                    </div>
+                    <div>
+                        <label for="time-all">Thời gian:</label>
+                        <input type="month" id="time-all" style="display:none;">
+                    </div>
+                    <div>
+                        <label for="rank-all">Cấp bậc:</label>
+                        <input type="text" id="rank-all" placeholder="Nhập cấp bậc..." style="display:none;">
+                    </div>
+                    <div>
+                        <label>Trạng thái/tiến độ:</label>
+                    </div>
+                </div>
+                <div class="table-body" id="all-table">
+                    <!-- Table rows will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Completion Progress -->
+        <div class="content-card">
+            <div class="card-header">
+                <h3 class="card-title">Tiến độ hoàn thành</h3>
+            </div>
+            <div style="text-align: center;">
+                <svg class="progress-ring" viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="52"></circle>
+                    <circle class="progress" cx="60" cy="60" r="52"
+                        stroke-dasharray="@(2 * Math.PI * 52 * completedEvaluations / totalEvaluations) @(2 * Math.PI * 52)">
+                    </circle>
+                </svg>
+                <div style="font-size: 1.5rem; font-weight: 600; color: #202124;">
+                    @Math.Round((double)completedEvaluations / totalEvaluations * 100)%
+                </div>
+                <div style="color: #5f6368; font-size: 0.875rem;">
+                    @completedEvaluations / @totalEvaluations đánh giá
+                </div>
+            </div>
+        </div>
+
+        <!-- Departments -->
+        <div class="content-card">
+            <div class="card-header">
+                <h3 class="card-title">Phòng ban</h3>
+                <a href="@Url.Action("Users", "MRDEvaluation")" class="card-action">Quản lý</a>
+            </div>
+            <div class="department-list">
+                @foreach (var dept in departments)
+                {
+                    <div class="department-item">
+                        <div class="department-info">
+                            <div class="department-icon">
+                                @dept.Substring(0, 1)
+                            </div>
+                            <div>
+                                <div class="department-name">@dept</div>
+                                <div class="department-count">@(new Random().Next(10, 50)) nhân viên</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Sample data for processing table
+        const processingData = [
+            {
+                id: 1,
+                ten: "Hoàng Minh Trung",
+                thoigian: "03/2025",
+                capbac: "G1 - Nhân viên",
+                status: "Đang xử lý",
+                progress: "2/4"
+            },
+            {
+                id: 2,
+                ten: "Nguyễn Văn A",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý",
+                progress: "3/4"
+            },
+            {
+                id: 3,
+                ten: "Nguyễn Văn B",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý",
+                progress: "1/4"
+            }
+        ];
+
+        // Sample data for all table
+        const allData = [
+            {
+                id: 1,
+                ten: "Hoàng Minh Trung",
+                thoigian: "03/2025",
+                capbac: "G1 - Nhân viên",
+                status: "Đang xử lý",
+                progress: "2/4"
+            },
+            {
+                id: 2,
+                ten: "Nguyễn Văn A",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý",
+                progress: "3/4"
+            },
+            {
+                id: 3,
+                ten: "Nguyễn Văn B",
+                thoigian: "04/2025",
+                capbac: "G2 - Quản lý",
+                status: "Đang xử lý",
+                progress: "1/4"
+            },
+            {
+                id: 4,
+                ten: "Phuong Tung",
+                thoigian: "01/2025",
+                capbac: "G1 - Trưởng nhóm",
+                status: "Hoàn thành",
+                progress: "4/4"
+            },
+            {
+                id: 5,
+                ten: "Admin",
+                thoigian: "01/2025",
+                capbac: "G1 - Trưởng nhóm",
+                status: "Hoàn thành",
+                progress: "4/4"
+            }
+        ];
+
+        // Function to populate table
+        function populateTable(containerId, data) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            data.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.style.cursor = 'pointer';
+                row.style.transition = 'background-color 0.2s ease';
+
+                const isCompleted = item.progress === "4/4";
+                const statusClass = isCompleted ? "complete" : "processing";
+                const progressClass = isCompleted ? "complete1" : "processing1";
+
+                row.innerHTML = `
+                    <span class="ten">${item.ten}</span>
+                    <span class="thoigian">${item.thoigian}</span>
+                    <span class="capbac">${item.capbac}</span>
+                    <span style="display: flex; align-items: center; gap: 6px; min-width: 120px;">
+                        <span class="status ${statusClass}">
+                            ${item.status}
+                        </span>
+                        <span class="status ${progressClass}" style="background: none; color: ${isCompleted ? '#2563eb' : '#dc2626'}; box-shadow: none; padding: 0; font-weight: bold;">
+                            ${item.progress}
+                        </span>
+                    </span>
+                `;
+
+                // Add click event to navigate to evaluation page
+                row.addEventListener('click', function () {
+                    window.location.href = `../MRDEvaluation/Evaluate?mode=view&userName=${encodeURIComponent(item.ten)}`;
+                });
+
+                // Add hover effect
+                row.addEventListener('mouseenter', function () {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+
+                row.addEventListener('mouseleave', function () {
+                    this.style.backgroundColor = '';
+                });
+
+                container.appendChild(row);
+            });
+        }
+
+        // Populate all tables
+        populateTable('processing-table', processingData);
+        populateTable('all-table', allData);
+        // Không gọi populateTable('completed-table', ...) và không addSearchFunctionality cho completed-table nữa
+
+        // Add search functionality
+        function addSearchFunctionality(inputId, tableId, data) {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('input', function () {
+                    const searchTerm = this.value.toLowerCase();
+                    const filteredData = data.filter(item =>
+                        item.ten.toLowerCase().includes(searchTerm) ||
+                        item.capbac.toLowerCase().includes(searchTerm) ||
+                        item.thoigian.toLowerCase().includes(searchTerm)
+                    );
+                    populateTable(tableId, filteredData);
+                });
+            }
+        }
+
+        // Add search functionality to all tables
+        addSearchFunctionality('name-processing', 'processing-table', processingData);
+        addSearchFunctionality('name-all', 'all-table', allData);
+        // Không gọi addSearchFunctionality('name-completed', 'completed-table', completedData);
+
+        const processingDataOrigin = [...processingData];
+        const allDataOrigin = [...allData];
+
+        function filterByForm(data) {
+            const dept = document.getElementById('department').value;
+            const group = document.getElementById('group').value;
+            const time = document.getElementById('time1').value;
+            return data.filter(item => {
+                let ok = true;
+                if (dept && item.Department && item.Department !== dept) ok = false;
+                if (group && item.Group && item.Group !== group) ok = false;
+                if (time && item.thoigian && item.thoigian !== time.split('-').reverse().join('/')) ok = false;
+                return ok;
+            });
+        }
+
+        function updateTablesByForm() {
+            populateTable('processing-table', filterByForm(processingDataOrigin));
+            populateTable('all-table', filterByForm(allDataOrigin));
+        }
+
+        document.getElementById('btn-search').addEventListener('click', updateTablesByForm);
+        document.getElementById('department').addEventListener('change', updateTablesByForm);
+        document.getElementById('group').addEventListener('change', updateTablesByForm);
+        document.getElementById('time1').addEventListener('change', updateTablesByForm);
+
+        // Khi load trang, hiển thị đầy đủ
+        updateTablesByForm();
+    });
+</script>

@@ -1,0 +1,860 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Chi tiết cấp bậc";
+    // Sample data - in real application this would come from controller
+    var rankDetails = new[] {
+new { Id = 1, Name = "G1 - Nhân viên", Group = "Cấp bậc cơ bản", Description = "Nhân viên mới vào nghề", Level = 1,
+Salary = "8,000,000", Bonus = "2,000,000", Status = "active", CriteriaCount = 15 },
+new { Id = 2, Name = "G2 - Quản lý", Group = "Cấp bậc quản lý", Description = "Quản lý nhóm nhỏ", Level = 2, Salary =
+"12,000,000", Bonus = "3,000,000", Status = "active", CriteriaCount = 18 },
+new { Id = 3, Name = "G3 - Trưởng phòng", Group = "Cấp bậc cao", Description = "Quản lý phòng ban", Level = 3, Salary =
+"18,000,000", Bonus = "5,000,000", Status = "active", CriteriaCount = 20 }
+};
+
+    var evaluationCriteria = new[] {
+new { Id = 1, Name = "Mục tiêu hàng năm", Category = "Thành quả", Weight = 3, Scale = "0-4", Salary = 5, Bonus = 7 },
+new { Id = 2, Name = "Quá trình", Category = "Thành quả", Weight = 3, Scale = "0-4", Salary = 7, Bonus = 6 },
+new { Id = 3, Name = "Giao tiếp HORENSO", Category = "Năng lực", Weight = 4, Scale = "0-4", Salary = 0, Bonus = 0 },
+new { Id = 4, Name = "Khả năng phát hiện vấn đề", Category = "Năng lực", Weight = 4, Scale = "0-4", Salary = 0, Bonus =
+0 },
+new { Id = 5, Name = "Tinh thần trách nhiệm", Category = "Cảm xúc", Weight = 2, Scale = "0-4", Salary = 0, Bonus = 0 }
+};
+}
+
+<style>
+    .chitietcapbacx-main {
+        padding: 2rem 1.5rem;
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+
+    .chitietcapbacx-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chitietcapbacx-header-info h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .chitietcapbacx-header-info p {
+        color: #5f6368;
+        margin: 0;
+    }
+
+    .chitietcapbacx-header-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .chitietcapbacx-btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .chitietcapbacx-btn-primary {
+        background: #2563eb;
+        color: #fff;
+    }
+
+    .chitietcapbacx-btn-primary:hover {
+        background: #1d4ed8;
+        box-shadow: 0 2px 8px rgba(26, 115, 232, 0.15);
+    }
+
+    .chitietcapbacx-btn-outline {
+        background: transparent;
+        color: #2563eb;
+        border: 1px solid #2563eb;
+    }
+
+    .chitietcapbacx-btn-outline:hover {
+        background: #2563eb;
+        color: #fff;
+    }
+
+    .chitietcapbacx-breadcrumb {
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .chitietcapbacx-breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .chitietcapbacx-breadcrumb .separator {
+        margin: 0 0.5rem;
+        color: #9ca3af;
+    }
+
+    .chitietcapbacx-breadcrumb .current {
+        color: #374151;
+        font-weight: 600;
+    }
+
+    .chitietcapbacx-rank-info {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .chitietcapbacx-rank-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .chitietcapbacx-rank-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #202124;
+        margin-bottom: 0.5rem;
+    }
+
+    .chitietcapbacx-rank-subtitle {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .chitietcapbacx-rank-badges {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .chitietcapbacx-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .chitietcapbacx-badge-primary {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .chitietcapbacx-badge-success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .chitietcapbacx-badge-warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .chitietcapbacx-rank-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .chitietcapbacx-stat-card {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .chitietcapbacx-stat-title {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .chitietcapbacx-stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .chitietcapbacx-criteria-section {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .chitietcapbacx-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .chitietcapbacx-section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #202124;
+        margin: 0;
+    }
+
+    .chitietcapbacx-filter-section {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .chitietcapbacx-filter-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        align-items: end;
+    }
+
+    .chitietcapbacx-form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chitietcapbacx-form-group label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .chitietcapbacx-form-group input,
+    .chitietcapbacx-form-group select {
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .chitietcapbacx-form-group input:focus,
+    .chitietcapbacx-form-group select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .chitietcapbacx-table-container {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .chitietcapbacx-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .chitietcapbacx-table th {
+        background: #f8fafc;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 0.875rem;
+    }
+
+    .chitietcapbacx-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.875rem;
+    }
+
+    .chitietcapbacx-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .chitietcapbacx-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .chitietcapbacx-action-btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-right: 0.5rem;
+    }
+
+    .chitietcapbacx-action-btn-edit {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .chitietcapbacx-action-btn-edit:hover {
+        background: #059669;
+    }
+
+    .chitietcapbacx-action-btn-delete {
+        background: #ef4444;
+        color: #fff;
+    }
+
+    .chitietcapbacx-action-btn-delete:hover {
+        background: #dc2626;
+    }
+
+    .chitietcapbacx-category-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .chitietcapbacx-category-achievement {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .chitietcapbacx-category-ability {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .chitietcapbacx-category-emotion {
+        background: #fce7f3;
+        color: #be185d;
+    }
+
+    @@media (max-width: 900px) {
+
+        html,
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .chitietcapbacx-main,
+        .chitietcapbacx-header,
+        .chitietcapbacx-breadcrumb,
+        .chitietcapbacx-rank-info,
+        .chitietcapbacx-criteria-section,
+        .chitietcapbacx-table-container {
+            max-width: 98vw !important;
+            margin: 8px auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 16px !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .chitietcapbacx-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding: 16px !important;
+        }
+
+        .chitietcapbacx-header-info h1 {
+            font-size: 20px !important;
+        }
+
+        .chitietcapbacx-breadcrumb {
+            padding: 8px 16px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .chitietcapbacx-rank-info {
+            border-radius: 20px !important;
+            padding: 16px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .chitietcapbacx-rank-header {
+            flex-direction: column !important;
+            gap: 8px !important;
+            margin-bottom: 12px !important;
+            padding-bottom: 8px !important;
+        }
+
+        .chitietcapbacx-rank-title {
+            font-size: 18px !important;
+        }
+
+        .chitietcapbacx-rank-stats {
+            gap: 12px !important;
+            margin-bottom: 12px !important;
+            grid-template-columns: 1fr !important;
+        }
+
+        .chitietcapbacx-stat-card {
+            border-radius: 16px !important;
+            padding: 12px !important;
+        }
+
+        .chitietcapbacx-criteria-section {
+            border-radius: 20px !important;
+            padding: 16px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .chitietcapbacx-section-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .chitietcapbacx-filter-section {
+            border-radius: 16px !important;
+            padding: 12px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .chitietcapbacx-filter-row {
+            grid-template-columns: 1fr !important;
+            gap: 8px !important;
+        }
+
+        .chitietcapbacx-table-container {
+            border-radius: 20px !important;
+            padding: 0 !important;
+        }
+
+        .chitietcapbacx-table th,
+        .chitietcapbacx-table td {
+            font-size: 15px !important;
+            padding: 8px 6px !important;
+            word-break: normal !important;
+            white-space: nowrap !important;
+        }
+
+        .chitietcapbacx-btn {
+            border-radius: 16px !important;
+            font-size: 15px !important;
+            padding: 8px 14px !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+
+        .chitietcapbacx-main,
+        .chitietcapbacx-header,
+        .chitietcapbacx-breadcrumb,
+        .chitietcapbacx-rank-info,
+        .chitietcapbacx-criteria-section,
+        .chitietcapbacx-table-container {
+            padding: 8px 2px !important;
+            border-radius: 24px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+
+        .chitietcapbacx-header-info h1 {
+            font-size: 17px !important;
+        }
+
+        .chitietcapbacx-breadcrumb {
+            padding: 4px 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .chitietcapbacx-rank-info {
+            border-radius: 24px !important;
+            padding: 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .chitietcapbacx-rank-header {
+            gap: 4px !important;
+            margin-bottom: 6px !important;
+            padding-bottom: 4px !important;
+        }
+
+        .chitietcapbacx-rank-title {
+            font-size: 15px !important;
+        }
+
+        .chitietcapbacx-rank-stats {
+            gap: 6px !important;
+            margin-bottom: 6px !important;
+            grid-template-columns: 1fr !important;
+        }
+
+        .chitietcapbacx-stat-card {
+            border-radius: 22px !important;
+            padding: 8px !important;
+        }
+
+        .chitietcapbacx-criteria-section {
+            border-radius: 24px !important;
+            padding: 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .chitietcapbacx-section-header {
+            gap: 4px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .chitietcapbacx-filter-section {
+            border-radius: 22px !important;
+            padding: 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .chitietcapbacx-filter-row {
+            gap: 4px !important;
+        }
+
+        .chitietcapbacx-table-container {
+            border-radius: 24px !important;
+            padding: 0 !important;
+        }
+
+        .chitietcapbacx-table th,
+        .chitietcapbacx-table td {
+            font-size: 14px !important;
+            padding: 6px 3px !important;
+        }
+
+        .chitietcapbacx-btn {
+            font-size: 14px !important;
+            padding: 6px 10px !important;
+            border-radius: 18px !important;
+        }
+    }
+</style>
+
+<div class="chitietcapbacx-main">
+    <!-- Header -->
+    <div class="chitietcapbacx-header">
+        <div class="chitietcapbacx-header-info">
+            <h1>Chi tiết cấp bậc</h1>
+            <p>Quản lý và xem chi tiết thông tin cấp bậc nhân viên</p>
+        </div>
+
+    </div>
+
+
+
+    <!-- Rank Information -->
+    <div class="chitietcapbacx-rank-info">
+        <div class="chitietcapbacx-rank-header">
+            <div>
+                <h2 class="chitietcapbacx-rank-title">G2 - Quản lý</h2>
+                <p class="chitietcapbacx-rank-subtitle">Cấp bậc quản lý nhóm nhỏ</p>
+            </div>
+            <div class="chitietcapbacx-rank-badges">
+                <span class="chitietcapbacx-badge chitietcapbacx-badge-primary">Cấp bậc quản lý</span>
+                <span class="chitietcapbacx-badge chitietcapbacx-badge-success">Đang hoạt động</span>
+                <span class="chitietcapbacx-badge chitietcapbacx-badge-warning">Level 2</span>
+            </div>
+        </div>
+
+        <div class="chitietcapbacx-rank-stats">
+            @* <div class="chitietcapbacx-stat-card">
+                <div class="chitietcapbacx-stat-title">Lương cơ bản</div>
+                <div class="chitietcapbacx-stat-value">12,000,000 VNĐ</div>
+            </div>
+            <div class="chitietcapbacx-stat-card">
+                <div class="chitietcapbacx-stat-title">Thưởng tối đa</div>
+                <div class="chitietcapbacx-stat-value">3,000,000 VNĐ</div>
+            </div> *@
+            <div class="chitietcapbacx-stat-card">
+                <div class="chitietcapbacx-stat-title">Số tiêu chí đánh giá</div>
+                <div class="chitietcapbacx-stat-value">18 tiêu chí</div>
+            </div>
+            <div class="chitietcapbacx-stat-card">
+                <div class="chitietcapbacx-stat-title">Nhân viên hiện tại</div>
+                <div class="chitietcapbacx-stat-value">24 người</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Criteria Section -->
+    <div class="chitietcapbacx-criteria-section">
+        <div class="chitietcapbacx-section-header">
+            <h3 class="chitietcapbacx-section-title">Tiêu chí đánh giá</h3>
+            <button class="chitietcapbacx-btn chitietcapbacx-btn-primary">
+                <i class="fas fa-plus"></i>
+                Thêm tiêu chí
+            </button>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="chitietcapbacx-filter-section">
+            <div class="chitietcapbacx-filter-row">
+                <div class="chitietcapbacx-form-group">
+                    <label>Loại đánh giá</label>
+                    <select>
+                        <option value="">Tất cả loại</option>
+                        <option value="achievement">Thành quả</option>
+                        <option value="ability">Năng lực</option>
+                        <option value="emotion">Cảm xúc</option>
+                    </select>
+                </div>
+                <div class="chitietcapbacx-form-group">
+                    <label>Trọng số</label>
+                    <select>
+                        <option value="">Tất cả trọng số</option>
+                        <option value="1">1 điểm</option>
+                        <option value="2">2 điểm</option>
+                        <option value="3">3 điểm</option>
+                        <option value="4">4 điểm</option>
+                    </select>
+                </div>
+                <div class="chitietcapbacx-form-group">
+                    <label>Tìm kiếm</label>
+                    <input type="text" placeholder="Nhập tên tiêu chí...">
+                </div>
+                <div class="chitietcapbacx-form-group">
+                    <button class="chitietcapbacx-btn chitietcapbacx-btn-primary" style="margin-top: 0;">
+                        <i class="fas fa-search"></i>
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="chitietcapbacx-table-container">
+            <table class="chitietcapbacx-table">
+                <thead>
+                    <tr>
+                        <th>Tiêu chí</th>
+                        <th>Loại</th>
+                        <th>Trọng số</th>
+                        <th>Thang điểm</th>
+                        <th>Tăng lương</th>
+                        <th>Thưởng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div>
+                                <div style="font-weight: 600; color: #1f2937;">Mục tiêu hàng năm</div>
+                                <div style="font-size: 0.75rem; color: #6b7280;">Hoàn thành mục tiêu bản thân</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chitietcapbacx-category-badge chitietcapbacx-category-achievement">
+                                Thành quả
+                            </span>
+                        </td>
+                        <td>3</td>
+                        <td>0-4</td>
+                        <td>5,000,000</td>
+                        <td>7,000,000</td>
+                        <td>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div>
+                                <div style="font-weight: 600; color: #1f2937;">Quá trình</div>
+                                <div style="font-size: 0.75rem; color: #6b7280;">Thực hiện theo lịch trình công việc
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chitietcapbacx-category-badge chitietcapbacx-category-achievement">
+                                Thành quả
+                            </span>
+                        </td>
+                        <td>3</td>
+                        <td>0-4</td>
+                        <td>7,000,000</td>
+                        <td>6,000,000</td>
+                        <td>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div>
+                                <div style="font-weight: 600; color: #1f2937;">Giao tiếp HORENSO</div>
+                                <div style="font-size: 0.75rem; color: #6b7280;">Tương tác hai chiều hiệu quả</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chitietcapbacx-category-badge chitietcapbacx-category-ability">
+                                Năng lực
+                            </span>
+                        </td>
+                        <td>4</td>
+                        <td>0-4</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div>
+                                <div style="font-weight: 600; color: #1f2937;">Khả năng phát hiện vấn đề</div>
+                                <div style="font-size: 0.75rem; color: #6b7280;">Phát hiện vấn đề thực tế và tiềm ẩn
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chitietcapbacx-category-badge chitietcapbacx-category-ability">
+                                Năng lực
+                            </span>
+                        </td>
+                        <td>4</td>
+                        <td>0-4</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div>
+                                <div style="font-weight: 600; color: #1f2937;">Tinh thần trách nhiệm</div>
+                                <div style="font-size: 0.75rem; color: #6b7280;">Duy trì chuẩn mực SMQCD</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chitietcapbacx-category-badge chitietcapbacx-category-emotion">
+                                Cảm xúc
+                            </span>
+                        </td>
+                        <td>2</td>
+                        <td>0-4</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chitietcapbacx-action-btn chitietcapbacx-action-btn-delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add interactivity
+    document.addEventListener('DOMContentLoaded', function () {
+        // Search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        const tableRows = document.querySelectorAll('.chitietcapbacx-table tbody tr');
+
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+
+            tableRows.forEach(row => {
+                const criteriaName = row.querySelector('td:first-child div:first-child').textContent.toLowerCase();
+                if (criteriaName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Filter functionality
+        const categoryFilter = document.querySelector('select:first-of-type');
+        const weightFilter = document.querySelector('select:nth-of-type(2)');
+
+        function applyFilters() {
+            const selectedCategory = categoryFilter.value;
+            const selectedWeight = weightFilter.value;
+
+            tableRows.forEach(row => {
+                const category = row.querySelector('.chitietcapbacx-category-badge').textContent.trim();
+                const weight = row.querySelector('td:nth-child(3)').textContent;
+
+                const categoryMatch = !selectedCategory || category === selectedCategory;
+                const weightMatch = !selectedWeight || weight === selectedWeight;
+
+                if (categoryMatch && weightMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        categoryFilter.addEventListener('change', applyFilters);
+        weightFilter.addEventListener('change', applyFilters);
+
+        // Edit and delete functionality
+        document.querySelectorAll('.chitietcapbacx-action-btn-edit').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const row = this.closest('tr');
+                const criteriaName = row.querySelector('td:first-child div:first-child').textContent;
+                alert(`Chỉnh sửa tiêu chí: ${criteriaName}`);
+            });
+        });
+
+        document.querySelectorAll('.chitietcapbacx-action-btn-delete').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const row = this.closest('tr');
+                const criteriaName = row.querySelector('td:first-child div:first-child').textContent;
+                if (confirm(`Bạn có chắc muốn xóa tiêu chí: ${criteriaName}?`)) {
+                    row.remove();
+                }
+            });
+        });
+    });
+</script>

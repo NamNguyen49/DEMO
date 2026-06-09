@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chu</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" rel="stylesheet" />
+     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        .mobile{
+            display:none
+        }
+       @* body {
+    font-family: sans-serif;
+    margin: 0 auto;
+    background-color: white;
+    animation: fadeInSlideUp 0.6s ease-out forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 0;
+}
+
+/* Thêm lớp nền mờ bằng pseudo-element */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.pexels.com/photos/807598/pexels-photo-807598.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+            filter: blur(6px);
+    z-index: -1; /* Đặt dưới nội dung */
+} *@
+
+
+    body {
+        font-family: sans-serif;
+        margin: 0 auto;
+        background-image: url('https://images.pexels.com/photos/1036574/pexels-photo-1036574.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        animation: fadeInSlideUp 0.6s ease-out forwards; /* Áp dụng animation */
+        opacity: 0; /* Đặt độ mờ ban đầu để tránh nháy trang */
+    }
+            @@keyframes fadeInSlideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(20px); /* Bắt đầu từ dưới lên 20px */
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0); /* Kết thúc ở vị trí ban đầu */
+        }
+    }
+    .menu-button {
+        background: none;
+        border: none;
+        color: #333;
+        font-size: 28px;
+        cursor: pointer;
+        display: none; /* Ẩn trên desktop */
+    }
+
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Стиль cho mobile-nav (ẩn ban đầu và trượt từ trái) */
+    .mobile-nav {
+        position: fixed;
+        top: 0;
+        left: -300px; /* Bắt đầu ở bên trái */
+        width: 300px;
+        height: 100%;
+        background-color: #f8f9fa;
+        z-index: 30;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .mobile-nav.active {
+        transform: translateX(300px); /* Hiển thị khi active */
+    }
+
+    .mobile-nav .close-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        color: #333;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 40;
+    }
+
+    .mobile-nav .menu-items {
+        padding: 20px;
+    }
+
+    .mobile-nav .menu-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-nav .menu-item:last-child {
+        border-bottom: none;
+    }
+
+    /* Стиль cho profile và lang-selector bên trong mobile-nav (tùy chỉnh nếu cần) */
+    .mobile-nav .profile, .mobile-nav .lang-selector {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+    }
+
+    .mobile-nav .profile i {
+        font-size: 24px;
+    }
+
+    .mobile-nav .lang-selector img {
+        width: 24px;
+        height: 20px;
+    }
+        .container1 {
+            max-width: 70%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+
+        }
+
+        .container {
+            max-width: 70%;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.853);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            @* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); *@
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            @* border-bottom: 2px solid #ddd; *@
+            padding-bottom: 10px;
+                font-family: 'Source Sans Pro', sans-serif;
+
+                  font-weight: 600; /* SemiBold */
+                  font-size: 35px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Tăng kích thước tối thiểu */
+            gap: 20px;
+        }
+.initial-grid {
+    grid-template-columns: repeat(3, 1fr); /* Hiển thị tối đa 3 cột ban đầu */
+}
+
+.collapsible-section.expanded .grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Hiển thị linh hoạt khi mở rộng */
+}
+.view-more-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    width: 100%;
+}
+.view-more-btn {
+    background: none;
+    color: #007bff;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.view-more-btn:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+.hidden {
+    display: none !important;
+}
+      .grid-item {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    position: relative; /* Cần thiết cho lớp phủ ánh sáng */
+    overflow: hidden; /* Ẩn phần ánh sáng thừa */
+    z-index: 1; /* Đảm bảo nội dung trên lớp phủ */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Hiệu ứng mượt cho phóng to */
+}
+
+.grid-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%; /* Bắt đầu xa hơn về bên trái */
+    width: 200%; /* Vệt sáng lớn hơn */
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent); /* Ánh sáng mạnh hơn */
+    transition: left 0.5s ease-in-out; /* Chậm hơn cho lướt sáng */
+    z-index: 0; /* Lớp phủ dưới nội dung */
+
+}
+
+.grid-item:hover {
+    transform: scale(1.05); /* Phóng to khi hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bóng đổ nhẹ khi hover */
+      cursor: pointer;
+}
+
+.grid-item:hover::before {
+    left: 100%; /* Di chuyển vệt sáng sang phải khi hover */
+}
+
+.grid-item img {
+    width: 50px;
+    height: 50px;
+    grid-row: 1 / 3;
+}
+
+.grid-item h3 {
+    color: #070707;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 1.3em;
+    font-weight: normal;
+    z-index: 1; /* Đảm bảo chữ trên lớp phủ */
+    position: relative; /* Tạo stacking context cho z-index */
+}
+
+.grid-item p {
+    color: #8e8c8c;
+    font-size: 0.9em;
+    margin-bottom: 0;
+    z-index: 1; /* Đảm bảo chữ trên lớp phủ */
+    position: relative; /* Tạo stacking context cho z-index */
+}
+
+    .menu {
+       background-color: #f4f4f4;
+      padding: 10px 20px;
+
+      align-items: center;
+    }
+
+    .right-side {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      height: 66px;
+    }
+
+
+
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+        font-weight: 600;
+    }
+
+    .lang-selector img {
+      width: 28px;
+      height: 20px;
+    }
+
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 3px 0px;
+      min-width: 80px;
+      height: 36px;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+      font-size: 14px;
+
+      color: #464F60;
+    }
+
+    .profile:hover, .lang-selector:hover {
+      border: 1px solid #0053E2;
+      background-color: #e9f2ff;
+      cursor: pointer;
+      color: black;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      padding: 3px 4px;
+      min-width: 80px;
+      height: 36px;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+      font-size: 14px;
+        font-weight: 600;
+      color: #464F60;
+    }
+
+    .profile i {
+      margin-top:10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: black;
+    }
+
+    .profile .profile-text {
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .profile:hover, .lang-selector:hover {
+      border: 1px solid #0053E2;
+      background-color: #e9f2ff;
+      cursor: pointer;
+    }
+    .collapsible-section > a {
+    text-decoration: none; /* Loại bỏ gạch chân */
+    display: inline-block; /* Để thuộc tính transform hoạt động */
+    transition: transform 0.2s ease-in-out, font-size 0.2s ease-in-out; /* Hiệu ứng mượt mà */
+}
+
+.collapsible-section > a:hover {
+    transform: scale(1.1);
+    font-size: 2.1em;
+}
+
+.collapsible-section > a h2 {
+
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 600;
+    font-size: 35px;
+    color: #333;
+    transition: color 0.2s ease-in-out;
+}
+
+.collapsible-section > a:hover h2 {
+    color: #0B845C;
+}
+
+ @@media (max-width: 1024px) {
+            h2 {
+                font-size: 26px;
+            }
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 12px;
+            }
+            .grid-item {
+                grid-template-columns: 50px 1fr;
+                padding: 8px;
+                gap: 6px;
+            }
+            .grid-item img {
+                width: 35px;
+                height: 35px;
+            }
+            .grid-item h3 {
+                font-size: 0.9em;
+                margin-bottom: 2px;
+            }
+            .grid-item p {
+                font-size: 0.75em;
+            }
+            .logo {
+                height: 35px;
+            }
+            .profile, .lang-selector {
+                min-width: 60px;
+                height: 28px;
+                font-size: 11px;
+            }
+            .profile i {
+                font-size: 20px;
+                margin-top: 7px;
+            }
+        }
+
+        /* Media query cho màn hình mobile (ví dụ: chiều rộng tối đa 480px) */
+        @@media (max-width: 767px) {
+            h2 {
+                font-size: 22px !important;
+            }
+            .grid-container {
+                grid-template-columns: 1fr; /* Hiển thị một cột trên mobile */
+                gap: 10px;
+            }
+            .grid-item {
+                grid-template-columns: 40px 1fr;
+                padding: 6px;
+                gap: 5px;
+            }
+            .grid-item img {
+                width: 30px;
+                height: 30px;
+            }
+            .grid-item h3 {
+                font-size: 0.95em !important;
+                margin-bottom: 1px;
+                font-weight: 600;
+            }
+            .grid-item p {
+                font-size: 0.7em !important;
+            }
+            .logo {
+                height: 45px;
+            }
+            .right-side {
+                gap: 5px;
+            }
+            .profile, .lang-selector {
+                min-width: 50px;
+                height: 26px;
+                font-size: 10px;
+            }
+            .profile i {
+                font-size: 18px;
+                margin-top: 6px;
+            }
+            .container1 {
+                padding: 2px;
+            }
+            .container {
+                padding: 12px;
+            }
+            .view-more-btn {
+                font-size: 0.8em;
+            }
+           .right-side{
+            display: none;
+           }
+
+    .container1 .right-side {
+        display: none;
+    }
+.mobile {
+     display: block !important;
+}
+    .menu-button {
+        display: block !important;
+    }
+
+    .container1 {
+        justify-content: space-between;
+
+    }
+     .mobile-nav .lang-selector {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-right: 209px;
+    }
+
+    .mobile-nav .lang-selector img {
+        width: 24px;
+        height: 24px;
+    }
+
+        }
+    </style>
+</head>
+<body>
+  <div class="menu">
+     <div class="container1">
+    <div class="left-side">
+      <a href="index">
+        <img src="~/img/logo_mrd1.png" alt="Logo" class="logo">
+      </a>
+    </div>
+    <div class="right-side">
+
+      <div class="menu-item">
+        <div class="profile">
+          <i class="material-icons">account_circle</i>
+          <span class="profile-text">phuongtung</span>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="lang-selector">
+          <img src="~/img/vietnam.png" alt="Vietnam Flag">
+          <span class="lang-text">VN</span>
+        </div>
+      </div>
+
+
+    </div>
+
+   <div  class="mobile">
+
+            <button class="menu-button" id="menu-button">
+                <i class="material-symbols-outlined">menu</i>
+            </button>
+        </div>
+    <div class="mobile-nav">
+
+        <button class="close-button" id="close-button">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="profile">
+                    <i class="material-icons">account_circle</i>
+                    <span class="profile-text">phuongtung</span>
+                </div>
+            </div>
+            <div class="menu-item"> <div class="lang-selector">
+                    <img src="~/img/vietnam.png" alt="Vietnam Flag">
+                    <span class="lang-text">VN</span>
+                </div></div>
+                <div class="menu-item"><div class="help-section">
+                    <i class="material-symbols-outlined">question_mark</i>
+                    <span>Hướng dẫn sử dụng</span>
+                </div>  </div>
+            </div>
+    </div>
+    </div>
+  </div>
+    <div class="container">
+
+     @* <section class="collapsible-section" data-section="du-lieu-chu">
+           <a href="authz">  <h2> Dữ Liệu Chủ</h2></a>
+            <div class="grid-container initial-grid">
+                <div class="grid-item" onclick="window.location.href='/vttMIC/authz'; this.style.cursor='pointer'">
+    <img src="~/img/authz.png" alt="authz">
+    <div>
+        <h3>AUTHZ</h3>
+        <p>Quản lý quyền truy cập người dùng</p>
+    </div>
+</div>
+               <div class="grid-item" onclick="window.location.href='/vttMIC/tiente'; this.style.cursor='pointer'">
+                   <img src="~/img/tiente.png" alt="authz">
+                    <div>
+                        <h3>Tiền tệ</h3>
+                         <p>Thiết lập các loại tiền tệ sử dụng</p>
+                    </div>
+                </div>
+                <div class="grid-item2">
+
+                    <div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section> *@
+
+          <section class="collapsible-section" data-section="kho-nguyen-lieu">
+
+                <a href="/mrdpurchaseMIC/PR">  <h2>Mua Hàng</h2></a>
+
+           <div class="grid-container initial-grid">
+                 <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/nhacungcap'; this.style.cursor='pointer'">
+                  <img src="~/img/nhacungcap.png" alt="authz">
+                    <div>
+                        <h3>Nhà Cung Cấp</h3>
+                         <p>Quản lý thông tin nhà cung cấp</p>
+                    </div>
+                </div>
+                 <div class="grid-item " onclick="window.location.href='/mrdpurchaseMIC/PR'; this.style.cursor='pointer'">
+                    <img src="~/img/pr.png" alt="authz">
+                    <div>
+                        <h3>PR</h3>
+                        <p>Tạo phiếu PR</p>
+                    </div>
+                </div>
+                 <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/donmuahang'; this.style.cursor='pointer'">
+                  <img src="~/img/donmuahang.png" alt="authz">
+                    <div>
+                        <h3>Đơn mua hàng</h3>
+                         <p>Theo dõi các đơn đặt hàng mua</p>
+                    </div>
+                </div>
+                 <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/hoadon'; this.style.cursor='pointer'">
+                     <img src="~/img/hoadon.png" alt="authz">
+                    <div>
+                        <h3>Hóa Đơn</h3>
+                        <p>Quản lý hóa đơn mua hàng</p>
+                    </div>
+                </div>
+
+                <div class="grid-item hidden initial-hidden" onclick="window.location.href='/mrdpurchaseMIC/ngansachduan'; this.style.cursor='pointer'">
+                     <img src="~/img/tiente.png" alt="authz">
+                    <div>
+                        <h3>Ngân Sách Dự Án</h3>
+                        <p>Xem các báo cáo ngân sách của dự án </p>
+                    </div>
+                </div>
+                <div class="grid-item hidden initial-hidden" onclick="window.location.href='/mrdpurchaseMIC/DoiTenMatHang'; this.style.cursor='pointer'" >
+                    <img src="~/img/doiten.png" alt="authz">
+                    <div>
+                        <h3>Đổi Tên Mặt Hàng</h3>
+                        <p>Chức năng đổi tên mặt hàng</p>
+                    </div>
+                </div>
+            </div>
+              <div class="view-more-container">
+                <button class="view-more-btn" onclick="toggleSection('kho-nguyen-lieu')">Xem thêm</button>
+            </div>
+        </section>
+        <section class="collapsible-section" data-section="ban-hang">
+
+               <a href="/mrdpurchaseMIC/banhang">  <h2> Bán Hàng</h2></a>
+
+           <div class="grid-container initial-grid" >
+                <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/khachhang'; this.style.cursor='pointer'">
+                   <img src="~/img/nhommathang.png" alt="authz">
+                    <div>
+                        <h3>Khách Hàng</h3>
+                       <p>Quản lý các nhóm khách hàng</p>
+                    </div>
+                </div>
+
+                <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/banhang'; this.style.cursor='pointer'">
+                   <img src="~/img/mathang.png" alt="authz">
+                    <div>
+                        <h3>Bán Hàng</h3>
+                       <p>Quản lý danh sách bán hàng</p>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+              <div class="view-more-container">
+                <button class="view-more-btn" onclick="toggleSection('ban-hang')">Xem thêm</button>
+            </div>
+        </section>
+
+        <section class="collapsible-section" data-section="ton-kho">
+            <a href="/mrdpurchaseMIC/TonKho">  <h2> Tồn Kho</h2></a>
+            <div class="grid-container initial-grid" >
+                <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/TonKho'; this.style.cursor='pointer'">
+                      <img src="~/img/tonkho.png" alt="authz">
+                    <div>
+                        <h3>Tồn Kho</h3>
+                        <p>Xem số lượng tồn kho hiện tại</p>
+                    </div>
+                </div>
+                <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/KiemKe'; this.style.cursor='pointer'">
+                    <img src="~/img/kiemke.png" alt="authz">
+                    <div>
+                        <h3>Kiểm Kê</h3>
+                        <p>Thực hiện kiểm kê kho</p>
+                    </div>
+                </div>
+                <div class="grid-item" onclick="window.location.href='/mrdpurchaseMIC/capnhattrangthai'; this.style.cursor='pointer'">
+                   <img src="~/img/chithi.png" alt="authz">
+                    <div>
+                        <h3>Cập nhật trạng thái</h3>
+                        <p>Cập nhật trạng thái</p>
+                    </div>
+                </div>
+                <div class="grid-item hidden initial-hidden" onclick="window.location.href='/mrdpurchaseMIC/kythaotac'; this.style.cursor='pointer'">
+                   <img src="~/img/baocao3.png" alt="authz">
+                    <div>
+                        <h3>Kỳ Thao Tác</h3>
+                        <p>Kỳ Thao Tác</p>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="view-more-container">
+               <button class="view-more-btn" onclick="toggleSection('ton-kho')">Xem thêm</button>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
+
+<script>
+
+ function toggleSection(sectionId) {
+    const section = document.querySelector(`.collapsible-section[data-section="${sectionId}"]`);
+    const gridContainer = section.querySelector('.grid-container');
+    const allItems = Array.from(gridContainer.children);
+    const hiddenItems = allItems.filter(item => item.classList.contains('hidden'));
+    const viewMoreBtn = section.querySelector('.view-more-btn');
+
+    if (viewMoreBtn.textContent === 'Xem thêm') {
+        // Lấy ra hết tất cả các item ẩn
+        hiddenItems.forEach(item => item.classList.remove('hidden'));
+        viewMoreBtn.textContent = 'Thu gọn';
+    } else {
+        // Ẩn tất cả các item sau 3 item đầu tiên
+        for (let i = 3; i < allItems.length; i++) {
+            allItems[i].classList.add('hidden');
+        }
+        viewMoreBtn.textContent = 'Xem thêm';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.collapsible-section').forEach(section => {
+        const gridContainer = section.querySelector('.grid-container');
+        const gridItems = Array.from(gridContainer.children);
+        const viewMoreContainer = section.querySelector('.view-more-container');
+
+        if (gridItems.length > 3) {
+            for (let i = 3; i < gridItems.length; i++) {
+                gridItems[i].classList.add('hidden', 'initial-hidden');
+            }
+        } else if (viewMoreContainer) {
+            viewMoreContainer.style.display = 'none';
+        }
+
+        // Ẩn nút "Xem thêm" nếu không có item nào bị ẩn ban đầu
+        const hiddenInitial = gridContainer.querySelectorAll('.initial-hidden');
+        if (hiddenInitial.length === 0 && viewMoreContainer) {
+            viewMoreContainer.style.display = 'none';
+        }
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const menuButton = document.getElementById('menu-button');
+    const closeButton = document.getElementById('close-button');
+    const mobileNav = document.querySelector('.mobile-nav');
+    const overlay = document.querySelectorAll('.overlay');
+
+    function toggleMobileNav() {
+        mobileNav.classList.toggle('active');
+        overlay.forEach(over => over.classList.toggle('active'));
+    }
+
+    menuButton.addEventListener('click', toggleMobileNav);
+    closeButton.addEventListener('click', toggleMobileNav);
+    overlay.forEach(over => over.addEventListener('click', toggleMobileNav));
+});
+    </script>

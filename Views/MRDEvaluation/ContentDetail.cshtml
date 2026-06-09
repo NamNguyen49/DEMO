@@ -1,0 +1,794 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Chi tiết nội dung đánh giá";
+    var contentDetails = new {
+        Id = 1,
+        Name = "Mục tiêu hàng năm",
+        Group = "Thành quả",
+        Description = "Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.",
+        Weight = 3,
+        Scale = "0-4",
+        Status = "active",
+        Salary = 5,
+        Bonus = 7,
+        CreatedDate = "2024-01-15",
+        UpdatedDate = "2024-12-01",
+        UsageCount = 156,
+        AverageScore = 3.8
+    };
+
+    var relatedCriteria = new[] {
+        new { Id = 1, Name = "Quá trình", Group = "Thành quả", Weight = 3, UsageCount = 142 },
+        new { Id = 2, Name = "Sự đóng góp trong nội bộ", Group = "Thành quả", Weight = 2, UsageCount = 128 },
+        new { Id = 3, Name = "Chuyên cần · An toàn", Group = "Thành quả", Weight = 2, UsageCount = 135 }
+    };
+
+    var evaluationHistory = new[] {
+        new { Date = "2024-12-01", Evaluator = "Nguyễn Văn A", Employee = "Trần Thị B", Score = 4, Comment = "Hoàn thành xuất sắc mục tiêu" },
+        new { Date = "2024-11-15", Evaluator = "Lê Văn C", Employee = "Phạm Thị D", Score = 3, Comment = "Đạt mục tiêu cơ bản" },
+        new { Date = "2024-11-01", Evaluator = "Hoàng Văn E", Employee = "Vũ Thị F", Score = 4, Comment = "Vượt chỉ tiêu đề ra" }
+    };
+}
+
+<style>
+    .chitietnoidungx-main {
+        padding: 2rem 1.5rem;
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+
+    .chitietnoidungx-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chitietnoidungx-header-info h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .chitietnoidungx-header-info p {
+        color: #5f6368;
+        margin: 0;
+    }
+
+    .chitietnoidungx-header-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .chitietnoidungx-btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .chitietnoidungx-btn-primary {
+        background: #2563eb;
+        color: #fff;
+    }
+
+    .chitietnoidungx-btn-primary:hover {
+        background: #1d4ed8;
+        box-shadow: 0 2px 8px rgba(26, 115, 232, 0.15);
+    }
+
+    .chitietnoidungx-btn-outline {
+        background: transparent;
+        color: #2563eb;
+        border: 1px solid #2563eb;
+    }
+
+    .chitietnoidungx-btn-outline:hover {
+        background: #2563eb;
+        color: #fff;
+    }
+
+    .chitietnoidungx-breadcrumb {
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .chitietnoidungx-breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .chitietnoidungx-breadcrumb .separator {
+        margin: 0 0.5rem;
+        color: #9ca3af;
+    }
+
+    .chitietnoidungx-breadcrumb .current {
+        color: #374151;
+        font-weight: 600;
+    }
+
+    .chitietnoidungx-content-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .chitietnoidungx-content-info {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .chitietnoidungx-content-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .chitietnoidungx-content-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #202124;
+        margin-bottom: 0.5rem;
+    }
+
+    .chitietnoidungx-content-subtitle {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .chitietnoidungx-content-badges {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .chitietnoidungx-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .chitietnoidungx-badge-primary {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .chitietnoidungx-badge-success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .chitietnoidungx-badge-warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .chitietnoidungx-content-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .chitietnoidungx-stat-card {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+    }
+
+    .chitietnoidungx-stat-title {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .chitietnoidungx-stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .chitietnoidungx-content-description {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 2rem;
+    }
+
+    .chitietnoidungx-description-title {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+
+    .chitietnoidungx-description-text {
+        color: #6b7280;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    .chitietnoidungx-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .chitietnoidungx-sidebar-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .chitietnoidungx-sidebar-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #202124;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .chitietnoidungx-related-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 8px;
+        margin-bottom: 0.75rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+    }
+
+    .chitietnoidungx-related-item:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+
+    .chitietnoidungx-related-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .chitietnoidungx-related-info {
+        flex: 1;
+    }
+
+    .chitietnoidungx-related-name {
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+    }
+
+    .chitietnoidungx-related-group {
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .chitietnoidungx-related-stats {
+        text-align: right;
+    }
+
+    .chitietnoidungx-related-weight {
+        font-weight: 600;
+        color: #2563eb;
+        font-size: 0.875rem;
+    }
+
+    .chitietnoidungx-related-usage {
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .chitietnoidungx-history-section {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .chitietnoidungx-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .chitietnoidungx-section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #202124;
+        margin: 0;
+    }
+
+    .chitietnoidungx-history-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .chitietnoidungx-history-table th {
+        background: #f8fafc;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 0.875rem;
+    }
+
+    .chitietnoidungx-history-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.875rem;
+    }
+
+    .chitietnoidungx-history-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .chitietnoidungx-history-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .chitietnoidungx-score-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .chitietnoidungx-score-excellent {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .chitietnoidungx-score-good {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .chitietnoidungx-score-average {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .chitietnoidungx-comment {
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #6b7280;
+    }
+
+
+    @@media (max-width: 900px) {
+
+        .chitietnoidungx-main,
+        .chitietnoidungx-header,
+        .chitietnoidungx-content-info,
+        .chitietnoidungx-sidebar-card,
+        .chitietnoidungx-history-section,
+        .chitietnoidungx-content-description {
+            max-width: 100vw;
+            margin: 1rem auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding: 1rem !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .chitietnoidungx-content-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+        }
+
+        .chitietnoidungx-content-stats {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+
+        .chitietnoidungx-section-header,
+        .chitietnoidungx-header {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 1rem !important;
+        }
+
+        .chitietnoidungx-btn {
+            width: 100% !important;
+            justify-content: center !important;
+        }
+
+        .chitietnoidungx-sidebar {
+            gap: 1rem !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .chitietnoidungx-main {
+            padding-left: 4px !important;
+            padding-right: 8px !important;
+        }
+         .chitietnoidungx-comment {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+  .chitietnoidungx-content-header-left {
+margin-right: 28px !important;
+}
+.chitietnoidungx-sidebar-card{
+    width: 100% !important;
+    text-align: center !important;
+}
+
+        .chitietnoidungx-header,
+        .chitietnoidungx-content-info,
+
+        .chitietnoidungx-history-section,
+        .chitietnoidungx-content-description {
+            max-width: 99vw;
+            margin: 0.2rem auto !important;
+            border-radius: 24px !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            padding: 0.7rem !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+
+        .chitietnoidungx-content-title,
+        .chitietnoidungx-header-info h1 {
+            font-size: 1.1rem !important;
+        }
+
+        .chitietnoidungx-stat-value {
+            font-size: 1.2rem !important;
+        }
+
+        .chitietnoidungx-content-stats {
+            grid-template-columns: 1fr !important;
+            gap: 0.7rem !important;
+        }
+
+        .chitietnoidungx-btn {
+            width: 100% !important;
+            justify-content: center !important;
+            padding: 10px 10px !important;
+            font-size: 1rem !important;
+            border-radius: 14px !important;
+        }
+
+        .chitietnoidungx-sidebar {
+            gap: 0.7rem !important;
+        }
+
+        .chitietnoidungx-history-table th,
+        .chitietnoidungx-history-table td {
+            padding: 0.5rem 0.3rem !important;
+            font-size: 0.9rem !important;
+        }
+
+        .chitietnoidungx-related-name {
+            font-size: 0.9rem !important;
+        }
+
+        .chitietnoidungx-related-group,
+        .chitietnoidungx-related-usage {
+            font-size: 0.8rem !important;
+        }
+        .content-wrapper {
+            margin-left: -13px !important;
+        }
+
+        /* Card dọc cho bảng lịch sử đánh giá */
+        .chitietnoidungx-history-table thead {
+            display: none;
+        }
+        .chitietnoidungx-history-table,
+        .chitietnoidungx-history-table tbody,
+        .chitietnoidungx-history-table tr {
+            display: block !important;
+            width: 100% !important;
+        }
+        .chitietnoidungx-history-table td {
+            display: flex !important;
+            width: 100% !important;
+            align-items: center;
+            border: none;
+            border-bottom: 1px solid #f3f4f6;
+            padding: 0.5rem 0.3rem !important;
+            font-size: 0.95rem !important;
+            position: relative;
+        }
+        .chitietnoidungx-history-table tbody tr {
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            padding: 0.5rem 0.5rem;
+        }
+        .chitietnoidungx-history-table td:before {
+            content: attr(data-label);
+            flex: 0 0 110px;
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-right: 0.5em;
+            display: block;
+            min-width: 90px;
+        }
+    }
+
+/* Ngăn mọi thành phần kéo ngang */
+html, body, .chitietnoidungx-main, .chitietnoidungx-header, .chitietnoidungx-content-info, .chitietnoidungx-sidebar-card, .chitietnoidungx-history-section, .chitietnoidungx-content-description {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+</style>
+
+<div class="chitietnoidungx-main">
+    <!-- Header -->
+    <div class="chitietnoidungx-header">
+        <div class="chitietnoidungx-header-info">
+            <h1>Chi tiết nội dung đánh giá</h1>
+            <p>Xem chi tiết và quản lý nội dung đánh giá</p>
+        </div>
+
+    </div>
+
+
+
+    <!-- Content Grid -->
+    <div class="chitietnoidungx-content-grid">
+        <!-- Main Content Info -->
+        <div class="chitietnoidungx-content-info">
+            <div class="chitietnoidungx-content-header">
+                <div class="chitietnoidungx-content-header-left">
+                    <h2 class="chitietnoidungx-content-title">Mục tiêu hàng năm</h2>
+                    <p class="chitietnoidungx-content-subtitle">Tiêu chí đánh giá thành quả</p>
+                </div>
+                <div class="chitietnoidungx-content-badges">
+                    <span class="chitietnoidungx-badge chitietnoidungx-badge-primary">Thành quả</span>
+                    <span class="chitietnoidungx-badge chitietnoidungx-badge-success">Đang hoạt động</span>
+                    <span class="chitietnoidungx-badge chitietnoidungx-badge-warning">Trọng số: 3</span>
+                </div>
+            </div>
+
+            <div class="chitietnoidungx-content-stats">
+                <div class="chitietnoidungx-stat-card">
+                    <div class="chitietnoidungx-stat-title">Số lần sử dụng</div>
+                    <div class="chitietnoidungx-stat-value">156</div>
+                </div>
+                <div class="chitietnoidungx-stat-card">
+                    <div class="chitietnoidungx-stat-title">Điểm trung bình</div>
+                    <div class="chitietnoidungx-stat-value">3.8</div>
+                </div>
+                @* <div class="chitietnoidungx-stat-card">
+                    <div class="chitietnoidungx-stat-title">Tăng lương</div>
+                    <div class="chitietnoidungx-stat-value">5,000,000</div>
+                </div>
+                <div class="chitietnoidungx-stat-card">
+                    <div class="chitietnoidungx-stat-title">Thưởng</div>
+                    <div class="chitietnoidungx-stat-value">7,000,000</div>
+                </div> *@
+            </div>
+
+            <div class="chitietnoidungx-content-description">
+                <div class="chitietnoidungx-description-title">Mô tả chi tiết</div>
+                <div class="chitietnoidungx-description-text">
+                    Hoàn thành mục tiêu bản thân. Có khả năng đáp ứng chỉ thị của cấp trên.
+                    Đánh giá dựa trên việc hoàn thành các mục tiêu được giao trong năm,
+                    khả năng thực hiện công việc theo đúng kế hoạch và chỉ đạo từ cấp trên.
+                </div>
+            </div>
+
+            <!-- Evaluation History -->
+            <div class="chitietnoidungx-history-section">
+                <div class="chitietnoidungx-section-header">
+                    <h3 class="chitietnoidungx-section-title">
+                        <i class="fas fa-history"></i>
+                        Lịch sử đánh giá gần đây
+                    </h3>
+                </div>
+
+                <div class="chitietnoidungx-table-container">
+                    <table class="chitietnoidungx-history-table">
+                        <thead>
+                            <tr>
+                                <th>Ngày đánh giá</th>
+                                <th>Người đánh giá</th>
+                                <th>Nhân viên</th>
+                                <th>Điểm</th>
+                                <th>Nhận xét</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Ngày đánh giá">01/12/2024</td>
+                                <td data-label="Người đánh giá">Nguyễn Văn A</td>
+                                <td data-label="Nhân viên">Trần Thị B</td>
+                                <td data-label="Điểm"><span class="chitietnoidungx-score-badge chitietnoidungx-score-excellent">4.0</span></td>
+                                <td data-label="Nhận xét" class="chitietnoidungx-comment">Hoàn thành xuất sắc mục tiêu</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Ngày đánh giá">15/11/2024</td>
+                                <td data-label="Người đánh giá">Lê Văn C</td>
+                                <td data-label="Nhân viên">Phạm Thị D</td>
+                                <td data-label="Điểm"><span class="chitietnoidungx-score-badge chitietnoidungx-score-good">3.0</span></td>
+                                <td data-label="Nhận xét" class="chitietnoidungx-comment">Đạt mục tiêu cơ bản</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Ngày đánh giá">01/11/2024</td>
+                                <td data-label="Người đánh giá">Hoàng Văn E</td>
+                                <td data-label="Nhân viên">Vũ Thị F</td>
+                                <td data-label="Điểm"><span class="chitietnoidungx-score-badge chitietnoidungx-score-excellent">4.0</span></td>
+                                <td data-label="Nhận xét" class="chitietnoidungx-comment">Vượt chỉ tiêu đề ra</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="chitietnoidungx-sidebar">
+            <!-- Related Criteria -->
+            <div class="chitietnoidungx-sidebar-card">
+                <h3 class="chitietnoidungx-sidebar-title">
+                    <i class="fas fa-link"></i>
+                    Tiêu chí liên quan
+                </h3>
+                <div class="chitietnoidungx-related-item">
+                    <div class="chitietnoidungx-related-info">
+                        <div class="chitietnoidungx-related-name">Quá trình</div>
+                        <div class="chitietnoidungx-related-group">Thành quả</div>
+                    </div>
+                    <div class="chitietnoidungx-related-stats">
+                        <div class="chitietnoidungx-related-weight">Trọng số: 3</div>
+                        <div class="chitietnoidungx-related-usage">142 lần sử dụng</div>
+                    </div>
+                </div>
+                <div class="chitietnoidungx-related-item">
+                    <div class="chitietnoidungx-related-info">
+                        <div class="chitietnoidungx-related-name">Sự đóng góp trong nội bộ</div>
+                        <div class="chitietnoidungx-related-group">Thành quả</div>
+                    </div>
+                    <div class="chitietnoidungx-related-stats">
+                        <div class="chitietnoidungx-related-weight">Trọng số: 2</div>
+                        <div class="chitietnoidungx-related-usage">128 lần sử dụng</div>
+                    </div>
+                </div>
+                <div class="chitietnoidungx-related-item">
+                    <div class="chitietnoidungx-related-info">
+                        <div class="chitietnoidungx-related-name">Chuyên cần · An toàn</div>
+                        <div class="chitietnoidungx-related-group">Thành quả</div>
+                    </div>
+                    <div class="chitietnoidungx-related-stats">
+                        <div class="chitietnoidungx-related-weight">Trọng số: 2</div>
+                        <div class="chitietnoidungx-related-usage">135 lần sử dụng</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="chitietnoidungx-sidebar-card">
+                <h3 class="chitietnoidungx-sidebar-title">
+                    <i class="fas fa-bolt"></i>
+                    Thao tác nhanh
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <button class="chitietnoidungx-btn chitietnoidungx-btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-copy"></i>
+                        Sao chép tiêu chí
+                    </button>
+                    <button class="chitietnoidungx-btn chitietnoidungx-btn-outline" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-download"></i>
+                        Xuất báo cáo
+                    </button>
+                    <button class="chitietnoidungx-btn chitietnoidungx-btn-outline" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-chart-bar"></i>
+                        Xem thống kê
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="chitietnoidungx-sidebar-card">
+                <h3 class="chitietnoidungx-sidebar-title">
+                    <i class="fas fa-info-circle"></i>
+                    Thông tin
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">Ngày tạo</div>
+                        <div style="font-weight: 600; color: #1f2937;">15/01/2024</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">Cập nhật lần cuối</div>
+                        <div style="font-weight: 600; color: #1f2937;">01/12/2024</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">Thang điểm</div>
+                        <div style="font-weight: 600; color: #1f2937;">0 - 4</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">Trạng thái</div>
+                        <div style="font-weight: 600; color: #10b981;">Đang hoạt động</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add interactivity
+    document.addEventListener('DOMContentLoaded', function() {
+        // Related criteria click handler
+        document.querySelectorAll('.chitietnoidungx-related-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const criteriaName = this.querySelector('.chitietnoidungx-related-name').textContent;
+                alert(`Chuyển đến tiêu chí: ${criteriaName}`);
+            });
+        });
+
+        // Quick action buttons
+        document.querySelector('button:contains("Sao chép tiêu chí")').addEventListener('click', function() {
+            alert('Đã sao chép tiêu chí vào clipboard');
+        });
+
+        document.querySelector('button:contains("Xuất báo cáo")').addEventListener('click', function() {
+            alert('Đang tạo báo cáo...');
+        });
+
+        document.querySelector('button:contains("Xem thống kê")').addEventListener('click', function() {
+            alert('Chuyển đến trang thống kê');
+        });
+
+        // Edit button
+        document.querySelector('button:contains("Chỉnh sửa")').addEventListener('click', function() {
+            alert('Chuyển đến trang chỉnh sửa tiêu chí');
+        });
+
+        // Back button
+        document.querySelector('button:contains("Quay lại")').addEventListener('click', function() {
+            window.history.back();
+        });
+    });
+</script>
+

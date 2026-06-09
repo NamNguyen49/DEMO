@@ -1,0 +1,9 @@
+{
+  "WidGet": [
+    {
+      "name": "GoogleReview",
+      "desc": "<script src=\"https://elfsightcdn.com/platform.js\" async></script>\n<div class=\"elfsight-app-93616427-ec85-4ac8-b39e-0f6d99888981\" data-elfsight-app-lazy></div>",
+      "page": "edithome"
+    },
+  ]
+}

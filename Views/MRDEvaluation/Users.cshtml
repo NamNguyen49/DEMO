@@ -1,0 +1,1088 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Quản lý người dùng";
+}
+
+<div class="users-container">
+    <div class="page-header">
+        <div class="page-title">
+            <h1> Quản lý người dùng</h1>
+            <p>Quản lý tài khoản và phân quyền người dùng</p>
+        </div>
+        <div class="page-actions">
+            <button class="btn btn-primary" onclick="openAddUserModal()">
+                <i class="fas fa-plus"></i> Thêm người dùng
+            </button>
+        </div>
+    </div>
+
+    <!-- Users Overview -->
+    <div class="users-overview">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>156</h3>
+                        <p>Tổng người dùng</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>142</h3>
+                        <p>Đang hoạt động</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>8</h3>
+                        <p>Chờ kích hoạt</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-user-slash"></i>
+                    </div>
+                    <div class="overview-content">
+                        <h3>6</h3>
+                        <p>Đã khóa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="users-table-section">
+        <div class="table-header">
+            <h3>Danh sách người dùng</h3>
+            <div class="table-actions">
+                <input type="text" class="form-control" placeholder="Tìm kiếm người dùng..." id="searchUsers">
+                <select class="form-control" id="filterRole">
+                    <option value="">Tất cả vai trò</option>
+                    <option value="admin">Quản trị viên</option>
+                    <option value="manager">Quản lý</option>
+                    <option value="employee">Nhân viên</option>
+                    <option value="hr">Nhân sự</option>
+                </select>
+                <select class="form-control" id="filterStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="inactive">Không hoạt động</option>
+                    <option value="pending">Chờ kích hoạt</option>
+                    <option value="locked">Đã khóa</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Người dùng</th>
+                        <th>Email</th>
+                        <th>Phòng ban</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                        <th>Hoạt động cuối</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="~/img/ava.png" alt="User Avatar" class="user-avatar">
+                                <div class="user-details">
+                                    <span class="user-name">Nguyễn Văn A</span>
+                                    <span class="user-id">NV001</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>nguyenvana@mrd.com</td>
+                        <td>Kỹ thuật</td>
+                        <td><span class="badge bg-primary">Quản lý</span></td>
+                        <td><span class="badge bg-success">Đang hoạt động</span></td>
+                        <td>01/01/2024</td>
+                        <td>2 giờ trước</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editUser(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewUser(1)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="resetPassword(1)">
+                                    <i class="fas fa-key"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="~/img/ava.png" alt="User Avatar" class="user-avatar">
+                                <div class="user-details">
+                                    <span class="user-name">Trần Thị B</span>
+                                    <span class="user-id">NV002</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>tranthib@mrd.com</td>
+                        <td>Kinh doanh</td>
+                        <td><span class="badge bg-info">Nhân viên</span></td>
+                        <td><span class="badge bg-success">Đang hoạt động</span></td>
+                        <td>15/02/2024</td>
+                        <td>1 ngày trước</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editUser(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewUser(2)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="resetPassword(2)">
+                                    <i class="fas fa-key"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="~/img/ava.png" alt="User Avatar" class="user-avatar">
+                                <div class="user-details">
+                                    <span class="user-name">Lê Văn C</span>
+                                    <span class="user-id">NV003</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>levanc@mrd.com</td>
+                        <td>Nhân sự</td>
+                        <td><span class="badge bg-warning">HR</span></td>
+                        <td><span class="badge bg-warning">Chờ kích hoạt</span></td>
+                        <td>10/12/2024</td>
+                        <td>Chưa đăng nhập</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editUser(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewUser(3)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" onclick="activateUser(3)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+            <nav>
+                <ul class="pagination">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Trước</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- User Roles -->
+    <div class="roles-section">
+        <div class="roles-header">
+            <h3>Quản lý vai trò</h3>
+            <button class="btn btn-outline-primary" onclick="openAddRoleModal()">
+                <i class="fas fa-plus"></i> Thêm vai trò
+            </button>
+        </div>
+
+        <div class="roles-grid">
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Quản trị viên</h4>
+                        <p>Quyền truy cập toàn bộ hệ thống</p>
+                    </div>
+                    <div class="role-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editRole('admin')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRole('admin')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="role-stats">
+                    <span class="stat-item">5 người dùng</span>
+                    <span class="stat-item">Tất cả quyền</span>
+                </div>
+            </div>
+
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Quản lý</h4>
+                        <p>Quản lý nhóm và đánh giá nhân viên</p>
+                    </div>
+                    <div class="role-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editRole('manager')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRole('manager')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="role-stats">
+                    <span class="stat-item">25 người dùng</span>
+                    <span class="stat-item">Quản lý nhóm</span>
+                </div>
+            </div>
+
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="role-info">
+                        <h4>Nhân viên</h4>
+                        <p>Thực hiện đánh giá và xem báo cáo</p>
+                    </div>
+                    <div class="role-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editRole('employee')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRole('employee')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="role-stats">
+                    <span class="stat-item">120 người dùng</span>
+                    <span class="stat-item">Cơ bản</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit User Modal -->
+<div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalTitle">Thêm người dùng mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Họ và tên *</label>
+                                <input type="text" class="form-control" id="userName" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Số điện thoại</label>
+                                <input type="tel" class="form-control" id="userPhone">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Mã nhân viên</label>
+                                <input type="text" class="form-control" id="userCode">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Phòng ban *</label>
+                                <select class="form-control" id="userDepartment" required>
+                                    <option value="">Chọn phòng ban</option>
+                                    <option value="Kỹ thuật">Kỹ thuật</option>
+                                    <option value="Kinh doanh">Kinh doanh</option>
+                                    <option value="Nhân sự">Nhân sự</option>
+                                    <option value="Tài chính">Tài chính</option>
+                                    <option value="Marketing">Marketing</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Vai trò *</label>
+                                <select class="form-control" id="userRole" required>
+                                    <option value="">Chọn vai trò</option>
+                                    <option value="admin">Quản trị viên</option>
+                                    <option value="manager">Quản lý</option>
+                                    <option value="employee">Nhân viên</option>
+                                    <option value="hr">HR</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mật khẩu *</label>
+                        <input type="password" class="form-control" id="userPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Xác nhận mật khẩu *</label>
+                        <input type="password" class="form-control" id="userConfirmPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <select class="form-control" id="userStatus">
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Không hoạt động</option>
+                            <option value="pending">Chờ kích hoạt</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveUser()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Role Modal -->
+<div class="modal fade" id="roleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="roleModalTitle">Thêm vai trò mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="roleForm">
+                    <div class="form-group">
+                        <label>Tên vai trò *</label>
+                        <input type="text" class="form-control" id="roleName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mô tả</label>
+                        <textarea class="form-control" id="roleDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quyền hạn</label>
+                        <div class="permissions-list">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="perm_users">
+                                <label class="form-check-label" for="perm_users">
+                                    Quản lý người dùng
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="perm_evaluations">
+                                <label class="form-check-label" for="perm_evaluations">
+                                    Quản lý đánh giá
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="perm_reports">
+                                <label class="form-check-label" for="perm_reports">
+                                    Xem báo cáo
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="perm_settings">
+                                <label class="form-check-label" for="perm_settings">
+                                    Cài đặt hệ thống
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveRole()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .users-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .page-title h1 {
+        font-size: 1.5rem;
+        color: #202124;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .page-title p {
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .users-overview {
+        margin-bottom: 2rem;
+    }
+
+    .overview-card {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .overview-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .overview-content h3 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 0.25rem 0;
+    }
+
+    .overview-content p {
+        color: var(--text-secondary);
+        margin: 0;
+        font-size: 0.875rem;
+    }
+
+    .users-table-section {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        margin-bottom: 2rem;
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .table-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .table-actions input,
+    .table-actions select {
+        width: 200px;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .table th {
+        background: var(--bg-secondary);
+        border-bottom: 2px solid var(--border-color);
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .user-avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-name {
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .user-id {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .pagination-wrapper {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    .roles-section {
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .roles-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .roles-header h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .roles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .role-card {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .role-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .role-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .role-info {
+        flex: 1;
+    }
+
+    .role-info h4 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .role-info p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .role-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .role-stats {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .stat-item {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .permissions-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.75rem;
+    }
+</style>
+
+<script>
+    let currentUserId = null;
+    let currentRoleId = null;
+
+    function openAddUserModal() {
+        currentUserId = null;
+        document.getElementById('userModalTitle').textContent = 'Thêm người dùng mới';
+        document.getElementById('userForm').reset();
+        new bootstrap.Modal(document.getElementById('userModal')).show();
+    }
+
+    function editUser(id) {
+        currentUserId = id;
+        document.getElementById('userModalTitle').textContent = 'Chỉnh sửa người dùng';
+
+        // Load user data (simulated)
+        const userData = {
+            1: { name: 'Nguyễn Văn A', email: 'nguyenvana@mrd.com', phone: '0901234567', code: 'NV001', department: 'Kỹ thuật', role: 'manager', status: 'active' },
+            2: { name: 'Trần Thị B', email: 'tranthib@mrd.com', phone: '0901234568', code: 'NV002', department: 'Kinh doanh', role: 'employee', status: 'active' },
+            3: { name: 'Lê Văn C', email: 'levanc@mrd.com', phone: '0901234569', code: 'NV003', department: 'Nhân sự', role: 'hr', status: 'pending' }
+        };
+
+        const data = userData[id];
+        if (data) {
+            document.getElementById('userName').value = data.name;
+            document.getElementById('userEmail').value = data.email;
+            document.getElementById('userPhone').value = data.phone;
+            document.getElementById('userCode').value = data.code;
+            document.getElementById('userDepartment').value = data.department;
+            document.getElementById('userRole').value = data.role;
+            document.getElementById('userStatus').value = data.status;
+        }
+
+        new bootstrap.Modal(document.getElementById('userModal')).show();
+    }
+
+    function saveUser() {
+        const form = document.getElementById('userForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const password = document.getElementById('userPassword').value;
+        const confirmPassword = document.getElementById('userConfirmPassword').value;
+
+        if (password !== confirmPassword) {
+            MRDEvaluation.showToast('Mật khẩu xác nhận không khớp', 'error');
+            return;
+        }
+
+        const userData = {
+            name: document.getElementById('userName').value,
+            email: document.getElementById('userEmail').value,
+            phone: document.getElementById('userPhone').value,
+            code: document.getElementById('userCode').value,
+            department: document.getElementById('userDepartment').value,
+            role: document.getElementById('userRole').value,
+            status: document.getElementById('userStatus').value
+        };
+
+        if (currentUserId) {
+            MRDEvaluation.showToast('Đã cập nhật người dùng thành công', 'success');
+        } else {
+            MRDEvaluation.showToast('Đã thêm người dùng mới thành công', 'success');
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+    }
+
+    function deleteUser(id) {
+        if (confirm('Bạn có chắc muốn xóa người dùng này?')) {
+            MRDEvaluation.showToast('Đã xóa người dùng thành công', 'success');
+        }
+    }
+
+    function viewUser(id) {
+        MRDEvaluation.showToast('Chức năng xem chi tiết sẽ được phát triển', 'info');
+    }
+
+    function resetPassword(id) {
+        if (confirm('Bạn có chắc muốn đặt lại mật khẩu cho người dùng này?')) {
+            MRDEvaluation.showToast('Đã gửi email đặt lại mật khẩu', 'success');
+        }
+    }
+
+    function activateUser(id) {
+        MRDEvaluation.showToast('Đã kích hoạt người dùng thành công', 'success');
+    }
+
+    function openAddRoleModal() {
+        currentRoleId = null;
+        document.getElementById('roleModalTitle').textContent = 'Thêm vai trò mới';
+        document.getElementById('roleForm').reset();
+        new bootstrap.Modal(document.getElementById('roleModal')).show();
+    }
+
+    function editRole(roleId) {
+        currentRoleId = roleId;
+        document.getElementById('roleModalTitle').textContent = 'Chỉnh sửa vai trò';
+
+        // Load role data (simulated)
+        const roleData = {
+            'admin': { name: 'Quản trị viên', description: 'Quyền truy cập toàn bộ hệ thống' },
+            'manager': { name: 'Quản lý', description: 'Quản lý nhóm và đánh giá nhân viên' },
+            'employee': { name: 'Nhân viên', description: 'Thực hiện đánh giá và xem báo cáo' }
+        };
+
+        const data = roleData[roleId];
+        if (data) {
+            document.getElementById('roleName').value = data.name;
+            document.getElementById('roleDescription').value = data.description;
+        }
+
+        new bootstrap.Modal(document.getElementById('roleModal')).show();
+    }
+
+    function saveRole() {
+        const form = document.getElementById('roleForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const roleData = {
+            name: document.getElementById('roleName').value,
+            description: document.getElementById('roleDescription').value
+        };
+
+        if (currentRoleId) {
+            MRDEvaluation.showToast('Đã cập nhật vai trò thành công', 'success');
+        } else {
+            MRDEvaluation.showToast('Đã thêm vai trò mới thành công', 'success');
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('roleModal')).hide();
+    }
+
+    function deleteRole(roleId) {
+        if (confirm('Bạn có chắc muốn xóa vai trò này?')) {
+            MRDEvaluation.showToast('Đã xóa vai trò thành công', 'success');
+        }
+    }
+
+    // Initialize search functionality
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchUsers');
+        const filterRole = document.getElementById('filterRole');
+        const filterStatus = document.getElementById('filterStatus');
+
+        searchInput.addEventListener('input', filterUsers);
+        filterRole.addEventListener('change', filterUsers);
+        filterStatus.addEventListener('change', filterUsers);
+    });
+
+    function filterUsers() {
+        const searchTerm = document.getElementById('searchUsers').value.toLowerCase();
+        const roleFilter = document.getElementById('filterRole').value;
+        const statusFilter = document.getElementById('filterStatus').value;
+        const tableRows = document.querySelectorAll('tbody tr');
+
+        tableRows.forEach(row => {
+            const name = row.cells[0].textContent.toLowerCase();
+            const role = row.cells[3].textContent;
+            const status = row.cells[4].textContent;
+
+            const matchesSearch = name.includes(searchTerm);
+            const matchesRole = !roleFilter || role.includes(roleFilter === 'admin' ? 'Quản trị' : roleFilter === 'manager' ? 'Quản lý' : roleFilter === 'employee' ? 'Nhân viên' : 'HR');
+            const matchesStatus = !statusFilter || status.includes(statusFilter === 'active' ? 'Đang hoạt động' : statusFilter === 'inactive' ? 'Không hoạt động' : statusFilter === 'pending' ? 'Chờ kích hoạt' : 'Đã khóa');
+
+            row.style.display = matchesSearch && matchesRole && matchesStatus ? '' : 'none';
+        });
+    }
+</script>
+
+<style>
+    @@media (max-width: 900px) {
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        .users-container,
+        .page-header,
+        .users-overview,
+        .overview-card,
+        .users-table-section,
+        .table-header,
+        .roles-section,
+        .roles-header,
+        .roles-grid,
+        .role-card,
+        .modal-content {
+            max-width: 98vw !important;
+            margin: 8px auto !important;
+            border-radius: 20px !important;
+            box-shadow: 0 2px 12px #0001 !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            background: #fff !important;
+            overflow-x: hidden;
+        }
+        .page-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        .page-title h1 {
+            font-size: 20px !important;
+        }
+        .users-overview .row {
+            flex-direction: column !important;
+            gap: 12px !important;
+        }
+        .overview-card {
+            border-radius: 18px !important;
+            padding: 12px 16px !important;
+            min-width: 0 !important;
+            box-shadow: 0 2px 12px #0001 !important;
+        }
+        .users-table-section {
+            border-radius: 20px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        .table-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        .table-actions {
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+        .table-responsive {
+            width: 100% !important;
+            max-width: 98vw !important;
+            overflow-x: auto !important;
+            border-radius: 16px !important;
+            margin: 0 auto !important;
+            display: block !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table {
+            min-width: 600px !important;
+            width: max-content !important;
+        }
+        .table th,
+        .table td {
+            font-size: 15px !important;
+            padding: 8px 6px !important;
+            word-break: normal !important;
+            white-space: nowrap !important;
+        }
+        .roles-section {
+            border-radius: 20px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        .roles-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        .roles-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .role-card {
+            border-radius: 18px !important;
+            padding: 12px 16px !important;
+            min-width: 0 !important;
+            box-shadow: 0 2px 12px #0001 !important;
+        }
+        .modal-content {
+            border-radius: 20px !important;
+            padding: 12px !important;
+        }
+        .btn, .btn-primary, .btn-outline-primary, .btn-outline-info, .btn-outline-warning, .btn-outline-danger, .btn-outline-success, .btn-secondary {
+            border-radius: 16px !important;
+            font-size: 15px !important;
+            padding: 8px 14px !important;
+        }
+    }
+    @@media (max-width: 600px) {
+        .users-container,
+        .page-header,
+        .users-overview,
+        .overview-card,
+        .users-table-section,
+        .table-header,
+        .roles-section,
+        .roles-header,
+        .roles-grid,
+        .role-card,
+        .modal-content {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+            border-radius: 24px !important;
+            margin: 4px auto !important;
+            box-shadow: 0 4px 24px #0002 !important;
+            max-width: 99vw !important;
+        }
+        .page-title h1 {
+            font-size: 17px !important;
+        }
+        .users-overview .row {
+            gap: 6px !important;
+        }
+        .overview-card {
+            border-radius: 22px !important;
+            padding: 8px 8px !important;
+            margin-bottom: 6px !important;
+            max-width: 98vw !important;
+        }
+        .users-table-section {
+            border-radius: 24px !important;
+        }
+        .table-header {
+            gap: 4px !important;
+        }
+        .table th,
+        .table td {
+            font-size: 14px !important;
+            padding: 6px 3px !important;
+        }
+        .roles-section {
+            border-radius: 24px !important;
+        }
+        .roles-header {
+            gap: 4px !important;
+        }
+        .roles-grid {
+            gap: 6px !important;
+        }
+        .role-card {
+            border-radius: 22px !important;
+            padding: 8px 8px !important;
+            margin-bottom: 6px !important;
+            max-width: 98vw !important;
+        }
+        .modal-content {
+            border-radius: 24px !important;
+            padding: 8px !important;
+        }
+        .btn, .btn-primary, .btn-outline-primary, .btn-outline-info, .btn-outline-warning, .btn-outline-danger, .btn-outline-success, .btn-secondary {
+            font-size: 14px !important;
+            padding: 6px 10px !important;
+            border-radius: 18px !important;
+        }
+    }
+</style>
